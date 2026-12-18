@@ -1,0 +1,114 @@
+import { describe, expect, it } from "vitest";
+import { notificationPayloadSchema, type NotificationPayloadInput } from "./payload";
+import { escapeHtml, formatWhen, guestCount, renderNotification } from "./templates";
+
+const BOOKING_ID = "0b5e8f0c-7a39-4a3a-9b1e-2f6f1d2c3a4b";
+// 2027-01-15 19:00 in Tashkent (UTC+5).
+const STARTS_AT = "2027-01-15T14:00:00.000Z";
+
+const summary = {
+  bookingId: BOOKING_ID,
+  restaurantName: "Plov & <Co>",
+  branchName: "Chilonzor",
+  startsAt: STARTS_AT,
+  partySize: 4,
+  tableLabel: "7",
+};
+
+const render = (input: NotificationPayloadInput) => renderNotification(notificationPayloadSchema.parse(input));
+
+describe("escapeHtml", () => {
+  it("escapes the characters Telegram HTML mode requires", () => {
+    expect(escapeHtml(`<b>"Tom" & 'Jerry'</b>`)).toBe("&lt;b&gt;&quot;Tom&quot; &amp; 'Jerry'&lt;/b&gt;");
+  });
+
+  it("leaves plain text alone", () => {
+    expect(escapeHtml("Ali Valiyev")).toBe("Ali Valiyev");
+  });
+});
+
+describe("formatWhen", () => {
+  it("shows Tashkent local time in Uzbek", () => {
+    expect(formatWhen(STARTS_AT, "uz")).toBe("15-yanvar, 19:00");
+  });
+
+  it("shows Tashkent local time in Russian with the genitive month", () => {
+    expect(formatWhen(STARTS_AT, "ru")).toBe("15 января, 19:00");
+  });
+});
+
+describe("guestCount", () => {
+  it.each([
+    [1, "1 гость"],
+    [2, "2 гостя"],
+    [4, "4 гостя"],
+    [5, "5 гостей"],
+    [11, "11 гостей"],
+    [12, "12 гостей"],
+    [21, "21 гость"],
+    [22, "22 гостя"],
+  ])("pluralises %i in Russian", (n, expected) => {
+    expect(guestCount(n, "ru")).toBe(expected);
+  });
+
+  it("uses one form in Uzbek", () => {
+    expect(guestCount(3, "uz")).toBe("3 kishi");
+  });
+});
+
+describe("renderNotification", () => {
+  it("escapes user-supplied text in staff requests", () => {
+    const message = render({
+      kind: "booking_requested",
+      locale: "ru",
+      data: { ...summary, guestName: "<script>alert(1)</script>", note: "a & b", guestPhone: "+998901234567" },
+    });
+    expect(message.parseMode).toBe("HTML");
+    expect(message.text).not.toContain("<script>");
+    expect(message.text).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(message.text).toContain("a &amp; b");
+    expect(message.text).toContain("Plov &amp; &lt;Co&gt;");
+    expect(message.text).toContain("+998901234567");
+  });
+
+  it("adds Confirm and Decline buttons with booking callback data", () => {
+    const message = render({ kind: "booking_requested", locale: "uz", data: summary });
+    const buttons = message.replyMarkup?.inline_keyboard.flat() ?? [];
+    expect(buttons.map((b) => b.callback_data)).toEqual([`bk:c:${BOOKING_ID}`, `bk:d:${BOOKING_ID}`]);
+    expect(buttons.map((b) => b.text)).toEqual(["Tasdiqlash", "Rad etish"]);
+    for (const b of buttons) expect(new TextEncoder().encode(b.callback_data).length).toBeLessThanOrEqual(64);
+  });
+
+  it("labels staff buttons in Russian", () => {
+    const message = render({ kind: "booking_requested", locale: "ru", data: summary });
+    expect(message.replyMarkup?.inline_keyboard.flat().map((b) => b.text)).toEqual(["Подтвердить", "Отклонить"]);
+  });
+
+  it("adds Keep and Cancel buttons to reminders", () => {
+    const message = render({ kind: "booking_reminder", locale: "ru", data: summary });
+    const buttons = message.replyMarkup?.inline_keyboard.flat() ?? [];
+    expect(buttons.map((b) => b.callback_data)).toEqual([`bk:k:${BOOKING_ID}`, `bk:x:${BOOKING_ID}`]);
+    expect(message.text).toContain("15 января, 19:00");
+  });
+
+  it.each(["booking_confirmed", "booking_declined", "booking_cancelled"] as const)(
+    "renders %s in both locales without buttons",
+    (kind) => {
+      const uz = render({ kind, locale: "uz", data: summary });
+      const ru = render({ kind, locale: "ru", data: summary });
+      expect(uz.text).not.toBe(ru.text);
+      expect(uz.replyMarkup).toBeUndefined();
+      expect(ru.text).toContain("Plov &amp; &lt;Co&gt;");
+    },
+  );
+
+  it("tells staff when a guest cancels", () => {
+    const message = render({ kind: "booking_cancelled", locale: "ru", data: { ...summary, audience: "staff" } });
+    expect(message.text).toContain("Гость отменил бронь");
+  });
+
+  it("defaults to Uzbek when no locale is given", () => {
+    const message = render({ kind: "booking_confirmed", data: summary });
+    expect(message.text).toContain("Bron tasdiqlandi");
+  });
+});
