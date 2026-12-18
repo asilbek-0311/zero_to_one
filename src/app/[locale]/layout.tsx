@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { SiteFooter } from "@/components/public/SiteFooter";
+import { SiteHeader } from "@/components/public/SiteHeader";
 import { routing } from "@/i18n/routing";
+import { showDemo } from "@/lib/restaurants/visibility";
 import { cormorant, inter } from "../fonts";
 import "../globals.css";
 
@@ -24,11 +27,24 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Nav" });
 
   return (
     <html lang={locale} className={`${inter.variable} ${cormorant.variable}`}>
       <body className="min-h-dvh bg-ivory font-sans text-ink">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <a
+            href="#content"
+            className="sr-only z-50 rounded-md bg-green-800 px-4 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          >
+            {t("skipToContent")}
+          </a>
+          <SiteHeader />
+          <div id="content" tabIndex={-1} className="outline-none">
+            {children}
+          </div>
+          <SiteFooter showDemoNote={showDemo()} />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

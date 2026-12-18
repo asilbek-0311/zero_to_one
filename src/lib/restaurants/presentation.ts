@@ -1,0 +1,97 @@
+/**
+ * Pure helpers that turn branch data into what the guest pages show.
+ * Shared by server and client components; no database access.
+ */
+
+export type PublicLocale = "uz" | "ru" | "en";
+
+/** Known taxonomy keys with translations in messages/*.json (`Taxonomy.*`). */
+export const CUISINES = ["uzbek", "central-asian", "caucasian", "grill", "european", "russian", "bakery"] as const;
+export const FEATURES = [
+  "terrace",
+  "rooftop",
+  "live-music",
+  "hookah",
+  "open-late",
+  "halal",
+  "kids-room",
+  "parking",
+  "wifi",
+  "vegetarian",
+  "pet-friendly",
+] as const;
+export const OCCASIONS = ["anniversary", "birthday", "date-night", "family", "business", "friends"] as const;
+export type Occasion = (typeof OCCASIONS)[number];
+
+export function isKnown<T extends string>(list: readonly T[], value: string): value is T {
+  return (list as readonly string[]).includes(value);
+}
+
+/** Brand tones from the prototype, as Tailwind token classes. */
+const TONES = ["bg-green-800", "bg-green-950", "bg-gold-deep", "bg-green-600", "bg-gold"] as const;
+export type Tone = (typeof TONES)[number];
+
+/** Stable colour for a restaurant, so its cards and hero always match. */
+export function toneFor(key: string): Tone {
+  let hash = 7;
+  for (const char of key) hash = (hash * 31 + char.charCodeAt(0)) % 9973;
+  return TONES[hash % TONES.length];
+}
+
+/** First letter for the monogram on cards and heroes. */
+export function monogram(name: string): string {
+  return name.trim().charAt(0).toUpperCase() || "J";
+}
+
+/** Price level clamped to 1–4, or null when unknown. */
+export function clampPriceLevel(level: number | null | undefined): 1 | 2 | 3 | 4 | null {
+  if (!level) return null;
+  return Math.min(4, Math.max(1, Math.round(level))) as 1 | 2 | 3 | 4;
+}
+
+/** "250 000" — UZS with spaces between thousands (SPEC 2). */
+export function formatUzs(amount: number): string {
+  return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+}
+
+/**
+ * Pick the locale's text from a per-locale set. English falls back to
+ * Russian until English copy ships (SPEC-MVP 5), then to any value.
+ */
+export function pickLocalized(
+  values: { uz?: string | null; ru?: string | null; en?: string | null },
+  locale: PublicLocale,
+): string {
+  const order: PublicLocale[] = locale === "uz" ? ["uz", "ru", "en"] : locale === "ru" ? ["ru", "uz", "en"] : ["en", "ru", "uz"];
+  for (const key of order) {
+    const value = values[key]?.trim();
+    if (value) return value;
+  }
+  return "";
+}
+
+/**
+ * Perk texts are entered as "Uzbek / Russian" until the admin has per-locale
+ * fields. Split on " / " and pick the locale's half; plain text is shown as is.
+ */
+export function localizePerk(text: string, locale: PublicLocale): string {
+  const parts = text.split(" / ").map((p) => p.trim()).filter(Boolean);
+  if (parts.length !== 2) return text.trim();
+  return locale === "uz" ? parts[0] : parts[1];
+}
+
+/** Text search over a branch: name, restaurant, district and translated cuisine labels. */
+export function matchesQuery(haystack: readonly (string | null | undefined)[], query: string): boolean {
+  const needle = normalizeForSearch(query);
+  if (!needle) return true;
+  return haystack.some((value) => value && normalizeForSearch(value).includes(needle));
+}
+
+/** Lower-case and fold the apostrophe variants used in Uzbek Latin (o', g', o‘, oʻ). */
+export function normalizeForSearch(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u02bb\u02bc`´]/g, "'")
+    .replace(/ё/g, "е")
+    .trim();
+}
