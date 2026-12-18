@@ -1,0 +1,22 @@
+{
+  "Meta": {
+    "title": "Joyband — Toshkentda restoran bron qilish",
+    "description": "Toshkent restoranlarida stol band qiling: bo'sh vaqtlarni ko'ring va bir necha soniyada bron qiling."
+  },
+  "Nav": {
+    "home": "Bosh sahifa",
+    "myBookings": "Bronlarim",
+    "forRestaurants": "Restoranlar uchun"
+  },
+  "Home": {
+    "headline": "Stolingiz tayyor",
+    "subline": "Toshkentdagi restoranlarda bo'sh vaqtni toping va stol band qiling.",
+    "searchLabel": "Qidirish",
+    "searchPlaceholder": "Restoran, oshxona yoki tuman",
+    "comingSoon": "Restoranlar ro'yxati tez orada shu yerda paydo bo'ladi."
+  },
+  "Common": {
+    "bookTable": "Stol band qilish",
+    "guests": "{count, plural, one {# mehmon} other {# mehmon}}"
+  }
+}

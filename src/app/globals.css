@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+ * Joyband design tokens. Source: docs/prototype/ds/brono/tokens.json
+ * (the agreed prototype), plus booking status colours from SPEC 8.
+ */
+@theme {
+  /* Surfaces */
+  --color-ivory: #faf7f0;
+  --color-surface: #ffffff;
+  --color-cream: #f2ede2;
+  --color-sage: #e4ece6;
+  --color-hairline: #e3ddcf;
+
+  /* Text */
+  --color-ink: #14211c;
+  --color-muted: #5e6b64;
+
+  /* Brand */
+  --color-green-950: #0c2b22;
+  --color-green-800: #14513e;
+  --color-green-600: #1e7358;
+  --color-green-100: #dce9e1;
+  --color-gold: #a98445;
+  --color-gold-deep: #7a5c2a;
+  --color-gold-soft: #f4ebd5;
+
+  /* Status (always paired with a word, never colour alone) */
+  --color-success: #2f6e55;
+  --color-success-soft: #e8f2ec;
+  --color-warning: #8a6a2e;
+  --color-warning-soft: #fbf3e0;
+  --color-alert: #8b2e2e;
+  --color-alert-soft: #f6e4e1;
+  --color-clearing: #2c5c8a;
+  --color-clearing-soft: #e6eef6;
+
+  /* Type */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-green-800);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

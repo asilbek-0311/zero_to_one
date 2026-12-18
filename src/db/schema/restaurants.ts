@@ -1,0 +1,105 @@
+import {
+  bigint,
+  boolean,
+  doublePrecision,
+  index,
+  integer,
+  jsonb,
+  numeric,
+  pgTable,
+  smallint,
+  text,
+  uuid,
+} from "drizzle-orm/pg-core";
+import type { BookingSettings } from "@/lib/booking-settings";
+import type { OpeningHours } from "@/lib/hours";
+import { id, timestamps } from "./columns";
+import { membershipRole, membershipStatus, restaurantStatus } from "./enums";
+import { users } from "./identity";
+
+export interface RolePermissions {
+  seeSpend: boolean;
+  reports: boolean;
+  editFloor: boolean;
+  manageTeam: boolean;
+  deposits: boolean;
+}
+
+/** A brand. Has one or more branches. */
+export const restaurants = pgTable("restaurants", {
+  id: id(),
+  name: text("name").notNull(),
+  slug: text("slug").notNull().unique(),
+  logoUrl: text("logo_url"),
+  descriptionUz: text("description_uz"),
+  descriptionRu: text("description_ru"),
+  descriptionEn: text("description_en"),
+  /** Per-role toggles; MVP uses fixed defaults (see lib/auth/permissions). */
+  permissions: jsonb("permissions").$type<Partial<Record<"manager" | "host", Partial<RolePermissions>>>>(),
+  status: restaurantStatus("status").notNull().default("draft"),
+  isDemo: boolean("is_demo").notNull().default(false),
+  ...timestamps(),
+});
+
+export const branches = pgTable(
+  "branches",
+  {
+    id: id(),
+    restaurantId: uuid("restaurant_id")
+      .notNull()
+      .references(() => restaurants.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    slug: text("slug").notNull().unique(),
+    city: text("city").notNull(),
+    district: text("district"),
+    addressUz: text("address_uz"),
+    addressRu: text("address_ru"),
+    addressEn: text("address_en"),
+    lat: doublePrecision("lat"),
+    lng: doublePrecision("lng"),
+    phone: text("phone"),
+    instagram: text("instagram"),
+    telegram: text("telegram"),
+    /** Telegram chat that receives new requests with Accept/Decline. */
+    staffChatId: bigint("staff_chat_id", { mode: "number" }),
+    cuisines: text("cuisines").array().notNull().default([]),
+    features: text("features").array().notNull().default([]),
+    occasions: text("occasions").array().notNull().default([]),
+    priceLevel: smallint("price_level"),
+    avgBillUzs: integer("avg_bill_uzs"),
+    hours: jsonb("hours").$type<OpeningHours>().notNull().default({}),
+    photos: text("photos").array().notNull().default([]),
+    coverUrl: text("cover_url"),
+    menuUrl: text("menu_url"),
+    aboutUz: text("about_uz"),
+    aboutRu: text("about_ru"),
+    aboutEn: text("about_en"),
+    dressCode: text("dress_code"),
+    /** Occasion -> perk text, e.g. { anniversary: "Dessert with a candle" }. */
+    perks: jsonb("perks").$type<Record<string, string>>().notNull().default({}),
+    bookingSettings: jsonb("booking_settings").$type<Partial<BookingSettings>>().notNull().default({}),
+    rating: numeric("rating", { precision: 2, scale: 1 }),
+    status: restaurantStatus("status").notNull().default("draft"),
+    ...timestamps(),
+  },
+  (t) => [index("branches_restaurant_idx").on(t.restaurantId), index("branches_city_idx").on(t.city)],
+);
+
+export const memberships = pgTable(
+  "memberships",
+  {
+    id: id(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    restaurantId: uuid("restaurant_id")
+      .notNull()
+      .references(() => restaurants.id, { onDelete: "cascade" }),
+    /** Empty = all branches of the restaurant. */
+    branchIds: uuid("branch_ids").array().notNull().default([]),
+    role: membershipRole("role").notNull(),
+    status: membershipStatus("status").notNull().default("invited"),
+    ...timestamps(),
+  },
+  (t) => [index("memberships_user_idx").on(t.userId), index("memberships_restaurant_idx").on(t.restaurantId)],
+);
