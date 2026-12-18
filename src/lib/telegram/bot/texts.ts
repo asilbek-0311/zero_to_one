@@ -1,0 +1,212 @@
+import type { BookingStatus } from "@/db/schema/enums";
+import type { MessageLocale } from "@/lib/notifications/payload";
+import { escapeHtml, formatWhen, guestCount } from "@/lib/notifications/templates";
+
+/**
+ * Bot replies in Uzbek (Latin) and Russian, for `parse_mode: HTML`. Every
+ * dynamic value goes through escapeHtml; static copy contains no markup
+ * except the tags written here.
+ */
+
+export interface DraftView {
+  restaurantName: string;
+  branchName: string;
+  /** ISO instant, shown in Tashkent time. */
+  startsAt: string;
+  partySize: number;
+  guestName?: string | null;
+  occasion?: string | null;
+}
+
+export interface UpcomingView extends DraftView {
+  status: BookingStatus;
+}
+
+const COPY = {
+  uz: {
+    welcome: "Assalomu alaykum! Joyband orqali Toshkentdagi restoranlarda stol band qiling.",
+    welcomeHint: "Buyruqlar: /my — bronlarim, /help — yordam.",
+    openSite: "Saytni ochish",
+    loginPrompt: "Brauzerda Joyband'ga kirishni tasdiqlaysizmi?",
+    loginWarning: "Agar bu havolani o'zingiz ochmagan bo'lsangiz, «Bekor qilish»ni bosing.",
+    loginDone: "Tayyor! Brauzerga qayting.",
+    loginCancelled: "Kirish bekor qilindi.",
+    linkExpired: "Havola eskirgan yoki allaqachon ishlatilgan. Saytda qaytadan boshlang.",
+    confirm: "Tasdiqlash",
+    cancel: "Bekor qilish",
+    askContact: "Bronni tasdiqlash uchun telefon raqamingizni yuboring. Pastdagi tugmani bosing.",
+    shareContact: "Raqamni yuborish",
+    contactNotOwn: "Iltimos, o'zingizning raqamingizni pastdagi tugma orqali yuboring.",
+    phoneInUse: "Bu raqam boshqa Joyband akkauntiga bog'langan. Yordam uchun restoranga qo'ng'iroq qiling.",
+    phoneInvalid: "Raqamni tanib bo'lmadi. Qaytadan urinib ko'ring.",
+    phoneSaved: "Raqam saqlandi.",
+    draftTitle: "Bronni tasdiqlaysizmi?",
+    name: "Ism",
+    occasion: "Sabab",
+    requested: "So'rov restoranga yuborildi. Tasdiqlashsa, shu yerda xabar beramiz.",
+    confirmed: "Bron tasdiqlandi! Sizni kutamiz.",
+    slotTaken: "Afsuski, bu vaqt band bo'lib qoldi. Saytda boshqa vaqtni tanlang.",
+    notPending: "Bu bron endi faol emas.",
+    draftCancelled: "Bron bekor qilindi.",
+    staffConfirmed: "Tasdiqlandi",
+    staffDeclined: "Rad etildi",
+    staffBy: "kim tomonidan",
+    staffNotAllowed: "Sizda bu bron uchun ruxsat yo'q.",
+    staffAlready: "Bu bron allaqachon ko'rib chiqilgan",
+    keepAck: "Rahmat! Sizni kutamiz.",
+    cancelDone: "Bron bekor qilindi. Restoranga xabar berdik.",
+    cancelTooLate: "Bekor qilish muddati o'tdi. Iltimos, restoranga qo'ng'iroq qiling",
+    notYours: "Bu bron sizga tegishli emas.",
+    cannotCancel: "Bu bronni bekor qilib bo'lmaydi.",
+    myTitle: "Yaqin bronlaringiz",
+    myEmpty: "Sizda yaqin bronlar yo'q.",
+    error: "Nimadir xato ketdi. Birozdan keyin qayta urinib ko'ring.",
+    status: {
+      pending: "tasdiq kutilmoqda",
+      requested: "restoran javobini kutmoqda",
+      confirmed: "tasdiqlangan",
+      declined: "rad etilgan",
+      seated: "joylashgan",
+      clearing: "stol tozalanmoqda",
+      completed: "yakunlangan",
+      cancelled: "bekor qilingan",
+      no_show: "kelmadi",
+      expired: "muddati o'tgan",
+    },
+  },
+  ru: {
+    welcome: "Здравствуйте! Бронируйте столики в ресторанах Ташкента через Joyband.",
+    welcomeHint: "Команды: /my — мои брони, /help — помощь.",
+    openSite: "Открыть сайт",
+    loginPrompt: "Войти в Joyband в браузере?",
+    loginWarning: "Если вы не открывали эту ссылку сами, нажмите «Отмена».",
+    loginDone: "Готово! Вернитесь в браузер.",
+    loginCancelled: "Вход отменён.",
+    linkExpired: "Ссылка устарела или уже использована. Начните заново на сайте.",
+    confirm: "Подтвердить",
+    cancel: "Отмена",
+    askContact: "Чтобы подтвердить бронь, отправьте свой номер телефона кнопкой ниже.",
+    shareContact: "Отправить номер",
+    contactNotOwn: "Пожалуйста, отправьте свой номер кнопкой ниже.",
+    phoneInUse: "Этот номер привязан к другому аккаунту Joyband. Позвоните в ресторан для помощи.",
+    phoneInvalid: "Не удалось распознать номер. Попробуйте ещё раз.",
+    phoneSaved: "Номер сохранён.",
+    draftTitle: "Подтвердить бронь?",
+    name: "Имя",
+    occasion: "Повод",
+    requested: "Заявка отправлена в ресторан. Напишем здесь, когда её подтвердят.",
+    confirmed: "Бронь подтверждена! Ждём вас.",
+    slotTaken: "К сожалению, это время уже заняли. Выберите другое время на сайте.",
+    notPending: "Эта бронь уже не активна.",
+    draftCancelled: "Бронь отменена.",
+    staffConfirmed: "Подтверждено",
+    staffDeclined: "Отклонено",
+    staffBy: "кем",
+    staffNotAllowed: "У вас нет доступа к этой брони.",
+    staffAlready: "Эта бронь уже обработана",
+    keepAck: "Спасибо! Ждём вас.",
+    cancelDone: "Бронь отменена. Мы сообщили ресторану.",
+    cancelTooLate: "Отменить онлайн уже нельзя. Пожалуйста, позвоните в ресторан",
+    notYours: "Это не ваша бронь.",
+    cannotCancel: "Эту бронь нельзя отменить.",
+    myTitle: "Ваши ближайшие брони",
+    myEmpty: "У вас нет предстоящих броней.",
+    error: "Что-то пошло не так. Попробуйте чуть позже.",
+    status: {
+      pending: "ждёт подтверждения",
+      requested: "ждёт ответа ресторана",
+      confirmed: "подтверждена",
+      declined: "отклонена",
+      seated: "гости за столом",
+      clearing: "стол убирают",
+      completed: "завершена",
+      cancelled: "отменена",
+      no_show: "гость не пришёл",
+      expired: "истекла",
+    },
+  },
+} as const satisfies Record<MessageLocale, Record<string, unknown>>;
+
+type SimpleKey = { [K in keyof (typeof COPY)["uz"]]: (typeof COPY)["uz"][K] extends string ? K : never }[keyof (typeof COPY)["uz"]];
+
+/** A fixed line of copy (contains no user data). */
+export function t(locale: MessageLocale, key: SimpleKey): string {
+  return COPY[locale][key];
+}
+
+export function statusLabel(locale: MessageLocale, status: BookingStatus): string {
+  return COPY[locale].status[status];
+}
+
+function venue(view: Pick<DraftView, "restaurantName" | "branchName">): string {
+  const { restaurantName, branchName } = view;
+  const label = branchName && branchName !== restaurantName ? `${restaurantName} (${branchName})` : restaurantName;
+  return `<b>${escapeHtml(label)}</b>`;
+}
+
+function whenAndParty(view: DraftView, locale: MessageLocale): string {
+  return `${escapeHtml(formatWhen(view.startsAt, locale))} · ${escapeHtml(guestCount(view.partySize, locale))}`;
+}
+
+export function welcomeText(locale: MessageLocale, siteUrl: string | undefined): string {
+  const c = COPY[locale];
+  const link = siteUrl ? [`<a href="${escapeHtml(siteUrl)}">${c.openSite}</a>`] : [];
+  return [c.welcome, "", c.welcomeHint, ...link].join("\n");
+}
+
+export function loginPromptText(locale: MessageLocale): string {
+  const c = COPY[locale];
+  return `<b>${c.loginPrompt}</b>\n\n${c.loginWarning}`;
+}
+
+export function draftSummaryText(locale: MessageLocale, view: DraftView): string {
+  const c = COPY[locale];
+  return [
+    `<b>${c.draftTitle}</b>`,
+    "",
+    venue(view),
+    whenAndParty(view, locale),
+    ...(view.guestName ? [`${c.name}: ${escapeHtml(view.guestName)}`] : []),
+    ...(view.occasion ? [`${c.occasion}: ${escapeHtml(view.occasion)}`] : []),
+  ].join("\n");
+}
+
+/** The draft summary with a closing line, used when editing the message after a tap. */
+export function draftOutcomeText(locale: MessageLocale, view: DraftView, outcome: string): string {
+  return [venue(view), whenAndParty(view, locale), "", escapeHtml(outcome)].join("\n");
+}
+
+export function upcomingListText(locale: MessageLocale, items: readonly UpcomingView[]): string {
+  const c = COPY[locale];
+  if (items.length === 0) return c.myEmpty;
+  const blocks = items.map((item) =>
+    [venue(item), whenAndParty(item, locale), `<i>${escapeHtml(statusLabel(locale, item.status))}</i>`].join("\n"),
+  );
+  return [`<b>${c.myTitle}</b>`, "", blocks.join("\n\n")].join("\n");
+}
+
+/**
+ * Staff message after Accept/Decline: the original text (Telegram gives it
+ * back as plain text, so it is escaped) plus who did what.
+ */
+export function staffOutcomeText(
+  locale: MessageLocale,
+  originalText: string | undefined,
+  outcome: "confirmed" | "declined",
+  actorName: string,
+): string {
+  const c = COPY[locale];
+  const label = outcome === "confirmed" ? c.staffConfirmed : c.staffDeclined;
+  const original = originalText ? `${escapeHtml(originalText)}\n\n` : "";
+  return `${original}<b>${label}</b> — ${escapeHtml(actorName)}`;
+}
+
+export function staffAlreadyHandledText(locale: MessageLocale, status: BookingStatus): string {
+  return `${COPY[locale].staffAlready}: ${statusLabel(locale, status)}`;
+}
+
+/** Plain text (callback answers are not parsed as HTML). */
+export function cancelTooLateText(locale: MessageLocale, branchPhone: string | null): string {
+  const base = COPY[locale].cancelTooLate;
+  return branchPhone ? `${base}: ${branchPhone}` : `${base}.`;
+}

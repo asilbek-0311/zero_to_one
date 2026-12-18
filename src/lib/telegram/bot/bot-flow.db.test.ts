@@ -1,0 +1,312 @@
+import { eq, sql } from "drizzle-orm";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import * as schema from "@/db/schema";
+import { createLinkToken, getLinkTokenStatus } from "@/lib/auth/link-tokens";
+import { openTestDb } from "@/lib/auth/test-db";
+import { createBooking } from "@/lib/bookings/create";
+import type { BotApi, ReplyMarkup, TelegramMessage } from "@/lib/telegram/bot-api";
+import { localDateTime } from "@/lib/time";
+import type { BotDeps } from "./context";
+import { handleUpdate } from "./handle-update";
+import { t } from "./texts";
+import { parseUpdate, type TelegramUpdate } from "./update";
+
+const { pool, db } = openTestDb();
+
+const STAFF_CHAT = -100999;
+const START = localDateTime("2027-03-12", "19:00");
+const NOW = new Date(START.getTime() - 24 * 3600_000);
+
+interface Sent {
+  method: "send" | "edit" | "answer";
+  chatId?: number | string;
+  text?: string;
+  replyMarkup?: ReplyMarkup;
+  showAlert?: boolean;
+}
+
+function fakeBot(log: Sent[]): BotApi {
+  let nextId = 1000;
+  return {
+    async sendMessage(chatId, text, options = {}) {
+      log.push({ method: "send", chatId, text, replyMarkup: options.replyMarkup });
+      return { message_id: nextId++, chat: { id: Number(chatId), type: "private" }, date: 0, text } satisfies TelegramMessage;
+    },
+    async editMessageText(chatId, _messageId, text, options = {}) {
+      log.push({ method: "edit", chatId, text, replyMarkup: options.replyMarkup });
+      return true;
+    },
+    async answerCallbackQuery(_id, options = {}) {
+      log.push({ method: "answer", text: options.text, showAlert: options.showAlert });
+      return true;
+    },
+    async setWebhook() {
+      return true;
+    },
+  };
+}
+
+let log: Sent[];
+let deps: BotDeps;
+let branchId: string;
+let restaurantId: string;
+let tableIds: string[];
+let updateId = 1;
+
+const person = (id: number, language_code = "ru") => ({ id, is_bot: false, first_name: `User${id}`, language_code });
+
+function update(body: Record<string, unknown>): TelegramUpdate {
+  const parsed = parseUpdate({ update_id: updateId++, ...body });
+  if (!parsed) throw new Error("bad test update");
+  return parsed;
+}
+
+const text = (fromId: number, value: string) =>
+  update({ message: { message_id: updateId, from: person(fromId), chat: { id: fromId, type: "private" }, date: 0, text: value } });
+
+const contact = (fromId: number, userId: number, phone: string) =>
+  update({
+    message: { message_id: updateId, from: person(fromId), chat: { id: fromId, type: "private" }, date: 0, contact: { phone_number: phone, user_id: userId } },
+  });
+
+const press = (fromId: number, data: string, chatId = fromId, messageText = "original") =>
+  update({
+    callback_query: { id: `cb${updateId}`, from: person(fromId), data, message: { message_id: 1, chat: { id: chatId, type: chatId < 0 ? "supergroup" : "private" }, text: messageText } },
+  });
+
+/** The callback data of the first inline button in the last message sent. */
+function lastButtons(): string[] {
+  const markup = log.filter((l) => l.method === "send").at(-1)?.replyMarkup;
+  if (!markup || !("inline_keyboard" in markup)) return [];
+  return markup.inline_keyboard.flat().map((b) => b.callback_data ?? "");
+}
+
+async function newDraft(tableIndex = 0) {
+  const draft = await createBooking(db, {
+    branchId,
+    partySize: 2,
+    startsAt: START,
+    status: "pending",
+    source: "web",
+    guestName: "Web Name",
+    tableId: tableIds[tableIndex],
+    now: NOW,
+  });
+  const link = await createLinkToken(db, { purpose: "booking", bookingId: draft.id, now: NOW });
+  return { draft, token: link.token };
+}
+
+const bookingStatus = async (id: string) =>
+  (await db.select({ s: schema.bookings.status }).from(schema.bookings).where(eq(schema.bookings.id, id)))[0]?.s;
+
+beforeAll(async () => {
+  await db.execute(sql`TRUNCATE restaurants, users, notifications, telegram_link_tokens CASCADE`);
+  const [restaurant] = await db.insert(schema.restaurants).values({ name: "Bot Kitchen", slug: "bot-kitchen" }).returning();
+  restaurantId = restaurant.id;
+  const [branch] = await db
+    .insert(schema.branches)
+    .values({ restaurantId, name: "Centre", slug: "bot-centre", city: "tashkent", staffChatId: STAFF_CHAT, phone: "+998712000000" })
+    .returning();
+  branchId = branch.id;
+  const tables = await db
+    .insert(schema.diningTables)
+    .values([1, 2, 3, 4].map((n) => ({ branchId, label: String(n), seatsMin: 1, seatsMax: 4 })))
+    .returning();
+  tableIds = tables.map((x) => x.id);
+});
+
+beforeEach(async () => {
+  log = [];
+  deps = { db, bot: fakeBot(log), siteUrl: "https://joyband.vercel.app", now: () => NOW };
+  await db.delete(schema.notifications);
+  await db.delete(schema.bookings).where(eq(schema.bookings.branchId, branchId));
+  await db.delete(schema.guests);
+  await db.delete(schema.telegramLinkTokens);
+  await db.delete(schema.users);
+});
+
+afterAll(async () => {
+  await db.execute(sql`TRUNCATE restaurants, users, notifications, telegram_link_tokens CASCADE`);
+  await pool.end();
+});
+
+describe("booking deep link with the contact step", () => {
+  it("asks for the contact, rejects someone else's, then finalizes on Confirm", async () => {
+    const { draft, token } = await newDraft();
+
+    await handleUpdate(deps, text(501, `/start bk_${token}`));
+    const ask = log.at(-1);
+    expect(ask?.text).toBe(t("ru", "askContact"));
+    expect(ask?.replyMarkup).toMatchObject({ keyboard: [[{ request_contact: true }]] });
+    // Opening the link does not confirm it: the web cannot claim it yet.
+    expect(await getLinkTokenStatus(db, { token, purpose: "booking", now: NOW })).toBe("pending");
+
+    await handleUpdate(deps, contact(501, 999, "+998 90 111 22 33"));
+    expect(log.at(-1)?.text).toBe(t("ru", "contactNotOwn"));
+    const [before] = await db.select().from(schema.users).where(eq(schema.users.telegramId, 501));
+    expect(before.phone).toBeNull();
+
+    await handleUpdate(deps, contact(501, 501, "998901112233"));
+    const [after] = await db.select().from(schema.users).where(eq(schema.users.telegramId, 501));
+    expect(after.phone).toBe("+998901112233");
+    expect(log.at(-2)).toMatchObject({ text: t("ru", "phoneSaved"), replyMarkup: { remove_keyboard: true } });
+    const [confirm, cancel] = lastButtons();
+    expect(confirm).toMatch(/^bf:y:/);
+    expect(cancel).toMatch(/^bf:n:/);
+
+    // A stranger pressing the button (e.g. forwarded message) cannot use it.
+    await handleUpdate(deps, press(777, confirm));
+    expect(await bookingStatus(draft.id)).toBe("pending");
+
+    await handleUpdate(deps, press(501, confirm));
+    expect(await bookingStatus(draft.id)).toBe("requested");
+    expect(await getLinkTokenStatus(db, { token, purpose: "booking", now: NOW })).toBe("confirmed");
+    expect(log.at(-1)).toMatchObject({ method: "edit" });
+    expect(log.at(-1)?.text).toContain(t("ru", "requested"));
+
+    const [n] = await db.select().from(schema.notifications);
+    expect(n.recipient).toBe(String(STAFF_CHAT));
+    expect(n.payload).toMatchObject({ kind: "booking_requested", data: { guestPhone: "+998901112233" } });
+
+    // Re-opening the link shows the status instead of a second summary.
+    await handleUpdate(deps, text(501, `/start bk_${token}`));
+    expect(log.at(-1)?.text).toContain("ждёт ответа ресторана");
+  });
+
+  it("skips the contact step for a user with a phone, and Cancel releases the hold", async () => {
+    await db.insert(schema.users).values({ name: "Known", telegramId: 502, phone: "+998901112244", locale: "uz" });
+    const { draft, token } = await newDraft();
+    await handleUpdate(deps, text(502, `/start bk_${token}`));
+    const [, cancel] = lastButtons();
+    expect(log.at(-1)?.text).toContain("Bronni tasdiqlaysizmi?");
+    await handleUpdate(deps, press(502, cancel));
+    expect(await bookingStatus(draft.id)).toBe("expired");
+  });
+
+  it("refuses a phone that belongs to another account", async () => {
+    await db.insert(schema.users).values({ name: "Owner", telegramId: 503, phone: "+998901112255" });
+    const { token } = await newDraft();
+    await handleUpdate(deps, text(504, `/start bk_${token}`));
+    await handleUpdate(deps, contact(504, 504, "+998901112255"));
+    expect(log.at(-1)?.text).toBe(t("ru", "phoneInUse"));
+  });
+
+  it("answers an unknown or expired link politely", async () => {
+    await handleUpdate(deps, text(505, `/start bk_${"a".repeat(43)}`));
+    expect(log.at(-1)?.text).toBe(t("ru", "linkExpired"));
+  });
+});
+
+describe("web login", () => {
+  it("binds the token only after the Confirm tap", async () => {
+    const { token } = await createLinkToken(db, { purpose: "login", now: NOW });
+    await handleUpdate(deps, text(601, `/start login_${token}`));
+    expect(await getLinkTokenStatus(db, { token, purpose: "login", now: NOW })).toBe("pending");
+    const [confirm] = lastButtons();
+    expect(confirm).toBe(`lg:y:${token}`);
+    await handleUpdate(deps, press(601, confirm));
+    expect(await getLinkTokenStatus(db, { token, purpose: "login", now: NOW })).toBe("confirmed");
+    expect(log.at(-1)).toMatchObject({ method: "edit", text: t("ru", "loginDone") });
+  });
+
+  it("Cancel leaves the token unconfirmed", async () => {
+    const { token } = await createLinkToken(db, { purpose: "login", now: NOW });
+    await handleUpdate(deps, text(602, `/start login_${token}`));
+    await handleUpdate(deps, press(602, "lg:n"));
+    expect(await getLinkTokenStatus(db, { token, purpose: "login", now: NOW })).toBe("pending");
+  });
+});
+
+describe("staff Accept / Decline", () => {
+  async function requestedBooking(tableIndex: number) {
+    const [user] = await db.insert(schema.users).values({ name: "G", telegramId: 700 + tableIndex, phone: `+99890111330${tableIndex}` }).returning();
+    const [guest] = await db
+      .insert(schema.guests)
+      .values({ restaurantId, name: "G", phone: user.phone, userId: user.id })
+      .returning();
+    return createBooking(db, {
+      branchId, partySize: 2, startsAt: START, status: "requested", source: "web", guestId: guest.id, tableId: tableIds[tableIndex], now: NOW,
+    });
+  }
+
+  it("accepts presses from the staff chat and edits the message", async () => {
+    const booking = await requestedBooking(0);
+    await handleUpdate(deps, press(801, `bk:c:${booking.id}`, STAFF_CHAT, "Yangi bron <so'rovi>"));
+    expect(await bookingStatus(booking.id)).toBe("confirmed");
+    const edit = log.find((l) => l.method === "edit");
+    expect(edit?.chatId).toBe(STAFF_CHAT);
+    expect(edit?.text).toBe("Yangi bron &lt;so'rovi&gt;\n\n<b>Подтверждено</b> — User801");
+
+    // A second press reports the booking as already handled.
+    await handleUpdate(deps, press(802, `bk:d:${booking.id}`, STAFF_CHAT));
+    expect(await bookingStatus(booking.id)).toBe("confirmed");
+    expect(log.filter((l) => l.method === "answer").at(-1)?.showAlert).toBe(true);
+  });
+
+  it("denies strangers outside the staff chat", async () => {
+    const booking = await requestedBooking(1);
+    await handleUpdate(deps, press(803, `bk:c:${booking.id}`, 803));
+    expect(await bookingStatus(booking.id)).toBe("requested");
+    expect(log.at(-1)).toMatchObject({ method: "answer", text: t("ru", "staffNotAllowed"), showAlert: true });
+  });
+
+  it("lets a linked branch member decide from a private chat", async () => {
+    const booking = await requestedBooking(2);
+    const [host] = await db.insert(schema.users).values({ name: "Host", telegramId: 804 }).returning();
+    await db.insert(schema.memberships).values({ userId: host.id, restaurantId, role: "host", status: "active" });
+    await handleUpdate(deps, press(804, `bk:d:${booking.id}`, 804));
+    expect(await bookingStatus(booking.id)).toBe("declined");
+    const [n] = await db.select().from(schema.notifications);
+    expect(n.payload).toMatchObject({ kind: "booking_declined" });
+  });
+});
+
+describe("guest Keep / Cancel", () => {
+  async function confirmedFor(telegramId: number, startsAt = START) {
+    const [user] = await db.insert(schema.users).values({ name: "Guest", telegramId, phone: `+9989011144${telegramId % 100}` }).returning();
+    const [guest] = await db.insert(schema.guests).values({ restaurantId, name: "Guest", phone: user.phone, userId: user.id }).returning();
+    return createBooking(db, { branchId, partySize: 2, startsAt, status: "confirmed", source: "web", guestId: guest.id, tableId: tableIds[3], now: NOW });
+  }
+
+  it("lets the owner cancel before the cutoff and alerts staff", async () => {
+    const booking = await confirmedFor(901);
+    await handleUpdate(deps, press(902, `bk:x:${booking.id}`));
+    expect(await bookingStatus(booking.id)).toBe("confirmed");
+    await handleUpdate(deps, press(901, `bk:x:${booking.id}`));
+    expect(await bookingStatus(booking.id)).toBe("cancelled");
+    const [n] = await db.select().from(schema.notifications);
+    expect(n.recipient).toBe(String(STAFF_CHAT));
+  });
+
+  it("refuses after the cutoff and points to the restaurant phone", async () => {
+    const soon = new Date(NOW.getTime() + 60 * 60_000); // default cutoff is 120 min
+    const booking = await confirmedFor(903, soon);
+    await handleUpdate(deps, press(903, `bk:x:${booking.id}`));
+    expect(await bookingStatus(booking.id)).toBe("confirmed");
+    expect(log.at(-1)?.text).toContain("+998712000000");
+  });
+
+  it("Keep marks the guest as coming", async () => {
+    const booking = await confirmedFor(904);
+    await handleUpdate(deps, press(904, `bk:k:${booking.id}`));
+    const [row] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, booking.id));
+    expect(row.guestConfirmed).toBe(true);
+  });
+
+  it("/my lists upcoming bookings", async () => {
+    await confirmedFor(905);
+    await handleUpdate(deps, text(905, "/my"));
+    expect(log.at(-1)?.text).toContain("Bot Kitchen (Centre)");
+  });
+});
+
+describe("routing", () => {
+  it("ignores group messages and welcomes plain /start", async () => {
+    expect(
+      await handleUpdate(deps, update({ message: { message_id: 1, from: person(1), chat: { id: STAFF_CHAT, type: "supergroup" }, date: 0, text: "/start" } })),
+    ).toBe("ignored");
+    expect(log).toHaveLength(0);
+    await handleUpdate(deps, text(1001, "/start"));
+    expect(log.at(-1)?.text).toContain('href="https://joyband.vercel.app"');
+  });
+});
