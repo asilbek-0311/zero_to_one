@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Step 3–5: demo data, auth, notifications, deploy
+
+- Demo seed (`pnpm db:seed`): 3 fictional restaurants, 5 branches, zones, tables, guests and bookings; re-runnable, touches only `is_demo` rows.
+- Own sessions (hashed token, httpOnly cookie), single-use Telegram login/booking link tokens bound to the starting browser, Mini App `initData` validation, phone normalisation, branch/restaurant-scoped permissions.
+- Telegram Bot API client, notification queue (uz/ru templates, SKIP LOCKED dispatcher, retries with backoff).
+- Jobs: expire web holds, reminders 2–3 h before, no-shows, cleanup. `/api/cron/tick` every 5 min via GitHub Actions, `/api/cron/daily` via Vercel cron (04:00 Tashkent).
+- Deployed on Vercel (Hobby) from GitHub `main`: https://joyband.vercel.app. Build runs DB migrations first.
+- Tests: 149 unit, 36 database.
+
 ## Unreleased — Step 1–2: setup and booking core
 
 - Next.js 16.5 (App Router, Cache Components), Tailwind v4, TypeScript strict, pnpm.
