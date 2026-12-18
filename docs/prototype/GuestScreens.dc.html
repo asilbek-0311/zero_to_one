@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guest app: all screens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:4428px;height:1040px;box-sizing:border-box;padding:48px;background:#F2EDE2;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:baseline;gap:20px">
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:40px;color:#0C2B22">Brono guest app: discover, filter, book</div>
+<div style="font-size:15px;color:#5E6B64">Each phone is clickable. The playable version starting from sign-in is the Guest app board.</div>
+</div>
+<div style="display:flex;gap:48px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;font-weight:600;color:#14211C">1. Sign in</div>
+<div style="width:390px;height:844px;border-radius:36px;overflow:hidden;border:1px solid #E3DDCF;box-shadow:0 12px 40px rgba(12,43,34,0.10)">
+<dc-import name="GuestApp" screen="login" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;font-weight:600;color:#14211C">2. Explore</div>
+<div style="width:390px;height:844px;border-radius:36px;overflow:hidden;border:1px solid #E3DDCF;box-shadow:0 12px 40px rgba(12,43,34,0.10)">
+<dc-import name="GuestApp" screen="home" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;font-weight:600;color:#14211C">3. Filters and when</div>
+<div style="width:390px;height:844px;border-radius:36px;overflow:hidden;border:1px solid #E3DDCF;box-shadow:0 12px 40px rgba(12,43,34,0.10)">
+<dc-import name="GuestApp" screen="filters" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;font-weight:600;color:#14211C">4. Live tonight and shows</div>
+<div style="width:390px;height:844px;border-radius:36px;overflow:hidden;border:1px solid #E3DDCF;box-shadow:0 12px 40px rgba(12,43,34,0.10)">
+<dc-import name="GuestApp" screen="events" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;font-weight:600;color:#14211C">5. Restaurant</div>
+<div style="width:390px;height:844px;border-radius:36px;overflow:hidden;border:1px solid #E3DDCF;box-shadow:0 12px 40px rgba(12,43,34,0.10)">
+<dc-import name="GuestApp" screen="rest" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;font-weight:600;color:#14211C">6. Date and time</div>
+<div style="width:390px;height:844px;border-radius:36px;overflow:hidden;border:1px solid #E3DDCF;box-shadow:0 12px 40px rgba(12,43,34,0.10)">
+<dc-import name="GuestApp" screen="slot" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;font-weight:600;color:#14211C">7. Pick a table</div>
+<div style="width:390px;height:844px;border-radius:36px;overflow:hidden;border:1px solid #E3DDCF;box-shadow:0 12px 40px rgba(12,43,34,0.10)">
+<dc-import name="GuestApp" screen="table" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;font-weight:600;color:#14211C">8. Confirm</div>
+<div style="width:390px;height:844px;border-radius:36px;overflow:hidden;border:1px solid #E3DDCF;box-shadow:0 12px 40px rgba(12,43,34,0.10)">
+<dc-import name="GuestApp" screen="details" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;font-weight:600;color:#14211C">9. Booked</div>
+<div style="width:390px;height:844px;border-radius:36px;overflow:hidden;border:1px solid #E3DDCF;box-shadow:0 12px 40px rgba(12,43,34,0.10)">
+<dc-import name="GuestApp" screen="done" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:15px;font-weight:600;color:#14211C">10. My bookings</div>
+<div style="width:390px;height:844px;border-radius:36px;overflow:hidden;border:1px solid #E3DDCF;box-shadow:0 12px 40px rgba(12,43,34,0.10)">
+<dc-import name="GuestApp" screen="bookings" hint-size="390px,844px"></dc-import>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":4428,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

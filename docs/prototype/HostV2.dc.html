@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brono host v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1C2421;background:#F7F6F2}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:1194px;height:834px;overflow:hidden;display:flex;flex-direction:column;background:#F7F6F2;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#1C2421;position:relative">
+
+<!-- top bar -->
+<header style="flex:0 0 60px;display:flex;align-items:center;gap:16px;padding:0 16px 0 20px;background:#fff;border-bottom:1px solid #E6E3DA">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:32px;height:32px;border-radius:9px;background:#14513E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px">B</div>
+<span style="font-size:17px;font-weight:700">Brono</span>
+</div>
+<div style="height:28px;width:1px;background:#E6E3DA"></div>
+<div style="display:flex;flex-direction:column">
+<span style="font-size:15px;font-weight:600">Wed 25 Nov · Dinner</span>
+<span style="font-size:12px;color:#6B736F">Saffron House</span>
+</div>
+<div style="margin-left:auto;display:flex;align-items:center;gap:20px">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;align-items:flex-end">
+<span style="font-size:18px;font-weight:700">{{ s.value }}</span>
+<span style="font-size:11px;color:#6B736F">{{ s.label }}</span>
+</div>
+</sc-for>
+<span style="font-size:22px;font-weight:600;padding:0 6px">19:40</span>
+<button onClick="{{ demoRequest }}" style="height:44px;padding:0 14px;border:1px dashed #B9B3A3;border-radius:12px;background:#fff;color:#6B736F;font-size:13px;font-weight:500">Demo: online booking</button>
+<button onClick="{{ openWalkin }}" style="height:44px;padding:0 18px;border:0;border-radius:12px;background:#14513E;color:#fff;font-size:15px;font-weight:600">+ Walk-in</button>
+</div>
+</header>
+
+<div style="flex:1 1 0;min-height:0;display:flex">
+
+<!-- LEFT LIST -->
+<section style="flex:0 0 320px;min-height:0;display:flex;flex-direction:column;background:#fff;border-right:1px solid #E6E3DA">
+
+<sc-if value="{{ hasReqs }}" hint-placeholder-val="{{ true }}">
+<div style="flex:0 0 auto;max-height:290px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#FBF6EA;border-bottom:1px solid #EFE4C8">
+<div style="font-size:12px;font-weight:600;color:#8A6A2E">{{ reqTitle }}</div>
+<sc-for list="{{ reqs }}" as="r" hint-placeholder-count="2">
+<div style="background:#fff;border:1px solid #EFE4C8;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
+<span style="font-size:15px;font-weight:600">{{ r.name }}</span>
+<span style="font-size:15px;font-weight:600">{{ r.time }}</span>
+</div>
+<div style="font-size:13px;color:#6B736F">{{ r.meta }}</div>
+<div style="display:flex;gap:6px">
+<button onClick="{{ r.accept }}" style="flex:1;height:44px;border:0;border-radius:10px;background:#14513E;color:#fff;font-size:14px;font-weight:600">{{ r.acceptLabel }}</button>
+<button onClick="{{ r.change }}" style="flex:0 0 84px;height:44px;border:1px solid #D9D5CA;border-radius:10px;background:#fff;color:#1C2421;font-size:14px;font-weight:500">Change</button>
+<button onClick="{{ r.decline }}" aria-label="Decline" style="flex:0 0 44px;height:44px;border:1px solid #D9D5CA;border-radius:10px;background:#fff;color:#A33A2F;font-size:18px">×</button>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="flex:0 0 auto;padding:12px 12px 8px">
+<div style="display:flex;padding:3px;border-radius:12px;background:#F1EFE8">
+<button onClick="{{ tabIn }}" style="{{ tabInStyle }}">{{ tabInLabel }}</button>
+<button onClick="{{ tabOut }}" style="{{ tabOutStyle }}">{{ tabOutLabel }}</button>
+</div>
+</div>
+<div style="flex:1 1 0;min-height:0;overflow-y:auto;padding:0 12px 12px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ rows }}" as="b" hint-placeholder-count="6">
+<button onClick="{{ b.pick }}" style="{{ b.style }}">
+<span style="flex:0 0 54px;display:flex;flex-direction:column;align-items:flex-start">
+<span style="font-size:17px;font-weight:600">{{ b.time }}</span>
+<span style="font-size:11px;color:#6B736F">{{ b.timeSub }}</span>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.name }}</span>
+<span style="font-size:13px;color:#6B736F">{{ b.meta }}</span>
+</span>
+<span style="{{ b.chipStyle }}">{{ b.chip }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><div style="padding:24px 8px;text-align:center;font-size:14px;color:#6B736F">Nobody here right now.</div></sc-if>
+</div>
+</section>
+
+<!-- FLOOR -->
+<section style="flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;padding:14px 16px;gap:12px;position:relative">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;gap:6px">
+<sc-for list="{{ zones }}" as="z" hint-placeholder-count="3">
+<button onClick="{{ z.pick }}" style="{{ z.style }}">{{ z.label }}</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:14px;font-size:13px;color:#6B736F">
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;border:1.5px solid #C9C4B6;background:#fff;display:block"></i>Free</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;border:1.5px solid #C9A35A;background:#FBF3E0;display:block"></i>Arriving</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;border:1.5px solid #3E8A6B;background:#E8F2EC;display:block"></i>Seated</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;border:1.5px solid #C4574A;background:#FBEAE7;display:block"></i>Late</span>
+</div>
+</div>
+<sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-radius:12px;background:#E8F2EC;color:#14513E;font-size:14px;font-weight:600">
+<span>{{ banner }}</span>
+<button onClick="{{ cancelMove }}" style="height:36px;padding:0 14px;border:1px solid #14513E;border-radius:10px;background:#fff;color:#14513E;font-size:13px;font-weight:600">Cancel</button>
+</div>
+</sc-if>
+<div style="flex:1 1 0;min-height:0;position:relative;background:#fff;border:1px solid #E6E3DA;border-radius:16px;overflow:hidden">
+<div style="position:absolute;left:50%;top:50%;width:780px;height:530px;margin-left:-390px;margin-top:-265px">
+<sc-if value="{{ isHall }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;right:4px;top:60px;width:14px;height:360px;border-radius:7px;background:#F1EFE8" aria-hidden="true"></div>
+<div style="position:absolute;right:26px;top:230px;font-size:11px;color:#9AA19D;writing-mode:vertical-rl">BAR</div>
+</sc-if>
+<sc-for list="{{ tables }}" as="t" hint-placeholder-count="10">
+<button onClick="{{ t.pick }}" aria-label="{{ t.aria }}" style="{{ t.style }}">
+<span style="font-size:15px;font-weight:700">{{ t.num }}</span>
+<span style="font-size:13px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.who }}</span>
+<span style="font-size:12px;color:#6B736F">{{ t.sub }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);max-width:560px;padding:10px 10px 10px 16px;border-radius:12px;background:#fff;border:1px solid #D9D5CA;box-shadow:0 8px 24px rgba(28,36,33,0.14);display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500">
+<span>{{ toast }}</span>
+<button onClick="{{ clearToast }}" style="height:34px;padding:0 12px;border:0;border-radius:8px;background:#F1EFE8;font-size:13px;font-weight:600;color:#1C2421">OK</button>
+</div>
+</sc-if>
+</section>
+</div>
+
+<!-- SLIDE-IN PANEL -->
+<sc-if value="{{ panelOpen }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ closePanel }}" aria-label="Close panel" style="position:absolute;left:320px;top:60px;right:0;bottom:0;border:0;padding:0;background:rgba(28,36,33,0.08)"></button>
+<aside style="position:absolute;top:60px;right:0;bottom:0;width:380px;background:#fff;border-left:1px solid #E6E3DA;box-shadow:-12px 0 32px rgba(28,36,33,0.10);display:flex;flex-direction:column">
+<div style="flex:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 14px;border-bottom:1px solid #EFEDE6">
+<div style="min-width:0">
+<div style="font-size:12px;font-weight:600;color:#6B736F;letter-spacing:0.04em">{{ p.kicker }}</div>
+<div style="font-size:22px;font-weight:700;margin-top:2px">{{ p.title }}</div>
+<div style="font-size:14px;color:#4A524E;margin-top:4px">{{ p.sub }}</div>
+</div>
+<button onClick="{{ closePanel }}" aria-label="Close" style="flex:0 0 44px;height:44px;border:1px solid #E6E3DA;border-radius:12px;background:#fff;font-size:20px;color:#1C2421">×</button>
+</div>
+
+<div style="flex:1 1 0;min-height:0;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:16px">
+
+<!-- booking -->
+<sc-if value="{{ p.isBooking }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="{{ p.chipStyle }}">{{ p.chip }}</span>
+<sc-for list="{{ p.tags }}" as="tg" hint-placeholder-count="2"><span style="height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:13px;background:#F1EFE8;font-size:12px;font-weight:600">{{ tg.t }}</span></sc-for>
+</div>
+<sc-if value="{{ p.hasAlert }}" hint-placeholder-val="{{ true }}">
+<div style="padding:10px 12px;border-radius:12px;background:#FBF3E0;border:1px solid #EFE4C8;font-size:14px;line-height:1.5"><sc-for list="{{ p.alerts }}" as="al" hint-placeholder-count="2"><div>{{ al.t }}</div></sc-for></div>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+<div style="padding:10px;border-radius:12px;background:#F7F6F2"><div style="font-size:12px;color:#6B736F">Visits</div><div style="font-size:18px;font-weight:700;margin-top:2px">{{ p.visits }}</div></div>
+<div style="padding:10px;border-radius:12px;background:#F7F6F2"><div style="font-size:12px;color:#6B736F">Total spent</div><div style="font-size:18px;font-weight:700;margin-top:2px">{{ p.spent }}</div></div>
+<div style="padding:10px;border-radius:12px;background:#F7F6F2"><div style="font-size:12px;color:#6B736F">Confirmed</div><div style="font-size:18px;font-weight:700;margin-top:2px">{{ p.conf }}</div></div>
+</div>
+<sc-if value="{{ p.hasBill }}" hint-placeholder-val="{{ false }}">
+<div style="border:1px solid #EFEDE6;border-radius:12px;padding:4px 12px">
+<div style="font-size:12px;font-weight:600;color:#6B736F;padding:8px 0 4px">Bill from iiko</div>
+<sc-for list="{{ p.bill }}" as="c" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px;border-top:1px solid #F4F2EC"><span>{{ c.item }}</span><span style="font-weight:600;white-space:nowrap">{{ c.price }}</span></div></sc-for>
+<div style="display:flex;justify-content:space-between;padding:8px 0;font-size:15px;font-weight:700;border-top:1px solid #EFEDE6"><span>Total</span><span>{{ p.total }}</span></div>
+</div>
+</sc-if>
+<div style="font-size:13px;color:#6B736F">{{ p.lastLine }}</div>
+</sc-if>
+
+<!-- free table / walk-in -->
+<sc-if value="{{ p.isFree }}" hint-placeholder-val="{{ false }}">
+<div style="padding:12px 14px;border-radius:12px;background:#E8F2EC;color:#14513E;font-size:15px;font-weight:600">{{ p.window }}</div>
+<div style="font-size:14px;color:#4A524E">{{ p.next }}</div>
+<div style="font-size:14px;font-weight:600">How many guests?</div>
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px">
+<sc-for list="{{ p.parties }}" as="n" hint-placeholder-count="8"><button onClick="{{ n.go }}" style="{{ n.style }}">{{ n.n }}</button></sc-for>
+</div>
+<div style="font-size:13px;color:#6B736F">{{ p.hint }}</div>
+</sc-if>
+
+<!-- change request / booking -->
+<sc-if value="{{ p.isEdit }}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="font-size:14px;font-weight:600;margin-bottom:8px">Time</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+<sc-for list="{{ p.times }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</div>
+</div>
+<div>
+<div style="font-size:14px;font-weight:600;margin-bottom:8px">{{ p.tablesTitle }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ p.tables }}" as="t" hint-placeholder-count="5"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</div>
+<sc-if value="{{ p.noTables }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-radius:12px;background:#FBEAE7;color:#A33A2F;font-size:14px;font-weight:600">No table free at this time.</div></sc-if>
+</div>
+</sc-if>
+</div>
+
+<div style="flex:0 0 auto;padding:12px 18px 18px;border-top:1px solid #EFEDE6;display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{ p.hasPrimary }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ p.primary }}" style="height:52px;border:0;border-radius:12px;background:#14513E;color:#fff;font-size:16px;font-weight:600">{{ p.primaryLabel }}</button>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<sc-for list="{{ p.secondary }}" as="a" hint-placeholder-count="2"><button onClick="{{ a.go }}" style="{{ a.style }}">{{ a.label }}</button></sc-for>
+</div>
+</div>
+</aside>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1194,"height":834}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.NOW = 19 * 60 + 40; this.SC = 1.6;
+    this.m = (t) => parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10);
+    this.fmt = (n) => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+    this.uzs = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' UZS';
+    this.short = (n) => n >= 1000000 ? (Math.round(n / 100000) / 10) + 'M' : n ? Math.round(n / 1000) + 'k' : '0';
+    this.total = (b) => b.check.reduce((a, c) => a + c[1], 0);
+    this.dur = (p) => p >= 8 ? 150 : 120;
+    this.st = (b) => this.m(b.seatedAt || b.time);
+    this.en = (b) => b.endAt ? this.m(b.endAt) : this.st(b) + this.dur(b.party);
+    this.act = (b) => b.status === 'upcoming' || b.status === 'seated';
+    this.TABLES = [
+      { id: '1', z: 'hall', x: 14, y: 30, w: 68, h: 68, r: 34, seats: 2 }, { id: '2', z: 'hall', x: 96, y: 30, w: 68, h: 68, r: 34, seats: 2 },
+      { id: '3', z: 'hall', x: 178, y: 30, w: 68, h: 68, r: 34, seats: 2 }, { id: '4', z: 'hall', x: 262, y: 30, w: 118, h: 68, r: 12, seats: 4 },
+      { id: '5', z: 'hall', x: 14, y: 122, w: 112, h: 72, r: 12, seats: 4 }, { id: '6', z: 'hall', x: 140, y: 122, w: 112, h: 72, r: 12, seats: 4 },
+      { id: '7', z: 'hall', x: 266, y: 122, w: 114, h: 72, r: 12, seats: 4 }, { id: '8', z: 'hall', x: 14, y: 218, w: 140, h: 86, r: 12, seats: 6 },
+      { id: '9', z: 'hall', x: 168, y: 218, w: 112, h: 86, r: 12, seats: 4 }, { id: '10', z: 'hall', x: 294, y: 218, w: 156, h: 86, r: 12, seats: 8 },
+      { id: '11', z: 'terrace', x: 40, y: 50, w: 150, h: 96, r: 12, seats: 4 }, { id: '12', z: 'terrace', x: 230, y: 50, w: 150, h: 96, r: 12, seats: 4 },
+      { id: '13', z: 'terrace', x: 70, y: 190, w: 96, h: 96, r: 48, seats: 2 }, { id: '14', z: 'terrace', x: 250, y: 190, w: 96, h: 96, r: 48, seats: 2 },
+      { id: 'V1', z: 'vip', x: 20, y: 70, w: 270, h: 150, r: 18, seats: 10 }, { id: 'V2', z: 'vip', x: 312, y: 70, w: 160, h: 150, r: 18, seats: 6 }
+    ];
+    this.DEMO = [
+      { name: 'Gulchehra Yusupova', party: 2, time: '20:00', src: 'Web', note: 'Window seat please' },
+      { name: 'Farrukh Aliyev', party: 6, time: '21:30', src: 'Telegram', note: 'Birthday' },
+      { name: 'Zarina Ismoilova', party: 3, time: '22:00', src: 'Web', note: '' }
+    ];
+    this.state = {
+      zone: 'hall', tab: 'in', panel: null, move: null, toast: '', demoN: 0,
+      reqs: [
+        { id: 'r1', name: 'Amina Rakhimova', party: 4, time: '21:00', src: 'Web', note: 'Anniversary, quiet table' },
+        { id: 'r2', name: 'Dilshod Haydarov', party: 2, time: '20:30', src: 'Telegram', note: '' }
+      ],
+      bookings: [
+        { id: 1, name: 'Dilnoza Karimova', party: 2, table: '3', time: '18:00', status: 'seated', seatedAt: '18:05', conf: 'confirmed', src: 'Web', tags: ['Regular'], note: 'Window table', allergy: '', g: [6, 4820000, '12 Oct'], check: [['Plov, Samarkand style', 145000], ['Lamb shashlik x2', 236000], ['Green tea pot', 45000], ['Napoleon cake', 62000]] },
+        { id: 2, name: 'Timur Rashidov', party: 4, table: '5', time: '18:30', status: 'seated', seatedAt: '18:34', conf: 'confirmed', src: 'Phone', tags: ['Birthday'], note: 'Cake at 20:00, candles ready', allergy: '', g: [3, 2950000, '28 Oct'], check: [['Mezze platter', 210000], ['Ribeye steak x2', 780000], ['Lagman x2', 190000], ['Lemonade jug', 85000]] },
+        { id: 3, name: 'Aziza Yusupova', party: 6, table: '8', time: '19:00', status: 'seated', seatedAt: '19:02', conf: 'confirmed', src: 'Telegram', tags: ['New'], note: 'High chair needed', allergy: '', g: [1, 1460000, '15 Nov'], check: [['Family plov', 420000], ['Salad trio', 165000], ['Kids menu x2', 140000]] },
+        { id: 4, name: 'Jasur Tursunov', party: 2, table: '1', time: '19:15', status: 'upcoming', conf: 'unconfirmed', src: 'Web', tags: [], note: '', allergy: '', g: [3, 1150000, '2 Sep'], check: [] },
+        { id: 5, name: 'Malika Ergasheva', party: 3, table: '4', time: '19:50', status: 'upcoming', conf: 'confirmed', src: 'Web', tags: ['VIP'], note: 'Quiet corner, still water on arrival', allergy: 'Nuts', g: [9, 11400000, '10 Nov'], check: [] },
+        { id: 6, name: 'Rustam Nazarov', party: 8, table: '10', time: '20:00', status: 'upcoming', conf: 'confirmed', src: 'Phone', tags: ['Business'], note: 'Invoice to company', allergy: '', g: [2, 5300000, '18 Sep'], check: [] },
+        { id: 7, name: 'Kamola Saidova', party: 10, table: 'V1', time: '20:00', status: 'upcoming', conf: 'confirmed', src: 'Phone', tags: ['VIP', 'Anniversary'], note: 'Set menu agreed, flowers on the table', allergy: 'Shellfish (1 guest)', g: [5, 14200000, '1 Oct'], check: [] },
+        { id: 8, name: 'Sevara Aliyeva', party: 2, table: '2', time: '20:30', status: 'upcoming', conf: 'unconfirmed', src: 'Telegram', tags: ['Regular'], note: '', allergy: '', g: [4, 2600000, '20 Oct'], check: [] },
+        { id: 9, name: 'Otabek Mirzaev', party: 4, table: '12', time: '20:30', status: 'upcoming', conf: 'confirmed', src: 'Web', tags: ['VIP'], note: 'Near the heater', allergy: '', g: [7, 8900000, '20 Nov'], check: [] },
+        { id: 10, name: 'Bekzod Alimov', party: 2, table: '6', time: '21:00', status: 'upcoming', conf: 'unconfirmed', src: 'Telegram', tags: ['New'], note: '', allergy: 'Gluten', g: [0, 0, ''], check: [] },
+        { id: 11, name: 'Nodira Xasanova', party: 2, table: '7', time: '17:30', status: 'finished', seatedAt: '17:32', endAt: '19:20', conf: 'confirmed', src: 'Web', tags: [], note: '', allergy: '', g: [5, 3400000, '3 Nov'], check: [] },
+        { id: 13, name: 'Shahnoza Qodirova', party: 4, table: '9', time: '21:30', status: 'upcoming', conf: 'confirmed', src: 'Web', tags: ['Regular'], note: '', allergy: '', g: [3, 2100000, '9 Nov'], check: [] },
+        { id: 15, name: 'Feruza Tosheva', party: 6, table: 'V2', time: '21:00', status: 'upcoming', conf: 'confirmed', src: 'Phone', tags: [], note: 'Quiet room please', allergy: '', g: [1, 1700000, '30 Oct'], check: [] },
+        { id: 16, name: 'Ilhom Sobirov', party: 4, table: '11', time: '19:20', status: 'seated', seatedAt: '19:20', conf: 'confirmed', src: 'Walk-in', tags: [], note: '', allergy: '', g: [0, 0, ''], check: [['Shashlik mix', 260000], ['Salad', 75000]] }
+      ]
+    };
+  }
+  isFree(bs, tid, start, len, exId) {
+    const end = start + len;
+    return !bs.some((b) => b.id !== exId && b.table === tid && this.act(b) && this.st(b) < end && this.en(b) > start);
+  }
+  freeFor(bs, party, start, len, exId) {
+    return this.TABLES.filter((t) => t.seats >= party && this.isFree(bs, t.id, start, len, exId)).sort((a, c) => a.seats - c.seats);
+  }
+  info(t, bs) {
+    const NOW = this.NOW, mine = bs.filter((b) => b.table === t.id && this.act(b));
+    const cur = mine.find((b) => this.st(b) <= NOW && this.en(b) > NOW);
+    if (cur && cur.status === 'seated') return { st: 'seated', b: cur, who: cur.name.split(' ')[0], sub: 'leaves ~' + this.fmt(this.en(cur)) };
+    if (cur) return { st: 'late', b: cur, who: cur.name.split(' ')[0], sub: 'late ' + (NOW - this.st(cur)) + ' min' };
+    const next = mine.filter((b) => this.st(b) > NOW).sort((a, c) => this.st(a) - this.st(c))[0];
+    if (next && this.st(next) - NOW <= 45) return { st: 'soon', b: next, who: next.name.split(' ')[0], sub: 'at ' + next.time };
+    if (next) return { st: 'free', b: next, who: 'Free', sub: 'until ' + next.time };
+    return { st: 'free', b: null, who: 'Free', sub: 'all evening' };
+  }
+  seatWalkin(party, tableId) {
+    const bs = this.state.bookings, NOW = this.NOW;
+    const t = tableId ? this.TABLES.find((x) => x.id === tableId) : this.freeFor(bs, party, NOW, 45, null)[0];
+    if (!t || t.seats < party || !this.isFree(bs, t.id, NOW, 45, null)) { this.setState({ toast: 'No free table for ' + party + ' right now.' }); return; }
+    const nxt = bs.filter((b) => b.table === t.id && this.act(b) && this.st(b) > NOW).map((b) => this.st(b)).sort((a, c) => a - c)[0];
+    const endAt = nxt && nxt < NOW + this.dur(party) ? this.fmt(nxt - 10) : '';
+    const nb = { id: Date.now(), name: 'Walk-in', party: party, table: t.id, time: this.fmt(NOW), status: 'seated', seatedAt: this.fmt(NOW), endAt: endAt, conf: 'confirmed', src: 'Walk-in', tags: [], note: '', allergy: '', g: [0, 0, ''], check: [] };
+    this.setState({ bookings: bs.concat([nb]), panel: null, zone: t.z, toast: 'Walk-in, ' + party + ' guests, seated at table ' + t.id + (endAt ? '. Needs to leave by ' + endAt : '') });
+  }
+  accept(r, tid, time, party) {
+    const nb = { id: Date.now(), name: r.name, party: party, table: tid, time: time, status: 'upcoming', conf: 'confirmed', src: r.src, tags: ['New'], note: r.note || '', allergy: '', g: [0, 0, ''], check: [] };
+    const z = this.TABLES.find((t) => t.id === tid).z;
+    this.setState({ bookings: this.state.bookings.concat([nb]), reqs: this.state.reqs.filter((x) => x.id !== r.id), panel: null, zone: z, toast: r.name + ' confirmed: ' + time + ', table ' + tid + '. Guest notified.' });
+  }
+  renderVals() {
+    const s = this.state, NOW = this.NOW, m = this.m, bs = s.bookings, SC = this.SC;
+    const set = (o) => () => this.setState(o);
+    const chip = (bg, fg) => 'flex:0 0 auto;height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:13px;font-size:12px;font-weight:600;background:' + bg + ';color:' + fg;
+    const statusOf = (b) => {
+      if (b.status === 'seated') return ['Seated', '#E8F2EC', '#2F6E55'];
+      if (m(b.time) < NOW) return ['Late', '#FBEAE7', '#A33A2F'];
+      if (b.conf !== 'confirmed') return ['Not confirmed', '#FBF3E0', '#8A6A2E'];
+      return ['Confirmed', '#F1EFE8', '#4A524E'];
+    };
+    const sel = s.panel && s.panel.kind === 'booking' ? bs.find((b) => b.id === s.panel.id) : null;
+    const selTable = s.panel && s.panel.kind === 'free' ? s.panel.table : sel ? sel.table : '';
+    const rowStyle = (on) => 'display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:8px 12px;text-align:left;border-radius:12px;color:#1C2421;border:1px solid ' + (on ? '#14513E' : '#EFEDE6') + ';background:' + (on ? '#F2F7F4' : '#fff');
+    const incoming = bs.filter((b) => b.status === 'upcoming').sort((a, c) => m(a.time) - m(c.time));
+    const outgoing = bs.filter((b) => b.status === 'seated').sort((a, c) => this.en(a) - this.en(c));
+    const rows = (s.tab === 'in' ? incoming : outgoing).map((b) => {
+      const st = statusOf(b), out = s.tab === 'out', left = this.en(b) - NOW;
+      return {
+        time: out ? this.fmt(this.en(b)) : b.time,
+        timeSub: out ? (left > 0 ? 'in ' + left + ' min' : 'overdue') : (m(b.time) < NOW ? (NOW - m(b.time)) + ' min ago' : 'in ' + (m(b.time) - NOW) + ' min'),
+        name: b.name, meta: b.party + ' guests · Table ' + b.table + (b.allergy ? ' · Allergy' : b.tags.length ? ' · ' + b.tags[0] : ''),
+        chip: out ? (left <= 15 ? 'Leaving' : 'Seated') : st[0],
+        chipStyle: out ? chip(left <= 15 ? '#FBF3E0' : '#E8F2EC', left <= 15 ? '#8A6A2E' : '#2F6E55') : chip(st[1], st[2]),
+        style: rowStyle(sel && sel.id === b.id),
+        pick: () => this.setState({ panel: { kind: 'booking', id: b.id }, move: null, zone: this.TABLES.find((t) => t.id === b.table).z })
+      };
+    });
+    const seg = (on) => 'flex:1;height:44px;border:0;border-radius:10px;font-size:14px;font-weight:600;background:' + (on ? '#fff' : 'transparent') + ';color:' + (on ? '#1C2421' : '#6B736F') + ';box-shadow:' + (on ? '0 1px 3px rgba(28,36,33,0.12)' : 'none');
+
+    // floor
+    const col = { free: ['#fff', '#C9C4B6'], soon: ['#FBF3E0', '#C9A35A'], seated: ['#E8F2EC', '#3E8A6B'], late: ['#FBEAE7', '#C4574A'] };
+    const mv = s.move ? bs.find((b) => b.id === s.move) : null;
+    const mvStart = mv ? (mv.status === 'seated' ? NOW : m(mv.time)) : 0;
+    const mvLen = mv ? Math.max(30, this.en(mv) - mvStart) : 0;
+    const tables = this.TABLES.filter((t) => t.z === s.zone).map((t) => {
+      const i = this.info(t, bs);
+      let c = col[i.st], who = i.who, sub = i.sub, extra = '', click;
+      if (mv) {
+        const ok = t.id !== mv.table && t.seats >= mv.party && this.isFree(bs, t.id, mvStart, mvLen, mv.id);
+        if (ok) { c = ['#fff', '#14513E']; who = 'Move here'; sub = t.seats + ' seats'; extra = 'border-style:dashed;'; }
+        else extra = 'opacity:0.4;';
+        click = () => {
+          if (!ok) { this.setState({ toast: 'Table ' + t.id + ' is not free for ' + mv.name.split(' ')[0] + '.' }); return; }
+          this.setState({ bookings: bs.map((b) => b.id === mv.id ? Object.assign({}, b, { table: t.id }) : b), move: null, panel: { kind: 'booking', id: mv.id }, toast: mv.name + ' moved to table ' + t.id + '.' });
+        };
+      } else click = () => this.setState({ panel: i.st === 'free' ? { kind: 'free', table: t.id } : { kind: 'booking', id: i.b.id } });
+      const on = selTable === t.id && !mv;
+      return {
+        num: t.id, who: who, sub: sub, aria: 'Table ' + t.id + ', ' + t.seats + ' seats, ' + who + ', ' + sub, pick: click,
+        style: 'position:absolute;left:' + Math.round(t.x * SC) + 'px;top:' + Math.round(t.y * SC) + 'px;width:' + Math.round(t.w * SC) + 'px;height:' + Math.round(t.h * SC) + 'px;border-radius:' + Math.round(t.r * SC) + 'px;background:' + c[0] + ';border:2px solid ' + c[1] + ';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 8px;color:#1C2421;box-sizing:border-box;box-shadow:' + (on ? '0 0 0 4px rgba(20,81,62,0.25)' : 'none') + ';' + extra
+      };
+    });
+    const zl = { hall: 'Main hall', terrace: 'Terrace', vip: 'VIP room' };
+    const zones = ['hall', 'terrace', 'vip'].map((z) => {
+      const on = s.zone === z, all = this.TABLES.filter((t) => t.z === z), free = all.filter((t) => this.info(t, bs).st === 'free').length;
+      return { label: zl[z] + '  ' + free + ' free', pick: set({ zone: z }), style: 'height:44px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid ' + (on ? '#14513E' : '#E6E3DA') + ';background:' + (on ? '#14513E' : '#fff') + ';color:' + (on ? '#fff' : '#1C2421') };
+    });
+
+    // requests
+    const reqs = s.reqs.map((r) => {
+      const t = this.freeFor(bs, r.party, m(r.time), this.dur(r.party), null)[0];
+      return {
+        name: r.name, time: r.time, meta: r.party + ' guests · ' + r.src + (r.note ? ' · ' + r.note : ''),
+        acceptLabel: t ? 'Accept · Table ' + t.id : 'No table free',
+        accept: () => t ? this.accept(r, t.id, r.time, r.party) : this.setState({ panel: { kind: 'req', id: r.id, time: r.time, table: '' } }),
+        change: () => this.setState({ panel: { kind: 'req', id: r.id, time: r.time, table: t ? t.id : '' }, move: null }),
+        decline: () => this.setState({ reqs: s.reqs.filter((x) => x.id !== r.id), panel: s.panel && s.panel.id === r.id ? null : s.panel, toast: 'Declined. ' + r.name + ' was offered other times.' })
+      };
+    });
+
+    // panel
+    const btn2 = (danger) => 'height:48px;border:1px solid #D9D5CA;border-radius:12px;background:#fff;font-size:14px;font-weight:600;color:' + (danger ? '#A33A2F' : '#1C2421');
+    let p = { tags: [], alerts: [], bill: [], parties: [], times: [], tables: [], secondary: [], hasPrimary: false };
+    if (sel) {
+      const b = sel, st = statusOf(b), alerts = [], upd = (o, msg) => this.setState({ bookings: bs.map((x) => x.id === b.id ? Object.assign({}, x, o) : x), toast: msg });
+      if (b.allergy) alerts.push({ t: 'Allergy: ' + b.allergy });
+      if (b.note) alerts.push({ t: b.note });
+      const seated = b.status === 'seated';
+      p = Object.assign(p, {
+        isBooking: true, kicker: seated ? 'SEATED AT ' + b.seatedAt : 'BOOKING', title: b.name,
+        sub: (seated ? 'Leaves ~' + this.fmt(this.en(b)) : b.time) + ' · ' + b.party + ' guests · Table ' + b.table + ' · ' + b.src,
+        chip: seated ? 'Seated' : st[0], chipStyle: chip(seated ? '#E8F2EC' : st[1], seated ? '#2F6E55' : st[2]), tags: b.tags.map((t) => ({ t: t })),
+        hasAlert: alerts.length > 0, alerts: alerts,
+        visits: String(b.g[0]), spent: this.short(b.g[1]), conf: b.conf === 'confirmed' ? 'Yes' : 'No',
+        hasBill: b.check.length > 0, bill: b.check.map((c) => ({ item: c[0], price: this.uzs(c[1]) })), total: this.uzs(this.total(b)),
+        lastLine: b.g[0] ? 'Last visit ' + b.g[2] + '.' : 'First visit.',
+        hasPrimary: true,
+        primaryLabel: seated ? 'Guests left, free the table' : 'Seat now at table ' + b.table,
+        primary: seated
+          ? () => this.setState({ bookings: bs.map((x) => x.id === b.id ? Object.assign({}, x, { status: 'finished', endAt: this.fmt(NOW) }) : x), panel: null, toast: 'Table ' + b.table + ' is free.' })
+          : () => upd({ status: 'seated', seatedAt: this.fmt(NOW) }, b.name + ' seated at table ' + b.table + '.'),
+        secondary: (seated
+          ? [['Move table', () => this.setState({ move: b.id, panel: null }), false]]
+          : [['Move table', () => this.setState({ move: b.id, panel: null }), false], ['Change time', () => this.setState({ panel: { kind: 'edit', id: b.id, time: b.time, table: b.table } }), false],
+             [b.conf === 'confirmed' ? 'Call guest' : 'Send reminder', () => upd({}, b.conf === 'confirmed' ? 'Calling ' + b.name + '...' : 'Reminder sent to ' + b.name + '.'), false],
+             ['No-show', () => this.setState({ bookings: bs.map((x) => x.id === b.id ? Object.assign({}, x, { status: 'noshow' }) : x), panel: null, toast: b.name + ' marked as no-show. Table ' + b.table + ' is free.' }), true]]
+        ).map((a) => ({ label: a[0], go: a[1], style: btn2(a[2]) }))
+      });
+    } else if (s.panel && s.panel.kind === 'free') {
+      const t = this.TABLES.find((x) => x.id === s.panel.table), i = this.info(t, bs);
+      const room = i.b ? m(i.b.time) - NOW : 999;
+      p = Object.assign(p, {
+        isFree: true, kicker: zl[t.z].toUpperCase() + ' · ' + t.seats + ' SEATS', title: 'Table ' + t.id, sub: 'Free now',
+        window: i.b ? 'Free for ' + room + ' min, until ' + i.b.time : 'Free for the rest of the evening',
+        next: i.b ? 'Next booking: ' + i.b.name + ', ' + i.b.party + ' guests at ' + i.b.time + '.' : 'No more bookings at this table tonight.',
+        parties: [1, 2, 3, 4, 5, 6, 8, 10].filter((n) => n <= t.seats).map((n) => ({ n: String(n), go: () => this.seatWalkin(n, t.id), style: 'height:52px;border:1px solid #D9D5CA;border-radius:12px;background:#fff;font-size:18px;font-weight:600;color:#1C2421' })),
+        hint: room < 45 ? 'Less than 45 minutes until the next booking. Walk-ins are not advised.' : 'Tap the number of guests to seat them here.'
+      });
+    } else if (s.panel && s.panel.kind === 'walkin') {
+      p = Object.assign(p, {
+        isFree: true, kicker: 'WALK-IN', title: 'Seat a walk-in', sub: 'Brono picks the best free table',
+        window: this.freeFor(bs, 1, NOW, 45, null).length + ' tables free right now', next: 'Or close this and tap a free table on the floor plan.',
+        parties: [1, 2, 3, 4, 5, 6, 8, 10].map((n) => ({ n: String(n), go: () => this.seatWalkin(n, null), style: 'height:52px;border:1px solid #D9D5CA;border-radius:12px;background:#fff;font-size:18px;font-weight:600;color:#1C2421' })),
+        hint: 'No table for the group? Add them to the waitlist (coming in the next version).'
+      });
+    } else if (s.panel && (s.panel.kind === 'req' || s.panel.kind === 'edit')) {
+      const isReq = s.panel.kind === 'req', src = isReq ? s.reqs.find((r) => r.id === s.panel.id) : bs.find((b) => b.id === s.panel.id);
+      if (src) {
+        const pn = s.panel, free = this.freeFor(bs, src.party, m(pn.time), this.dur(src.party), isReq ? null : src.id);
+        const ok = free.some((t) => t.id === pn.table);
+        const chipBtn = (on) => 'height:48px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:600;border:1px solid ' + (on ? '#14513E' : '#D9D5CA') + ';background:' + (on ? '#14513E' : '#fff') + ';color:' + (on ? '#fff' : '#1C2421');
+        p = Object.assign(p, {
+          isEdit: true, kicker: isReq ? 'NEW ONLINE REQUEST' : 'CHANGE TIME', title: src.name, sub: src.party + ' guests · ' + src.src + (src.note ? ' · ' + src.note : ''),
+          times: ['19:30', '20:00', '20:30', '21:00', '21:30', '22:00'].map((t) => ({ label: t, style: chipBtn(pn.time === t), pick: () => {
+            const f = this.freeFor(bs, src.party, m(t), this.dur(src.party), isReq ? null : src.id);
+            this.setState({ panel: Object.assign({}, pn, { time: t, table: f.some((x) => x.id === pn.table) ? pn.table : (f[0] || {}).id || '' }) });
+          } })),
+          tablesTitle: 'Free tables at ' + pn.time, noTables: free.length === 0,
+          tables: free.slice(0, 8).map((t) => ({ label: 'Table ' + t.id + ' · ' + t.seats, style: chipBtn(pn.table === t.id), pick: () => this.setState({ panel: Object.assign({}, pn, { table: t.id }) }) })),
+          hasPrimary: true, primaryLabel: ok ? (isReq ? 'Accept · ' : 'Save · ') + pn.time + ', table ' + pn.table : 'Pick a free table',
+          primary: () => {
+            if (!ok) return;
+            if (isReq) this.accept(src, pn.table, pn.time, src.party);
+            else this.setState({ bookings: bs.map((b) => b.id === src.id ? Object.assign({}, b, { time: pn.time, table: pn.table }) : b), panel: { kind: 'booking', id: src.id }, toast: src.name + ' moved to ' + pn.time + ', table ' + pn.table + '. Guest notified.' });
+          },
+          secondary: [['Back', isReq ? set({ panel: null }) : set({ panel: { kind: 'booking', id: src.id } }), false]].concat(isReq ? [['Decline', () => this.setState({ reqs: s.reqs.filter((x) => x.id !== src.id), panel: null, toast: 'Declined. ' + src.name + ' was offered other times.' }), true]] : []).map((a) => ({ label: a[0], go: a[1], style: btn2(a[2]) }))
+        });
+      }
+    }
+    const seatedGuests = bs.filter((b) => b.status === 'seated').reduce((a, b) => a + b.party, 0);
+    const comingGuests = incoming.reduce((a, b) => a + b.party, 0);
+    return {
+      stats: [{ value: String(seatedGuests), label: 'seated' }, { value: String(comingGuests), label: 'coming' }, { value: this.TABLES.filter((t) => this.info(t, bs).st === 'free').length + '/' + this.TABLES.length, label: 'tables free' }],
+      demoRequest: () => { const r = Object.assign({ id: 'd' + s.demoN + Date.now() }, this.DEMO[s.demoN % 3]); this.setState({ reqs: s.reqs.concat([r]), demoN: s.demoN + 1, toast: 'New online booking: ' + r.name + ', ' + r.party + ' guests at ' + r.time }); },
+      openWalkin: set({ panel: { kind: 'walkin' }, move: null }),
+      hasReqs: s.reqs.length > 0, reqTitle: s.reqs.length + (s.reqs.length === 1 ? ' new request' : ' new requests'), reqs: reqs,
+      tabIn: set({ tab: 'in' }), tabOut: set({ tab: 'out' }), tabInStyle: seg(s.tab === 'in'), tabOutStyle: seg(s.tab === 'out'),
+      tabInLabel: 'Coming in · ' + incoming.length, tabOutLabel: 'Going out · ' + outgoing.length,
+      rows: rows, noRows: rows.length === 0,
+      zones: zones, tables: tables, isHall: s.zone === 'hall',
+      hasBanner: !!mv, banner: mv ? 'Tap a free table to move ' + mv.name.split(' ')[0] + ' (' + mv.party + ' guests)' : '', cancelMove: set({ move: null }),
+      hasToast: !!s.toast, toast: s.toast, clearToast: set({ toast: '' }),
+      panelOpen: !!s.panel && (p.isBooking || p.isFree || p.isEdit) === true, closePanel: set({ panel: null }), p: p
+    };
+  }
+}
+</script>
+</body>
+</html>

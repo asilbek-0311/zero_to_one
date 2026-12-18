@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brono host app: all screens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:3798px;height:2824px;box-sizing:border-box;padding:48px;background:#EFEDE6;font-family:Inter,system-ui,sans-serif;display:grid;grid-template-columns:repeat(3, 1194px);column-gap:60px;row-gap:56px;align-content:start">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:18px;font-weight:600;color:#1C2421">1. Sign in (pick a demo account)</div>
+<div style="width:1194px;height:834px;border-radius:20px;overflow:hidden;border:1px solid #E6E3DA;box-shadow:0 12px 40px rgba(28,36,33,0.10)">
+<dc-import name="HostApp" fixed="{{ true }}" screen="login" hint-size="1194px,834px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:18px;font-weight:600;color:#1C2421">2. Owner: choose restaurant and branch</div>
+<div style="width:1194px;height:834px;border-radius:20px;overflow:hidden;border:1px solid #E6E3DA;box-shadow:0 12px 40px rgba(28,36,33,0.10)">
+<dc-import name="HostApp" fixed="{{ true }}" screen="pick" hint-size="1194px,834px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:18px;font-weight:600;color:#1C2421">3. Owner: all branches tonight</div>
+<div style="width:1194px;height:834px;border-radius:20px;overflow:hidden;border:1px solid #E6E3DA;box-shadow:0 12px 40px rgba(28,36,33,0.10)">
+<dc-import name="HostApp" fixed="{{ true }}" screen="overview" hint-size="1194px,834px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:18px;font-weight:600;color:#1C2421">4. Hostess: floor, only her branch</div>
+<div style="width:1194px;height:834px;border-radius:20px;overflow:hidden;border:1px solid #E6E3DA;box-shadow:0 12px 40px rgba(28,36,33,0.10)">
+<dc-import name="HostApp" fixed="{{ true }}" screen="hostess" hint-size="1194px,834px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:18px;font-weight:600;color:#1C2421">5. Tap a booking: slide-in panel</div>
+<div style="width:1194px;height:834px;border-radius:20px;overflow:hidden;border:1px solid #E6E3DA;box-shadow:0 12px 40px rgba(28,36,33,0.10)">
+<dc-import name="HostApp" fixed="{{ true }}" screen="floor-panel" hint-size="1194px,834px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:18px;font-weight:600;color:#1C2421">6. Phone booking for another day</div>
+<div style="width:1194px;height:834px;border-radius:20px;overflow:hidden;border:1px solid #E6E3DA;box-shadow:0 12px 40px rgba(28,36,33,0.10)">
+<dc-import name="HostApp" fixed="{{ true }}" screen="new-booking" hint-size="1194px,834px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:18px;font-weight:600;color:#1C2421">7. Guests</div>
+<div style="width:1194px;height:834px;border-radius:20px;overflow:hidden;border:1px solid #E6E3DA;box-shadow:0 12px 40px rgba(28,36,33,0.10)">
+<dc-import name="HostApp" fixed="{{ true }}" screen="guests" hint-size="1194px,834px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:18px;font-weight:600;color:#1C2421">8. Owner: reports across branches</div>
+<div style="width:1194px;height:834px;border-radius:20px;overflow:hidden;border:1px solid #E6E3DA;box-shadow:0 12px 40px rgba(28,36,33,0.10)">
+<dc-import name="HostApp" fixed="{{ true }}" screen="reports" hint-size="1194px,834px"></dc-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-size:18px;font-weight:600;color:#1C2421">9. Owner: team and role access</div>
+<div style="width:1194px;height:834px;border-radius:20px;overflow:hidden;border:1px solid #E6E3DA;box-shadow:0 12px 40px rgba(28,36,33,0.10)">
+<dc-import name="HostApp" fixed="{{ true }}" screen="team" hint-size="1194px,834px"></dc-import>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3798,"height":2824}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

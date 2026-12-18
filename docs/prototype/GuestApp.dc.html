@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brono guest app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#14211C;position:relative">
+
+<!-- LOGIN -->
+<sc-if value="{{ v.login }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;background:#0C2B22;color:#FAF7F0">
+<div style="flex:1;padding:72px 28px 0;display:flex;flex-direction:column;gap:18px">
+<div style="width:56px;height:56px;border-radius:18px;border:1px solid #A98445;color:#E6CFA0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:32px">B</div>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:52px;line-height:0.95">The best tables in Tashkent</div>
+<div style="font-size:15px;color:#C9D8CF;line-height:1.5">Find a place for any occasion. Book in seconds, get a confirmation and a reminder. No phone calls.</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+<button onClick="{{ l.pick }}" style="{{ l.darkStyle }}">{{ l.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="background:#FAF7F0;color:#14211C;border-radius:28px 28px 0 0;padding:28px 24px 36px;display:flex;flex-direction:column;gap:14px">
+<sc-if value="{{ v.phoneStep }}" hint-placeholder-val="{{ true }}">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Your phone number
+<input value="{{ phone }}" onInput="{{ setPhone }}" placeholder="+998 __ ___ __ __" style="height:52px;border:1px solid #CFC7B3;border-radius:14px;padding:0 16px;font-size:17px;background:#fff">
+</label>
+<button onClick="{{ sendCode }}" style="height:54px;border:0;border-radius:14px;background:#14513E;color:#fff;font-size:16px;font-weight:600">Get code by SMS</button>
+<button onClick="{{ viaTelegram }}" style="height:54px;border:1px solid #CFC7B3;border-radius:14px;background:#fff;color:#14211C;font-size:16px;font-weight:600">Continue with Telegram</button>
+</sc-if>
+<sc-if value="{{ v.codeStep }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:14px;font-weight:600">Enter the 4-digit code</div>
+<div style="font-size:13px;color:#5E6B64">Sent to {{ phoneShown }}. In this prototype any code works.</div>
+<input value="{{ code }}" onInput="{{ setCode }}" placeholder="0000" aria-label="Code" style="height:56px;border:1px solid #CFC7B3;border-radius:14px;padding:0 16px;font-size:24px;letter-spacing:0.4em;text-align:center;background:#fff">
+<button onClick="{{ goHome }}" style="height:54px;border:0;border-radius:14px;background:#14513E;color:#fff;font-size:16px;font-weight:600">Sign in</button>
+</sc-if>
+<div style="font-size:11px;color:#5E6B64;text-align:center">Prototype · demo data</div>
+</div>
+</div>
+</sc-if>
+
+<!-- HOME / DISCOVER -->
+<sc-if value="{{ v.home }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:20px 20px 24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div>
+<div style="font-size:13px;color:#5E6B64">Good evening, Beck · Tashkent</div>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:34px;line-height:1.05">Where to tonight?</div>
+</div>
+<button onClick="{{ tabProfile }}" aria-label="Profile" style="width:44px;height:44px;border-radius:22px;border:1px solid #A98445;background:#F4EBD5;color:#7A5C2A;font-weight:700">B</button>
+</div>
+<label style="display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;border:1px solid #E3DDCF;border-radius:16px;background:#fff">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input value="{{ q }}" onInput="{{ setQ }}" placeholder="Restaurant, cuisine, dish or area" aria-label="Search" style="border:0;outline:none;flex:1;font-size:15px;background:transparent">
+</label>
+<div style="display:flex;gap:8px">
+<button onClick="{{ openSheet }}" aria-label="Change date, time and guests" style="flex:1;min-width:0;height:56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;padding:0 14px;border:1px solid #14513E;border-radius:16px;background:#fff;text-align:left;color:#14211C">
+<span style="font-size:11px;color:#5E6B64">When and who</span>
+<span style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ whenLabel }}</span>
+</button>
+<button onClick="{{ openSheet }}" aria-label="Filters" style="flex:0 0 112px;height:56px;border:1px solid #CFC7B3;border-radius:16px;background:#fff;font-size:14px;font-weight:600;color:#14211C;display:flex;align-items:center;justify-content:center;gap:8px">Filters<span style="{{ filterBadge }}">{{ filterCount }}</span></button>
+</div>
+<div>
+<div style="font-size:14px;font-weight:700;margin-bottom:8px">Planning something special?</div>
+<div style="display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px">
+<sc-for list="{{ occChips }}" as="c" hint-placeholder-count="6">
+<button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ hasActive }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#E4ECE6">
+<span style="font-size:13px;font-weight:600;color:#14513E">{{ activeLine }}</span>
+<button onClick="{{ clearAll }}" style="height:36px;padding:0 12px;border:1px solid #14513E;border-radius:10px;background:#fff;color:#14513E;font-size:13px;font-weight:600">Clear</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ v.discover }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ hasLive }}" hint-placeholder-val="{{ true }}">
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+<span style="font-size:17px;font-weight:700">{{ liveTitle }}</span>
+<button onClick="{{ toLive }}" style="border:0;background:transparent;font-size:13px;font-weight:600;color:#14513E;padding:8px 0">See all</button>
+</div>
+<div style="display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px">
+<sc-for list="{{ liveCards }}" as="e" hint-placeholder-count="3">
+<button onClick="{{ e.open }}" style="flex:0 0 250px;border:0;border-radius:20px;background:#0C2B22;color:#FAF7F0;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:#E6CFA0">{{ e.kind }} · {{ e.time }}</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:26px;line-height:1.05">{{ e.title }}</span>
+<span style="font-size:13px;color:#C9D8CF">{{ e.where }}</span>
+<span style="align-self:flex-start;margin-top:6px;padding:6px 12px;border-radius:10px;background:#E6CFA0;color:#0C2B22;font-size:12px;font-weight:700">Reserve a table</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div>
+<div style="font-size:17px;font-weight:700;margin-bottom:10px">Cuisines</div>
+<div style="display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px">
+<sc-for list="{{ cuisineTiles }}" as="c" hint-placeholder-count="6">
+<button onClick="{{ c.pick }}" style="{{ c.style }}">
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:34px;line-height:1;color:rgba(250,247,240,0.92)">{{ c.initial }}</span>
+<span style="font-size:13px;font-weight:700;color:#FAF7F0">{{ c.label }}</span>
+<span style="font-size:11px;color:rgba(250,247,240,0.75)">{{ c.count }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div>
+<div style="font-size:17px;font-weight:700;margin-bottom:10px">Collections</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+<sc-for list="{{ collections }}" as="c" hint-placeholder-count="4">
+<button onClick="{{ c.pick }}" style="{{ c.style }}">
+<span style="font-size:15px;font-weight:700;line-height:1.2">{{ c.title }}</span>
+<span style="font-size:12px;color:rgba(250,247,240,0.8);line-height:1.35">{{ c.sub }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+<span style="font-size:17px;font-weight:700">{{ listTitle }}</span>
+<span style="font-size:12px;color:#5E6B64">Free tables first</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ list }}" as="r" hint-placeholder-count="4">
+<button onClick="{{ r.open }}" style="display:flex;flex-direction:column;border:1px solid #E3DDCF;border-radius:20px;background:#fff;padding:0;overflow:hidden;text-align:left;color:#14211C">
+<span style="{{ r.hero }}">
+<sc-if value="{{ r.hasLive }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:999px;background:#E6CFA0;color:#0C2B22;font-size:11px;font-weight:700">{{ r.liveBadge }}</span></sc-if>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:64px;line-height:1;color:rgba(250,247,240,0.9)">{{ r.initial }}</span>
+</span>
+<span style="padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">{{ r.name }}</span><span style="font-size:13px;font-weight:600;color:#7A5C2A">{{ r.rating }}</span></span>
+<span style="font-size:12px;color:#5E6B64">{{ r.meta }}</span>
+<sc-if value="{{ r.hasPerk }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;font-weight:600;color:#7A5C2A;line-height:1.4">{{ r.perk }}</span></sc-if>
+<span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px">
+<sc-for list="{{ r.slots }}" as="t" hint-placeholder-count="3">
+<span style="{{ t.style }}">{{ t.t }}</span>
+</sc-for>
+<span style="{{ r.noteStyle }}">{{ r.note }}</span>
+</span>
+</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+<div style="padding:22px 16px;border:1px dashed #CFC7B3;border-radius:18px;text-align:center;font-size:14px;color:#5E6B64;line-height:1.5">No places match all of this. Try removing a filter.</div>
+</sc-if>
+</div>
+
+<div>
+<div style="font-size:17px;font-weight:700;margin-bottom:10px">Coming soon</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+<sc-for list="{{ soon }}" as="c" hint-placeholder-count="4">
+<div style="padding:14px;border-radius:18px;border:1px dashed #CFC7B3;background:#FAF7F0;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:14px;font-weight:700">{{ c.t }}</span>
+<span style="font-size:12px;color:#5E6B64;line-height:1.4">{{ c.d }}</span>
+<span style="align-self:flex-start;padding:3px 8px;border-radius:8px;background:#F4EBD5;color:#7A5C2A;font-size:11px;font-weight:600">Soon</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- LIVE / EVENTS -->
+<sc-if value="{{ v.events }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:24px 20px;display:flex;flex-direction:column;gap:16px">
+<div>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:38px;line-height:1">Live</div>
+<div style="font-size:14px;color:#5E6B64;margin-top:6px">Music, shows and tastings. Reserve a table for the night.</div>
+</div>
+<div style="display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px">
+<sc-for list="{{ evCats }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+<sc-for list="{{ events }}" as="e" hint-placeholder-count="4">
+<div style="display:flex;background:#fff;border:1px solid #E3DDCF;border-radius:20px;overflow:hidden">
+<div style="flex:0 0 76px;background:#0C2B22;color:#FAF7F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 0">
+<span style="font-size:11px;letter-spacing:0.08em;color:#E6CFA0">{{ e.dow }}</span>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:34px;line-height:1">{{ e.num }}</span>
+<span style="font-size:12px;font-weight:600">{{ e.time }}</span>
+</div>
+<div style="flex:1;min-width:0;padding:14px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7A5C2A">{{ e.kind }}</span>
+<span style="font-size:16px;font-weight:700;line-height:1.25">{{ e.title }}</span>
+<span style="font-size:12px;color:#5E6B64">{{ e.where }}</span>
+<span style="font-size:12px;color:#5E6B64">{{ e.note }}</span>
+<button onClick="{{ e.open }}" style="align-self:flex-start;margin-top:6px;height:40px;padding:0 14px;border:1px solid #14513E;border-radius:12px;background:#fff;color:#14513E;font-size:13px;font-weight:700">Reserve a table</button>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ noEvents }}" hint-placeholder-val="{{ false }}"><div style="padding:22px 16px;border:1px dashed #CFC7B3;border-radius:18px;text-align:center;font-size:14px;color:#5E6B64">Nothing in this group yet.</div></sc-if>
+</div>
+</sc-if>
+
+<!-- RESTAURANT -->
+<sc-if value="{{ v.rest }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto">
+<div style="{{ r.hero }}">
+<button onClick="{{ goBack }}" aria-label="Back" style="position:absolute;left:16px;top:16px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(250,247,240,0.92);font-size:20px;color:#14211C">←</button>
+<button onClick="{{ toggleSave }}" aria-label="Save restaurant" style="position:absolute;right:16px;top:16px;height:44px;padding:0 16px;border-radius:22px;border:0;background:rgba(250,247,240,0.92);font-size:13px;font-weight:600;color:#14211C">{{ saveLabel }}</button>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:120px;line-height:1;color:rgba(250,247,240,0.22);position:absolute;right:24px;bottom:-14px">{{ r.initial }}</span>
+<div style="position:absolute;left:20px;bottom:18px;color:#FAF7F0">
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:38px;line-height:1">{{ r.name }}</div>
+<div style="font-size:13px;margin-top:6px;color:#E4ECE6">{{ r.meta }}</div>
+</div>
+</div>
+<div style="padding:20px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ r.tags }}" as="t" hint-placeholder-count="3">
+<span style="padding:6px 12px;border-radius:999px;background:#F2EDE2;font-size:12px;font-weight:600">{{ t.t }}</span>
+</sc-for>
+</div>
+<div style="font-size:14px;line-height:1.6">{{ r.about }}</div>
+<div>
+<div style="font-size:16px;font-weight:700;margin-bottom:10px">{{ r.freeTitle }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ r.quick }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.pick }}" style="height:44px;padding:0 16px;border-radius:12px;border:1px solid #14513E;background:#fff;color:#14513E;font-size:14px;font-weight:700">{{ t.t }}</button>
+</sc-for>
+<span style="{{ r.noQuickStyle }}">{{ r.noQuick }}</span>
+</div>
+</div>
+<div style="background:#F4EBD5;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#7A5C2A">{{ r.perkTitle }}</div>
+<sc-for list="{{ r.perks }}" as="p" hint-placeholder-count="2">
+<div style="font-size:13px;line-height:1.5"><b>{{ p.k }}</b> · {{ p.v }}</div>
+</sc-for>
+</div>
+<sc-if value="{{ r.hasEvents }}" hint-placeholder-val="{{ true }}">
+<div>
+<div style="font-size:16px;font-weight:700;margin-bottom:10px">Live here</div>
+<sc-for list="{{ r.events }}" as="e" hint-placeholder-count="2">
+<button onClick="{{ e.pick }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #E3DDCF;border-radius:14px;background:#fff;text-align:left;color:#14211C">
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:700">{{ e.title }}</span><span style="font-size:12px;color:#5E6B64">{{ e.when }}</span></span>
+<span style="font-size:12px;font-weight:700;color:#14513E">Book</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<div style="background:#fff;border:1px solid #E3DDCF;border-radius:18px;padding:4px 16px">
+<sc-for list="{{ r.facts }}" as="f" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #F2EDE2;font-size:13px"><span style="color:#5E6B64">{{ f.k }}</span><span style="font-weight:600;text-align:right">{{ f.v }}</span></div>
+</sc-for>
+</div>
+<div style="padding:14px;border-radius:16px;border:1px dashed #CFC7B3"><div style="font-size:14px;font-weight:700">Menu and pre-order</div><div style="font-size:12px;color:#5E6B64;margin-top:4px">Browse dishes and order before you arrive. Coming soon.</div></div>
+</div>
+</div>
+<div style="padding:12px 20px 24px;background:#FAF7F0;border-top:1px solid #E3DDCF">
+<button onClick="{{ toSlot }}" style="width:100%;height:54px;border:0;border-radius:14px;background:#14513E;color:#fff;font-size:16px;font-weight:600">Book a table</button>
+</div>
+</sc-if>
+
+<!-- SLOT -->
+<sc-if value="{{ v.slot }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;align-items:center;gap:12px">
+<button onClick="{{ toRest }}" aria-label="Back" style="width:44px;height:44px;border-radius:22px;border:1px solid #E3DDCF;background:#fff;font-size:20px;color:#14211C">←</button>
+<div><div style="font-size:12px;color:#5E6B64">Step 1 of 3</div><div style="font-size:15px;font-weight:700">{{ r.name }}</div></div>
+</div>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:36px;line-height:1">When are you coming?</div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border:1px solid #E3DDCF;border-radius:16px">
+<span style="font-size:15px;font-weight:600">Guests</span>
+<span style="display:flex;align-items:center;gap:14px">
+<button onClick="{{ minus }}" aria-label="Fewer guests" style="width:44px;height:44px;border-radius:12px;border:1px solid #CFC7B3;background:#fff;font-size:20px;color:#14211C">−</button>
+<span style="width:28px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700">{{ party }}</span>
+<button onClick="{{ plus }}" aria-label="More guests" style="width:44px;height:44px;border-radius:12px;border:1px solid #CFC7B3;background:#fff;font-size:20px;color:#14211C">+</button>
+</span>
+</div>
+<div>
+<div style="font-size:15px;font-weight:600;margin-bottom:10px">Date</div>
+<div style="display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<button onClick="{{ d.pick }}" style="{{ d.style }}"><span style="font-size:12px">{{ d.dow }}</span><span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:700;line-height:1">{{ d.num }}</span></button>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="font-size:15px;font-weight:600;margin-bottom:10px">Time</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+<sc-for list="{{ times }}" as="t" hint-placeholder-count="9">
+<button onClick="{{ t.pick }}" style="{{ t.style }}"><span>{{ t.label }}</span><span style="font-size:11px;font-weight:500">{{ t.sub }}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="padding:12px 20px 24px;border-top:1px solid #E3DDCF">
+<button onClick="{{ toTable }}" style="{{ nextStyle }}">Choose a table</button>
+</div>
+</sc-if>
+
+<!-- TABLE -->
+<sc-if value="{{ v.table }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:12px">
+<button onClick="{{ toSlot }}" aria-label="Back" style="width:44px;height:44px;border-radius:22px;border:1px solid #E3DDCF;background:#fff;font-size:20px;color:#14211C">←</button>
+<div><div style="font-size:12px;color:#5E6B64">Step 2 of 3</div><div style="font-size:15px;font-weight:700">{{ summaryShort }}</div></div>
+</div>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:36px;line-height:1">Pick your table</div>
+<div style="display:flex;gap:6px">
+<sc-for list="{{ zones }}" as="z" hint-placeholder-count="3">
+<button onClick="{{ z.pick }}" style="{{ z.style }}">{{ z.label }}</button>
+</sc-for>
+</div>
+<div style="position:relative;width:350px;height:260px;border-radius:18px;background:#fff;border:1px solid #E3DDCF">
+<sc-if value="{{ isHall }}" hint-placeholder-val="{{ true }}">
+<span style="position:absolute;right:10px;top:20px;width:8px;height:130px;border-radius:4px;background:#E3DDCF" aria-hidden="true"></span>
+<span style="position:absolute;left:16px;bottom:8px;font-size:10px;font-weight:600;letter-spacing:0.1em;color:#5E6B64">WINDOWS ALONG THE TOP</span>
+</sc-if>
+<sc-for list="{{ tables }}" as="t" hint-placeholder-count="10">
+<button onClick="{{ t.pick }}" aria-label="{{ t.aria }}" style="{{ t.style }}">{{ t.id }}</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:14px;font-size:12px;color:#5E6B64">
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;border:1.5px solid #14513E;background:#fff;display:block"></i>Free</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:#14513E;display:block"></i>Your pick</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:#E3DDCF;display:block"></i>Taken or too small</span>
+</div>
+<div style="padding:14px 16px;border-radius:16px;background:#F4EBD5;font-size:14px;line-height:1.5"><b>{{ tableTitle }}</b><br>{{ tableNote }}</div>
+<button onClick="{{ anyTable }}" style="{{ anyStyle }}">Any table, the restaurant chooses</button>
+</div>
+<div style="padding:12px 20px 24px;border-top:1px solid #E3DDCF">
+<button onClick="{{ toDetails }}" style="width:100%;height:54px;border:0;border-radius:14px;background:#14513E;color:#fff;font-size:16px;font-weight:600">Continue</button>
+</div>
+</sc-if>
+
+<!-- DETAILS -->
+<sc-if value="{{ v.details }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:12px">
+<button onClick="{{ toTable }}" aria-label="Back" style="width:44px;height:44px;border-radius:22px;border:1px solid #E3DDCF;background:#fff;font-size:20px;color:#14211C">←</button>
+<div><div style="font-size:12px;color:#5E6B64">Step 3 of 3</div><div style="font-size:15px;font-weight:700">Check and confirm</div></div>
+</div>
+<div style="background:#0C2B22;color:#FAF7F0;border-radius:20px;padding:18px">
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:28px;line-height:1">{{ r.name }}</div>
+<div style="font-size:14px;margin-top:8px">{{ summary }}</div>
+<div style="font-size:13px;color:#E6CFA0;margin-top:4px">{{ tableLine }}</div>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Name
+<input value="{{ name }}" onInput="{{ setName }}" placeholder="Your name" style="height:50px;border:1px solid #CFC7B3;border-radius:12px;padding:0 14px;font-size:16px;background:#fff">
+</label>
+<div style="font-size:13px;color:#5E6B64">Phone: {{ phoneShown }}</div>
+<div>
+<div style="font-size:14px;font-weight:600;margin-bottom:8px">Occasion</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ occasions }}" as="o" hint-placeholder-count="7">
+<button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ hasPerk }}" hint-placeholder-val="{{ true }}">
+<div style="padding:14px 16px;border-radius:16px;background:#F4EBD5;font-size:13px;line-height:1.5"><b>Included for your {{ occLower }}</b><br>{{ perkText }}</div>
+</sc-if>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Note for the restaurant
+<input value="{{ note }}" onInput="{{ setNote }}" placeholder="Allergies, high chair, flowers" style="height:50px;border:1px solid #CFC7B3;border-radius:12px;padding:0 14px;font-size:16px;background:#fff">
+</label>
+<div>
+<div style="font-size:14px;font-weight:600;margin-bottom:8px">Confirmation and reminder by</div>
+<div style="display:flex;gap:8px">
+<sc-for list="{{ vias }}" as="o" hint-placeholder-count="2">
+<button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:16px;border:1px dashed #CFC7B3;font-size:13px">
+<span><b>Deposit</b><br><span style="color:#5E6B64">Not needed for this booking</span></span>
+<span style="padding:3px 8px;border-radius:8px;background:#F4EBD5;color:#7A5C2A;font-size:11px;font-weight:600">Payme, Click soon</span>
+</div>
+<div style="font-size:12px;color:#5E6B64;line-height:1.5">Free cancellation up to 2 hours before. The restaurant holds the table for 15 minutes.</div>
+</div>
+<div style="padding:12px 20px 24px;border-top:1px solid #E3DDCF">
+<button onClick="{{ confirm }}" style="width:100%;height:54px;border:0;border-radius:14px;background:#14513E;color:#fff;font-size:16px;font-weight:600">Confirm booking</button>
+</div>
+</sc-if>
+
+<!-- DONE -->
+<sc-if value="{{ v.done }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:28px 20px;display:flex;flex-direction:column;gap:18px">
+<div style="width:60px;height:60px;border-radius:30px;border:1px solid #A98445;background:#F4EBD5;display:flex;align-items:center;justify-content:center">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#14513E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</div>
+<div>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:40px;line-height:1">You are booked</div>
+<div style="font-size:15px;color:#5E6B64;margin-top:8px">{{ r.name }} · {{ summary }}</div>
+<div style="font-size:14px;color:#14513E;font-weight:600;margin-top:4px">{{ tableLine }}</div>
+</div>
+<sc-if value="{{ hasPerk }}" hint-placeholder-val="{{ true }}">
+<div style="padding:14px 16px;border-radius:16px;background:#F4EBD5;font-size:13px;line-height:1.5"><b>The team will prepare</b><br>{{ perkText }}</div>
+</sc-if>
+<div style="background:#fff;border:1px solid #E3DDCF;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12px;font-weight:600;color:#5E6B64">{{ viaLabel }}</div>
+<div style="align-self:flex-start;max-width:92%;background:#F2EDE2;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;line-height:1.5">{{ message }}</div>
+<div style="align-self:flex-end;background:#14513E;color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:14px">1</div>
+<div style="font-size:12px;color:#5E6B64">You will also get a reminder 3 hours before.</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+<button style="height:48px;border-radius:12px;border:1px solid #CFC7B3;background:#fff;font-size:14px;font-weight:600;color:#14211C">Add to calendar</button>
+<button style="height:48px;border-radius:12px;border:1px solid #CFC7B3;background:#fff;font-size:14px;font-weight:600;color:#14211C">Directions</button>
+</div>
+<button onClick="{{ tabBookings }}" style="height:54px;border:0;border-radius:14px;background:#14513E;color:#fff;font-size:16px;font-weight:600">See my bookings</button>
+</div>
+</sc-if>
+
+<!-- BOOKINGS -->
+<sc-if value="{{ v.bookings }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:24px 20px;display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:38px;line-height:1">My bookings</div>
+<div style="font-size:15px;font-weight:700">Upcoming</div>
+<sc-for list="{{ upcoming }}" as="b" hint-placeholder-count="2">
+<div style="background:#fff;border:1px solid #E3DDCF;border-radius:20px;overflow:hidden">
+<div style="{{ b.band }}">
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:24px;color:#FAF7F0">{{ b.name }}</span>
+<span style="{{ b.chipStyle }}">{{ b.status }}</span>
+</div>
+<div style="padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:15px;font-weight:600">{{ b.when }}</div>
+<div style="font-size:13px;color:#5E6B64">{{ b.detail }}</div>
+<sc-if value="{{ b.active }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:8px;margin-top:10px">
+<button onClick="{{ b.change }}" style="flex:1;height:44px;border-radius:12px;border:1px solid #CFC7B3;background:#fff;font-size:14px;font-weight:600;color:#14211C">Change</button>
+<button onClick="{{ b.cancel }}" style="flex:1;height:44px;border-radius:12px;border:1px solid #CFC7B3;background:#fff;font-size:14px;font-weight:600;color:#8B2E2E">Cancel</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+<div style="font-size:15px;font-weight:700;margin-top:6px">Past visits</div>
+<sc-for list="{{ past }}" as="b" hint-placeholder-count="2">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:#fff;border:1px solid #E3DDCF;border-radius:16px">
+<div><div style="font-size:14px;font-weight:700">{{ b.name }}</div><div style="font-size:12px;color:#5E6B64;margin-top:2px">{{ b.when }}</div></div>
+<button onClick="{{ b.again }}" style="height:40px;padding:0 14px;border-radius:12px;border:1px solid #14513E;background:#fff;color:#14513E;font-size:13px;font-weight:600">Book again</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- SAVED -->
+<sc-if value="{{ v.saved }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:24px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:38px;line-height:1;margin-bottom:6px">Saved</div>
+<sc-for list="{{ savedList }}" as="r" hint-placeholder-count="2">
+<button onClick="{{ r.open }}" style="display:flex;gap:14px;align-items:center;padding:10px;border:1px solid #E3DDCF;border-radius:18px;background:#fff;text-align:left;color:#14211C">
+<span style="{{ r.thumb }}"><span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:28px;color:rgba(250,247,240,0.92)">{{ r.initial }}</span></span>
+<span style="flex:1"><span style="display:block;font-size:15px;font-weight:700">{{ r.name }}</span><span style="display:block;font-size:12px;color:#5E6B64;margin-top:2px">{{ r.meta }}</span></span>
+</button>
+</sc-for>
+<div style="font-size:13px;color:#5E6B64">{{ savedHint }}</div>
+</div>
+</sc-if>
+
+<!-- PROFILE -->
+<sc-if value="{{ v.profile }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:24px 20px;display:flex;flex-direction:column;gap:16px">
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:38px;line-height:1">Profile</div>
+<div style="background:#0C2B22;color:#FAF7F0;border-radius:20px;padding:18px">
+<div style="font-size:18px;font-weight:700">{{ nameShown }}</div>
+<div style="font-size:13px;color:#C9D8CF;margin-top:4px">{{ phoneShown }}</div>
+<div style="font-size:12px;color:#E6CFA0;margin-top:10px">{{ visitsLine }}</div>
+</div>
+<div style="background:#F4EBD5;border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+<span style="font-size:13px;line-height:1.45"><b>Special dates</b><br>Anniversary · 12 Dec. We remind you a week before so you can book a good table.</span>
+<span style="padding:3px 8px;border-radius:8px;background:#fff;color:#7A5C2A;font-size:11px;font-weight:600">Soon</span>
+</div>
+<div>
+<div style="font-size:14px;font-weight:600;margin-bottom:8px">Language</div>
+<div style="display:flex;gap:8px">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+<button onClick="{{ l.pick }}" style="{{ l.lightStyle }}">{{ l.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="background:#fff;border:1px solid #E3DDCF;border-radius:18px;padding:4px 16px">
+<sc-for list="{{ switches }}" as="w" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F2EDE2">
+<span style="font-size:14px">{{ w.label }}</span>
+<button role="switch" aria-checked="{{ w.on }}" aria-label="{{ w.label }}" onClick="{{ w.toggle }}" style="{{ w.track }}"><span style="width:24px;height:24px;border-radius:12px;background:#fff;display:block"></span></button>
+</div>
+</sc-for>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:14px"><span>Payment cards</span><span style="padding:3px 8px;border-radius:8px;background:#F4EBD5;color:#7A5C2A;font-size:11px;font-weight:600">Soon</span></div>
+</div>
+<button onClick="{{ logout }}" style="height:50px;border-radius:12px;border:1px solid #CFC7B3;background:#fff;font-size:15px;font-weight:600;color:#8B2E2E">Log out</button>
+</div>
+</sc-if>
+
+<!-- TAB BAR -->
+<sc-if value="{{ v.tabs }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="App" style="display:flex;border-top:1px solid #E3DDCF;background:#fff;padding:6px 6px 18px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+</sc-for>
+</nav>
+</sc-if>
+
+<!-- FILTER SHEET -->
+<sc-if value="{{ v.sheet }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ closeSheet }}" aria-label="Close filters" style="position:absolute;left:0;top:0;right:0;bottom:0;border:0;padding:0;background:rgba(12,43,34,0.5);z-index:10"></button>
+<div style="position:absolute;left:0;right:0;bottom:0;max-height:88%;z-index:11;display:flex;flex-direction:column;background:#FAF7F0;border-radius:28px 28px 0 0">
+<div style="flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 20px 8px">
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:30px;line-height:1">Find a table</span>
+<button onClick="{{ closeSheet }}" aria-label="Close" style="width:44px;height:44px;border-radius:22px;border:1px solid #E3DDCF;background:#fff;font-size:20px;color:#14211C">×</button>
+</div>
+<div style="flex:1 1 auto;min-height:0;overflow-y:auto;padding:8px 20px 12px;display:flex;flex-direction:column;gap:20px">
+<div>
+<div style="font-size:14px;font-weight:700;margin-bottom:8px">Day</div>
+<div style="display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<button onClick="{{ d.pick }}" style="{{ d.style }}"><span style="font-size:12px">{{ d.dow }}</span><span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:700;line-height:1">{{ d.num }}</span></button>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="font-size:14px;font-weight:700;margin-bottom:8px">Time</div>
+<div style="display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px">
+<sc-for list="{{ timePills }}" as="t" hint-placeholder-count="9">
+<button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#fff;border:1px solid #E3DDCF;border-radius:16px">
+<span style="font-size:15px;font-weight:600">Guests</span>
+<span style="display:flex;align-items:center;gap:14px">
+<button onClick="{{ minus }}" aria-label="Fewer guests" style="width:44px;height:44px;border-radius:12px;border:1px solid #CFC7B3;background:#fff;font-size:20px;color:#14211C">−</button>
+<span style="width:28px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700">{{ party }}</span>
+<button onClick="{{ plus }}" aria-label="More guests" style="width:44px;height:44px;border-radius:12px;border:1px solid #CFC7B3;background:#fff;font-size:20px;color:#14211C">+</button>
+</span>
+</div>
+<div>
+<div style="font-size:14px;font-weight:700;margin-bottom:8px">Cuisine</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ cuisinePills }}" as="c" hint-placeholder-count="7">
+<button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="font-size:14px;font-weight:700;margin-bottom:8px">Occasion</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ occChips }}" as="c" hint-placeholder-count="6">
+<button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="font-size:14px;font-weight:700;margin-bottom:8px">Good to have</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ featPills }}" as="c" hint-placeholder-count="6">
+<button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="font-size:14px;font-weight:700;margin-bottom:8px">Price, up to</div>
+<div style="display:flex;gap:8px">
+<sc-for list="{{ pricePills }}" as="c" hint-placeholder-count="4">
+<button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid #E3DDCF;border-radius:16px">
+<span style="font-size:14px">Only places with a free table</span>
+<button role="switch" aria-checked="{{ onlyFreeOn }}" aria-label="Only places with a free table" onClick="{{ toggleOnlyFree }}" style="{{ onlyFreeTrack }}"><span style="width:24px;height:24px;border-radius:12px;background:#fff;display:block"></span></button>
+</div>
+</div>
+<div style="flex:0 0 auto;display:flex;gap:10px;padding:12px 20px 24px;border-top:1px solid #E3DDCF;background:#FAF7F0">
+<button onClick="{{ clearAll }}" style="flex:0 0 110px;height:54px;border:1px solid #CFC7B3;border-radius:14px;background:#fff;font-size:15px;font-weight:600;color:#14211C">Clear all</button>
+<button onClick="{{ closeSheet }}" style="flex:1;height:54px;border:0;border-radius:14px;background:#14513E;color:#fff;font-size:16px;font-weight:600">{{ showLabel }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["login","home","filters","events","rest","slot","table","details","done","bookings","saved","profile"],"default":"login"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const sc = props.screen || 'login';
+    const flow = ['rest', 'slot', 'table', 'details', 'done'].indexOf(sc) >= 0;
+    this.state = {
+      screen: sc === 'filters' ? 'home' : sc, loginStep: 'phone', phone: '+998 90 123 45 67', code: '', lang: 'English',
+      q: '', cuisine: 'All', occ: flow || sc === 'filters' ? 'Anniversary' : 'None', feats: sc === 'filters' ? ['Terrace'] : [], maxPrice: 4, onlyFree: false, sheet: sc === 'filters',
+      evCat: 'All', back: 'home', rid: 'saffron', party: 2, day: flow || sc === 'filters' || sc === 'bookings' ? 2 : 0, time: flow ? '20:30' : sc === 'filters' ? '20:00' : '20:30', zone: 'hall',
+      table: sc === 'details' || sc === 'done' ? '4' : '', name: sc === 'details' || sc === 'done' ? 'Beck' : '', note: '', via: 'Telegram',
+      saved: ['saffron', 'silk'], sw: { remind: true, offers: false, dates: true },
+      mine: [{ id: 'b0', rid: 'ivory', day: 3, time: '20:00', party: 2, table: 'Any', status: 'Confirmed' }].concat(sc === 'bookings' ? [{ id: 'b1', rid: 'saffron', day: 2, time: '20:30', party: 2, table: '4', status: 'Confirmed' }] : [])
+    };
+    this.CUISINES = [['Uzbek', '#14513E'], ['Steak & grill', '#0C2B22'], ['Pan-Asian', '#7A5C2A'], ['Mediterranean', '#A98445'], ['Georgian', '#1E7358'], ['Italian', '#3E5A4B']];
+    this.FEATS = ['Live music', 'Terrace', 'Rooftop', 'Private room', 'Kids corner', 'Open late'];
+    this.OCCS = ['Anniversary', 'Birthday', 'Date night', 'Family', 'Business', 'Friends'];
+    this.TIMES = ['18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
+    this.R = [
+      { id: 'saffron', name: 'Saffron House', cuisine: 'Uzbek', sub: 'Modern Uzbek', area: 'Mirabad', price: 3, rating: '4.8', color: '#14513E', feat: ['Terrace', 'Private room', 'Live music'], occ: ['Anniversary', 'Birthday', 'Family', 'Date night'], perks: { Anniversary: 'Dessert with a candle and flowers on the table', Birthday: 'Cake service with a sparkler, no cake fee' }, kw: 'plov lagman shashlik samsa', about: 'Modern Uzbek cooking in a calm dining room with a garden terrace. Good for family dinners and celebrations.', hours: '12:00 to 23:30', dress: 'Smart casual', addr: 'Demo street 12, Mirabad' },
+      { id: 'ivory', name: 'Ivory Grill', cuisine: 'Steak & grill', sub: 'Steak and grill', area: 'Yunusabad', price: 4, rating: '4.7', color: '#0C2B22', feat: ['Private room', 'Open late', 'Live music'], occ: ['Business', 'Anniversary', 'Date night'], perks: { Anniversary: 'Glass of sparkling wine on arrival', Business: 'Quiet table and the invoice ready at the end' }, kw: 'steak ribeye wine burger', about: 'Steakhouse with an open grill and a long wine list. Quiet tables for business dinners.', hours: '17:00 to 00:00', dress: 'Smart', addr: 'Demo avenue 4, Yunusabad' },
+      { id: 'silk', name: 'Silk Lantern', cuisine: 'Pan-Asian', sub: 'Pan-Asian', area: 'Shaykhantahur', price: 3, rating: '4.6', color: '#7A5C2A', feat: ['Open late'], occ: ['Friends', 'Birthday', 'Date night'], perks: { Birthday: 'Sushi platter with a candle and a shared dessert' }, kw: 'sushi ramen dumplings wok', about: 'Pan-Asian plates and a sushi counter. Lively on weekends, kitchen open late.', hours: '12:00 to 01:00', dress: 'Casual', addr: 'Demo street 7, Shaykhantahur' },
+      { id: 'bodom', name: 'Bodom Garden', cuisine: 'Uzbek', sub: 'Uzbek family restaurant', area: 'Chilanzar', price: 2, rating: '4.5', color: '#1E7358', feat: ['Terrace', 'Kids corner', 'Live music'], occ: ['Family', 'Birthday', 'Friends'], perks: { Family: 'Kids menu and a corner table near the play area', Birthday: 'Large-table set-up and a song request for the band' }, kw: 'plov kazan manti kebab', about: 'Big garden restaurant for family gatherings, with plov from the kazan every evening.', hours: '11:00 to 23:00', dress: 'Casual', addr: 'Demo street 21, Chilanzar' },
+      { id: 'navruz', name: 'Navruz Terrace', cuisine: 'Mediterranean', sub: 'Mediterranean rooftop', area: 'Yakkasaray', price: 3, rating: '4.8', color: '#A98445', feat: ['Rooftop', 'Terrace', 'Live music'], occ: ['Anniversary', 'Date night', 'Friends'], perks: { Anniversary: 'Sunset table held for you, a rose and dessert', 'Date night': 'Rooftop corner table with a blanket' }, kw: 'seafood mezze grill sunset', about: 'Rooftop terrace with Mediterranean food. Book early for sunset tables.', hours: '16:00 to 00:00', dress: 'Smart casual', addr: 'Demo street 3, Yakkasaray' },
+      { id: 'tbilisi', name: 'Tbilisi Courtyard', cuisine: 'Georgian', sub: 'Georgian', area: 'Mirzo Ulugbek', price: 2, rating: '4.6', color: '#3E5A4B', feat: ['Terrace', 'Live music'], occ: ['Family', 'Friends', 'Birthday'], perks: { Birthday: 'Set supra menu with a toast from the host' }, kw: 'khinkali khachapuri wine', about: 'Georgian courtyard with khinkali, khachapuri and live singing in the evening.', hours: '12:00 to 23:30', dress: 'Casual', addr: 'Demo street 18, Mirzo Ulugbek' },
+      { id: 'verde', name: 'Casa Verde', cuisine: 'Italian', sub: 'Italian', area: 'Yunusabad', price: 3, rating: '4.7', color: '#14513E', feat: ['Terrace', 'Private room', 'Open late'], occ: ['Date night', 'Anniversary', 'Business'], perks: { 'Date night': 'Chef welcome plate for two', Anniversary: 'Tiramisu with a candle' }, kw: 'pasta pizza risotto tiramisu', about: 'Handmade pasta, a wood oven and a quiet back room for two.', hours: '12:00 to 00:00', dress: 'Smart casual', addr: 'Demo street 9, Yunusabad' }
+    ];
+    // day: 0 = today (Wed 25 Nov)
+    this.E = [
+      { id: 'e1', rid: 'ivory', title: 'Jazz trio', kind: 'MUSIC', day: 0, time: '21:00', note: 'No cover. Tables on booking.' },
+      { id: 'e2', rid: 'navruz', title: 'Sunset acoustic guitar', kind: 'MUSIC', day: 0, time: '20:00', note: 'Best seats are on the west side.' },
+      { id: 'e3', rid: 'tbilisi', title: 'Georgian polyphony singers', kind: 'MUSIC', day: 0, time: '21:30', note: 'Two sets, 30 minutes each.' },
+      { id: 'e4', rid: 'silk', title: 'Sushi masterclass with the chef', kind: 'TASTING', day: 1, time: '19:00', note: '12 seats, set menu included.' },
+      { id: 'e5', rid: 'saffron', title: 'Dutar and ghazal evening', kind: 'MUSIC', day: 2, time: '20:30', note: 'Live music on Fridays.' },
+      { id: 'e6', rid: 'bodom', title: 'Folk ensemble and dance show', kind: 'SHOW', day: 3, time: '20:00', note: 'Family friendly, large tables.' },
+      { id: 'e7', rid: 'verde', title: 'Wine tasting: Tuscany', kind: 'TASTING', day: 4, time: '19:30', note: 'Six wines with small plates.' }
+    ];
+    this.T = {
+      hall: [['1', 2, 16, 20, 52, 52, 26], ['2', 2, 80, 20, 52, 52, 26], ['3', 2, 144, 20, 52, 52, 26], ['4', 4, 208, 20, 80, 52, 10], ['5', 4, 16, 96, 76, 52, 10], ['6', 4, 106, 96, 76, 52, 10], ['7', 4, 196, 96, 76, 52, 10], ['8', 6, 16, 172, 92, 56, 10], ['9', 4, 120, 172, 76, 56, 10], ['10', 8, 208, 172, 110, 56, 10]],
+      terrace: [['11', 4, 40, 40, 110, 66, 10], ['12', 4, 190, 40, 110, 66, 10], ['13', 2, 60, 150, 64, 64, 32], ['14', 2, 210, 150, 64, 64, 32]],
+      vip: [['V1', 10, 20, 70, 180, 100, 14], ['V2', 6, 220, 70, 110, 100, 14]]
+    };
+    this.NOTES = { '1': 'Two seats by the window', '2': 'Two seats by the window', '3': 'Two seats by the window', '4': 'Window table for four, quieter side', '8': 'Round table for six', '10': 'Large table in the centre', '12': 'Terrace, next to the heater', 'V1': 'Private room. A minimum spend applies.', 'V2': 'Private room for up to six' };
+    this.DAYS = ['Wed 25', 'Thu 26', 'Fri 27', 'Sat 28', 'Sun 29', 'Mon 30', 'Tue 1'];
+  }
+  hs(str) { return str.split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7); }
+  tidx(t) { return parseInt(t.slice(0, 2), 10) * 2 + (t.slice(3) === '30' ? 1 : 0); }
+  isFull(r, day, party, t) { return (this.hs(r.id) + day * 5 + this.tidx(t) * 3 + party * 4) % 7 < 2; }
+  dayWord(i) { return i === 0 ? 'today' : i === 1 ? 'tomorrow' : this.dayLabel(i); }
+  dayLabel(i) { return i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : this.DAYS[i] + (i < 6 ? ' Nov' : ' Dec'); }
+  renderVals() {
+    const s = this.state, set = (o) => () => this.setState(o);
+    const R = this.R, byId = (id) => R.find((x) => x.id === id) || R[0], r0 = byId(s.rid), TIMES = this.TIMES;
+    const dayLabel = (i) => this.dayLabel(i);
+    const pill = (on) => 'flex:0 0 auto;height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid ' + (on ? '#14513E' : '#CFC7B3') + ';background:' + (on ? '#14513E' : '#fff') + ';color:' + (on ? '#fff' : '#14211C');
+    const open = (id, from) => () => this.setState({ screen: 'rest', rid: id, table: '', back: from || 'home' });
+    const thumb = (c) => 'flex:0 0 72px;width:72px;height:72px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:' + c + ';background-image:radial-gradient(circle at 80% 20%, rgba(250,247,240,0.18) 0 18px, transparent 19px)';
+    const hero = (c, h, extra) => 'position:relative;display:flex;align-items:center;justify-content:center;height:' + h + 'px;overflow:hidden;background:' + c + ';background-image:radial-gradient(circle at 78% 22%, rgba(250,247,240,0.14) 0 70px, transparent 71px),radial-gradient(circle at 20% 120%, rgba(250,247,240,0.1) 0 90px, transparent 91px);' + (extra || '');
+    const stars = (x) => '★ ' + x.rating;
+    const meta = (x) => x.sub + ' · ' + x.area + ' · ' + '$'.repeat(x.price);
+    const freeTimes = (x) => TIMES.filter((t) => !this.isFull(x, s.day, s.party, t));
+    const near = (x) => freeTimes(x).sort((a, c) => Math.abs(this.tidx(a) - this.tidx(s.time)) - Math.abs(this.tidx(c) - this.tidx(s.time)) || this.tidx(a) - this.tidx(c)).slice(0, 3).sort((a, c) => this.tidx(a) - this.tidx(c));
+    const blocked = this.isFull(r0, s.day, s.party, s.time);
+    const q = s.q.trim().toLowerCase();
+    const reset = { cuisine: 'All', occ: 'None', feats: [], maxPrice: 4, onlyFree: false, q: '' };
+    const filterCount = (s.cuisine !== 'All' ? 1 : 0) + (s.occ !== 'None' ? 1 : 0) + s.feats.length + (s.maxPrice < 4 ? 1 : 0) + (s.onlyFree ? 1 : 0);
+    const hasActive = filterCount > 0 || !!q;
+    const matches = R.filter((x) => (s.cuisine === 'All' || x.cuisine === s.cuisine) && (s.occ === 'None' || x.occ.indexOf(s.occ) >= 0) && s.feats.every((f) => x.feat.indexOf(f) >= 0) && x.price <= s.maxPrice && (!s.onlyFree || freeTimes(x).length > 0) && (!q || (x.name + ' ' + x.cuisine + ' ' + x.area + ' ' + x.kw).toLowerCase().includes(q)));
+    const rank = (x) => (this.isFull(x, s.day, s.party, s.time) ? 2 : 0) + (s.occ !== 'None' && x.perks[s.occ] ? 0 : 1) - parseFloat(x.rating) / 10;
+    const sorted = matches.slice().sort((a, c) => rank(a) - rank(c));
+    const evOn = (x) => this.E.filter((e) => e.rid === x.id && e.day === s.day)[0];
+    const slotChip = (on) => 'padding:7px 11px;border-radius:10px;font-size:12px;font-weight:700;border:1px solid #14513E;background:' + (on ? '#14513E' : '#fff') + ';color:' + (on ? '#fff' : '#14513E');
+    const list = sorted.map((x) => {
+      const n = near(x), ev = evOn(x), perk = s.occ !== 'None' ? x.perks[s.occ] : '';
+      return {
+        name: x.name, meta: meta(x), rating: stars(x), initial: x.name[0], open: open(x.id, 'home'),
+        hero: hero(x.color, 120, ''), hasLive: !!ev, liveBadge: ev ? 'Live · ' + ev.title + ' ' + ev.time : '',
+        hasPerk: !!perk, perk: perk ? s.occ + ': ' + perk : '',
+        slots: n.map((t) => ({ t: t, style: slotChip(t === s.time) })),
+        note: n.length ? '' : 'Fully booked ' + this.dayWord(s.day),
+        noteStyle: n.length ? 'display:none' : 'font-size:12px;font-weight:600;color:#8B2E2E'
+      };
+    });
+    const whenLabel = dayLabel(s.day) + ' · ' + s.time + ' · ' + s.party + (s.party === 1 ? ' guest' : ' guests');
+    const tonightEv = this.E.filter((e) => e.day === s.day);
+    const liveCards = tonightEv.map((e) => ({ kind: e.kind, time: e.time, title: e.title, where: byId(e.rid).name + ' · ' + byId(e.rid).area, open: () => this.setState({ screen: 'rest', rid: e.rid, time: e.time, table: '', back: 'home' }) }));
+    const tabsOn = ['home', 'events', 'bookings', 'saved', 'profile'].indexOf(s.screen) >= 0;
+    const v = { login: s.screen === 'login', phoneStep: s.loginStep === 'phone', codeStep: s.loginStep === 'code', home: s.screen === 'home', events: s.screen === 'events', rest: s.screen === 'rest', slot: s.screen === 'slot', table: s.screen === 'table', details: s.screen === 'details', done: s.screen === 'done', bookings: s.screen === 'bookings', saved: s.screen === 'saved', profile: s.screen === 'profile', tabs: tabsOn, sheet: s.sheet, discover: !hasActive };
+    const taken = ['3', '5', '8', '11', 'V1'].concat(s.time >= '20:30' ? ['2', '9', '12'] : ['1', '6']);
+    const tables = this.T[s.zone].map((t) => {
+      const no = taken.indexOf(t[0]) >= 0 || t[1] < s.party || t[1] > s.party + 4, on = s.table === t[0];
+      return {
+        id: t[0], aria: 'Table ' + t[0] + ', ' + t[1] + ' seats, ' + (no ? 'not available' : 'free'),
+        pick: () => { if (!no) this.setState({ table: t[0] }); },
+        style: 'position:absolute;left:' + t[2] + 'px;top:' + t[3] + 'px;width:' + t[4] + 'px;height:' + t[5] + 'px;border-radius:' + t[6] + 'px;font-size:13px;font-weight:700;padding:0;cursor:' + (no ? 'not-allowed' : 'pointer') + ';border:' + (no ? '0' : '1.5px solid #14513E') + ';background:' + (on ? '#14513E' : no ? '#E3DDCF' : '#fff') + ';color:' + (on ? '#fff' : no ? '#5E6B64' : '#14513E')
+      };
+    });
+    const allT = this.T.hall.concat(this.T.terrace, this.T.vip);
+    const selT = allT.find((t) => t[0] === s.table);
+    const tableLine = selT ? 'Table ' + selT[0] + ' · ' + (this.NOTES[selT[0]] || selT[1] + ' seats') : 'Any table, chosen by the restaurant';
+    const summary = dayLabel(s.day) + ', ' + s.time + ', ' + s.party + (s.party === 1 ? ' guest' : ' guests');
+    const zl = { hall: 'Main hall', terrace: 'Terrace', vip: 'VIP room' };
+    const firstName = s.name.trim() || 'Beck';
+    const perkNow = s.occ !== 'None' ? r0.perks[s.occ] : '';
+    const upcoming = s.mine.map((b) => {
+      const rr = byId(b.rid), active = b.status === 'Confirmed';
+      return {
+        name: rr.name, status: b.status, active: active,
+        band: 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:' + rr.color,
+        chipStyle: 'padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:' + (active ? '#E4ECE6' : '#F6E4E1') + ';color:' + (active ? '#14513E' : '#8B2E2E'),
+        when: dayLabel(b.day) + ' at ' + b.time, detail: b.party + ' guests · ' + (b.table === 'Any' ? 'Any table' : 'Table ' + b.table) + ' · ' + rr.area,
+        change: () => this.setState({ screen: 'slot', rid: b.rid, party: b.party, day: b.day, time: b.time }),
+        cancel: () => this.setState({ mine: s.mine.map((x) => x.id === b.id ? Object.assign({}, x, { status: 'Cancelled' }) : x) })
+      };
+    });
+    const langList = ['O’zbek', 'Русский', 'English'];
+    const evCatsList = ['All', 'Tonight', 'Music', 'Show', 'Tasting'];
+    const evShown = this.E.filter((e) => s.evCat === 'All' || (s.evCat === 'Tonight' ? e.day === 0 : e.kind === s.evCat.toUpperCase())).map((e) => ({
+      dow: e.day === 0 ? 'TODAY' : this.DAYS[e.day].split(' ')[0].toUpperCase(), num: this.DAYS[e.day].split(' ')[1], time: e.time, kind: e.kind, title: e.title, where: byId(e.rid).name + ' · ' + byId(e.rid).area, note: e.note,
+      open: () => this.setState({ screen: 'rest', rid: e.rid, day: e.day, time: e.time, table: '', back: 'events' })
+    }));
+    const dayBtn = (d, i) => ({ dow: i === 0 ? 'Today' : d.split(' ')[0], num: d.split(' ')[1], pick: set({ day: i, table: '' }),
+      style: 'flex:0 0 62px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:16px;cursor:pointer;border:1px solid ' + (s.day === i ? '#14513E' : '#CFC7B3') + ';background:' + (s.day === i ? '#14513E' : '#fff') + ';color:' + (s.day === i ? '#fff' : '#14211C') });
+    const toggleIn = (arr, x) => arr.indexOf(x) >= 0 ? arr.filter((y) => y !== x) : arr.concat([x]);
+    const trk = (on) => 'flex:0 0 auto;width:52px;height:30px;border-radius:15px;border:0;padding:3px;cursor:pointer;display:flex;align-items:center;justify-content:' + (on ? 'flex-end' : 'flex-start') + ';background:' + (on ? '#14513E' : '#CFC7B3');
+    const freeForRest = freeTimes(r0);
+    const restEvents = this.E.filter((e) => e.rid === r0.id);
+    const perkKeys = Object.keys(r0.perks);
+    const occLower = s.occ.toLowerCase();
+    return {
+      v: v,
+      langs: langList.map((l) => ({ label: l, pick: set({ lang: l }),
+        darkStyle: 'height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid ' + (s.lang === l ? '#E6CFA0' : 'rgba(250,247,240,0.3)') + ';background:' + (s.lang === l ? '#E6CFA0' : 'transparent') + ';color:' + (s.lang === l ? '#0C2B22' : '#FAF7F0'),
+        lightStyle: pill(s.lang === l) })),
+      phone: s.phone, setPhone: (e) => this.setState({ phone: e.target.value }), code: s.code, setCode: (e) => this.setState({ code: e.target.value }),
+      phoneShown: s.phone || '+998 __ ___ __ __',
+      sendCode: set({ loginStep: 'code' }), viaTelegram: set({ screen: 'home', loginStep: 'phone' }),
+      goHome: set({ screen: 'home', loginStep: 'phone' }),
+      q: s.q, setQ: (e) => this.setState({ q: e.target.value }),
+      whenLabel: whenLabel, openSheet: set({ sheet: true }), closeSheet: set({ sheet: false }),
+      filterCount: String(filterCount), filterBadge: 'min-width:22px;height:22px;border-radius:11px;padding:0 6px;box-sizing:border-box;display:' + (filterCount ? 'inline-flex' : 'none') + ';align-items:center;justify-content:center;background:#14513E;color:#fff;font-size:12px;font-weight:700',
+      occChips: this.OCCS.map((o) => ({ label: o, pick: set({ occ: s.occ === o ? 'None' : o }), style: pill(s.occ === o) })),
+      hasActive: hasActive, activeLine: matches.length + (matches.length === 1 ? ' place matches' : ' places match'), clearAll: set(reset),
+      hasLive: liveCards.length > 0, liveTitle: s.day === 0 ? 'Live tonight' : 'Live on ' + dayLabel(s.day), liveCards: liveCards, toLive: set({ screen: 'events' }),
+      cuisineTiles: this.CUISINES.map((c) => ({ label: c[0], initial: c[0][0], count: R.filter((x) => x.cuisine === c[0]).length + (R.filter((x) => x.cuisine === c[0]).length === 1 ? ' place' : ' places'),
+        pick: set(Object.assign({}, reset, { cuisine: c[0] })),
+        style: 'flex:0 0 112px;height:112px;border:0;border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:' + c[1] + ';background-image:radial-gradient(circle at 90% 10%, rgba(250,247,240,0.16) 0 30px, transparent 31px)' })),
+      collections: [['Romantic evenings', 'Date night and anniversary tables', '#0C2B22', { occ: 'Date night' }], ['Celebrate with a group', 'Birthday set-ups for 6 or more', '#7A5C2A', { occ: 'Birthday', party: 6 }], ['Terraces and rooftops', 'Eat outside', '#1E7358', { feats: ['Terrace'] }], ['Open late', 'Kitchen open past 23:00', '#14513E', { feats: ['Open late'] }]].map((c) => ({ title: c[0], sub: c[1], pick: set(Object.assign({}, reset, c[3])),
+        style: 'border:0;border-radius:18px;padding:14px;min-height:92px;text-align:left;display:flex;flex-direction:column;gap:6px;color:#FAF7F0;background:' + c[2] + ';background-image:radial-gradient(circle at 92% 8%, rgba(250,247,240,0.14) 0 34px, transparent 35px)' })),
+      listTitle: hasActive ? sorted.length + (sorted.length === 1 ? ' place' : ' places') + ' for ' + this.dayWord(s.day) : 'All restaurants', list: list, noResults: sorted.length === 0,
+      soon: [{ t: 'Pre-order dishes', d: 'Order before you arrive' }, { t: 'Pay in the app', d: 'Split the bill with Payme or Click' }, { t: 'Gift cards', d: 'Send a dinner as a gift' }, { t: 'Waitlist alerts', d: 'We tell you when a table opens' }],
+      evCats: evCatsList.map((c) => ({ label: c === 'Show' ? 'Shows' : c === 'Tasting' ? 'Tastings' : c, pick: set({ evCat: c }), style: pill(s.evCat === c) })),
+      events: evShown, noEvents: evShown.length === 0,
+      r: {
+        name: r0.name, initial: r0.name[0], meta: meta(r0) + ' · ' + stars(r0), about: r0.about,
+        tags: r0.feat.concat(r0.occ.slice(0, 2).map((o) => 'Good for ' + o.toLowerCase())).map((t) => ({ t: t })),
+        facts: [{ k: 'Open', v: r0.hours }, { k: 'Address', v: r0.addr }, { k: 'Dress code', v: r0.dress }, { k: 'Average bill', v: r0.price >= 4 ? 'From 600 000 UZS' : r0.price === 3 ? '250 000 to 450 000 UZS' : '120 000 to 220 000 UZS' }],
+        freeTitle: 'Free ' + this.dayWord(s.day) + ' for ' + s.party,
+        quick: freeForRest.slice(0, 6).map((t) => ({ t: t, pick: () => this.setState({ screen: 'slot', time: t }) })),
+        noQuick: freeForRest.length ? '' : 'Fully booked. Try another day.', noQuickStyle: freeForRest.length ? 'display:none' : 'font-size:13px;font-weight:600;color:#8B2E2E',
+        perkTitle: s.occ !== 'None' && perkNow ? 'FOR YOUR ' + s.occ.toUpperCase() : 'OCCASIONS WE DO WELL',
+        perks: s.occ !== 'None' && perkNow ? [{ k: s.occ, v: perkNow }] : perkKeys.map((k) => ({ k: k, v: r0.perks[k] })),
+        hasEvents: restEvents.length > 0,
+        events: restEvents.map((e) => ({ title: e.title, when: dayLabel(e.day) + ' at ' + e.time, pick: () => this.setState({ screen: 'slot', day: e.day, time: e.time }) })),
+        hero: hero(r0.color, 250, '')
+      },
+      saveLabel: s.saved.indexOf(r0.id) >= 0 ? 'Saved' : 'Save',
+      toggleSave: () => this.setState({ saved: toggleIn(s.saved, r0.id) }),
+      goBack: set({ screen: s.back || 'home' }),
+      toRest: set({ screen: 'rest' }), toSlot: set({ screen: 'slot' }), toTable: () => { if (!blocked) this.setState({ screen: 'table' }); }, toDetails: set({ screen: 'details' }),
+      party: s.party, minus: () => this.setState({ party: Math.max(1, s.party - 1), table: '' }), plus: () => this.setState({ party: Math.min(12, s.party + 1), table: '' }),
+      days: this.DAYS.map(dayBtn),
+      times: TIMES.map((t) => { const off = this.isFull(r0, s.day, s.party, t), on = s.time === t && !off; return { label: t, sub: off ? 'Full' : 'Free',
+        pick: () => { if (!off) this.setState({ time: t, table: '' }); },
+        style: 'height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;font-size:15px;font-weight:600;cursor:' + (off ? 'not-allowed' : 'pointer') + ';border:1px solid ' + (on ? '#14513E' : '#CFC7B3') + ';background:' + (off ? '#F2EDE2' : on ? '#14513E' : '#fff') + ';color:' + (off ? '#5E6B64' : on ? '#fff' : '#14211C') }; }),
+      nextStyle: 'width:100%;height:54px;border:0;border-radius:14px;font-size:16px;font-weight:600;cursor:pointer;color:#fff;background:' + (blocked ? '#8E8774' : '#14513E'),
+      timePills: ['19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00'].map((t) => ({ label: t, pick: set({ time: t, table: '' }), style: pill(s.time === t) })),
+      cuisinePills: ['All'].concat(this.CUISINES.map((c) => c[0])).map((c) => ({ label: c, pick: set({ cuisine: c }), style: pill(s.cuisine === c) })),
+      featPills: this.FEATS.map((f) => ({ label: f, pick: set({ feats: toggleIn(s.feats, f) }), style: pill(s.feats.indexOf(f) >= 0) })),
+      pricePills: [['$', 1], ['$$', 2], ['$$$', 3], ['Any', 4]].map((p) => ({ label: p[0], pick: set({ maxPrice: p[1] }), style: pill(s.maxPrice === p[1]) })),
+      onlyFreeOn: s.onlyFree ? 'true' : 'false', toggleOnlyFree: set({ onlyFree: !s.onlyFree }), onlyFreeTrack: trk(s.onlyFree),
+      showLabel: 'Show ' + sorted.length + (sorted.length === 1 ? ' place' : ' places'),
+      summaryShort: r0.name + ' · ' + summary, summary: summary, tableLine: tableLine,
+      zones: ['hall', 'terrace', 'vip'].map((z) => ({ label: zl[z], pick: set({ zone: z }), style: pill(s.zone === z) })),
+      isHall: s.zone === 'hall', tables: tables,
+      tableTitle: selT ? 'Table ' + selT[0] + ', ' + selT[1] + ' seats' : 'No table picked',
+      tableNote: selT ? (this.NOTES[selT[0]] || zl[s.zone]) : 'Tap a free table, or let the restaurant choose for you.',
+      anyTable: set({ table: '' }), anyStyle: 'height:48px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid ' + (!s.table ? '#14513E' : '#CFC7B3') + ';background:' + (!s.table ? '#E4ECE6' : '#fff') + ';color:#14211C',
+      name: s.name, setName: (e) => this.setState({ name: e.target.value }), note: s.note, setNote: (e) => this.setState({ note: e.target.value }),
+      occasions: ['None'].concat(this.OCCS).map((o) => ({ label: o, pick: set({ occ: o }), style: pill(s.occ === o) })),
+      hasPerk: !!perkNow, perkText: perkNow || '', occLower: occLower,
+      vias: ['SMS', 'Telegram'].map((o) => ({ label: o, pick: set({ via: o }), style: pill(s.via === o).replace('flex:0 0 auto', 'flex:1') })),
+      confirm: () => this.setState({ screen: 'done', mine: s.mine.concat([{ id: 'n' + s.mine.length, rid: r0.id, day: s.day, time: s.time, party: s.party, table: s.table || 'Any', status: 'Confirmed' }]) }),
+      viaLabel: s.via === 'Telegram' ? 'Telegram message from Brono' : 'SMS from Brono',
+      message: 'Hello ' + firstName + ', your table at ' + r0.name + ' is confirmed: ' + summary + (s.occ !== 'None' ? ', ' + occLower : '') + '.' + (perkNow ? ' Included: ' + perkNow.charAt(0).toLowerCase() + perkNow.slice(1) + '.' : '') + ' Reply 1 to keep it or 2 to cancel.',
+      upcoming: upcoming,
+      past: [['bodom', '2 Nov · 6 guests'], ['saffron', '14 Oct · 2 guests']].map((p) => ({ name: byId(p[0]).name, when: p[1], again: open(p[0], 'bookings') })),
+      savedList: R.filter((x) => s.saved.indexOf(x.id) >= 0).map((x) => ({ name: x.name, meta: meta(x), initial: x.name[0], thumb: thumb(x.color), open: open(x.id, 'saved') })),
+      savedHint: s.saved.length ? 'Tap Save on any restaurant to add it here.' : 'Nothing saved yet. Tap Save on a restaurant page.',
+      nameShown: firstName, visitsLine: '2 visits through Brono · member since Oct 2026',
+      switches: [['remind', 'Booking reminders'], ['dates', 'Remind me about anniversaries'], ['offers', 'Offers from saved restaurants']].map((w) => { const on = s.sw[w[0]]; return { label: w[1], on: on ? 'true' : 'false', toggle: () => this.setState({ sw: Object.assign({}, s.sw, { [w[0]]: !on }) }), track: trk(on) }; }),
+      logout: set({ screen: 'login', loginStep: 'phone' }),
+      tabBookings: set({ screen: 'bookings' }), tabProfile: set({ screen: 'profile' }),
+      tabs: [['home', 'Explore'], ['events', 'Live'], ['bookings', 'Bookings'], ['saved', 'Saved'], ['profile', 'Profile']].map((t) => ({ label: t[1], pick: set({ screen: t[0] }),
+        style: 'flex:1;height:48px;border:0;border-radius:12px;font-size:12px;font-weight:600;cursor:pointer;background:' + (s.screen === t[0] ? '#E4ECE6' : 'transparent') + ';color:' + (s.screen === t[0] ? '#14513E' : '#5E6B64') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

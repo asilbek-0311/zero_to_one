@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brono host: reports</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#14211C;background:#FAF7F0}
+button{font-family:inherit;cursor:pointer}
+a{color:#14513E}a:hover{color:#0C2B22}
+</style>
+</helmet>
+<div style="width:1194px;height:834px;overflow:hidden;display:flex;flex-direction:column;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#14211C">
+<nav aria-label="Main" style="flex:0 0 56px;display:flex;align-items:center;gap:6px;padding:0 16px 0 18px;background:#0C2B22;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:10px;margin-right:18px"><div style="width:34px;height:34px;border-radius:11px;border:1px solid #A98445;color:#E6CFA0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:22px">B</div><span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:24px;color:#FAF7F0">Brono</span></div>
+<a href="Main.dc.html" style="height:44px;padding:0 16px;border-radius:12px;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;color:#C9D8CF;background:transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Floor</a>
+<a href="Timeline.dc.html" style="height:44px;padding:0 16px;border-radius:12px;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;color:#C9D8CF;background:transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 6h10M7 12h12M3 18h8"/></svg>Timeline</a>
+<a href="Guests.dc.html" style="height:44px;padding:0 16px;border-radius:12px;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;color:#C9D8CF;background:transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/></svg>Guests</a>
+<a href="Reports.dc.html" style="height:44px;padding:0 16px;border-radius:12px;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;color:#FAF7F0;background:rgba(250,247,240,0.14)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a>
+<div style="margin-left:auto;display:flex;align-items:center;gap:16px"><span style="font-size:12px;color:#C9D8CF">Saffron Tashkent · Dinner · Wed 25 Nov, 19:40</span><a href="GuestApp.dc.html" style="height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(250,247,240,0.3);display:flex;align-items:center;text-decoration:none;font-size:13px;font-weight:600;color:#E6CFA0">Guest app</a></div>
+</nav>
+<main style="flex:1 1 0;min-height:0;overflow:auto;box-sizing:border-box;padding:16px 24px 24px;display:flex;flex-direction:column;gap:14px">
+
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:32px;line-height:1">Reports</h1>
+<div style="font-size:13px;color:#5E6B64;margin-top:4px">Bookings from Brono, bills from iiko. All numbers are demo data.</div>
+</div>
+<div style="display:flex;padding:4px;border-radius:999px;background:#F2EDE2">
+<sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3">
+<button onClick="{{ r.pick }}" style="{{ r.style }}">{{ r.label }}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:14px">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="6">
+<div style="padding:12px 16px;background:#fff;border:1px solid #E3DDCF;border-radius:18px">
+<div style="font-size:12px;color:#5E6B64">{{ k.label }}</div>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:30px;line-height:1;margin-top:4px;color:#14513E">{{ k.value }}</div>
+<div style="font-size:11px;color:#5E6B64;margin-top:6px">{{ k.note }}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<section style="flex:1.4 1 460px;background:#fff;border:1px solid #E3DDCF;border-radius:20px;padding:22px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:28px">Guests per day</h2>
+<div style="font-size:12px;color:#5E6B64;margin:2px 0 18px">Highlighted bar is the busiest day</div>
+<div style="display:flex;align-items:flex-end;gap:14px;height:200px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;height:100%">
+<span style="font-size:12px;font-weight:600">{{ d.v }}</span>
+<span style="{{ d.bar }}"></span>
+<span style="font-size:12px;color:#5E6B64">{{ d.day }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="flex:1 1 360px;background:#fff;border:1px solid #E3DDCF;border-radius:20px;padding:22px">
+<h2 style="margin:0 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:28px">How full the room is</h2>
+<div style="font-size:12px;color:#5E6B64;margin-bottom:14px">Share of seats taken, by day and hour</div>
+<div style="display:grid;grid-template-columns:40px repeat(6, minmax(0, 1fr));gap:4px;font-size:11px;color:#5E6B64">
+<span></span><span>18h</span><span>19h</span><span>20h</span><span>21h</span><span>22h</span><span>23h</span>
+</div>
+<sc-for list="{{ heat }}" as="h" hint-placeholder-count="7">
+<div style="display:grid;grid-template-columns:40px repeat(6, minmax(0, 1fr));gap:4px;margin-top:4px">
+<span style="font-size:11px;color:#5E6B64;align-self:center">{{ h.day }}</span>
+<sc-for list="{{ h.cells }}" as="c" hint-placeholder-count="6">
+<span style="{{ c.style }}">{{ c.t }}</span>
+</sc-for>
+</div>
+</sc-for>
+</section>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<section style="flex:1 1 300px;background:#fff;border:1px solid #E3DDCF;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:28px">Where bookings come from</h2>
+<sc-for list="{{ sources }}" as="s" hint-placeholder-count="4">
+<div>
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px"><span>{{ s.name }}</span><span style="font-weight:600">{{ s.pct }}</span></div>
+<div style="height:8px;border-radius:4px;background:#F2EDE2"><div style="{{ s.fill }}"></div></div>
+</div>
+</sc-for>
+</section>
+<section style="flex:1 1 300px;background:#fff;border:1px solid #E3DDCF;border-radius:20px;padding:22px">
+<h2 style="margin:0 0 12px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:28px">Best tables</h2>
+<sc-for list="{{ tables }}" as="t" hint-placeholder-count="5">
+<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #EFE9DB;font-size:13px">
+<span style="font-weight:600">{{ t.name }}</span><span style="color:#5E6B64">{{ t.turns }}</span><span style="font-weight:600">{{ t.rev }}</span>
+</div>
+</sc-for>
+</section>
+<section style="flex:1 1 300px;background:#fff;border:1px solid #E3DDCF;border-radius:20px;padding:22px">
+<h2 style="margin:0 0 12px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:28px">Servers</h2>
+<sc-for list="{{ servers }}" as="t" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #EFE9DB;font-size:13px">
+<span style="font-weight:600">{{ t.name }}</span><span style="color:#5E6B64">{{ t.covers }}</span><span style="font-weight:600">{{ t.rev }}</span>
+</div>
+</sc-for>
+</section>
+</div>
+
+<section style="background:#0C2B22;color:#FAF7F0;border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:28px">
+<div style="flex:1 1 260px">
+<div style="font-size:11px;letter-spacing:0.12em;color:#E6CFA0">NO-SHOWS</div>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:30px;margin-top:4px">{{ noShowTitle }}</div>
+<div style="font-size:13px;color:#C9D8CF;margin-top:6px">{{ noShowNote }}</div>
+</div>
+<div style="flex:1 1 260px;font-size:13px;line-height:1.7">
+<div>Guests who confirmed by SMS or Telegram: 2% no-show</div>
+<div>Guests who never replied: 18% no-show</div>
+<div style="color:#E6CFA0;margin-top:6px">Deposits for busy nights through Payme and Click: coming later</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1194,"height":834}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { range: 1 }; }
+  renderVals() {
+    const s = this.state, set = (o) => () => this.setState(o);
+    const f = [0.16, 1, 4.2][s.range];
+    const short = (n) => n >= 1000000 ? (Math.round(n / 100000) / 10) + 'M' : Math.round(n / 1000) + 'k';
+    const seg = (on) => 'height:36px;padding:0 16px;border:0;border-radius:999px;font-size:13px;font-weight:600;' + (on ? 'background:#fff;color:#14211C;box-shadow:0 1px 2px rgba(0,0,0,0.1)' : 'background:transparent;color:#5E6B64');
+    const covers = Math.round(612 * f), rev = Math.round(193000000 * f);
+    const kpis = [
+      { label: 'Guests', value: String(covers), note: 'Booked and walk-in' },
+      { label: 'Bookings', value: String(Math.round(184 * f)), note: '22% made by the host on the phone' },
+      { label: 'Revenue (iiko)', value: short(rev), note: 'Bills of booked guests, UZS' },
+      { label: 'Per guest', value: short(Math.round(rev / covers)), note: 'Average spend, UZS' },
+      { label: 'Time at table', value: '1h 48m', note: 'Average, dinner' },
+      { label: 'No-show rate', value: '4%', note: 'Was 12% before reminders' }
+    ];
+    const d7 = [['Mon', 62], ['Tue', 71], ['Wed', 68], ['Thu', 84], ['Fri', 128], ['Sat', 141], ['Sun', 58]];
+    const max = 141;
+    const days = d7.map((d) => ({ day: d[0], v: d[1], bar: 'display:block;width:100%;max-width:44px;border-radius:10px 10px 4px 4px;background:' + (d[1] === max ? '#14513E' : '#DCE9E1') + ';height:' + Math.round(d[1] / max * 170) + 'px' }));
+    const base = [[20, 45, 70, 62, 40, 15], [25, 50, 74, 66, 44, 18], [22, 48, 72, 60, 42, 16], [30, 58, 82, 78, 55, 22], [45, 78, 98, 96, 80, 45], [50, 85, 100, 98, 86, 52], [28, 52, 64, 50, 30, 10]];
+    const shade = (v) => v >= 90 ? ['#14513E', '#fff'] : v >= 70 ? ['#1E7358', '#fff'] : v >= 45 ? ['#DCE9E1', '#14211C'] : ['#F2EDE2', '#5E6B64'];
+    const heat = base.map((r, i) => ({ day: d7[i][0], cells: r.map((v) => { const c = shade(v); return { t: v + '%', style: 'height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;background:' + c[0] + ';color:' + c[1] }; }) }));
+    const sources = [['Brono web page', 41], ['Telegram', 27], ['Phone, entered by host', 22], ['Walk-in', 10]].map((x) => ({ name: x[0], pct: x[1] + '%', fill: 'height:8px;border-radius:4px;background:#14513E;width:' + x[1] + '%' }));
+    const tables = [['VIP room 1', 9, 31400000], ['Table 10', 11, 22800000], ['Table 8', 13, 18100000], ['Terrace 12', 12, 12600000], ['Table 4', 14, 10900000]].map((t) => ({ name: t[0], turns: Math.round(t[1] * f) + ' bookings', rev: short(Math.round(t[2] * f)) }));
+    const servers = [['Madina', 96, 52000000], ['Gulnora', 182, 51300000], ['Aziz', 176, 46200000], ['Sardor', 158, 43500000]].map((t) => ({ name: t[0], covers: Math.round(t[1] * f) + ' guests', rev: short(Math.round(t[2] * f)) }));
+    return {
+      ranges: ['Today', 'Last 7 days', 'Last 30 days'].map((l, i) => ({ label: l, pick: set({ range: i }), style: seg(s.range === i) })),
+      kpis: kpis, days: days, heat: heat, sources: sources, tables: tables, servers: servers,
+      noShowTitle: Math.round(8 * f) + ' tables lost to no-shows',
+      noShowNote: 'About ' + short(Math.round(8 * f) * 1400000) + ' UZS in bills the restaurant did not get, at the average table bill.'
+    };
+  }
+}
+</script>
+</body>
+</html>
