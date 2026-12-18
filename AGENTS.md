@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Joyband project rules
+
+- Read `docs/ROADMAP.md` first. Take the next unchecked item, mark it `(wip)`, and tick it (with a one-line note) in the same PR that finishes it. Add a `CHANGELOG.md` line.
+- Specs: `docs/SPEC-MVP.md` wins over `docs/SPEC.md`. Designs: `docs/prototype/`.
+- Before done: `pnpm lint`, `pnpm typecheck`, `pnpm test` (and `pnpm test:db` when DB code changed) must pass.
+- Never commit or print secrets (`.env`). Never log personal data.
+- Booking status changes only via `src/lib/bookings/transition.ts`; permissions via `src/lib/auth/permissions.ts` with the branch loaded from the DB.

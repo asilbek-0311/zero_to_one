@@ -83,14 +83,16 @@ Set up `uz` (default, Latin script), `ru` and `en`. Ship Uzbek and Russian copy;
 
 ## 6. Inputs still needed from the owner
 
-- [ ] The "Host app v2" prototype (file, Figma or link). Floor screen work waits for it.
+- [x] The "Host app v2" prototype — in `docs/prototype/`.
 - [ ] Pilot restaurants: name, branches, zones, tables (label, seats, rough position), hours, photos, phone, and the staff Telegram group.
-- [ ] Bot username, and its token placed in env (never in chat or in the repo).
-- [ ] GitHub repository for CI and the cron workflow.
+- [x] Bot username, token and staff chat id placed in env.
+- [x] GitHub repository for CI and the cron workflow.
 
 ---
 
 ## 7. Build order
+
+Live progress is tracked in [ROADMAP.md](ROADMAP.md).
 
 1. **Setup:** Next.js 15, Tailwind v4, shadcn, next-intl (uz, ru, en), Drizzle schema with fixes F2, F3 and F5, `btree_gist` exclusion constraint, seed data, CI (lint, type-check, Vitest), `.env.example`.
 2. **Availability and booking core** (TDD): `lib/availability.ts`, `suggestTable`, state machine, booking transaction, concurrency test against Neon branch.

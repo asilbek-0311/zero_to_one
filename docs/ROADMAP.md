@@ -1,0 +1,77 @@
+# Joyband roadmap
+
+This is the single source of truth for what is done and what is next.
+Specs: [SPEC-MVP.md](SPEC-MVP.md) (wins on conflict) and [SPEC.md](SPEC.md). Design: [prototype/](prototype/).
+
+## How to use this file
+
+1. Pick the first unchecked item in the lowest open phase (or one marked `next`). Items in one phase can usually run in parallel.
+2. Put your name in the item (`— @you`) in a small PR or commit before starting, so two people (or agents) don't take the same item.
+3. Work on a branch, open a PR to `main`. CI (lint, type-check, unit + DB tests) must be green.
+4. In the same PR: tick the box, add a one-line note (what/where), update [CHANGELOG.md](../CHANGELOG.md).
+5. Merge to `main` deploys production automatically (Vercel). Migrations run on deploy.
+6. Found new work? Add an unchecked item to the right phase, with a one-line acceptance criterion.
+
+Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)` waiting on something.
+
+---
+
+## Phase 0 — Infrastructure ✅
+
+- [x] Repo, CI (`.github/workflows/ci.yml`), branch `main` is default.
+- [x] Neon Postgres (main branch = production, `test` branch = DB tests). Neon S3 bucket for files.
+- [x] Vercel project `joyband` connected to GitHub; production at https://joyband.vercel.app, `www.joyband.uz` attached.
+- [x] Env vars on Vercel (production) and GitHub secrets (`APP_URL`, `CRON_SECRET`, `TEST_DATABASE_URL`).
+- [x] Cron: `/api/cron/tick` every 5 min via GitHub Actions, `/api/cron/daily` via Vercel cron.
+- [ ] Apex `joyband.uz` live after nameserver change; then set `AUTH_URL`, `NEXT_PUBLIC_SITE_URL` and GitHub `APP_URL` to `https://joyband.uz`, redeploy, re-run `pnpm telegram:setup https://joyband.uz`.
+- [ ] Preview deployments: give Preview env its own Neon branch (never the production DB), so PR previews build.
+- [ ] Error tracking (Sentry, `SENTRY_DSN`) and product analytics (PostHog, `NEXT_PUBLIC_POSTHOG_KEY`).
+- [ ] Upgrade Vercel to Pro before paid/commercial use (Hobby is non-commercial).
+
+## Phase 1 — Core (data + booking engine) ✅
+
+- [x] Schema, migrations, exclusion constraint against double booking (`drizzle/0001_booking_exclusion.sql`).
+- [x] Availability engine `src/lib/availability/slots.ts`.
+- [x] Booking creation with table pick + retries `src/lib/bookings/create.ts`; state machine.
+- [x] i18n (uz default, ru; en → ru), design tokens.
+- [x] Demo seed `pnpm db:seed` (fictional, `is_demo`).
+
+## Phase 2 — Auth + Telegram
+
+- [x] Sessions, Telegram link tokens, initData validation, permissions (`src/lib/auth/*`).
+- [x] Notification queue + Bot API client + jobs (holds, reminders, no-shows, cleanup).
+- [ ] (wip) `transitionBooking` + `finalizeDraft` (`src/lib/bookings/`).
+- [ ] (wip) Bot webhook `/api/telegram/webhook`: `/start login_…` (with confirm button), `/start bk_…` (contact → confirm), staff confirm/decline buttons, guest keep/cancel, `/my`, `/help`.
+- [ ] Run `pnpm telegram:setup https://joyband.vercel.app` after the webhook is deployed; check with a real phone.
+- [ ] Auto-complete `clearing` bookings after `clearingMinutes` (SPEC-MVP §4) and close stale `seated` at 04:00 (SPEC §6).
+- [ ] Staff chat language: decide per branch (`branches.staff_locale`) — now defaults to uz.
+- [ ] Decide: phone already on another account (user switched Telegram) — now refused with a message.
+
+## Phase 3 — Guest site
+
+- [ ] (wip) Home / discovery, restaurant page, booking widget, "Confirm in Telegram" screen with countdown and polling.
+- [ ] (wip) `/me`: sign in with Telegram, upcoming/past bookings, cancel.
+- [ ] (wip) SEO: metadata, hreflang, JSON-LD, sitemap, robots.
+- [ ] (wip) Privacy and terms pages (uz, ru). Owner must fill `[Company name]` / `[contact email]` placeholders.
+- [ ] Rate limits on `/api/auth/telegram/start`, `/status` and draft creation.
+- [ ] E2E (Playwright): browse → pick slot → draft created → bot confirm simulated → booking `requested`.
+
+## Phase 4 — Staff app (`/admin`)
+
+- [ ] (wip) Sign-in gate, branch picker, floor screen (zones, table states, timeline, slide-in panel).
+- [ ] (wip) Actions: confirm/decline, seat, clearing, complete, cancel, no-show, move table, walk-in, notes.
+- [ ] (wip) Bookings list, guests, settings (booking rules, hours, zones/tables CRUD).
+- [ ] Staff invites: owner adds a manager/host (Telegram deep link `invite_…` → membership).
+- [ ] Photos upload to Neon S3 (restaurant/branch images).
+
+## Phase 5 — Pilot launch
+
+- [ ] Platform admin `/platform`: create restaurant + branches, publish/unpublish (users with `is_platform_admin`).
+- [ ] Onboard 1–3 pilot restaurants (owner provides: branches, zones, tables, hours, photos, phone, staff Telegram group). Consider the scraped list on GitHub branch `data` (`data/tashkent_restaurants.*`) for the directory.
+- [ ] Set `SHOW_DEMO=false` in production once real restaurants are live.
+- [ ] Staff training: one-page guide for hosts (uz/ru).
+- [ ] Launch checklist: Lighthouse on home + restaurant page, a11y check, backups (Neon PITR) verified, on-call contact.
+
+## Later (not MVP)
+
+- English locale, deposits/payments, reviews, POS integrations, data localisation in Uzbekistan (DB moves by changing `DATABASE_URL`).
