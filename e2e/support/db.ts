@@ -35,6 +35,15 @@ export async function listingActions(listingId: string): Promise<string[]> {
   return rows.map((r) => r.line);
 }
 
+/** Visits counted today from this campaign. */
+export async function visitsFrom(source: string): Promise<{ pages: number; opened_restaurant: boolean }[]> {
+  const { rows } = await getPool().query<{ pages: number; opened_restaurant: boolean }>(
+    "select pages, opened_restaurant from site_visits where source = $1",
+    [source],
+  );
+  return rows;
+}
+
 export async function closeDb(): Promise<void> {
   await pool?.end();
   pool = undefined;
