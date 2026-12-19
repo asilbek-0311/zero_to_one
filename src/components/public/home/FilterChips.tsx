@@ -5,6 +5,7 @@ import { discoveryQuery, PRICE_LEVELS, type DiscoveryFilters } from "@/lib/resta
 interface FilterChipsProps {
   filters: DiscoveryFilters;
   cuisines: readonly string[];
+  basePath?: string;
 }
 
 const chip =
@@ -13,10 +14,10 @@ const on = "border-green-800 bg-green-800 text-white";
 const off = "border-hairline bg-surface text-ink hover:border-green-800/60 hover:bg-green-100/50";
 
 /** Cuisine and price filters as links: shareable, back-button friendly. */
-export async function FilterChips({ filters, cuisines }: FilterChipsProps) {
+export async function FilterChips({ filters, cuisines, basePath = "/" }: FilterChipsProps) {
   const t = await getTranslations("Home");
   const tx = await getTranslations("Taxonomy");
-  const href = (patch: Partial<DiscoveryFilters>) => ({ pathname: "/", query: discoveryQuery({ ...filters, ...patch }) });
+  const href = (patch: Partial<DiscoveryFilters>) => ({ pathname: basePath, query: discoveryQuery({ ...filters, ...patch }) });
 
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

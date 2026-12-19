@@ -150,8 +150,21 @@
       "requestedBody": "Restoran so'rovingizni ko'rib chiqmoqda. Javob Telegramga keladi.",
       "confirmedTitle": "Stol band qilindi",
       "confirmedBody": "Hammasi tayyor. Tashrifdan 3 soat oldin Telegramda eslatma olasiz.",
-      "myBookings": "Bronlarimni ko'rish"
-    }
+      "myBookings": "Bronlarimni ko'rish",
+      "addToCalendar": "Taqvimga qo'shish (.ics)"
+    },
+    "calendarTitle": "{name} — stol broni"
+  },
+  "City": {
+    "metaTitle": "{city} restoranlari — stol band qilish | Joyband",
+    "metaDescription": "{city} shahridagi restoranlarda stol band qiling: bo'sh vaqtlarni ko'ring va Telegram orqali tasdiq oling.",
+    "eyebrow": "{city} · restoranlar",
+    "headline": "{city}dagi restoranlar",
+    "subline": "{city} restoranlarining bo'sh vaqtlarini ko'ring va stolni bir necha soniyada onlayn band qiling.",
+    "seoTitle": "{city}da stol band qilish",
+    "seoBody": "Joyband orqali {city} restoranlarida bo'sh stollarni qidiring, oshxona va narx bo'yicha saralang hamda qo'ng'iroqsiz onlayn bron qiling.",
+    "notFound": "Shahar topilmadi",
+    "allRestaurants": "Barcha restoranlar"
   },
   "Me": {
     "metaTitle": "Bronlarim | Joyband",
@@ -173,6 +186,8 @@
     "emptyCta": "Restoran tanlash",
     "noPast": "O'tgan bronlar yo'q.",
     "table": "Stol {label}",
+    "addToCalendar": "Taqvimga qo'shish",
+    "calendarTitle": "{name} — stol broni",
     "cancel": "Bekor qilish",
     "cancelConfirm": "Rostdan ham bekor qilasizmi?",
     "cancelYes": "Ha, bekor qilish",

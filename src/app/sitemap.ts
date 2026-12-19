@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { cacheLife, cacheTag } from "next/cache";
+import { publishedCities } from "@/lib/restaurants/cities";
 import { listPublishedBranches, RESTAURANTS_TAG, showDemo } from "@/lib/restaurants/queries";
 import { languageAlternates, localizedPath, SEO_LOCALES, siteUrl } from "@/lib/restaurants/seo";
 
@@ -25,5 +26,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   const branches = await listPublishedBranches(showDemo());
-  return [...entry("", 1), ...branches.flatMap((b) => entry(`/r/${b.slug}`, 0.8))];
+  const cities = publishedCities(branches);
+  return [
+    ...entry("", 1),
+    ...cities.flatMap((city) => entry(`/${city}`, 0.9)),
+    ...branches.flatMap((b) => entry(`/r/${b.slug}`, 0.8)),
+  ];
 }

@@ -2,12 +2,15 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { AddToCalendarLink } from "../AddToCalendarLink";
 import type { DraftInfo } from "./types";
 import { formatMmSs, useCountdown, useDraftStatus } from "./useDraftStatus";
 
 interface ConfirmPanelProps {
   draft: DraftInfo;
+  slug: string;
   restaurantName: string;
+  address: string | null;
   phone: string | null;
   onRestart: () => void;
 }
@@ -36,13 +39,15 @@ function CheckBadge() {
 }
 
 /** "Confirm in Telegram" and its outcomes (SPEC-MVP 2, steps 3–6). */
-export function ConfirmPanel({ draft, restaurantName, phone, onRestart }: ConfirmPanelProps) {
+export function ConfirmPanel({ draft, slug, restaurantName, address, phone, onRestart }: ConfirmPanelProps) {
   const t = useTranslations("Booking");
+  const tc = useTranslations("Common");
   const phase = useDraftStatus(draft.bookingId);
   const seconds = useCountdown(draft.expiresAt);
 
   if (phase === "requested" || phase === "confirmed") {
     const confirmed = phase === "confirmed";
+    const description = [tc("guests", { count: draft.partySize }), phone].filter(Boolean).join(" · ");
     return (
       <div className="flex flex-col gap-5" role="status">
         <CheckBadge />
@@ -57,9 +62,24 @@ export function ConfirmPanel({ draft, restaurantName, phone, onRestart }: Confir
             {confirmed ? t("done.confirmedBody") : t("done.requestedBody")}
           </p>
         </div>
-        <Link href="/me" className={primary}>
-          {t("done.myBookings")}
-        </Link>
+        <div className="flex flex-col gap-2.5">
+          <Link href="/me" className={primary}>
+            {t("done.myBookings")}
+          </Link>
+          <AddToCalendarLink
+            event={{
+              uid: draft.bookingId,
+              summary: t("calendarTitle", { name: restaurantName }),
+              location: address,
+              description,
+              startsAt: draft.startsAt,
+              endsAt: draft.endsAt,
+            }}
+            filename={`joyband-${slug}.ics`}
+            label={t("done.addToCalendar")}
+            className={`${secondary} gap-2`}
+          />
+        </div>
       </div>
     );
   }

@@ -31,6 +31,7 @@
       "slug_taken": "Bu manzil (slug) band. Boshqasini tanlang.",
       "not_configured": "Telegram bot sozlanmagan (TELEGRAM_BOT_USERNAME).",
       "table_has_bookings": "Stolda faol bronlar bor. Uni oʻchirish oʻrniga nofaol qiling.",
+      "has_bookings": "Faol yoki kelgusi bronlar bor. Oʻchirish oʻrniga holatini «Yashirilgan» qiling.",
       "unknown": "Nimadir xato ketdi. Qaytadan urinib koʻring."
     },
     "slug": {
@@ -89,7 +90,13 @@
       "isDemoHint": "faqat SHOW_DEMO=true boʻlganda koʻrinadi",
       "save": "Saqlash",
       "saved": "Saqlandi",
-      "invalid": "Maydonlarni tekshiring."
+      "invalid": "Maydonlarni tekshiring.",
+      "dangerTitle": "Restoranni oʻchirish",
+      "dangerHint": "Restoran, barcha filiallari, stollari va takliflari butunlay oʻchiriladi. Faol bronlar boʻlsa, avval yashiring.",
+      "delete": "Restoranni oʻchirish",
+      "confirmDelete": "Rostdan butunlay oʻchirish",
+      "cancelDelete": "Bekor qilish",
+      "deleted": "Restoran oʻchirildi"
     },
     "branches": {
       "title": "Filiallar",
@@ -203,7 +210,13 @@
         "perks": "Bayram sovgʻalari"
       },
       "mediaTitle": "Rasmlar",
-      "mediaHint": "Muqova, galereya, menyu rasmi va restoran logotipi. Yuklanganda darhol saqlanadi."
+      "mediaHint": "Muqova, galereya, menyu rasmi va restoran logotipi. Yuklanganda darhol saqlanadi.",
+      "dangerTitle": "Filialni oʻchirish",
+      "dangerHint": "Filial, zonalari va stollari butunlay oʻchiriladi. Faol bronlar boʻlsa, avval yashiring.",
+      "delete": "Filialni oʻchirish",
+      "confirmDelete": "Rostdan butunlay oʻchirish",
+      "cancelDelete": "Bekor qilish",
+      "deleted": "Filial oʻchirildi"
     },
     "floor": {
       "zonesTitle": "Zonalar",

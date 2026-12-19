@@ -38,6 +38,9 @@ function applyFilters(cards: readonly BranchCard[], filters: DiscoveryFilters, t
 interface DiscoveryProps {
   locale: PublicLocale;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
+  /** Optional city slug filter (for `/[locale]/[city]` pages). */
+  city?: string;
+  basePath?: string;
 }
 
 /**
@@ -45,20 +48,21 @@ interface DiscoveryProps {
  * Reads the URL and live availability, so it renders per request inside
  * <Suspense>; the branch list itself comes from the cache.
  */
-export async function Discovery({ locale, searchParams }: DiscoveryProps) {
+export async function Discovery({ locale, searchParams, city, basePath = "/" }: DiscoveryProps) {
   const filters = parseDiscoveryParams(await searchParams);
   await connection();
   const now = new Date();
   const today = toLocalDate(now);
   const date = clampDate(filters.date, today, DISCOVERY_DAYS - 1);
 
-  const [t, tx, tb, format, all] = await Promise.all([
+  const [t, tx, tb, format, published] = await Promise.all([
     getTranslations("Home"),
     getTranslations("Taxonomy"),
     getTranslations("Booking"),
     getFormatter(),
     listPublishedBranches(showDemo()),
   ]);
+  const all = city ? published.filter((card) => card.city.toLowerCase() === city.toLowerCase()) : published;
 
   const dayLabel = (value: string, index: number) =>
     index === 0
@@ -90,11 +94,11 @@ export async function Discovery({ locale, searchParams }: DiscoveryProps) {
   return (
     <>
       <div className="relative z-10 -mt-14 md:-mt-12">
-        <SearchForm locale={locale} filters={{ ...filters, date }} dates={dates} />
+        <SearchForm locale={locale} filters={{ ...filters, date }} dates={dates} basePath={basePath} />
       </div>
 
       <section aria-labelledby="results-title" className="mt-10 flex flex-col gap-6">
-        <FilterChips filters={filters} cuisines={cuisinesPresent} />
+        <FilterChips filters={filters} cuisines={cuisinesPresent} basePath={basePath} />
 
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b border-hairline pb-3">
           <h2 id="results-title" className="font-display text-4xl leading-none font-semibold text-green-950">
@@ -110,7 +114,7 @@ export async function Discovery({ locale, searchParams }: DiscoveryProps) {
             <p className="text-[15px] text-muted">{all.length === 0 ? t("emptyCatalog") : t("noResults")}</p>
             {hasFilters && (
               <Link
-                href="/"
+                href={basePath}
                 className="flex h-11 items-center rounded-[12px] border border-green-800 px-4 text-sm font-semibold text-green-800 transition-colors hover:bg-green-800 hover:text-white"
               >
                 {t("clearFilters")}

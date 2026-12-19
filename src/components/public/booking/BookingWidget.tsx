@@ -68,6 +68,9 @@ export function BookingWidget(props: BookingWidgetProps) {
           bookingId: result.bookingId,
           botUrl: result.botUrl,
           expiresAt: result.expiresAt,
+          startsAt: result.startsAt,
+          endsAt: result.endsAt,
+          partySize: party,
           summary: t("summary", { date: dateLabel, time, guests: tc("guests", { count: party }) }),
         });
       } catch {
@@ -81,7 +84,9 @@ export function BookingWidget(props: BookingWidgetProps) {
       <ConfirmPanel
         key={draft.bookingId}
         draft={draft}
+        slug={props.slug}
         restaurantName={props.restaurantName}
+        address={props.address}
         phone={props.phone}
         onRestart={() => {
           const bookingId = draft.bookingId;
@@ -206,6 +211,17 @@ export function BookingWidget(props: BookingWidgetProps) {
         <p role="alert" className="rounded-[14px] bg-alert-soft px-4 py-3 text-sm text-alert">
           {error}
         </p>
+      )}
+      {props.phone && (
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-hairline pt-4 text-sm">
+          <span className="text-muted">{t("confirm.noTelegram")}</span>
+          <a
+            href={`tel:${props.phone.replace(/[^\d+]/g, "")}`}
+            className="inline-flex min-h-11 items-center font-semibold text-green-800 underline-offset-4 hover:underline"
+          >
+            {t("confirm.call", { phone: props.phone })}
+          </a>
+        </div>
       )}
     </div>
   );

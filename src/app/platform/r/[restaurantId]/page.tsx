@@ -9,6 +9,7 @@ import { CreateBranchForm } from "@/components/platform/branches/CreateBranchFor
 import { RestaurantEditor } from "@/components/platform/restaurants/RestaurantEditor";
 import { PlatformHeader } from "@/components/platform/shell/PlatformHeader";
 import { TeamPanel } from "@/components/platform/team/TeamPanel";
+import { DeleteEntityButton } from "@/components/platform/ui/DeleteEntityButton";
 import { StatusChip } from "@/components/platform/ui/StatusChip";
 import { StatusControl } from "@/components/platform/ui/StatusControl";
 import { loadTeam } from "@/lib/admin/queries";
@@ -113,6 +114,10 @@ async function RestaurantDetail({ params }: PageProps<"/platform/r/[restaurantId
 
         <Section id="details" title={t("restaurant.detailsTitle")} hint={t("restaurant.detailsHint")}>
           <RestaurantEditor restaurant={restaurant} />
+        </Section>
+
+        <Section id="danger" title={t("restaurant.dangerTitle")} hint={t("restaurant.dangerHint")}>
+          <DeleteEntityButton kind="restaurant" id={restaurant.id} redirectTo="/platform" />
         </Section>
       </main>
     </>

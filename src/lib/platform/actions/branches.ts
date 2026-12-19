@@ -1,9 +1,9 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq, gt, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db/client";
-import { branches, restaurants } from "@/db/schema";
+import { BLOCKING_STATUSES, bookings, branches, restaurants } from "@/db/schema";
 import {
   branchBookingSettingsSchema,
   branchHoursSchema,
@@ -124,5 +124,42 @@ export async function saveBranchBookingSettingsAction(
     return { ok: true };
   } catch (error) {
     return fail(error, "saveBranchBookingSettings");
+  }
+}
+
+const deleteBranchSchema = z.object({ branchId: z.uuid() });
+
+/**
+ * Permanently delete a branch. Refuses if the branch still has active/upcoming
+ * blocking bookings (hide it instead).
+ */
+export async function deleteBranchAction(input: z.input<typeof deleteBranchSchema>): Promise<PlatformResult> {
+  const parsed = deleteBranchSchema.safeParse(input);
+  if (!parsed.success) return result("invalid");
+  if (!(await requirePlatformAdmin())) return result("forbidden");
+
+  try {
+    const [active] = await db
+      .select({ id: bookings.id })
+      .from(bookings)
+      .where(
+        and(
+          eq(bookings.branchId, parsed.data.branchId),
+          inArray(bookings.status, [...BLOCKING_STATUSES]),
+          gt(bookings.blockedUntil, new Date()),
+        ),
+      )
+      .limit(1);
+    if (active) return result("has_bookings");
+
+    const deleted = await db
+      .delete(branches)
+      .where(eq(branches.id, parsed.data.branchId))
+      .returning({ slug: branches.slug });
+    if (deleted.length === 0) return result("not_found");
+    revalidatePublic([deleted[0].slug]);
+    return { ok: true };
+  } catch (error) {
+    return fail(error, "deleteBranch");
   }
 }

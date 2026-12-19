@@ -48,7 +48,7 @@ export type DraftInput = z.infer<typeof draftInputSchema>;
 export type DraftErrorCode = "invalid" | "rate_limited" | "slot_unavailable";
 
 export type DraftResult =
-  | { ok: true; bookingId: string; token: string; botUrl: string; expiresAt: Date }
+  | { ok: true; bookingId: string; token: string; botUrl: string; expiresAt: Date; startsAt: Date; endsAt: Date }
   | { ok: false; code: DraftErrorCode; retryAfterSeconds?: number };
 
 type Database = NodePgDatabase<typeof schema>;
@@ -91,6 +91,8 @@ export async function createBookingDraft(
 
   let bookingId: string;
   let holdEndsAt: Date | null;
+  let startsAt: Date;
+  let endsAt: Date;
   try {
     const booking = await createBooking(db, {
       branchId: branch.id,
@@ -105,6 +107,8 @@ export async function createBookingDraft(
     });
     bookingId = booking.id;
     holdEndsAt = booking.expiresAt;
+    startsAt = booking.startsAt;
+    endsAt = booking.endsAt;
   } catch (error) {
     if (error instanceof NoTableAvailableError || error instanceof TableTakenError) {
       return { ok: false, code: "slot_unavailable" };
@@ -114,7 +118,7 @@ export async function createBookingDraft(
 
   const link = await createLinkToken(db, { purpose: "booking", bookingId, now });
   const expiresAt = holdEndsAt && holdEndsAt < link.expiresAt ? holdEndsAt : link.expiresAt;
-  return { ok: true, bookingId, token: link.token, botUrl: bookingDeepLink(botUsername, link.token), expiresAt };
+  return { ok: true, bookingId, token: link.token, botUrl: bookingDeepLink(botUsername, link.token), expiresAt, startsAt, endsAt };
 }
 
 /**

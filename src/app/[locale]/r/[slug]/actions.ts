@@ -29,7 +29,7 @@ export async function getSlotsAction(input: unknown): Promise<SlotsResult> {
 }
 
 export type DraftActionResult =
-  | { ok: true; bookingId: string; botUrl: string; expiresAt: string }
+  | { ok: true; bookingId: string; botUrl: string; expiresAt: string; startsAt: string; endsAt: string }
   | { ok: false; code: DraftErrorCode | "generic" };
 
 /**
@@ -59,5 +59,12 @@ export async function createDraftAction(input: unknown): Promise<DraftActionResu
     path: draftStatusPath(result.bookingId),
     expires: new Date(Date.now() + DRAFT_COOKIE_TTL_MS),
   });
-  return { ok: true, bookingId: result.bookingId, botUrl: result.botUrl, expiresAt: result.expiresAt.toISOString() };
+  return {
+    ok: true,
+    bookingId: result.bookingId,
+    botUrl: result.botUrl,
+    expiresAt: result.expiresAt.toISOString(),
+    startsAt: result.startsAt.toISOString(),
+    endsAt: result.endsAt.toISOString(),
+  };
 }

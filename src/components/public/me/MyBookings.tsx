@@ -1,10 +1,12 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { db } from "@/db/client";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { canGuestCancel, listMyBookings, splitBookings, type MyBooking } from "@/lib/restaurants/my-bookings";
+import { pickLocalized, type PublicLocale } from "@/lib/restaurants/presentation";
 import { TIMEZONE } from "@/lib/time";
+import { AddToCalendarLink } from "../AddToCalendarLink";
 import { ToneArt } from "../ToneArt";
 import { CancelBookingButton } from "./CancelBookingButton";
 import { LogoutButton } from "./LogoutButton";
@@ -24,7 +26,12 @@ const STATUS_STYLE: Record<string, string> = {
 };
 
 async function BookingCard({ booking, now, upcoming }: { booking: MyBooking; now: Date; upcoming: boolean }) {
-  const [t, tc, format] = await Promise.all([getTranslations("Me"), getTranslations("Common"), getFormatter()]);
+  const [t, tc, format, locale] = await Promise.all([
+    getTranslations("Me"),
+    getTranslations("Common"),
+    getFormatter(),
+    getLocale(),
+  ]);
   const when = format.dateTime(booking.startsAt, {
     weekday: "long",
     day: "numeric",
@@ -37,6 +44,13 @@ async function BookingCard({ booking, now, upcoming }: { booking: MyBooking; now
   const detail = [tc("guests", { count: booking.partySize }), booking.tableLabel ? t("table", { label: booking.tableLabel }) : null]
     .filter(Boolean)
     .join(" · ");
+  const showCalendar = upcoming && (booking.status === "confirmed" || booking.status === "requested");
+  const address =
+    pickLocalized(
+      { uz: booking.addressUz, ru: booking.addressRu, en: booking.addressEn },
+      locale as PublicLocale,
+    ) || null;
+  const calendarDescription = [detail, booking.branchPhone].filter(Boolean).join(" · ");
 
   return (
     <li className="overflow-hidden rounded-[22px] border border-hairline bg-surface">
@@ -60,7 +74,25 @@ async function BookingCard({ booking, now, upcoming }: { booking: MyBooking; now
           </p>
           <p className="text-sm text-muted">{detail}</p>
         </div>
-        {cancel === "ok" && <CancelBookingButton bookingId={booking.id} />}
+        {(showCalendar || cancel === "ok") && (
+          <div className="flex flex-wrap items-center gap-2">
+            {showCalendar && (
+              <AddToCalendarLink
+                event={{
+                  uid: booking.id,
+                  summary: t("calendarTitle", { name: booking.branchName }),
+                  location: address,
+                  description: calendarDescription,
+                  startsAt: booking.startsAt,
+                  endsAt: booking.endsAt,
+                }}
+                filename={`joyband-${booking.branchSlug}.ics`}
+                label={t("addToCalendar")}
+              />
+            )}
+            {cancel === "ok" && <CancelBookingButton bookingId={booking.id} />}
+          </div>
+        )}
         {cancel === "too_late" && (
           <p className="text-sm text-muted">
             {t("cancelTooLate")}
