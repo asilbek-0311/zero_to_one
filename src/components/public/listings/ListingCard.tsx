@@ -2,16 +2,16 @@ import { MapPin } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ArtTile } from "@/components/art/ArtTile";
 import { restaurantArt } from "@/components/art/cuisine-art";
-import type { PublicListing } from "@/lib/listings/types";
+import type { Listing } from "@/lib/listings/types";
 import { PhoneButton } from "./PhoneButton";
 
 /** Yandex Maps: what people in Tashkent have on their phones. */
-const mapUrl = ({ lat, lon }: PublicListing) => `https://yandex.uz/maps/?ll=${lon}%2C${lat}&pt=${lon}%2C${lat}&z=17`;
+const mapUrl = ({ lat, lon }: Listing) => `https://yandex.uz/maps/?ll=${lon}%2C${lat}&pt=${lon}%2C${lat}&z=17`;
 
 const link = "relative inline-flex min-h-8 items-center rounded-sm text-sm leading-snug font-medium text-olive underline-offset-4 hover:underline";
 
 /** One place by phone. Lighter than a bookable card: the picture is small and the button is the point. */
-export async function ListingCard({ listing }: { listing: PublicListing }) {
+export async function ListingCard({ listing }: { listing: Listing }) {
   const t = await getTranslations("Listings");
   const tx = await getTranslations("Taxonomy");
   const { name, address, hours, instagram } = listing;

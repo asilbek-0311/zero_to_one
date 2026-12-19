@@ -1,11 +1,7 @@
-/** A restaurant we only know from open data: people call it, they cannot book online yet. */
+/** A restaurant from open data: people call it, they cannot book online yet. */
 export interface Listing {
   id: string;
   name: string;
-  /** Other spellings, for search. */
-  aliases: string[];
-  /** What the sources call the food ("sushi", "korean"), for search. */
-  tags: string[];
   /** Key in `Taxonomy.district`. */
   district: string;
   address: string | null;
@@ -17,9 +13,7 @@ export interface Listing {
   hours: string | null;
   /** Instagram user name. */
   instagram: string | null;
-  /** E.164. Never sent with the list: it is shown on request, so requests can be counted. */
-  phone: string;
 }
 
-/** What the page gets. */
-export type PublicListing = Omit<Listing, "phone" | "aliases" | "tags">;
+/** With everything a guest may search by, in one spelling (see `searchKey`). */
+export type SearchableListing = Listing & { searchText: string };

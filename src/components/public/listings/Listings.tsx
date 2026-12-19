@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { BTN } from "@/components/ui/styles";
 import { Link } from "@/i18n/navigation";
-import { DATA_CREDIT, toPublic } from "@/lib/listings/data";
+import { DATA_CREDIT } from "@/lib/listings/queries";
 import type { Listing } from "@/lib/listings/types";
 import { discoveryQuery, LISTINGS_STEP, type DiscoveryFilters } from "@/lib/restaurants/params";
 import { ListingCard } from "./ListingCard";
@@ -29,7 +29,7 @@ export async function Listings({ listings, shown, filters, basePath }: ListingsP
       <ul className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
         {listings.slice(0, shown).map((listing) => (
           <li key={listing.id}>
-            <ListingCard listing={toPublic(listing)} />
+            <ListingCard listing={listing} />
           </li>
         ))}
       </ul>

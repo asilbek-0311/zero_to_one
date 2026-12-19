@@ -1,36 +1,5 @@
 import { normalizeForSearch } from "@/lib/restaurants/presentation";
-import raw from "./listings.json";
-import type { Listing, PublicListing } from "./types";
-
-/** Real restaurants of Tashkent from open data (data/README.md), made by scripts/build-listings.ts. */
-export const LISTINGS = raw as Listing[];
-
-/** Required by the licences of the data (data/README.md). */
-export const DATA_CREDIT = {
-  text: "© OpenStreetMap contributors (ODbL), Overture Maps Foundation",
-  href: "https://www.openstreetmap.org/copyright",
-} as const;
-
-const byId = new Map(LISTINGS.map((l) => [l.id, l]));
-
-export function findListing(id: string): Listing | undefined {
-  return byId.get(id);
-}
-
-/** The phone stays on the server until someone asks for it. */
-export function toPublic(listing: Listing): PublicListing {
-  return {
-    id: listing.id,
-    name: listing.name,
-    district: listing.district,
-    address: listing.address,
-    lat: listing.lat,
-    lon: listing.lon,
-    cuisines: listing.cuisines,
-    hours: listing.hours,
-    instagram: listing.instagram,
-  };
-}
+import type { SearchableListing } from "./types";
 
 const LATIN: Record<string, string> = {
   а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "j", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p",
@@ -62,17 +31,22 @@ const FOOD_WORDS: Record<string, string> = {
   breakfast_and_brunch: "завтрак nonushta", coffee_shop: "кофе qahva", vietnamese: "вьетнамская",
 }; // prettier-ignore
 
-const searchText = new Map(
-  LISTINGS.map((l) => [l.id, searchKey([l.name, ...l.aliases, l.district, l.address ?? "", ...l.tags.flatMap((tag) => [tag, FOOD_WORDS[tag] ?? ""])].join(" "))]),
-);
+/** Names, place and food words of one restaurant, ready for `searchListings`. */
+export function searchTextOf(l: { name: string; aliases: string[]; district: string; address: string | null; tags: string[] }): string {
+  return searchKey([l.name, ...l.aliases, l.district, l.address ?? "", ...l.tags.flatMap((tag) => [tag, FOOD_WORDS[tag] ?? ""])].join(" "));
+}
 
 /** Every word of the query must match somewhere: "суши чиланзар" finds sushi places in Chilonzor. */
-export function searchListings(filters: { q: string; cuisine: string | null }, labelsOf: (listing: Listing) => string[]): Listing[] {
+export function searchListings<T extends SearchableListing>(
+  listings: readonly T[],
+  filters: { q: string; cuisine: string | null },
+  labelsOf: (listing: T) => string[],
+): T[] {
   const words = searchKey(filters.q).split(/\s+/).filter(Boolean);
-  return LISTINGS.filter((listing) => {
+  return listings.filter((listing) => {
     if (filters.cuisine && !listing.cuisines.includes(filters.cuisine)) return false;
     if (words.length === 0) return true;
-    const haystack = `${searchText.get(listing.id)} ${searchKey(labelsOf(listing).join(" "))}`;
+    const haystack = `${listing.searchText} ${searchKey(labelsOf(listing).join(" "))}`;
     return words.every((word) => haystack.includes(word));
   });
 }

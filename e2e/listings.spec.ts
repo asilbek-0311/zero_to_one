@@ -1,8 +1,7 @@
 import { expect, test } from "@playwright/test";
 import uz from "../messages/uz.json";
-import listings from "../src/lib/listings/listings.json";
 import { uniqueClientIp } from "./support/booking-flow";
-import { closeDb, listingActions } from "./support/db";
+import { closeDb, listingActions, listingAt } from "./support/db";
 
 test.afterAll(async () => {
   await closeDb();
@@ -14,7 +13,7 @@ test.beforeEach(async ({ context }) => {
 
 test("a guest finds a restaurant, sees its phone and calls; each step is counted once", async ({ page }, info) => {
   // A different restaurant per project, so parallel runs do not count each other.
-  const place = listings[info.project.name === "mobile" ? 41 : 40];
+  const place = await listingAt(info.project.name === "mobile" ? 41 : 40);
   const before = (await listingActions(place.id)).length;
 
   await page.goto("/uz?from=instagram");
@@ -41,13 +40,14 @@ test("a guest finds a restaurant, sees its phone and calls; each step is counted
 });
 
 test("the number is only for people on the site", async ({ request }) => {
-  const url = `/api/listings/${listings[0].id}`;
+  const place = await listingAt(1);
+  const url = `/api/listings/${place.id}`;
   expect((await request.post(url, { data: { action: "reveal" }, headers: { "sec-fetch-site": "cross-site" } })).status()).toBe(403);
   expect((await request.post(url, { data: { action: "steal" } })).status()).toBe(400);
   expect((await request.post("/api/listings/nope", { data: { action: "reveal" } })).status()).toBe(404);
   // A robot gets an answer but is not counted.
-  const before = await listingActions(listings[0].id);
+  const before = await listingActions(place.id);
   const robot = await request.post(url, { data: { action: "reveal" }, headers: { "user-agent": "Googlebot/2.1" } });
-  expect(await robot.json()).toEqual({ phone: listings[0].phone });
-  expect(await listingActions(listings[0].id)).toEqual(before);
+  expect(await robot.json()).toEqual({ phone: place.phone });
+  expect(await listingActions(place.id)).toEqual(before);
 });

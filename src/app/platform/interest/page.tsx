@@ -6,7 +6,6 @@ import { cx } from "@/components/admin/ui/styles";
 import { Object3D } from "@/components/art/Object3D";
 import { PlatformHeader } from "@/components/platform/shell/PlatformHeader";
 import { db } from "@/db/client";
-import { findListing } from "@/lib/listings/data";
 import { daysAgo, listingStats } from "@/lib/listings/stats";
 import { getPlatformLocale, loadPlatformAdmin } from "@/lib/platform/access";
 import { platformTranslator } from "@/lib/platform/i18n";
@@ -98,22 +97,19 @@ async function Interest({ searchParams }: PageProps<"/platform/interest">) {
                     </tr>
                   </thead>
                   <tbody>
-                    {stats.restaurants.map((row) => {
-                      const listing = findListing(row.listingId);
-                      return (
-                        <tr key={row.listingId} className="border-b border-line last:border-0">
-                          <th scope="row" className={`${TD} text-left font-semibold`}>
-                            {listing?.name ?? t("interest.gone")}
-                            {listing?.address && <span className="block text-sm font-normal text-muted">{listing.address}</span>}
-                          </th>
-                          {[row.reveal, row.copy, row.call].map((n, i) => (
-                            <td key={i} className={`${TD} text-right tabular-nums ${n === 0 ? "text-muted" : ""}`}>
-                              {n}
-                            </td>
-                          ))}
-                        </tr>
-                      );
-                    })}
+                    {stats.restaurants.map((row) => (
+                      <tr key={row.listingId} className="border-b border-line last:border-0">
+                        <th scope="row" className={`${TD} text-left font-semibold`}>
+                          {row.name ?? t("interest.gone")}
+                          {row.address && <span className="block text-sm font-normal text-muted">{row.address}</span>}
+                        </th>
+                        {[row.reveal, row.copy, row.call].map((n, i) => (
+                          <td key={i} className={`${TD} text-right tabular-nums ${n === 0 ? "text-muted" : ""}`}>
+                            {n}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>

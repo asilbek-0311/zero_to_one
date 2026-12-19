@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { listingEvents } from "@/db/schema";
+import { listingEvents, listings } from "@/db/schema";
 import { openTestDb } from "@/lib/auth/test-db";
 import { listingStats } from "./stats";
 import { recordListingEvent, type ListingAction } from "./track";
@@ -13,7 +13,7 @@ const act = (person: string, listingId: string, action: ListingAction, now = DAY
   recordListingEvent(db, "secret", { listingId, action, source, client: { ip: person, userAgent: "phone", language: "ru" } }, now);
 
 beforeEach(async () => {
-  await db.execute(sql`TRUNCATE listing_events`);
+  await db.execute(sql`TRUNCATE listing_events, listings`);
 });
 afterAll(async () => {
   await pool.end();
@@ -41,12 +41,14 @@ describe("listing events", () => {
     await act("bekzod", "r1", "copy", DAY1);
     await act("aziza", "r1", "reveal", DAY2, "instagram");
 
+    await db.insert(listings).values({ id: "r1", name: "Afsona", kind: "restaurant", phoneReliability: "strong", district: "mirobod", address: "Shevchenko 30", lat: 41.3, lon: 69.3, position: 1, isVisible: true });
+
     const all = await listingStats(db, null);
     expect(all.people).toBe(3); // Aziza on two days, Bekzod on one
     expect(all.totals).toEqual({ reveal: 4, copy: 1, call: 1 });
     expect(all.restaurants).toEqual([
-      { listingId: "r1", reveal: 3, copy: 1, call: 1 },
-      { listingId: "r2", reveal: 1, copy: 0, call: 0 },
+      { listingId: "r1", name: "Afsona", address: "Shevchenko 30", reveal: 3, copy: 1, call: 1 },
+      { listingId: "r2", name: null, address: null, reveal: 1, copy: 0, call: 0 },
     ]);
     expect(all.sources).toEqual([
       { source: "instagram", people: 2 },

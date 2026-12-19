@@ -1,7 +1,7 @@
-import { and, count, countDistinct, desc, gte, sql } from "drizzle-orm";
+import { and, count, countDistinct, desc, eq, gte, sql } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type * as schema from "@/db/schema";
-import { listingEvents } from "@/db/schema";
+import { listingEvents, listings } from "@/db/schema";
 import { toLocalDate } from "@/lib/time";
 import type { ListingAction } from "./track";
 
@@ -19,7 +19,7 @@ export interface ListingStats {
   people: number;
   /** One per person, restaurant and day. */
   totals: ActionCounts;
-  restaurants: (ActionCounts & { listingId: string })[];
+  restaurants: (ActionCounts & { listingId: string; name: string | null; address: string | null })[];
   sources: { source: string | null; people: number }[];
 }
 
@@ -34,10 +34,11 @@ export async function listingStats(db: Database, since: string | null, limit = 1
     db.select(counts).from(listingEvents).where(period),
     db.select({ people: countDistinct(listingEvents.visitor) }).from(listingEvents).where(and(period, asked)),
     db
-      .select({ listingId: listingEvents.listingId, ...counts })
+      .select({ listingId: listingEvents.listingId, name: listings.name, address: listings.address, ...counts })
       .from(listingEvents)
+      .leftJoin(listings, eq(listings.id, listingEvents.listingId))
       .where(period)
-      .groupBy(listingEvents.listingId)
+      .groupBy(listingEvents.listingId, listings.id)
       .orderBy(desc(counts.reveal), desc(counts.call), desc(count()), listingEvents.listingId)
       .limit(limit),
     db

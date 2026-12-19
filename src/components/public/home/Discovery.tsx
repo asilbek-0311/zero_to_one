@@ -3,7 +3,8 @@ import { connection } from "next/server";
 import { db } from "@/db/client";
 import { Link } from "@/i18n/navigation";
 import { clampDate, upcomingDates } from "@/lib/restaurants/dates";
-import { searchListings } from "@/lib/listings/data";
+import { listListings } from "@/lib/listings/queries";
+import { searchListings } from "@/lib/listings/search";
 import { parseDiscoveryParams, parseShown, type DiscoveryFilters } from "@/lib/restaurants/params";
 import {
   CUISINES,
@@ -64,13 +65,16 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
   const today = toLocalDate(now);
   const date = clampDate(filters.date, today, DISCOVERY_DAYS - 1);
 
-  const [t, tl, tx, tb, format, published] = await Promise.all([
+  const listed = !city || city === "tashkent";
+  const [t, tl, tx, tb, format, published, known] = await Promise.all([
     getTranslations("Home"),
     getTranslations("Listings"),
     getTranslations("Taxonomy"),
     getTranslations("Booking"),
     getFormatter(),
     listPublishedBranches(showDemo()),
+    // Real places we only have a phone for. All of them are in Tashkent.
+    listed ? listListings() : [],
   ]);
   const all = city ? published.filter((card) => card.city.toLowerCase() === city.toLowerCase()) : published;
 
@@ -98,11 +102,10 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
     // Places with free tables first (SPEC 5.2); stable within each group.
     .toSorted((a, b) => Number(b.times.length > 0) - Number(a.times.length > 0));
 
-  // Real places we only have a phone for. All of them are in Tashkent, and none has a known price.
+  // None of the phone list has a known price, so a price filter leaves it out.
   const listingLabels = (l: { district: string; cuisines: string[] }) => [tx(`district.${l.district}` as never), ...l.cuisines.map((c) => tx(`cuisine.${c}` as never))];
-  const listed = !city || city === "tashkent";
-  const listings = listed && !filters.price ? searchListings(filters, listingLabels) : [];
-  const listedCuisines = new Set(listed ? searchListings({ q: "", cuisine: null }, listingLabels).flatMap((l) => l.cuisines) : []);
+  const listings = filters.price ? [] : searchListings(known, filters, listingLabels);
+  const listedCuisines = new Set(known.flatMap((l) => l.cuisines));
 
   const cuisinesPresent = CUISINES.filter((c) => listedCuisines.has(c) || all.some((card) => card.cuisines.includes(c)));
   const hasFilters = Boolean(filters.q || filters.cuisine || filters.price);
