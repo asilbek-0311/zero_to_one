@@ -28,7 +28,7 @@ export function HeaderTabsView({ pathname }: { pathname: string | null }) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={`flex h-11 items-center gap-2 rounded-full px-5 text-[15px] font-semibold whitespace-nowrap transition-colors ${
-                  active ? "bg-plum text-white" : "text-ink hover:bg-tile"
+                  active ? "bg-coal text-white" : "text-ink hover:bg-tile"
                 }`}
               >
                 <Icon aria-hidden size={18} strokeWidth={2.2} />
@@ -53,7 +53,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label={t("main")}
-      className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 mx-auto max-w-sm rounded-lg bg-plum p-2 shadow-float md:hidden"
+      className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 mx-auto max-w-sm rounded-lg bg-coal p-2 shadow-float md:hidden"
     >
       <ul className="grid grid-cols-2 gap-1">
         {TABS.map(({ href, key, Icon }) => {
@@ -64,7 +64,7 @@ export function MobileTabBar() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={`flex h-13 items-center justify-center gap-2 rounded-[20px] text-[15px] font-bold whitespace-nowrap transition-colors ${
-                  active ? "bg-orchid text-ink" : "text-white"
+                  active ? "bg-lime text-ink" : "text-white"
                 }`}
               >
                 <Icon aria-hidden size={21} strokeWidth={2.2} />

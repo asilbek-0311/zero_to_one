@@ -13,14 +13,14 @@ interface Cell {
 
 const CELLS: Cell[] = [
   { shape: "circle", color: "text-white" },
-  { shape: "pill", color: "bg-art-violet", object: "table", size: "w-[112%]" },
-  { shape: "star", color: "text-orchid" },
-  { shape: "pentagon", color: "text-art-violet", object: "teapot", size: "w-[118%]" },
-  { shape: "circle", color: "text-art-blue", object: "khinkali", size: "w-[116%]" },
+  { shape: "pill", color: "bg-art-sage", object: "table", size: "w-[112%]" },
+  { shape: "star", color: "text-lime" },
+  { shape: "pentagon", color: "text-art-wood", object: "teapot", size: "w-[118%]" },
+  { shape: "circle", color: "text-art-sage", object: "khinkali", size: "w-[116%]" },
   { shape: "pill", color: "bg-art-teal", object: "plov", size: "w-[68%]" },
-  { shape: "pill", color: "bg-orchid", object: "shashlik", size: "w-[76%]" },
+  { shape: "pill", color: "bg-lime", object: "shashlik", size: "w-[76%]" },
   { shape: "clover", color: "text-white" },
-  { shape: "circle", color: "text-art-violet", object: "pasta", size: "w-[112%]" },
+  { shape: "circle", color: "text-art-wood", object: "pasta", size: "w-[112%]" },
 ];
 
 /**

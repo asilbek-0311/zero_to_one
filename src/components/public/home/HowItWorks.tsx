@@ -8,7 +8,7 @@ const STEPS: { key: "pick" | "confirm" | "come"; object: ObjectName; main?: bool
   { key: "come", object: "armchair" },
 ];
 
-/** Three steps, one thought each. The Telegram step is the one people ask about, so it is the orchid one. */
+/** Three steps, one thought each. The Telegram step is the one people ask about, so it is the lime one. */
 export function HowItWorks() {
   const t = useTranslations("Home.how");
   return (
@@ -21,13 +21,13 @@ export function HowItWorks() {
           <li
             key={key}
             className={`relative flex min-h-44 items-center gap-4 overflow-hidden rounded-lg p-5 md:min-h-[25rem] md:flex-col md:items-start md:justify-between md:gap-8 md:rounded-xl md:p-8 ${
-              main ? "bg-orchid" : "bg-surface"
+              main ? "bg-lime" : "bg-surface"
             }`}
           >
             <div className="order-1 flex flex-1 flex-col items-start gap-2 md:order-2 md:flex-none">
               <span
                 aria-hidden="true"
-                className={`mb-1 flex size-9 items-center justify-center rounded-full text-base font-extrabold ${main ? "bg-plum text-white" : "bg-tile text-ink"}`}
+                className={`mb-1 flex size-9 items-center justify-center rounded-full text-base font-extrabold ${main ? "bg-coal text-white" : "bg-tile text-ink"}`}
               >
                 {i + 1}
               </span>

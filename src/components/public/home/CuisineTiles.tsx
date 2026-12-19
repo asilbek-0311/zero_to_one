@@ -29,7 +29,7 @@ export async function CuisineTiles({ filters, cuisines }: CuisineTilesProps) {
               href={{ pathname: "/", query: discoveryQuery({ ...filters, cuisine: active ? null : cuisine }) }}
               scroll={false}
               aria-current={active ? "true" : undefined}
-              className={`group relative block rounded-lg ${active ? "shadow-[0_0_0_3px_var(--color-canvas),0_0_0_6px_var(--color-plum)]" : ""}`}
+              className={`group relative block rounded-lg ${active ? "shadow-[0_0_0_3px_var(--color-canvas),0_0_0_6px_var(--color-coal)]" : ""}`}
             >
               <ArtTile
                 art={art}
@@ -43,7 +43,7 @@ export async function CuisineTiles({ filters, cuisines }: CuisineTilesProps) {
                   {label}
                 </span>
                 {active && (
-                  <span className="absolute right-3 bottom-3 flex size-7 items-center justify-center rounded-full bg-plum text-white">
+                  <span className="absolute right-3 bottom-3 flex size-7 items-center justify-center rounded-full bg-coal text-white">
                     <Check aria-hidden size={16} strokeWidth={3} />
                   </span>
                 )}
@@ -75,7 +75,7 @@ export async function PriceFilter({ filters }: { filters: DiscoveryFilters }) {
                 aria-label={`${t("price")}: ${t("priceUpTo", { level: tx(`price.${level}`) })}`}
                 title={tx(`price.${level}`)}
                 className={`flex h-11 min-w-12 items-center justify-center rounded-full px-2.5 text-sm font-semibold transition-colors ${
-                  active ? "bg-plum text-white" : "text-ink-2 hover:bg-tile"
+                  active ? "bg-coal text-white" : "text-ink-2 hover:bg-tile"
                 }`}
               >
                 {"$".repeat(level)}

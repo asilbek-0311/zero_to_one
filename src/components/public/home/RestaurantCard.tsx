@@ -93,7 +93,7 @@ export async function RestaurantCard({ card, branchIndex, locale, date, party, t
                 href={{ pathname: `/r/${card.slug}`, query: { ...baseQuery, time } }}
                 aria-label={`${card.name}: ${t("slotAt", { time })}`}
                 className={`flex h-12 items-center justify-center rounded-full text-[15px] font-semibold tabular transition-colors duration-150 ${
-                  time === wanted ? "bg-plum text-white hover:bg-plum-deep" : "bg-tile text-ink hover:bg-plum hover:text-white"
+                  time === wanted ? "bg-coal text-white hover:bg-coal-deep" : "bg-tile text-ink hover:bg-coal hover:text-white"
                 }`}
               >
                 {time}
@@ -103,7 +103,7 @@ export async function RestaurantCard({ card, branchIndex, locale, date, party, t
               <Link
                 href={{ pathname: `/r/${card.slug}`, query: baseQuery }}
                 aria-label={`${card.name}: ${t("moreTimes", { count: freeCount - 3 })}`}
-                className="flex h-12 items-center justify-center rounded-full text-[15px] font-semibold text-violet tabular transition-colors hover:bg-tile"
+                className="flex h-12 items-center justify-center rounded-full text-[15px] font-semibold text-olive tabular transition-colors hover:bg-tile"
               >
                 +{freeCount - 3}
               </Link>
