@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { BUTTON, cx } from "@/components/admin/ui/styles";
+import { BUTTON } from "@/components/admin/ui/styles";
 import { deleteBranchAction } from "@/lib/platform/actions/branches";
 import { deleteRestaurantAction } from "@/lib/platform/actions/restaurants";
 import { usePlatformAction } from "./PlatformToast";
@@ -45,7 +45,7 @@ export function DeleteEntityButton({ kind, id, redirectTo }: DeleteEntityButtonP
         type="button"
         disabled={pending}
         onClick={onClick}
-        className={cx(BUTTON.danger, armed && "border-alert bg-alert text-white hover:bg-alert")}
+        className={armed ? BUTTON.armed : BUTTON.danger}
       >
         {armed ? t("confirmDelete") : t("delete")}
       </button>
