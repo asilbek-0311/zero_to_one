@@ -4,7 +4,7 @@ import { CalendarCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 
 /**
- * Phones: a floating "book" button that scrolls to the booking card, and gets
+ * Phones: a "book" bar along the bottom edge that scrolls to the booking card, and gets
  * out of the way while that card is on screen.
  */
 export function BookCta({ label }: { label: string }) {
@@ -23,8 +23,8 @@ export function BookCta({ label }: { label: string }) {
       href="#book"
       aria-hidden={hidden}
       tabIndex={hidden ? -1 : undefined}
-      className={`fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 mx-auto flex h-17 max-w-sm items-center justify-between rounded-lg bg-coal px-6 text-[17px] font-bold text-white shadow-float transition-[transform,opacity] duration-300 ease-out-expo lg:hidden ${
-        hidden ? "pointer-events-none translate-y-6 opacity-0" : ""
+      className={`fixed inset-x-0 bottom-0 z-30 flex items-center justify-between rounded-t-lg bg-coal pt-3 pr-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-6 text-[17px] font-bold text-white transition-[transform,opacity] duration-300 ease-out-expo lg:hidden ${
+        hidden ? "pointer-events-none translate-y-full opacity-0" : ""
       }`}
     >
       {label}

@@ -43,7 +43,8 @@ export function HeaderTabsView({ pathname }: { pathname: string | null }) {
 }
 
 /**
- * Phones: a floating bar with one highlighted tab, within reach of the thumb.
+ * Phones: a bar along the bottom edge with one highlighted tab, within reach of
+ * the thumb. It touches the edge so no half-hidden fields show underneath.
  * A restaurant page shows its own "book" button there instead.
  */
 export function MobileTabBar() {
@@ -53,9 +54,9 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label={t("main")}
-      className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 mx-auto max-w-sm rounded-lg bg-coal p-2 shadow-float md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 rounded-t-lg bg-coal px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
     >
-      <ul className="grid grid-cols-2 gap-1">
+      <ul className="mx-auto grid max-w-md grid-cols-2 gap-1">
         {TABS.map(({ href, key, Icon }) => {
           const active = pathname === href;
           return (
