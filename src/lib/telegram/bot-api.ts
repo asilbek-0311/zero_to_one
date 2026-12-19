@@ -15,6 +15,8 @@ export interface InlineKeyboardButton {
   text: string;
   callback_data?: string;
   url?: string;
+  /** Opens the Mini App. Telegram accepts only https URLs. */
+  web_app?: { url: string };
 }
 
 export interface InlineKeyboardMarkup {

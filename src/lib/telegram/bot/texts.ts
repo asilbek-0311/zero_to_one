@@ -29,6 +29,8 @@ const COPY = {
     welcome: "Assalomu alaykum! Joyband orqali Toshkentdagi restoranlarda stol band qiling.",
     welcomeHint: "Buyruqlar: /my — bronlarim, /help — yordam.",
     openSite: "Saytni ochish",
+    openApp: "Joyband'ni ochish",
+    openAppHint: "Ilovada stol tanlang — ro'yxatdan o'tish shart emas.",
     loginPrompt: "Brauzerda Joyband'ga kirishni tasdiqlaysizmi?",
     loginWarning: "Agar bu havolani o'zingiz ochmagan bo'lsangiz, «Bekor qilish»ni bosing.",
     loginDone: "Tayyor! Brauzerga qayting.",
@@ -100,6 +102,8 @@ const COPY = {
     welcome: "Здравствуйте! Бронируйте столики в ресторанах Ташкента через Joyband.",
     welcomeHint: "Команды: /my — мои брони, /help — помощь.",
     openSite: "Открыть сайт",
+    openApp: "Открыть Joyband",
+    openAppHint: "Выберите столик в приложении — регистрация не нужна.",
     loginPrompt: "Войти в Joyband в браузере?",
     loginWarning: "Если вы не открывали эту ссылку сами, нажмите «Отмена».",
     loginDone: "Готово! Вернитесь в браузер.",
@@ -195,10 +199,15 @@ function whenAndParty(view: DraftView, locale: MessageLocale): string {
   return `${escapeHtml(formatWhen(view.startsAt, locale))} · ${escapeHtml(guestCount(view.partySize, locale))}`;
 }
 
-export function welcomeText(locale: MessageLocale, siteUrl: string | undefined): string {
+export function welcomeText(locale: MessageLocale, siteUrl: string | undefined, withAppButton = false): string {
   const c = COPY[locale];
   const link = siteUrl ? [`<a href="${escapeHtml(siteUrl)}">${c.openSite}</a>`] : [];
-  return [c.welcome, "", c.welcomeHint, ...link].join("\n");
+  const hint = withAppButton ? [c.openAppHint] : [];
+  return [c.welcome, ...hint, "", c.welcomeHint, ...link].join("\n");
+}
+
+export function openAppLabel(locale: MessageLocale): string {
+  return COPY[locale].openApp;
 }
 
 export function loginPromptText(locale: MessageLocale): string {

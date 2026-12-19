@@ -1,15 +1,25 @@
 import { and, asc, eq, gt, inArray } from "drizzle-orm";
 import { bookings, branches, guests, restaurants } from "@/db/schema";
 import { sendHtml, upsertSender, userLocale, type BotDeps } from "../context";
-import { upcomingListText, welcomeText, type UpcomingView } from "../texts";
+import type { InlineKeyboardMarkup } from "@/lib/telegram/bot-api";
+import { miniAppUrl } from "@/lib/telegram/mini-app";
+import { openAppLabel, upcomingListText, welcomeText, type UpcomingView } from "../texts";
 import type { IncomingMessage, TelegramUser } from "../update";
 
 const MY_LIMIT = 10;
 
-/** `/start` without a payload, `/help`, and anything we do not understand. */
+/**
+ * `/start`, `/start app`, `/help`, and anything we do not understand. Shows
+ * the "Open Joyband" Mini App button when the site is on https.
+ */
 export async function handleWelcome(deps: BotDeps, message: IncomingMessage, from: TelegramUser) {
   const user = await upsertSender(deps, from);
-  return sendHtml(deps, message.chat.id, welcomeText(userLocale(user), deps.siteUrl));
+  const locale = userLocale(user);
+  const appUrl = miniAppUrl(deps.siteUrl, locale);
+  const keyboard: InlineKeyboardMarkup | undefined = appUrl
+    ? { inline_keyboard: [[{ text: openAppLabel(locale), web_app: { url: appUrl } }]] }
+    : undefined;
+  return sendHtml(deps, message.chat.id, welcomeText(locale, deps.siteUrl, Boolean(appUrl)), keyboard);
 }
 
 /** `/my`: the sender's upcoming requested and confirmed bookings. */

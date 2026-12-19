@@ -445,4 +445,37 @@ describe("routing", () => {
     await handleUpdate(deps, text(1001, "/start"));
     expect(log.at(-1)?.text).toContain('href="https://joyband.vercel.app"');
   });
+
+  it("answers /start and /start app with the Open Joyband Mini App button in the user's language", async () => {
+    await handleUpdate(deps, text(1002, "/start app"));
+    expect(log.at(-1)?.replyMarkup).toEqual({
+      inline_keyboard: [[{ text: "Открыть Joyband", web_app: { url: "https://joyband.vercel.app/ru?tgwa=1" } }]],
+    });
+    await handleUpdate(deps, text(1002, "/start"));
+    expect(log.at(-1)?.replyMarkup).toMatchObject({ inline_keyboard: [[{ web_app: { url: "https://joyband.vercel.app/ru?tgwa=1" } }]] });
+  });
+
+  it("leaves the Mini App button out when the site is not https", async () => {
+    deps = { ...deps, siteUrl: "http://127.0.0.1:3000" };
+    await handleUpdate(deps, text(1003, "/start app"));
+    expect(log.at(-1)?.replyMarkup).toBeUndefined();
+    expect(log.at(-1)?.text).toContain(t("ru", "welcome"));
+  });
+});
+
+describe("contact from the Mini App (requestContact)", () => {
+  it("saves the phone with one short reply when no booking link is waiting", async () => {
+    await handleUpdate(deps, contact(1101, 1101, "+998 90 555 11 22"));
+    const [user] = await db.select().from(schema.users).where(eq(schema.users.telegramId, 1101));
+    expect(user.phone).toBe("+998905551122");
+    expect(log).toHaveLength(1);
+    expect(log[0]).toMatchObject({ method: "send", text: t("ru", "phoneSaved"), replyMarkup: { remove_keyboard: true } });
+  });
+
+  it("still refuses someone else's contact", async () => {
+    await handleUpdate(deps, contact(1102, 4242, "+998905551133"));
+    const [user] = await db.select().from(schema.users).where(eq(schema.users.telegramId, 1102));
+    expect(user.phone).toBeNull();
+    expect(log.at(-1)?.text).toBe(t("ru", "contactNotOwn"));
+  });
 });

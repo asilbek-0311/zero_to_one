@@ -1,5 +1,5 @@
 /**
- * Register the bot webhook and command menu.
+ * Register the bot webhook, the command menu and the Mini App menu button.
  *
  *   pnpm telegram:setup https://joyband.vercel.app
  *   (= pnpm tsx --env-file=.env scripts/telegram-setup.ts <baseUrl>)
@@ -7,6 +7,7 @@
  * Needs TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET. Never prints either.
  */
 import { createBotApi } from "../src/lib/telegram/bot-api";
+import { miniAppUrl } from "../src/lib/telegram/mini-app";
 
 const COMMANDS = {
   uz: [
@@ -38,16 +39,27 @@ function webhookUrl(base: string | undefined): string {
   return new URL("/api/telegram/webhook", url.origin).toString();
 }
 
-/** setMyCommands is not in BotApi; call it directly and keep the token out of any output. */
-async function setMyCommands(token: string, commands: readonly { command: string; description: string }[], languageCode?: string) {
-  const response = await fetch(`https://api.telegram.org/bot${token}/setMyCommands`, {
+/** Setup-only Bot API calls (not in BotApi). The token never appears in any output. */
+async function callBotApi(token: string, method: string, params: Record<string, unknown>, label: string) {
+  const response = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ commands, ...(languageCode ? { language_code: languageCode } : {}) }),
+    body: JSON.stringify(params),
     signal: AbortSignal.timeout(10_000),
-  }).catch(() => fail("setMyCommands: request failed"));
+  }).catch(() => fail(`${label}: request failed`));
   const body = (await response.json().catch(() => ({}))) as { ok?: boolean; description?: string };
-  if (!body.ok) fail(`setMyCommands(${languageCode ?? "default"}) failed: ${body.description ?? response.status}`);
+  if (!body.ok) fail(`${label} failed: ${body.description ?? response.status}`);
+}
+
+function setMyCommands(token: string, commands: readonly { command: string; description: string }[], languageCode?: string) {
+  const params = { commands, ...(languageCode ? { language_code: languageCode } : {}) };
+  return callBotApi(token, "setMyCommands", params, `setMyCommands(${languageCode ?? "default"})`);
+}
+
+/** The menu button next to the message field opens the Mini App (default chat menu, all users). */
+function setMiniAppMenuButton(token: string, url: string) {
+  const menuButton = { type: "web_app", text: "Joyband", web_app: { url } };
+  return callBotApi(token, "setChatMenuButton", { menu_button: menuButton }, "setChatMenuButton");
 }
 
 async function main() {
@@ -67,6 +79,15 @@ async function main() {
   await setMyCommands(token, COMMANDS.uz, "uz");
   await setMyCommands(token, COMMANDS.ru, "ru");
   console.info("Commands set for default, uz and ru");
+
+  // Uzbek is the default; the app switches to the user's language after sign-in.
+  const appUrl = miniAppUrl(process.argv[2], "uz");
+  if (!appUrl) {
+    console.warn("Menu button skipped: the Mini App needs an https site URL");
+    return;
+  }
+  await setMiniAppMenuButton(token, appUrl);
+  console.info(`Menu button set: ${appUrl}`);
 }
 
 main().catch((error: unknown) => {

@@ -2,6 +2,7 @@ import { z } from "zod";
 import { parseStartPayload } from "@/lib/auth/link-tokens";
 import { parseInvitePayload } from "@/lib/auth/staff-invites";
 import { isWellFormedToken } from "@/lib/auth/tokens";
+import { MINI_APP_START_PAYLOAD } from "@/lib/telegram/mini-app";
 
 /**
  * The subset of a Telegram Update the bot reads. Unknown fields are dropped;
@@ -74,6 +75,8 @@ export function parseCommand(text: string | undefined): { command: string; args:
 
 export type StartRoute =
   | { kind: "plain" }
+  /** `/start app` from the website's "Open in Telegram" link. */
+  | { kind: "app" }
   | { kind: "login"; token: string }
   | { kind: "booking"; token: string }
   | { kind: "invite"; token: string }
@@ -82,6 +85,7 @@ export type StartRoute =
 
 export function routeStart(args: string): StartRoute {
   if (!args) return { kind: "plain" };
+  if (args === MINI_APP_START_PAYLOAD) return { kind: "app" };
   const inviteToken = parseInvitePayload(args);
   if (inviteToken) return { kind: "invite", token: inviteToken };
   const parsed = parseStartPayload(args);

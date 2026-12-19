@@ -52,6 +52,10 @@ describe("routeStart", () => {
     expect(routeStart(`bk_${token}`)).toEqual({ kind: "booking", token });
     expect(routeStart(`invite_${token}`)).toEqual({ kind: "invite", token });
   });
+  it("routes the website's Open in Telegram payload to the Mini App welcome", () => {
+    expect(routeStart("app")).toEqual({ kind: "app" });
+    expect(routeStart("apps")).toEqual({ kind: "invalid" });
+  });
   it("treats an empty payload as plain and junk as invalid", () => {
     expect(routeStart("")).toEqual({ kind: "plain" });
     expect(routeStart("login_short")).toEqual({ kind: "invalid" });
