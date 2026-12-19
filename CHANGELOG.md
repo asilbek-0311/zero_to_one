@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Home page motion
+
+- Steam rises from the plov in the opening picture (a 31 KB loop laid over our own render) and the confirmation pops out of the phone in "three steps". Both stay still with "reduce motion"; the steam also with data saving, and it stops when it is off screen. Sources and steps in `design/motion`.
+
 ## Unreleased — Telegram Mini App
 
 - The bot is now also an app: `/start` (and the website's "Open in Telegram" link, `t.me/<bot>?start=app`) answers with an "Open Joyband" button, and `pnpm telegram:setup` sets the chat menu button. It opens the same site with `?tgwa=1`; the guest is registered and signed in automatically from validated `initData`, in their own language. Booking inside Telegram skips the deep link: one tap, Telegram asks for the phone once (`requestContact`), then the booking is sent. `/me` and the staff app need no login there. Session cookie is `SameSite=None; Secure; Partitioned` only for Mini App sign-ins.
