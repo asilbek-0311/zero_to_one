@@ -253,6 +253,32 @@
       "active": "Faol",
       "actions": "Amallar",
       "deleteTable": "{label} stolini oʻchirish"
+    },
+    "interest": {
+      "link": "Mehmonlar qiziqishi",
+      "title": "Mehmonlar qiziqishi",
+      "intro": "Telefon orqali band qilinadigan restoranlar. Bir kishi har bir restoran uchun kuniga bir marta hisoblanadi. Robotlar va oʻzingiz bosganlaringiz hisobga olinmaydi.",
+      "period": "Davr",
+      "today": "Bugun",
+      "week": "7 kun",
+      "month": "30 kun",
+      "all": "Butun davr",
+      "people": "kishi raqam soʻradi",
+      "reveal": "raqam koʻrsatildi",
+      "copy": "raqam nusxalandi",
+      "call": "«Qoʻngʻiroq qilish» bosildi",
+      "callNote": "Bu tugma bosilishlari. Suhbat boʻlgan-boʻlmaganini sayt bila olmaydi.",
+      "topTitle": "Eng koʻp soʻralgan restoranlar",
+      "colName": "Restoran",
+      "colReveal": "Raqam koʻrsatildi",
+      "colCopy": "Nusxalandi",
+      "colCall": "«Qoʻngʻiroq» bosildi",
+      "sourcesTitle": "Qayerdan kelishdi",
+      "direct": "Toʻgʻridan-toʻgʻri",
+      "sourceHint": "Havolaga ?from=instagram qoʻshing, shunda bunday mehmonlar alohida koʻrinadi.",
+      "empty": "Hozircha hech kim raqam soʻramadi",
+      "emptyHint": "Birinchi mehmon «Raqamni koʻrsatish»ni bosishi bilan raqamlar paydo boʻladi.",
+      "gone": "Saytdan olib tashlangan"
     }
   }
 }
