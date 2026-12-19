@@ -43,7 +43,9 @@ export const bahorBistro: SeedRestaurant = {
         ],
         [{ open: "12:00", close: "00:00" }],
       ),
-      perks: { anniversary: "Bir qadah shampan / Бокал игристого" },
+      perks: {
+        anniversary: { uz: "Bir qadah shampan", ru: "Бокал игристого", en: "A glass of sparkling wine" },
+      },
       bookingSettings: { minNoticeMinutes: 120, cancelCutoffMinutes: 240, maxPartyOnline: 8 },
       aboutUz: "Demo ta'rif. Shinam xonalar va ochiq oshxona.",
       aboutRu: "Демо-описание. Уютный зал и открытая кухня.",

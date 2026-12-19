@@ -7,7 +7,7 @@ import type { AdminBookingStatus } from "@/lib/admin/types";
  * word as well, never colour alone.
  */
 export const TABLE_STATE_CLASS: Record<TableState, string> = {
-  free: "bg-surface border-muted/35",
+  free: "bg-surface border-hairline-strong",
   soon: "bg-warning-soft border-warning/70",
   booked: "bg-warning-soft border-warning/70 border-dashed",
   seated: "bg-success-soft border-success",
@@ -16,7 +16,7 @@ export const TABLE_STATE_CLASS: Record<TableState, string> = {
 };
 
 export const TABLE_STATE_DOT: Record<TableState, string> = {
-  free: "bg-surface border-muted/50",
+  free: "bg-surface border-hairline-strong",
   soon: "bg-warning-soft border-warning",
   booked: "bg-warning-soft border-warning border-dashed",
   seated: "bg-success-soft border-success",
@@ -53,7 +53,7 @@ export const BUTTON = {
   primary:
     "inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-green-800 px-4 text-base font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-green-950 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-muted/50",
   secondary:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-hairline bg-surface px-3 text-sm font-semibold text-ink transition-[background-color,border-color,transform] duration-150 hover:border-muted/50 hover:bg-ivory active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-hairline bg-surface px-3 text-sm font-semibold text-ink transition-[background-color,border-color,transform] duration-150 hover:border-hairline-strong hover:bg-ivory active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
   outline:
     "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-green-800 bg-surface px-4 text-sm font-semibold text-green-800 transition-[background-color,transform] duration-150 hover:bg-green-100 active:scale-[0.98]",
   danger:
@@ -63,7 +63,7 @@ export const BUTTON = {
 } as const;
 
 export const INPUT =
-  "min-h-11 w-full rounded-md border border-hairline bg-surface px-3 text-base text-ink outline-none transition-colors placeholder:text-muted/70 hover:border-muted/40 focus-visible:border-green-800";
+  "min-h-11 w-full rounded-md border border-hairline bg-surface px-3 text-base text-ink outline-none transition-colors placeholder:text-muted/70 hover:border-hairline-strong focus-visible:border-green-800";
 
 export const LABEL = "flex flex-col gap-1.5 text-sm font-semibold text-ink";
 

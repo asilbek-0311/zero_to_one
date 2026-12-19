@@ -1,5 +1,6 @@
 import { db } from "@/db/client";
 import { cleanupExpired } from "@/lib/jobs/cleanup";
+import { closeStaleBookings } from "@/lib/jobs/close-bookings";
 import { isAuthorizedCronRequest } from "@/lib/jobs/cron-auth";
 import { markNoShows } from "@/lib/jobs/no-shows";
 import { runSteps, stepsResponse } from "@/lib/jobs/run-steps";
@@ -17,6 +18,7 @@ async function handle(request: Request): Promise<Response> {
   const now = new Date();
   const report = await runSteps({
     noShows: async () => ({ marked: await markNoShows(db, now) }),
+    closeStale: async () => ({ closed: await closeStaleBookings(db, now) }),
     cleanup: async () => ({ ...(await cleanupExpired(db, now)) }),
   });
   return stepsResponse(report);

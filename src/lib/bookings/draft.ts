@@ -1,8 +1,13 @@
+import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type * as schema from "@/db/schema";
+import { telegramLinkTokens } from "@/db/schema";
 import { createLinkToken, LINK_PREFIX } from "@/lib/auth/link-tokens";
+import { hashToken, isWellFormedToken } from "@/lib/auth/tokens";
 import { createBooking, NoTableAvailableError, TableTakenError } from "@/lib/bookings/create";
+import { InvalidTransitionError } from "@/lib/bookings/state-machine";
+import { BookingNotFoundError, transitionBooking } from "@/lib/bookings/transition";
 import { DRAFT_RATE_LIMIT, hitRateLimit, rateLimitKey } from "@/lib/rate-limit";
 import { isoDateSchema, partySchema, slugSchema, timeSchema } from "@/lib/restaurants/params";
 import { OCCASIONS } from "@/lib/restaurants/presentation";
@@ -110,4 +115,41 @@ export async function createBookingDraft(
   const link = await createLinkToken(db, { purpose: "booking", bookingId, now });
   const expiresAt = holdEndsAt && holdEndsAt < link.expiresAt ? holdEndsAt : link.expiresAt;
   return { ok: true, bookingId, token: link.token, botUrl: bookingDeepLink(botUsername, link.token), expiresAt };
+}
+
+/**
+ * Release a `pending` web draft when the guest clicks "Change" on the confirm
+ * screen, freeing its table hold immediately and expiring its unconfirmed link.
+ * Returns true if a pending draft was released, false otherwise (idempotent).
+ */
+export async function releaseBookingDraft(db: Database, token: string | undefined, now: Date = new Date()): Promise<boolean> {
+  if (!isWellFormedToken(token)) return false;
+  const [link] = await db
+    .select({ id: telegramLinkTokens.id, bookingId: telegramLinkTokens.bookingId })
+    .from(telegramLinkTokens)
+    .where(and(eq(telegramLinkTokens.tokenHash, hashToken(token)), eq(telegramLinkTokens.purpose, "booking")))
+    .limit(1);
+  if (!link?.bookingId) return false;
+
+  let released = false;
+  try {
+    await transitionBooking(db, {
+      bookingId: link.bookingId,
+      to: "expired",
+      actor: { type: "guest" },
+      reason: "draft_changed_on_web",
+      now,
+    });
+    released = true;
+  } catch (error) {
+    if (!(error instanceof InvalidTransitionError || error instanceof BookingNotFoundError)) throw error;
+  }
+
+  if (released) {
+    await db
+      .update(telegramLinkTokens)
+      .set({ expiresAt: now })
+      .where(and(eq(telegramLinkTokens.id, link.id), isNull(telegramLinkTokens.confirmedAt)));
+  }
+  return released;
 }

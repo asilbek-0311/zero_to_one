@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — Phase 2–4 follow-ups
+
+- Auto-confirmed bookings now notify the branch staff chat without buttons (`booking_confirmed` with `audience: "staff"`).
+- Enforced max 3 active future bookings per guest per branch in `finalizeDraft` (releasing the 4th draft hold immediately and informing the guest in Telegram).
+- Added `completeClearingBookings` (wired into `/api/cron/tick`) to auto-complete `clearing` tables after `clearingMinutes`, and `closeStaleBookings` (wired into `/api/cron/daily`) to close stale `seated`/`clearing` bookings at 04:00.
+- Added fixed-window IP rate limits on `/api/auth/telegram/start` and `/api/auth/telegram/status`.
+- "Change" on the booking confirm screen now calls `DELETE /api/bookings/[id]/status` to release the pending table hold and expire its unconfirmed link token before refreshing slots.
+- Moved restaurant lookup and `notFound()` outside `<Suspense>` on `/[locale]/r/[slug]` and added a localized `not-found.tsx` so unknown slugs return HTTP 404.
+- Upgraded `branches.perks` and demo seeds to per-locale `{ uz, ru, en }` objects (keeping legacy `"uz / ru"` string fallback in `localizePerk`).
+- Added `--color-telegram`, `--color-telegram-hover`, and `--color-hairline-strong` tokens in `src/app/globals.css` and replaced hardcoded hex/border-opacity classes in `/admin`.
+- Tests: 303 unit, 73 database.
+
 ## Unreleased — Step 3–5: demo data, auth, notifications, deploy
 
 - Demo seed (`pnpm db:seed`): 3 fictional restaurants, 5 branches, zones, tables, guests and bookings; re-runnable, touches only `is_demo` rows.

@@ -84,8 +84,13 @@ export function BookingWidget(props: BookingWidgetProps) {
         restaurantName={props.restaurantName}
         phone={props.phone}
         onRestart={() => {
+          const bookingId = draft.bookingId;
           setDraft(null);
-          void loadSlots(date, party);
+          setSlots({ kind: "loading" });
+          setTime(null);
+          void fetch(`/api/bookings/${bookingId}/status`, { method: "DELETE" })
+            .catch(() => undefined)
+            .finally(() => void loadSlots(date, party));
         }}
       />
     );

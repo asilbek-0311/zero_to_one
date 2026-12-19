@@ -195,6 +195,29 @@ describe("booking deep link with the contact step", () => {
     await handleUpdate(deps, text(505, `/start bk_${"a".repeat(43)}`));
     expect(log.at(-1)?.text).toBe(t("ru", "linkExpired"));
   });
+
+  it("tells the guest when they hit the 3 active future bookings limit for a branch", async () => {
+    const [user] = await db.insert(schema.users).values({ name: "Busy", telegramId: 506, phone: "+998901112266", locale: "ru" }).returning();
+    const [guest] = await db.insert(schema.guests).values({ restaurantId, name: "Busy", phone: user.phone, userId: user.id }).returning();
+    for (let i = 0; i < 3; i++) {
+      await createBooking(db, {
+        branchId,
+        partySize: 2,
+        startsAt: new Date(START.getTime() + (i + 1) * 24 * 3600_000),
+        status: "confirmed",
+        source: "web",
+        guestId: guest.id,
+        tableId: tableIds[i],
+        now: NOW,
+      });
+    }
+    const { draft, token } = await newDraft(3);
+    await handleUpdate(deps, text(506, `/start bk_${token}`));
+    const [confirm] = lastButtons();
+    await handleUpdate(deps, press(506, confirm));
+    expect(await bookingStatus(draft.id)).toBe("expired");
+    expect(log.at(-1)?.text).toContain(t("ru", "bookingLimit"));
+  });
 });
 
 describe("web login", () => {

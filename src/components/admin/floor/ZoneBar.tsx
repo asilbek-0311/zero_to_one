@@ -35,7 +35,7 @@ export function ZoneBar({ tabs, current, onPick }: Props) {
               "flex h-11 items-center gap-2 rounded-md border px-3.5 text-sm font-semibold transition-colors",
               current === z.id
                 ? "border-green-800 bg-green-800 text-white"
-                : "border-hairline bg-surface text-ink hover:border-muted/40 hover:bg-ivory",
+                : "border-hairline bg-surface text-ink hover:border-hairline-strong hover:bg-ivory",
             )}
           >
             {z.label}

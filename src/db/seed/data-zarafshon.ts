@@ -38,8 +38,8 @@ export const zarafshonGrill: SeedRestaurant = {
       // Closes at 02:00: the interval runs past midnight.
       hours: everyDay({ open: "12:00", close: "02:00" }),
       perks: {
-        anniversary: "Shirinlik va shamcha / Десерт со свечой",
-        birthday: "Tug'ilgan kun uchun salom / Поздравление от шефа",
+        anniversary: { uz: "Shirinlik va shamcha", ru: "Десерт со свечой", en: "Dessert with a candle" },
+        birthday: { uz: "Tug'ilgan kun uchun salom", ru: "Поздравление от шефа", en: "Chef's birthday greeting" },
       },
       bookingSettings: {
         autoConfirm: true,

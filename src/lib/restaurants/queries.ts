@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/db/client";
-import { branches, diningTables, restaurants, zones } from "@/db/schema";
+import { branches, diningTables, restaurants, zones, type PerkValue } from "@/db/schema";
 import type { OpeningHours } from "@/lib/hours";
 
 /**
@@ -36,7 +36,7 @@ export interface BranchCard {
   priceLevel: number | null;
   avgBillUzs: number | null;
   rating: string | null;
-  perks: Record<string, string>;
+  perks: Record<string, PerkValue>;
   coverUrl: string | null;
   hours: OpeningHours;
   bookingSettings: unknown;

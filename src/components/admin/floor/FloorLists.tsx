@@ -202,7 +202,7 @@ function BookingRow({ booking: b, mode, now, live, selected, table, onPick }: Ro
       aria-pressed={selected}
       className={cx(
         "flex min-h-16 w-full items-center gap-2.5 rounded-md border px-3 py-2 text-left transition-colors",
-        selected ? "border-green-800 bg-sage" : "border-hairline bg-surface hover:border-muted/40 hover:bg-ivory",
+        selected ? "border-green-800 bg-sage" : "border-hairline bg-surface hover:border-hairline-strong hover:bg-ivory",
       )}
     >
       <span className="flex w-14 shrink-0 flex-col">

@@ -25,6 +25,15 @@ export interface RolePermissions {
   deposits: boolean;
 }
 
+export interface LocalizedPerk {
+  uz?: string;
+  ru?: string;
+  en?: string;
+}
+
+/** Per-locale perk object, or a legacy single string ("uz / ru"). */
+export type PerkValue = LocalizedPerk | string;
+
 /** A brand. Has one or more branches. */
 export const restaurants = pgTable("restaurants", {
   id: id(),
@@ -75,8 +84,8 @@ export const branches = pgTable(
     aboutRu: text("about_ru"),
     aboutEn: text("about_en"),
     dressCode: text("dress_code"),
-    /** Occasion -> perk text, e.g. { anniversary: "Dessert with a candle" }. */
-    perks: jsonb("perks").$type<Record<string, string>>().notNull().default({}),
+    /** Occasion -> per-locale perk text, e.g. { anniversary: { uz: "…", ru: "…" } }. */
+    perks: jsonb("perks").$type<Record<string, PerkValue>>().notNull().default({}),
     bookingSettings: jsonb("booking_settings").$type<Partial<BookingSettings>>().notNull().default({}),
     rating: numeric("rating", { precision: 2, scale: 1 }),
     status: restaurantStatus("status").notNull().default("draft"),

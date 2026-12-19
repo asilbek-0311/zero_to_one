@@ -1,3 +1,4 @@
+import type { LocalizedPerk } from "@/db/schema/restaurants";
 import type { BookingSettings } from "@/lib/booking-settings";
 import type { OpeningHours } from "@/lib/hours";
 
@@ -32,7 +33,7 @@ export interface SeedBranch {
   priceLevel: 1 | 2 | 3 | 4;
   avgBillUzs: number;
   hours: OpeningHours;
-  perks: Record<string, string>;
+  perks: Record<string, LocalizedPerk>;
   bookingSettings: Partial<BookingSettings>;
   aboutUz: string;
   aboutRu: string;

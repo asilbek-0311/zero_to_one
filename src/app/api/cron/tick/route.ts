@@ -1,4 +1,5 @@
 import { db } from "@/db/client";
+import { completeClearingBookings } from "@/lib/jobs/close-bookings";
 import { expirePendingHolds } from "@/lib/jobs/expire-holds";
 import { isAuthorizedCronRequest } from "@/lib/jobs/cron-auth";
 import { enqueueReminders } from "@/lib/jobs/reminders";
@@ -39,6 +40,7 @@ async function handle(request: Request): Promise<Response> {
   const now = new Date();
   const report = await runSteps({
     expireHolds: async () => ({ expired: await expirePendingHolds(db, now) }),
+    completeClearing: async () => ({ completed: await completeClearingBookings(db, now) }),
     reminders: async () => ({ queued: await enqueueReminders(db, now) }),
     // Runs last so reminders queued above go out in the same tick.
     notifications: async () => ({ ...(await dispatchAll(new Date())) }),

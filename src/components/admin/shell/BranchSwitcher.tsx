@@ -49,7 +49,7 @@ export function BranchSwitcher({ current, branches }: Props) {
         aria-expanded={open}
         aria-label={t("switchBranch")}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 items-center gap-2 rounded-md border border-hairline px-3 transition-colors hover:border-muted/40 hover:bg-ivory"
+        className="flex h-11 items-center gap-2 rounded-md border border-hairline px-3 transition-colors hover:border-hairline-strong hover:bg-ivory"
       >
         <span className="flex flex-col items-start">{label}</span>
         <span aria-hidden className={cx("text-xs text-muted transition-transform", open && "rotate-180")}>

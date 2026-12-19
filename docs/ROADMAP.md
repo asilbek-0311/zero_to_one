@@ -44,9 +44,9 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] Bot webhook `/api/telegram/webhook` (`src/lib/telegram/bot/`): login confirm, booking confirm with contact, staff accept/decline, guest keep/cancel, `/my`, `/help`.
 - [x] Webhook registered (`pnpm telegram:setup https://joyband.vercel.app`), bot @joyband_uz_bot.
 - [ ] Owner test with a real phone: book on site → confirm in bot → staff accept in group → guest notified.
-- [ ] Notify staff (no buttons) about auto-confirmed bookings — now silent.
-- [ ] Limit: max 3 active future bookings per guest per branch (SPEC-MVP).
-- [ ] Auto-complete `clearing` bookings after `clearingMinutes` (SPEC-MVP §4) and close stale `seated` at 04:00 (SPEC §6).
+- [x] Notify staff (no buttons) about auto-confirmed bookings (`booking_confirmed` with `audience: "staff"` in `finalize-draft.ts` and `templates.ts`).
+- [x] Limit: max 3 active future bookings per guest per branch (`MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH` in `src/lib/bookings/finalize-draft.ts` + bot reply).
+- [x] Auto-complete `clearing` bookings after `clearingMinutes` (SPEC-MVP §4) and close stale `seated` at 04:00 (SPEC §6) (`src/lib/jobs/close-bookings.ts`, wired into `/api/cron/tick` and `/api/cron/daily`).
 - [ ] Consider grammY only if the bot grows (multi-step conversations, menus, Mini App); now raw Bot API in `src/lib/telegram/bot-api.ts`.
 - [ ] Staff chat language: decide per branch (`branches.staff_locale`) — now defaults to uz.
 - [ ] Decide: phone already on another account (user switched Telegram) — now refused with a message.
@@ -59,10 +59,10 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] Privacy and terms pages (uz, ru).
 - [ ] Owner: fill company name/address/email in `src/content/legal/entity.ts`; lawyer + native-speaker review.
 - [x] Rate limit on draft creation (5 / IP / 10 min, `src/lib/rate-limit.ts`).
-- [ ] Rate limits on `/api/auth/telegram/start` and `/status`.
-- [ ] "Change" on the confirm screen should release the old draft (now holds its table until expiry).
-- [ ] Unknown restaurant slug returns HTTP 200 (noindex) — make it a real 404.
-- [ ] Per-locale perk fields (seed stores "uz / ru" in one string).
+- [x] Rate limits on `/api/auth/telegram/start` (10 / IP / 10 min) and `/status` (120 / IP / min) via `src/lib/rate-limit.ts`.
+- [x] "Change" on the confirm screen releases the old draft (`DELETE /api/bookings/[id]/status` + `releaseBookingDraft` in `src/lib/bookings/draft.ts`).
+- [x] Unknown restaurant slug returns HTTP 404 (moved `notFound()` outside `<Suspense>` in `src/app/[locale]/r/[slug]/page.tsx` + localized `not-found.tsx`).
+- [x] Per-locale perk fields (`LocalizedPerk` in `branches.perks`, `localizePerk` with legacy fallback, demo seed updated).
 - [ ] Restaurant photos, city page, "Live tonight", collections.
 - [ ] E2E (Playwright): browse → pick slot → draft created → bot confirm simulated → booking `requested`.
 
@@ -75,7 +75,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] Floor map with x/y table positions (now a grid per zone).
 - [ ] Sound/toast on new request; "Change time" and "Send reminder" actions; live stats on branch picker.
 - [ ] Overview/reports screen (prototype).
-- [ ] Tokens: Telegram blue and a stronger border in `globals.css` (admin hardcodes `#229ED9`).
+- [x] Tokens: Telegram blue (`--color-telegram`, `--color-telegram-hover`) and stronger border (`--color-hairline-strong`) in `src/app/globals.css`, used in admin UI.
 - [ ] Staff invites: owner adds a manager/host (Telegram deep link `invite_…` → membership).
 - [ ] Photos upload to Neon S3 (restaurant/branch images).
 

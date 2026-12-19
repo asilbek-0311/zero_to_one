@@ -7,7 +7,7 @@ import type { FloorBooking, FloorTable } from "@/lib/admin/types";
 import { cx } from "../ui/styles";
 
 const BAR_CLASS: Partial<Record<FloorBooking["status"], string>> = {
-  pending: "border-muted/40 bg-cream text-muted border-dashed",
+  pending: "border-hairline-strong bg-cream text-muted border-dashed",
   requested: "border-warning bg-warning-soft text-warning border-dashed",
   confirmed: "border-warning/70 bg-warning-soft text-ink",
   seated: "border-success bg-success-soft text-ink",

@@ -105,6 +105,8 @@ export function finalizeOutcome(locale: MessageLocale, result: FinalizeDraftResu
   switch (result.reason) {
     case "slot_taken":
       return t(locale, "slotTaken");
+    case "booking_limit":
+      return t(locale, "bookingLimit");
     case "not_pending":
       return t(locale, "notPending");
     case "phone_required":

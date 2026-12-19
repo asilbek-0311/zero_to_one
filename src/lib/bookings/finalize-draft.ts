@@ -1,4 +1,4 @@
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, gt, inArray, sql } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "@/db/schema";
 import { resolveBookingSettings } from "@/lib/booking-settings";
@@ -26,6 +26,10 @@ export interface FinalizeDraftInput {
   now?: Date;
 }
 
+/** SPEC-MVP §2: at most 3 active future bookings per guest per branch. */
+export const MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH = 3;
+const ACTIVE_FUTURE_STATUSES = ["requested", "confirmed", "seated"] as const;
+
 export type FinalizeFailure =
   | "not_found"
   | "user_not_found"
@@ -34,7 +38,9 @@ export type FinalizeFailure =
   /** The draft was already finalized by someone else, cancelled or declined. */
   | "not_pending"
   /** The hold expired and the slot could not be booked again. */
-  | "slot_taken";
+  | "slot_taken"
+  /** The guest already has MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH active future bookings at this branch. */
+  | "booking_limit";
 
 export type FinalizeDraftResult =
   | {
@@ -93,26 +99,60 @@ async function finalizeStep(tx: BookingExecutor, bookingId: string, userId: stri
     return done({ ok: true, status: booking.status, booking, recreated: false, alreadyFinalized: true });
   }
 
-  const holdExpired = booking.status === "pending" && (!booking.expiresAt || booking.expiresAt <= now);
-  if (booking.status === "pending" && !holdExpired) {
-    return done(await promoteDraft(tx, ctx, { ...user, phone: user.phone }, now));
-  }
-  if (holdExpired) {
-    await markExpired(tx, booking.id);
+  if (booking.status === "pending" || booking.status === "expired") {
+    const verifiedUser = { ...user, phone: user.phone };
+    if (await hasReachedBookingLimit(tx, ctx, verifiedUser, now)) {
+      if (booking.status === "pending") await markExpired(tx, booking.id, "booking_limit");
+      return done({ ok: false, reason: "booking_limit" });
+    }
+    const holdExpired = booking.status === "pending" && (!booking.expiresAt || booking.expiresAt <= now);
+    if (booking.status === "pending" && !holdExpired) {
+      return done(await promoteDraft(tx, ctx, verifiedUser, now));
+    }
+    if (holdExpired) {
+      await markExpired(tx, booking.id);
+      return { kind: "recreate", booking, user };
+    }
     return { kind: "recreate", booking, user };
   }
-  if (booking.status === "expired") return { kind: "recreate", booking, user };
   return done({ ok: false, reason: "not_pending" });
 }
 
-async function markExpired(tx: BookingExecutor, bookingId: string): Promise<void> {
+async function hasReachedBookingLimit(
+  tx: BookingExecutor,
+  ctx: BookingContext,
+  user: User & { phone: string },
+  now: Date,
+): Promise<boolean> {
+  const [guest] = await tx
+    .select({ id: schema.guests.id })
+    .from(schema.guests)
+    .where(and(eq(schema.guests.restaurantId, ctx.restaurantId), eq(schema.guests.phone, user.phone)))
+    .limit(1);
+  if (!guest) return false;
+
+  const [row] = await tx
+    .select({ count: sql<number>`count(*)::int` })
+    .from(schema.bookings)
+    .where(
+      and(
+        eq(schema.bookings.branchId, ctx.booking.branchId),
+        eq(schema.bookings.guestId, guest.id),
+        inArray(schema.bookings.status, [...ACTIVE_FUTURE_STATUSES]),
+        gt(schema.bookings.startsAt, now),
+      ),
+    );
+  return (row?.count ?? 0) >= MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH;
+}
+
+async function markExpired(tx: BookingExecutor, bookingId: string, reason?: string): Promise<void> {
   await tx.update(schema.bookings).set({ status: "expired", expiresAt: null }).where(eq(schema.bookings.id, bookingId));
   await tx.insert(schema.bookingEvents).values({
     bookingId,
     type: "expired",
     fromStatus: "pending",
     toStatus: "expired",
-    meta: { by: "finalize" },
+    meta: { by: "finalize", ...(reason ? { reason } : {}) },
   });
 }
 
@@ -222,32 +262,44 @@ async function promoteDraft(
 }
 
 async function notifyFinalized(tx: BookingExecutor, ctx: BookingContext, status: "requested" | "confirmed"): Promise<void> {
+  const staffChatId = resolveStaffChatId(ctx.branchStaffChatId);
+  const { booking } = ctx;
+  const staffData = {
+    ...bookingSummary(ctx, STAFF_LOCALE),
+    guestName: booking.guestName ?? undefined,
+    guestPhone: ctx.guestPhone ?? undefined,
+    occasion: booking.occasion ?? undefined,
+    note: booking.note ?? undefined,
+  };
+
   if (status === "confirmed") {
-    if (!ctx.guestChatId) return;
-    await enqueueNotification(tx, {
-      channel: "telegram",
-      chatId: ctx.guestChatId,
-      userId: ctx.guestUserId ?? undefined,
-      kind: "booking_confirmed",
-      locale: ctx.guestLocale,
-      data: bookingSummary(ctx, ctx.guestLocale),
-    });
+    if (ctx.guestChatId) {
+      await enqueueNotification(tx, {
+        channel: "telegram",
+        chatId: ctx.guestChatId,
+        userId: ctx.guestUserId ?? undefined,
+        kind: "booking_confirmed",
+        locale: ctx.guestLocale,
+        data: { ...bookingSummary(ctx, ctx.guestLocale), audience: "guest" },
+      });
+    }
+    if (staffChatId) {
+      await enqueueNotification(tx, {
+        channel: "telegram",
+        chatId: staffChatId,
+        kind: "booking_confirmed",
+        locale: STAFF_LOCALE,
+        data: { ...staffData, audience: "staff" },
+      });
+    }
     return;
   }
-  const staffChatId = resolveStaffChatId(ctx.branchStaffChatId);
   if (!staffChatId) return;
-  const { booking } = ctx;
   await enqueueNotification(tx, {
     channel: "telegram",
     chatId: staffChatId,
     kind: "booking_requested",
     locale: STAFF_LOCALE,
-    data: {
-      ...bookingSummary(ctx, STAFF_LOCALE),
-      guestName: booking.guestName ?? undefined,
-      guestPhone: ctx.guestPhone ?? undefined,
-      occasion: booking.occasion ?? undefined,
-      note: booking.note ?? undefined,
-    },
+    data: staffData,
   });
 }

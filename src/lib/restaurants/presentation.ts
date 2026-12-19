@@ -70,13 +70,22 @@ export function pickLocalized(
   return "";
 }
 
+export interface LocalizedPerk {
+  uz?: string | null;
+  ru?: string | null;
+  en?: string | null;
+}
+
+export type PerkValue = LocalizedPerk | string;
+
 /**
- * Perk texts are entered as "Uzbek / Russian" until the admin has per-locale
- * fields. Split on " / " and pick the locale's half; plain text is shown as is.
+ * Pick the locale's text from a per-locale perk object. Also handles legacy
+ * `"Uzbek / Russian"` strings stored before per-locale perk fields existed.
  */
-export function localizePerk(text: string, locale: PublicLocale): string {
-  const parts = text.split(" / ").map((p) => p.trim()).filter(Boolean);
-  if (parts.length !== 2) return text.trim();
+export function localizePerk(perk: PerkValue, locale: PublicLocale): string {
+  if (typeof perk !== "string") return pickLocalized(perk, locale);
+  const parts = perk.split(" / ").map((p) => p.trim()).filter(Boolean);
+  if (parts.length !== 2) return perk.trim();
   return locale === "uz" ? parts[0] : parts[1];
 }
 

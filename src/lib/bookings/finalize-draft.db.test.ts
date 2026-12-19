@@ -5,7 +5,8 @@ import { createLinkToken } from "@/lib/auth/link-tokens";
 import { openTestDb } from "@/lib/auth/test-db";
 import { localDateTime } from "@/lib/time";
 import { createBooking } from "./create";
-import { finalizeDraft } from "./finalize-draft";
+import { releaseBookingDraft } from "./draft";
+import { finalizeDraft, MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH } from "./finalize-draft";
 
 const { pool, db } = openTestDb();
 
@@ -117,13 +118,21 @@ describe("finalizeDraft", () => {
     expect(guests[0]).toMatchObject({ name: "Dilnoza (VIP)", notes: "window seat", userId });
   });
 
-  it("auto-confirms when the branch says so and messages the guest instead", async () => {
+  it("auto-confirms when the branch says so and messages both guest and staff", async () => {
     await db.update(schema.branches).set({ bookingSettings: { autoConfirm: true } }).where(eq(schema.branches.id, branchId));
-    const result = await finalizeDraft(db, { bookingId: (await draft()).id, userId, now: NOW });
+    const d = await draft();
+    const result = await finalizeDraft(db, { bookingId: d.id, userId, now: NOW });
     expect(result).toMatchObject({ ok: true, status: "confirmed" });
-    const [n] = await db.select().from(schema.notifications);
-    expect(n.recipient).toBe("777001");
-    expect(n.payload).toMatchObject({ kind: "booking_confirmed", locale: "uz" });
+    const rows = await db.select().from(schema.notifications);
+    expect(rows).toHaveLength(2);
+    const guestNote = rows.find((r) => r.recipient === "777001");
+    const staffNote = rows.find((r) => r.recipient === String(STAFF_CHAT));
+    expect(guestNote?.payload).toMatchObject({ kind: "booking_confirmed", locale: "uz", data: { audience: "guest" } });
+    expect(staffNote?.payload).toMatchObject({
+      kind: "booking_confirmed",
+      locale: "uz",
+      data: { audience: "staff", bookingId: d.id, guestName: "Dilnoza B.", guestPhone: "+998901230001", tableLabel: "1" },
+    });
   });
 
   it("is idempotent for the same user and refuses another user", async () => {
@@ -178,6 +187,57 @@ describe("finalizeDraft", () => {
     const result = await finalizeDraft(db, { bookingId: d.id, userId, now: AFTER_HOLD });
     expect(result).toMatchObject({ ok: true, recreated: true });
     expect(result.ok && result.booking.tableId).toBe(b.id);
+  });
+
+  it("enforces max 3 active future bookings per guest per branch and releases the 4th hold", async () => {
+    for (let i = 0; i < MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH; i++) {
+      const startsAt = new Date(START.getTime() + i * 24 * 3600_000);
+      const d = await draft({ startsAt });
+      const res = await finalizeDraft(db, { bookingId: d.id, userId, now: NOW });
+      expect(res.ok).toBe(true);
+    }
+
+    const fourth = await draft({ startsAt: new Date(START.getTime() + 4 * 24 * 3600_000) });
+    expect(await finalizeDraft(db, { bookingId: fourth.id, userId, now: NOW })).toEqual({
+      ok: false,
+      reason: "booking_limit",
+    });
+    const [fourthRow] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, fourth.id));
+    expect(fourthRow.status).toBe("expired");
+    expect(fourthRow.expiresAt).toBeNull();
+
+    // Past or cancelled bookings at the branch do not count toward the limit.
+    const [guest] = await db.select().from(schema.guests).where(eq(schema.guests.userId, userId));
+    const [firstActive] = await db
+      .select()
+      .from(schema.bookings)
+      .where(eq(schema.bookings.guestId, guest.id))
+      .limit(1);
+    await db.update(schema.bookings).set({ status: "cancelled" }).where(eq(schema.bookings.id, firstActive.id));
+
+    const replacement = await draft({ startsAt: new Date(START.getTime() + 5 * 24 * 3600_000) });
+    expect(await finalizeDraft(db, { bookingId: replacement.id, userId, now: NOW })).toMatchObject({ ok: true });
+  });
+
+  it("releaseBookingDraft frees a pending table hold and expires its link token", async () => {
+    const d = await draft();
+    const link = await createLinkToken(db, { purpose: "booking", bookingId: d.id, now: NOW });
+    expect(await releaseBookingDraft(db, link.token, NOW)).toBe(true);
+    expect(await releaseBookingDraft(db, link.token, NOW)).toBe(false); // idempotent
+
+    const [row] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, d.id));
+    expect(row.status).toBe("expired");
+    // Same table + slot can be booked immediately.
+    const next = await draft();
+    expect(next.tableId).toBe(tableA);
+
+    // Does not release an already finalized booking.
+    const finalized = await finalizeDraft(db, { bookingId: next.id, userId, now: NOW });
+    expect(finalized.ok).toBe(true);
+    const link2 = await createLinkToken(db, { purpose: "booking", bookingId: next.id, now: NOW });
+    expect(await releaseBookingDraft(db, link2.token, NOW)).toBe(false);
+    const [stillRequested] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, next.id));
+    expect(stillRequested.status).toBe("requested");
   });
 
   it("reports not_found for an unknown booking", async () => {

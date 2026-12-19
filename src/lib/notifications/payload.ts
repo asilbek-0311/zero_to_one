@@ -40,7 +40,11 @@ const base = { locale: z.enum(LOCALES).default("uz") };
 
 export const notificationPayloadSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("booking_requested"), ...base, data: requestDetailsSchema }),
-  z.object({ kind: z.literal("booking_confirmed"), ...base, data: bookingSummarySchema }),
+  z.object({
+    kind: z.literal("booking_confirmed"),
+    ...base,
+    data: requestDetailsSchema.extend({ audience: z.enum(["guest", "staff"]).default("guest") }),
+  }),
   z.object({ kind: z.literal("booking_declined"), ...base, data: bookingSummarySchema }),
   z.object({
     kind: z.literal("booking_cancelled"),

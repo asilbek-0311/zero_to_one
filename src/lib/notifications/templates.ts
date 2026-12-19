@@ -59,6 +59,7 @@ const COPY = {
     confirm: "Tasdiqlash",
     decline: "Rad etish",
     confirmedTitle: "Bron tasdiqlandi",
+    autoConfirmedTitle: "Yangi bron (avtotasdiqlangan)",
     confirmedBody: "Sizni kutamiz!",
     declinedTitle: "Bron qabul qilinmadi",
     declinedBody: "Afsuski, restoran bu vaqtga bronni qabul qila olmaydi. Boshqa vaqtni tanlab ko'ring.",
@@ -82,6 +83,7 @@ const COPY = {
     confirm: "Подтвердить",
     decline: "Отклонить",
     confirmedTitle: "Бронь подтверждена",
+    autoConfirmedTitle: "Новая бронь (автоподтверждена)",
     confirmedBody: "Ждём вас!",
     declinedTitle: "Бронь не принята",
     declinedBody: "К сожалению, ресторан не может принять бронь на это время. Попробуйте выбрать другое время.",
@@ -121,6 +123,23 @@ function inline(...buttons: [string, string][]): InlineKeyboardMarkup {
 
 const join = (lines: string[]) => lines.join("\n");
 
+function staffDetails(
+  d: Extract<NotificationPayload, { kind: "booking_requested" }>["data"],
+  copy: Copy,
+  locale: MessageLocale,
+): string[] {
+  return [
+    venue(d),
+    ...line(copy.when, formatWhen(d.startsAt, locale)),
+    ...line(copy.guests, String(d.partySize)),
+    ...line(copy.table, d.tableLabel),
+    ...line(copy.name, d.guestName),
+    ...line(copy.phone, d.guestPhone),
+    ...line(copy.occasion, d.occasion),
+    ...line(copy.note, d.note),
+  ];
+}
+
 export function renderNotification(payload: NotificationPayload): RenderedMessage {
   const { locale } = payload;
   const copy = COPY[locale];
@@ -130,17 +149,7 @@ export function renderNotification(payload: NotificationPayload): RenderedMessag
       const d = payload.data;
       return {
         parseMode: "HTML",
-        text: join([
-          `<b>${copy.requestTitle}</b>`,
-          venue(d),
-          ...line(copy.when, formatWhen(d.startsAt, locale)),
-          ...line(copy.guests, String(d.partySize)),
-          ...line(copy.table, d.tableLabel),
-          ...line(copy.name, d.guestName),
-          ...line(copy.phone, d.guestPhone),
-          ...line(copy.occasion, d.occasion),
-          ...line(copy.note, d.note),
-        ]),
+        text: join([`<b>${copy.requestTitle}</b>`, ...staffDetails(d, copy, locale)]),
         replyMarkup: inline(
           [copy.confirm, callbackData.staffConfirm(d.bookingId)],
           [copy.decline, callbackData.staffDecline(d.bookingId)],
@@ -148,6 +157,12 @@ export function renderNotification(payload: NotificationPayload): RenderedMessag
       };
     }
     case "booking_confirmed":
+      if (payload.data.audience === "staff") {
+        return {
+          parseMode: "HTML",
+          text: join([`<b>${copy.autoConfirmedTitle}</b>`, ...staffDetails(payload.data, copy, locale)]),
+        };
+      }
       return {
         parseMode: "HTML",
         text: join([`<b>${copy.confirmedTitle}</b>`, ...guestSummary(payload.data, copy, locale), "", copy.confirmedBody]),

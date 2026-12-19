@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { applyHit, clientIpFrom, evaluateWindow, rateLimitKey } from "./rate-limit";
+import {
+  applyHit,
+  AUTH_START_RATE_LIMIT,
+  AUTH_STATUS_RATE_LIMIT,
+  clientIpFrom,
+  DRAFT_RATE_LIMIT,
+  evaluateWindow,
+  rateLimitKey,
+} from "./rate-limit";
 
 const now = new Date("2026-12-19T12:00:00Z");
 const WINDOW = 10 * 60 * 1000;
@@ -38,6 +46,15 @@ describe("rateLimitKey", () => {
     expect(key).not.toContain("203.0.113.7");
     expect(rateLimitKey("draft", "203.0.113.7")).toBe(key);
     expect(rateLimitKey("draft", "203.0.113.8")).not.toBe(key);
+    expect(rateLimitKey("auth_start", "203.0.113.7")).not.toBe(rateLimitKey("auth_status", "203.0.113.7"));
+  });
+});
+
+describe("rate limit rules", () => {
+  it("keeps auth polling more generous than start and draft creation", () => {
+    expect(DRAFT_RATE_LIMIT.limit).toBe(5);
+    expect(AUTH_START_RATE_LIMIT.limit).toBeGreaterThanOrEqual(DRAFT_RATE_LIMIT.limit);
+    expect(AUTH_STATUS_RATE_LIMIT.limit).toBeGreaterThan(AUTH_START_RATE_LIMIT.limit);
   });
 });
 

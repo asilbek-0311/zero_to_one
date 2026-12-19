@@ -4,6 +4,7 @@ import { Pool } from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import * as schema from "@/db/schema";
 import { cleanupExpired } from "./cleanup";
+import { closeStaleBookings, completeClearingBookings } from "./close-bookings";
 import { expirePendingHolds } from "./expire-holds";
 import { markNoShows } from "./no-shows";
 import { enqueueReminders } from "./reminders";
@@ -149,6 +150,53 @@ describe("markNoShows", () => {
     expect(await statusOf(ongoing.id)).toBe("confirmed");
     expect(await statusOf(seated.id)).toBe("seated");
     expect((await eventsFor(missed.id))[0]).toMatchObject({ type: "no_show", toStatus: "no_show" });
+  });
+});
+
+describe("completeClearingBookings", () => {
+  it("completes clearing bookings once branch clearingMinutes have passed", async () => {
+    await db.update(schema.branches).set({ bookingSettings: { clearingMinutes: 15 } }).where(eq(schema.branches.id, branchId));
+    const due = await insertBooking("clearing", at(-2 * HOUR), { clearedAt: at(-16 * 60_000) });
+    const fresh = await insertBooking("clearing", at(-2 * HOUR), { clearedAt: at(-5 * 60_000) });
+    const seated = await insertBooking("seated", at(-2 * HOUR));
+
+    expect(await completeClearingBookings(db, NOW)).toBe(1);
+    expect(await completeClearingBookings(db, NOW)).toBe(0);
+    expect(await statusOf(due.id)).toBe("completed");
+    expect(await statusOf(fresh.id)).toBe("clearing");
+    expect(await statusOf(seated.id)).toBe("seated");
+
+    const [row] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, due.id));
+    expect(row.completedAt?.getTime()).toBe(NOW.getTime());
+    expect((await eventsFor(due.id))[0]).toMatchObject({
+      type: "status_changed",
+      fromStatus: "clearing",
+      toStatus: "completed",
+      meta: { actor: "system", reason: "clearing_elapsed" },
+    });
+    await db.update(schema.branches).set({ bookingSettings: {} }).where(eq(schema.branches.id, branchId));
+  });
+});
+
+describe("closeStaleBookings", () => {
+  it("closes stale seated and clearing bookings at 04:00 without touching ongoing ones", async () => {
+    const staleSeated = await insertBooking("seated", at(-5 * HOUR));
+    const ongoingSeated = await insertBooking("seated", at(-1 * HOUR));
+    const staleClearing = await insertBooking("clearing", at(-1 * HOUR), { clearedAt: at(-2 * 60_000) });
+    const confirmed = await insertBooking("confirmed", at(-5 * HOUR));
+
+    expect(await closeStaleBookings(db, NOW)).toBe(2);
+    expect(await closeStaleBookings(db, NOW)).toBe(0);
+    expect(await statusOf(staleSeated.id)).toBe("completed");
+    expect(await statusOf(staleClearing.id)).toBe("completed");
+    expect(await statusOf(ongoingSeated.id)).toBe("seated");
+    expect(await statusOf(confirmed.id)).toBe("confirmed");
+    expect((await eventsFor(staleSeated.id))[0]).toMatchObject({
+      type: "status_changed",
+      fromStatus: "seated",
+      toStatus: "completed",
+      meta: { actor: "system", reason: "end_of_day" },
+    });
   });
 });
 

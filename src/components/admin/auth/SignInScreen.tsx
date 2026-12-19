@@ -101,7 +101,7 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
             type="button"
             onClick={start}
             disabled={phase === "starting"}
-            className={cx(BUTTON.primary, "w-full bg-[#229ED9] hover:bg-[#1b86b9]")}
+            className={cx(BUTTON.primary, "w-full bg-telegram hover:bg-telegram-hover")}
           >
             <TelegramIcon />
             {phase === "starting" ? t("starting") : t("button")}

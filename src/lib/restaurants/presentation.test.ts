@@ -40,7 +40,12 @@ describe("presentation helpers", () => {
     expect(pickLocalized({ uz: null, ru: "" }, "uz")).toBe("");
   });
 
-  it("splits bilingual perks", () => {
+  it("picks per-locale perks and still splits legacy bilingual strings", () => {
+    const perk = { uz: "Bolalar menyusi", ru: "Детское меню", en: "Kids' menu" };
+    expect(localizePerk(perk, "uz")).toBe("Bolalar menyusi");
+    expect(localizePerk(perk, "ru")).toBe("Детское меню");
+    expect(localizePerk(perk, "en")).toBe("Kids' menu");
+    expect(localizePerk({ uz: "Tort", ru: "Торт" }, "en")).toBe("Торт");
     expect(localizePerk("Bolalar menyusi / Детское меню", "uz")).toBe("Bolalar menyusi");
     expect(localizePerk("Bolalar menyusi / Детское меню", "ru")).toBe("Детское меню");
     expect(localizePerk("Dessert with a candle", "ru")).toBe("Dessert with a candle");

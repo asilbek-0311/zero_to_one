@@ -33,6 +33,10 @@ export interface RateLimitResult extends WindowState {
 
 /** Draft bookings: 5 per IP per 10 minutes. */
 export const DRAFT_RATE_LIMIT: RateLimitRule = { limit: 5, windowMs: 10 * 60 * 1000 };
+/** Telegram login start: 10 per IP per 10 minutes. */
+export const AUTH_START_RATE_LIMIT: RateLimitRule = { limit: 10, windowMs: 10 * 60 * 1000 };
+/** Telegram login status polling: 120 per IP per minute. */
+export const AUTH_STATUS_RATE_LIMIT: RateLimitRule = { limit: 120, windowMs: 60 * 1000 };
 
 /** The window after one more hit. Mirrors the SQL in `hitRateLimit`. */
 export function applyHit(previous: WindowState | null, now: Date, windowMs: number): WindowState {

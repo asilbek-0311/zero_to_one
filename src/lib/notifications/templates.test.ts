@@ -107,6 +107,23 @@ describe("renderNotification", () => {
     expect(message.text).toContain("Гость отменил бронь");
   });
 
+  it("notifies staff without buttons when a booking is auto-confirmed", () => {
+    const uz = render({
+      kind: "booking_confirmed",
+      locale: "uz",
+      data: { ...summary, audience: "staff", guestName: "Aziza <3", guestPhone: "+998901234567", occasion: "Birthday", note: "window" },
+    });
+    expect(uz.replyMarkup).toBeUndefined();
+    expect(uz.text).toContain("Yangi bron (avtotasdiqlangan)");
+    expect(uz.text).toContain("Aziza &lt;3");
+    expect(uz.text).toContain("+998901234567");
+    expect(uz.text).toContain("window");
+
+    const ru = render({ kind: "booking_confirmed", locale: "ru", data: { ...summary, audience: "staff" } });
+    expect(ru.replyMarkup).toBeUndefined();
+    expect(ru.text).toContain("Новая бронь (автоподтверждена)");
+  });
+
   it("defaults to Uzbek when no locale is given", () => {
     const message = render({ kind: "booking_confirmed", data: summary });
     expect(message.text).toContain("Bron tasdiqlandi");

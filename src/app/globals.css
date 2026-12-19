@@ -11,6 +11,7 @@
   --color-cream: #f2ede2;
   --color-sage: #e4ece6;
   --color-hairline: #e3ddcf;
+  --color-hairline-strong: #cfc7b4;
 
   /* Text */
   --color-ink: #14211c;
@@ -24,6 +25,8 @@
   --color-gold: #a98445;
   --color-gold-deep: #7a5c2a;
   --color-gold-soft: #f4ebd5;
+  --color-telegram: #229ed9;
+  --color-telegram-hover: #1b86b9;
 
   /* Status (always paired with a word, never colour alone) */
   --color-success: #2f6e55;
