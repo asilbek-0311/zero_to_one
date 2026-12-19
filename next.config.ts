@@ -13,6 +13,13 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Restaurant photos live in a private Neon bucket and are served through
+    // /api/media/<key> (see src/app/api/media). External https links stored by
+    // the platform admin are rendered unoptimized, so no remotePatterns.
+    localPatterns: [{ pathname: "/api/media/**", search: "" }],
+    formats: ["image/avif", "image/webp"],
+  },
   turbopack: {
     rules: {
       "*.css": {
