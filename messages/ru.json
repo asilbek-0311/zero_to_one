@@ -84,7 +84,8 @@
     "partnersOnly": "Только партнёры",
     "fromYou": "{distance} от вас",
     "instantConfirm": "Подтверждение сразу",
-    "byRequestShort": "По запросу"
+    "byRequestShort": "По запросу",
+    "moods": "Настроение"
   },
   "Restaurant": {
     "metaTitle": "{name} — бронирование столика в Ташкенте | Joyband",

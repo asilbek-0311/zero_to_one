@@ -84,7 +84,8 @@
     "partnersOnly": "Faqat hamkorlar",
     "fromYou": "sizdan {distance}",
     "instantConfirm": "Darhol tasdiqlanadi",
-    "byRequestShort": "So'rov bo'yicha"
+    "byRequestShort": "So'rov bo'yicha",
+    "moods": "Kayfiyat"
   },
   "Restaurant": {
     "metaTitle": "{name} — Toshkentda stol band qilish | Joyband",

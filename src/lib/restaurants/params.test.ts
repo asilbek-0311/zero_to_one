@@ -30,13 +30,13 @@ describe("slotQuerySchema", () => {
 
 describe("parseDiscoveryParams", () => {
   it("defaults to no filters and a party of 2", () => {
-    expect(parseDiscoveryParams({})).toEqual({ q: "", cuisine: null, price: null, date: null, party: 2, time: null, near: false, partner: false });
+    expect(parseDiscoveryParams({})).toEqual({ q: "", cuisine: null, price: null, date: null, party: 2, time: null, near: false, partner: false, mood: null });
   });
 
   it("reads valid values and the first of repeated params", () => {
     expect(
       parseDiscoveryParams({ q: "  plov ", cuisine: ["uzbek", "grill"], price: "3", date: "2026-12-24", party: "5", time: "19:00" }),
-    ).toEqual({ q: "plov", cuisine: "uzbek", price: 3, date: "2026-12-24", party: 5, time: "19:00", near: false, partner: false });
+    ).toEqual({ q: "plov", cuisine: "uzbek", price: 3, date: "2026-12-24", party: 5, time: "19:00", near: false, partner: false, mood: null });
   });
 
   it("drops invalid values instead of failing", () => {
@@ -49,12 +49,18 @@ describe("parseDiscoveryParams", () => {
       time: null,
       near: false,
       partner: false,
+      mood: null,
     });
+  });
+
+  it("reads a known mood and ignores others", () => {
+    expect(parseDiscoveryParams({ mood: "date-night" }).mood).toBe("date-night");
+    expect(parseDiscoveryParams({ mood: "rave" }).mood).toBeNull();
   });
 
   it("reads the near-me and partners-only switches only when set to 1", () => {
     expect(parseDiscoveryParams({ near: "1", partner: "1" })).toMatchObject({ near: true, partner: true });
-    expect(parseDiscoveryParams({ near: "yes", partner: "0" })).toMatchObject({ near: false, partner: false });
+    expect(parseDiscoveryParams({ near: "yes", partner: "0" })).toMatchObject({ near: false, partner: false, mood: null });
   });
 });
 

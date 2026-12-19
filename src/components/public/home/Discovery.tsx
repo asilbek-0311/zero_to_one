@@ -7,6 +7,7 @@ import { listListings } from "@/lib/listings/queries";
 import { searchKey, searchListings } from "@/lib/listings/search";
 import { clampDate, upcomingDates } from "@/lib/restaurants/dates";
 import { NEAR_COOKIE, parseNearCookie } from "@/lib/restaurants/geo";
+import { availableMoods, matchesMood } from "@/lib/restaurants/moods";
 import {
   discoveryQuery,
   LISTINGS_STEP,
@@ -23,7 +24,7 @@ import { branchIndexOf } from "../../art/cuisine-art";
 import { Object3D } from "../../art/Object3D";
 import { BTN } from "../../ui/styles";
 import { Listings } from "../listings/Listings";
-import { CuisineTiles, PriceFilter } from "./CuisineTiles";
+import { CuisineTiles, MoodChips, PriceFilter } from "./CuisineTiles";
 import { FeaturedRail } from "./FeaturedRail";
 import { QuickFilters } from "./QuickFilters";
 import { RestaurantCard } from "./RestaurantCard";
@@ -41,6 +42,7 @@ function applyFilters(cards: readonly BranchCard[], filters: DiscoveryFilters, t
   const words = searchKey(filters.q).split(/\s+/).filter(Boolean);
   return cards.filter((card) => {
     if (filters.partner && card.bookingVia !== "restaurant") return false;
+    if (filters.mood && !matchesMood(card, filters.mood)) return false;
     if (filters.cuisine && !card.cuisines.includes(filters.cuisine)) return false;
     if (filters.price && (card.priceLevel ?? 0) > filters.price) return false;
     if (words.length === 0) return true;
@@ -110,7 +112,14 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
   const moreBookable = filteredCards.length - visibleCards.length;
   const hasPartners = all.some((card) => card.bookingVia === "restaurant");
 
-  const hasFilters = Boolean(filters.q || filters.cuisine || filters.partner || (hasPriceLevels && filters.price));
+  const hasFilters = Boolean(filters.q || filters.cuisine || filters.partner || filters.mood || (hasPriceLevels && filters.price));
+  // A shared link may name a mood that has too few places now: keep it so the list still filters.
+  const commonMoods = availableMoods(all);
+  const activeMood = filters.mood;
+  const moods =
+    activeMood && !commonMoods.some((m) => m.mood === activeMood)
+      ? [...commonMoods, { mood: activeMood, count: all.filter((card) => matchesMood(card, activeMood)).length }]
+      : commonMoods;
   // The shelf is for browsing: it steps aside once the guest searches or sorts.
   const featuredPick = hasFilters || origin ? [] : pickFeatured(all, FEATURED_MAX);
   const featuredCards = featuredPick.length >= FEATURED_MIN ? featuredPick : [];
@@ -138,7 +147,7 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
     tx(`district.${l.district}` as never),
     ...l.cuisines.map((c) => tx(`cuisine.${c}` as never)),
   ];
-  const listings = filters.partner || (hasPriceLevels && filters.price) ? [] : searchListings(known, filters, listingLabels);
+  const listings = filters.partner || filters.mood || (hasPriceLevels && filters.price) ? [] : searchListings(known, filters, listingLabels);
   const listedCuisines = new Set(known.flatMap((l) => l.cuisines));
 
   const cuisinesPresent = CUISINES.filter((c) => listedCuisines.has(c) || all.some((card) => card.cuisines.includes(c)));
@@ -149,11 +158,12 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
         <SearchForm locale={locale} filters={{ ...filters, date }} dates={dates} basePath={basePath} />
       </div>
 
-      <section aria-labelledby="cuisine-title" className="mt-12 flex flex-col gap-5 md:mt-16">
-        <h2 id="cuisine-title" className="type-h2">
+      <section aria-labelledby="cuisine-title" className="mt-10 flex flex-col gap-2.5 md:mt-12">
+        <h2 id="cuisine-title" className="type-h3 mb-1">
           {t("cuisineTitle")}
         </h2>
         <CuisineTiles filters={filters} cuisines={cuisinesPresent} basePath={basePath} />
+        {moods.length > 0 && <MoodChips filters={filters} moods={moods} basePath={basePath} />}
       </section>
 
       {featuredRows.length > 0 && (
@@ -245,9 +255,9 @@ export function DiscoverySkeleton({ label }: { label: string }) {
       <p className="sr-only" role="status">
         {label}
       </p>
-      <div className="mt-16 flex gap-3 overflow-hidden">
+      <div className="mt-16 flex gap-2 overflow-hidden">
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="h-36 w-44 shrink-0 animate-pulse rounded-lg bg-tile-strong md:h-40 md:w-48" />
+          <div key={i} className="h-12 w-32 shrink-0 animate-pulse rounded-full bg-tile-strong" />
         ))}
       </div>
       <div className="mt-16 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">

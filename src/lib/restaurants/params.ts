@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MOODS, type Mood } from "./moods";
 
 /**
  * Validation for public URL and form inputs: slot lookups and discovery
@@ -47,6 +48,8 @@ export interface DiscoveryFilters {
   near: boolean;
   /** Only direct partners (`booking_via = 'restaurant'`). */
   partner: boolean;
+  /** One-tap reason to go out, see ./moods.ts. */
+  mood: Mood | null;
 }
 
 type RawParams = Record<string, string | string[] | undefined>;
@@ -63,6 +66,7 @@ export function parseDiscoveryParams(raw: RawParams): DiscoveryFilters {
   const date = isoDateSchema.safeParse(first(raw.date));
   const party = partySchema.safeParse(first(raw.party));
   const time = timeSchema.safeParse(first(raw.time));
+  const mood = z.enum(MOODS).safeParse(first(raw.mood));
   return {
     q,
     cuisine: cuisine.success ? cuisine.data : null,
@@ -72,6 +76,7 @@ export function parseDiscoveryParams(raw: RawParams): DiscoveryFilters {
     time: time.success ? time.data : null,
     near: first(raw.near) === "1",
     partner: first(raw.partner) === "1",
+    mood: mood.success ? mood.data : null,
   };
 }
 
