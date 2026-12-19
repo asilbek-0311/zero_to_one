@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 const STEPS = [1, 2, 3] as const;
 
-/** Three segments: done is plum, now is orchid, ahead is pale. */
+/** Three segments: done is coal, now is lime, ahead is pale. */
 export function StepBar({ step }: { step: 1 | 2 | 3 }) {
   const t = useTranslations("Booking");
   return (
@@ -13,7 +13,7 @@ export function StepBar({ step }: { step: 1 | 2 | 3 }) {
         {STEPS.map((n) => (
           <span
             key={n}
-            className={`h-2 rounded-full transition-colors duration-300 ${n < step ? "bg-plum" : n === step ? "bg-orchid" : "bg-tile"}`}
+            className={`h-2 rounded-full transition-colors duration-300 ${n < step ? "bg-coal" : n === step ? "bg-lime" : "bg-tile"}`}
           />
         ))}
       </div>

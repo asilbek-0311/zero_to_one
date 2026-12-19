@@ -197,7 +197,7 @@ export function BookingWidget(props: BookingWidgetProps) {
                 aria-pressed={active}
                 aria-label={d.label}
                 className={`${press} flex h-23 w-16 shrink-0 snap-start flex-col items-center justify-center gap-1.5 rounded-full ${
-                  active ? "bg-plum text-white" : "bg-tile text-ink hover:bg-tile-strong"
+                  active ? "bg-coal text-white" : "bg-tile text-ink hover:bg-tile-strong"
                 }`}
               >
                 <span className={`max-w-full truncate px-1 text-xs font-medium ${active ? "text-white/85" : "text-muted"}`}>{d.top}</span>
@@ -247,7 +247,7 @@ export function BookingWidget(props: BookingWidgetProps) {
                         setError(null);
                         setTime(slot);
                       }}
-                      className={`${press} h-12 rounded-full bg-tile text-[15px] font-semibold text-ink tabular hover:bg-plum hover:text-white`}
+                      className={`${press} h-12 rounded-full bg-tile text-[15px] font-semibold text-ink tabular hover:bg-coal hover:text-white`}
                     >
                       {slot}
                     </button>

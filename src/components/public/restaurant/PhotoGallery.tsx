@@ -91,7 +91,7 @@ export function PhotoGallery({ photos, labels }: PhotoGalleryProps) {
       <dialog
         ref={dialogRef}
         aria-label={labels.dialog}
-        className="m-auto h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-plum-deep/95"
+        className="m-auto h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-coal-deep/95"
         onClick={(e) => {
           if (e.target === e.currentTarget) dialogRef.current?.close();
         }}
@@ -110,7 +110,7 @@ export function PhotoGallery({ photos, labels }: PhotoGalleryProps) {
             </div>
             <div className="flex items-center gap-3 text-white">
               {total > 1 && (
-                <button type="button" onClick={() => step(-1)} aria-label={labels.prev} className="flex size-13 items-center justify-center rounded-full bg-plum-hi hover:bg-plum focus-visible:outline-orchid">
+                <button type="button" onClick={() => step(-1)} aria-label={labels.prev} className="flex size-13 items-center justify-center rounded-full bg-coal-hi hover:bg-coal focus-visible:outline-lime">
                   <ChevronLeft aria-hidden size={24} strokeWidth={2.2} />
                 </button>
               )}
@@ -118,11 +118,11 @@ export function PhotoGallery({ photos, labels }: PhotoGalleryProps) {
                 {fill(labels.counter, index + 1, total)}
               </span>
               {total > 1 && (
-                <button type="button" onClick={() => step(1)} aria-label={labels.next} className="flex size-13 items-center justify-center rounded-full bg-plum-hi hover:bg-plum focus-visible:outline-orchid">
+                <button type="button" onClick={() => step(1)} aria-label={labels.next} className="flex size-13 items-center justify-center rounded-full bg-coal-hi hover:bg-coal focus-visible:outline-lime">
                   <ChevronRight aria-hidden size={24} strokeWidth={2.2} />
                 </button>
               )}
-              <button type="button" onClick={() => dialogRef.current?.close()} className={`${BTN.white} ml-2 focus-visible:outline-orchid`} autoFocus>
+              <button type="button" onClick={() => dialogRef.current?.close()} className={`${BTN.white} ml-2 focus-visible:outline-lime`} autoFocus>
                 {labels.close}
               </button>
             </div>

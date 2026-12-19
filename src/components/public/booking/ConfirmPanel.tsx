@@ -27,7 +27,7 @@ export function ConfirmPanel({ draft, restaurantName, phone, onRestart }: Confir
     const confirmed = phase === "confirmed";
     return (
       <div className="flex animate-rise flex-col gap-6" role="status">
-        <div className="flex flex-col items-center rounded-lg bg-orchid px-5 pt-6 pb-6 text-center">
+        <div className="flex flex-col items-center rounded-lg bg-lime px-5 pt-6 pb-6 text-center">
           <Object3D name={confirmed ? "table" : "bell"} sizes="240px" className={confirmed ? "w-56" : "w-40"} />
           <h3 className="type-h2 mt-5">{confirmed ? t("done.confirmedTitle") : t("done.requestedTitle")}</h3>
           <p className="mt-2 text-[15px] leading-snug font-semibold text-ink-2">
@@ -65,7 +65,7 @@ export function ConfirmPanel({ draft, restaurantName, phone, onRestart }: Confir
   return (
     <div className="flex animate-rise flex-col gap-6">
       <StepBar step={3} />
-      <div className="relative isolate min-h-47 overflow-hidden rounded-lg bg-orchid p-5 pr-34">
+      <div className="relative isolate min-h-47 overflow-hidden rounded-lg bg-lime p-5 pr-34">
         <p className="text-xl leading-tight font-extrabold tracking-[-0.02em]">{restaurantName}</p>
         <p className="mt-2 text-[15px] leading-snug font-semibold text-ink-2">{draft.summary}</p>
         <Object3D name="phone" small sizes="130px" className="absolute top-4 right-4 -z-10 w-26" />
@@ -77,7 +77,7 @@ export function ConfirmPanel({ draft, restaurantName, phone, onRestart }: Confir
       <div className="flex flex-col gap-2.5">
         <a href={draft.botUrl} target="_blank" rel="noopener noreferrer" className={BTN.wide}>
           {t("confirm.open")}
-          <span className="flex size-11 items-center justify-center rounded-full bg-orchid text-ink">
+          <span className="flex size-11 items-center justify-center rounded-full bg-lime text-ink">
             <TelegramIcon />
           </span>
         </a>

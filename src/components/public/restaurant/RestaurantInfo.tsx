@@ -22,7 +22,7 @@ interface InfoProps {
   locale: PublicLocale;
 }
 
-const textLink = "rounded-sm text-violet underline-offset-4 hover:underline";
+const textLink = "rounded-sm text-olive underline-offset-4 hover:underline";
 
 export async function RestaurantAbout({ branch, locale }: InfoProps) {
   const t = await getTranslations("Restaurant");
@@ -123,8 +123,8 @@ export async function RestaurantFacts({ branch, locale }: InfoProps) {
   return (
     <>
       {(address || geo) && (
-        <section aria-labelledby="address-title" className="relative isolate grid gap-6 overflow-hidden rounded-xl bg-art-blue p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-8">
-          <Shape name="circle" className="absolute -right-16 -bottom-28 -z-10 h-80 text-art-blue-2" />
+        <section aria-labelledby="address-title" className="relative isolate grid gap-6 overflow-hidden rounded-xl bg-art-wood p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-8">
+          <Shape name="circle" className="absolute -right-16 -bottom-28 -z-10 h-80 text-art-wood-2" />
           <div className="flex flex-col items-start gap-5">
             <div className="rounded-lg bg-surface px-5 py-4">
               <h2 id="address-title" className="text-sm text-muted">

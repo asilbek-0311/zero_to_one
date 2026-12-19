@@ -60,7 +60,7 @@ export function DetailsForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex animate-rise flex-col gap-6" aria-labelledby="details-title">
-      <div className="relative isolate flex min-h-44 flex-col items-start justify-between gap-4 overflow-hidden rounded-lg bg-orchid p-5">
+      <div className="relative isolate flex min-h-44 flex-col items-start justify-between gap-4 overflow-hidden rounded-lg bg-lime p-5">
         <div>
           <p className="text-[2.75rem] leading-none font-extrabold tracking-[-0.035em] tabular">{time}</p>
           <p className="mt-2 text-[15px] leading-snug font-semibold text-ink-2">
@@ -94,7 +94,7 @@ export function DetailsForm({
             return (
               <label
                 key={o.key || "none"}
-                className={`${PILL.base} has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet ${active ? PILL.on : PILL.offOnCard}`}
+                className={`${PILL.base} has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-olive ${active ? PILL.on : PILL.offOnCard}`}
               >
                 <input type="radio" name="occasion" value={o.key} checked={active} onChange={() => setOccasion(o.key)} className="sr-only" />
                 {o.label}
@@ -105,7 +105,7 @@ export function DetailsForm({
       </fieldset>
 
       {perk && (
-        <div className="flex animate-rise items-center gap-4 rounded-lg bg-orchid-note p-4" aria-live="polite">
+        <div className="flex animate-rise items-center gap-4 rounded-lg bg-lime-note p-4" aria-live="polite">
           <Object3D name="cake" small sizes="72px" className="w-16 shrink-0" />
           <p className="text-[15px] leading-snug">
             <span className="block text-sm text-muted">{t("perkIncluded")}</span>
@@ -132,7 +132,7 @@ export function DetailsForm({
       <div className="flex flex-col gap-4">
         <button type="submit" disabled={submitting} className={BTN.wide}>
           {submitting ? t("submitting") : t("submit")}
-          <span className="flex size-11 items-center justify-center rounded-full bg-orchid text-ink">
+          <span className="flex size-11 items-center justify-center rounded-full bg-lime text-ink">
             <TelegramIcon />
           </span>
         </button>
