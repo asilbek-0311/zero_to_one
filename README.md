@@ -20,7 +20,7 @@ The host sees the whole room at a glance: who is seated, who is coming and who i
   <img src="docs/images/floor.webp" alt="Floor plan on a tablet with tables, chairs, guest names and new booking requests." width="100%">
 </p>
 
-The same evening as a timeline, and the staff app on a phone.
+The same day as a timeline, and the staff app on a phone.
 
 <p align="center">
   <img src="docs/images/staff.webp" alt="Timeline of bookings per table on a tablet, next to the staff app on a phone." width="100%">
