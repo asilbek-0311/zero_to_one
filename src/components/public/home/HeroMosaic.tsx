@@ -24,6 +24,13 @@ const CELLS: Cell[] = [
 ];
 
 /**
+ * Phones show one row, or two when the screen is tall enough, so the whole
+ * search form fits above the menu bar on the first screen.
+ */
+const rowClass = (index: number) =>
+  index >= 6 ? "max-sm:hidden" : index >= 3 ? "max-sm:[@media(max-height:719px)]:hidden" : "";
+
+/**
  * The opening picture: the reference's wall of shapes, with the evening on it
  * (a table for two and dishes from Tashkent's kitchens).
  */
@@ -33,7 +40,7 @@ export function HeroMosaic({ className = "" }: { className?: string }) {
       {CELLS.map((cell, i) => (
         <div
           key={i}
-          className={`relative flex animate-rise items-center justify-center ${cell.shape === "pill" ? `col-span-2 rounded-full ${cell.color}` : "aspect-square"}`}
+          className={`relative flex animate-rise items-center justify-center ${cell.shape === "pill" ? `col-span-2 rounded-full ${cell.color}` : "aspect-square"} ${rowClass(i)}`}
           style={{ animationDelay: `${i * 60}ms` }}
         >
           {cell.shape !== "pill" && <Shape name={cell.shape} className={`absolute inset-0 size-full ${cell.color}`} />}
