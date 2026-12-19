@@ -73,8 +73,8 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] "Call to book" visible up front on the restaurant page for guests without Telegram (`BookingWidget.tsx`).
 - [x] New UI for guest site, staff app and platform with own 3D objects (`docs/DESIGN.md`, `design/3d`, branch `frontend`). Supersedes the look of `prototype/`; flows are unchanged.
 - [x] Home page motion: steam over the plov, message popping out of the phone (`design/motion`).
-- [x] Real restaurants from open data, by phone (`src/lib/listings`, `data/README.md`), with counted "Show number", Copy and Call (`listing_events`, `/platform/interest`).
-- [ ] A place in the phone list signs up: set `partner: true` in `data/tashkent_restaurants.json`, run `pnpm listings:build`, create it in `/platform`.
+- [x] Real restaurants from open data, by phone (`listings` table, `src/lib/listings`, `data/README.md`), with counted "Show number", Copy and Call (`listing_events`, `/platform/interest`).
+- [ ] Button in `/platform` to hide a place from the phone list or turn it into a bookable restaurant (for now: `listings.is_visible` in the database, then create it in `/platform`).
 - [x] E2E (Playwright, `pnpm e2e`, dedicated Neon `e2e` branch, fake Telegram): home, booking manual + auto-confirm, cancel in bot, staff accept, 404s. Runs in CI when `E2E_DATABASE_URL` secret is set.
 
 ## Phase 4 — Staff app (`/admin`)

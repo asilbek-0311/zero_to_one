@@ -27,7 +27,9 @@ python3 data/scripts/merge.py && python3 data/scripts/fetch_sites.py && python3 
 ```
 
 ## On the website
-`pnpm listings:build` turns `tashkent_restaurants.json` into `src/lib/listings/listings.json`, the list guests see.
+`pnpm listings:import` puts every place into the `listings` table of the database in `.env`, with all the details. Guests see the rows with `is_visible`: restaurants and banquet halls with a phone we trust, without doubles.
 
-- A restaurant signs up: set `partner` to true here, run the command, and create the restaurant in `/platform`. It leaves the phone list and becomes bookable.
-- A restaurant asks to be removed: add its id to `HIDDEN` in `scripts/build-listings.ts` and run the command.
+- Run it again after the data changes. It adds new places and refreshes the facts. It never changes `is_visible` of a place that is already there.
+- A restaurant signs up: set `is_visible` to false and create the restaurant in `/platform`. It leaves the phone list and becomes bookable.
+- A restaurant asks to be removed: set `is_visible` to false.
+- The website picks up changes within an hour, or straight away after a deploy.

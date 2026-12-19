@@ -2,12 +2,12 @@
 
 ## Unreleased — Real restaurants of Tashkent
 
-- The data branch is merged: 1,651 places from open data (`data/`). The 484 with a phone we trust are on the home page and the Tashkent page under the bookable ones, with search in both alphabets, cuisine filter, map and Instagram links. `pnpm listings:build` makes the website's list (`src/lib/listings/listings.json`).
+- The data branch is merged: 1,651 places from open data (`data/`), stored in the new `listings` table with everything we know (`pnpm listings:import`, safe to run again). The 484 with a phone we trust (`is_visible`) are on the home page and the Tashkent page under the bookable ones, with search in both alphabets, cuisine filter, map and Instagram links.
 - "Show number" reveals the phone, then offers Call and Copy. The phone is never in the page source. Every step is counted in the new `listing_events` table: one person counts once per restaurant and day, robots and platform admins do not count, and no personal data is stored.
 - `/platform/interest`: people who asked for a number, copied it or tapped Call, by period, restaurant and source (`?from=instagram`).
 - Two new cuisines, Asian and Turkish, with their own 3D dishes (sushi, simit with tea).
 - Fixed: the header was wider than the screen on phones under 400 px and on tablets.
-- Migration: `drizzle/0004_listing_events.sql`.
+- Migrations: `drizzle/0004_listing_events.sql`, `drizzle/0005_listings.sql`.
 
 ## Unreleased — Home page motion
 
