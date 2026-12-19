@@ -16,7 +16,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 
 ---
 
-## Phase 0 — Infrastructure ✅
+## Phase 0 — Infrastructure
 
 - [x] Repo, CI (`.github/workflows/ci.yml`), branch `main` is default.
 - [x] Neon Postgres (main branch = production, `test` branch = DB tests). Neon S3 bucket for files.
@@ -27,6 +27,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] Preview deployments: give Preview env its own Neon branch (never the production DB), so PR previews build.
 - [ ] Error tracking (Sentry, `SENTRY_DSN`) and product analytics (PostHog, `NEXT_PUBLIC_POSTHOG_KEY`).
 - [ ] Upgrade Vercel to Pro before paid/commercial use (Hobby is non-commercial).
+- [ ] Notification latency: tick runs every 5 min (SPEC-MVP wants ~1 min) — consider a 1-min external trigger or sending right after enqueue (bot already does for webhook-driven updates).
 
 ## Phase 1 — Core (data + booking engine) ✅
 
@@ -50,6 +51,9 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] Consider grammY only if the bot grows (multi-step conversations, menus, Mini App); now raw Bot API in `src/lib/telegram/bot-api.ts`.
 - [ ] Staff chat language: decide per branch (`branches.staff_locale`) — now defaults to uz.
 - [ ] Decide: phone already on another account (user switched Telegram) — now refused with a message.
+- [ ] (wip) Staff "Table cleaned" button in the staff chat (clearing → completed) and guest thank-you message after a completed visit.
+- [ ] Mini App `/tg`: auto sign-in via validated `initData`, one-tap confirm (validator exists: `src/lib/telegram/init-data.ts`). Not blocking for a web + bot pilot.
+- [ ] Decide staff sign-in: Telegram-only for pilot (current) vs. email magic link for hosts without Telegram.
 
 ## Phase 3 — Guest site
 
@@ -63,8 +67,11 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] "Change" on the confirm screen releases the old draft (`DELETE /api/bookings/[id]/status` + `releaseBookingDraft` in `src/lib/bookings/draft.ts`).
 - [x] Unknown restaurant slug returns HTTP 404 (moved `notFound()` outside `<Suspense>` in `src/app/[locale]/r/[slug]/page.tsx` + localized `not-found.tsx`).
 - [x] Per-locale perk fields (`LocalizedPerk` in `branches.perks`, `localizePerk` with legacy fallback, demo seed updated).
-- [ ] Restaurant photos, city page, "Live tonight", collections.
-- [ ] E2E (Playwright): browse → pick slot → draft created → bot confirm simulated → booking `requested`.
+- [ ] (wip) Restaurant photos: upload to Neon S3 from `/platform` and `/admin` settings; gallery + cover on restaurant page (now URLs only).
+- [ ] City page (SPEC-MVP scope).
+- [ ] `.ics` "add to calendar" on the booking done screen and `/me`.
+- [ ] "Call to book" visible up front on the restaurant page for guests without Telegram.
+- [ ] (wip) E2E (Playwright): browse → pick slot → draft created → bot confirm simulated → booking `requested`.
 
 ## Phase 4 — Staff app (`/admin`)
 
@@ -77,11 +84,11 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] Overview/reports screen (prototype).
 - [x] Tokens: Telegram blue (`--color-telegram`, `--color-telegram-hover`) and stronger border (`--color-hairline-strong`) in `src/app/globals.css`, used in admin UI.
 - [x] Staff invites: owner adds a manager/host (`staff_invites` migration `0002`, `src/lib/auth/staff-invites.ts`, Telegram `/start invite_…` bot flow, owner Team section in `/admin/b/[branchSlug]/settings`).
-- [ ] Photos upload to Neon S3 (restaurant/branch images).
+- [ ] Branch profile + perks editor for owners in `/admin` settings (platform admin has it; owners don't yet).
 
 ## Phase 5 — Pilot launch
 
-- [ ] Platform admin `/platform`: create restaurant + branches, publish/unpublish (users with `is_platform_admin`).
+- [x] Platform admin `/platform`: restaurants, branches (all listing fields, hours, rules, perks), zones/tables batch setup, publish/unpublish, owner invite via Telegram, members. Gaps: delete restaurant/branch, image upload, pre-sign-in language switch (cookie path `/admin`).
 - [ ] Onboard 1–3 pilot restaurants (owner provides: branches, zones, tables, hours, photos, phone, staff Telegram group). Consider the scraped list on GitHub branch `data` (`data/tashkent_restaurants.*`) for the directory.
 - [ ] Set `SHOW_DEMO=false` in production once real restaurants are live.
 - [ ] Staff training: one-page guide for hosts (uz/ru).
