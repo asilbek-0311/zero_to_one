@@ -22,6 +22,13 @@
       "when": 1797649819524,
       "tag": "0002_staff_invites",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797651205972,
+      "tag": "0003_memberships_unique",
+      "breakpoints": true
     }
   ]
 }

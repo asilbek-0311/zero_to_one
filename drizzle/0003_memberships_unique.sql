@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "memberships_user_restaurant_uniq" ON "memberships" USING btree ("user_id","restaurant_id");

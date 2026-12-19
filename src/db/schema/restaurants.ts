@@ -9,6 +9,7 @@ import {
   pgTable,
   smallint,
   text,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
 import type { BookingSettings } from "@/lib/booking-settings";
@@ -110,7 +111,12 @@ export const memberships = pgTable(
     status: membershipStatus("status").notNull().default("invited"),
     ...timestamps(),
   },
-  (t) => [index("memberships_user_idx").on(t.userId), index("memberships_restaurant_idx").on(t.restaurantId)],
+  (t) => [
+    index("memberships_user_idx").on(t.userId),
+    index("memberships_restaurant_idx").on(t.restaurantId),
+    /** One membership per user per restaurant; invite accepts upsert on this. */
+    uniqueIndex("memberships_user_restaurant_uniq").on(t.userId, t.restaurantId),
+  ],
 );
 
 /**

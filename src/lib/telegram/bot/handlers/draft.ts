@@ -11,7 +11,7 @@ import {
   reservedBookingOf,
 } from "../booking-link";
 import { answer, editHtml, inlineRow, sendHtml, upsertSender, userLocale, type BotDeps } from "../context";
-import { draftOutcomeText, draftSummaryText, statusLabel, t, type DraftView } from "../texts";
+import { bookingLimitText, draftOutcomeText, draftSummaryText, statusLabel, t, type DraftView } from "../texts";
 import { botCallbackData, type CallbackQuery, type IncomingMessage, type TelegramUser } from "../update";
 
 /**
@@ -106,7 +106,7 @@ export function finalizeOutcome(locale: MessageLocale, result: FinalizeDraftResu
     case "slot_taken":
       return t(locale, "slotTaken");
     case "booking_limit":
-      return t(locale, "bookingLimit");
+      return bookingLimitText(locale);
     case "not_pending":
       return t(locale, "notPending");
     case "phone_required":

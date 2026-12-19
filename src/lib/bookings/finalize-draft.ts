@@ -4,6 +4,7 @@ import * as schema from "@/db/schema";
 import { resolveBookingSettings } from "@/lib/booking-settings";
 import { enqueueNotification } from "@/lib/notifications/enqueue";
 import { createBooking, NoTableAvailableError, TableDoesNotFitError, TableTakenError } from "./create";
+import { MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH } from "./limits";
 import { assertTransition } from "./state-machine";
 import {
   bookingSummary,
@@ -26,8 +27,7 @@ export interface FinalizeDraftInput {
   now?: Date;
 }
 
-/** SPEC-MVP §2: at most 3 active future bookings per guest per branch. */
-export const MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH = 3;
+export { MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH };
 const ACTIVE_FUTURE_STATUSES = ["requested", "confirmed", "seated"] as const;
 
 export type FinalizeFailure =

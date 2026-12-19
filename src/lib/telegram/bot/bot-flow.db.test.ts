@@ -9,7 +9,7 @@ import type { BotApi, ReplyMarkup, TelegramMessage } from "@/lib/telegram/bot-ap
 import { localDateTime } from "@/lib/time";
 import type { BotDeps } from "./context";
 import { handleUpdate } from "./handle-update";
-import { t } from "./texts";
+import { bookingLimitText, t } from "./texts";
 import { parseUpdate, type TelegramUpdate } from "./update";
 
 const { pool, db } = openTestDb();
@@ -219,7 +219,7 @@ describe("booking deep link with the contact step", () => {
     const [confirm] = lastButtons();
     await handleUpdate(deps, press(506, confirm));
     expect(await bookingStatus(draft.id)).toBe("expired");
-    expect(log.at(-1)?.text).toContain(t("ru", "bookingLimit"));
+    expect(log.at(-1)?.text).toContain(bookingLimitText("ru"));
   });
 });
 

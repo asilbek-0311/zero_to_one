@@ -42,6 +42,6 @@ export async function handleInviteCallback(
   if (action.action === "decline") return finish(t(locale, "inviteDeclined"));
 
   const result = await acceptStaffInvite(deps.db, { inviteId: action.inviteId, userId: user.id, now: deps.now() });
-  if (!result.ok) return finish(t(locale, "inviteInvalid"));
+  if (!result.ok) return finish(t(locale, result.reason === "disabled_member" ? "inviteDisabledMember" : "inviteInvalid"));
   return finish(inviteAcceptedText(locale, result, deps.siteUrl));
 }

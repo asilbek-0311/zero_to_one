@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  bookingLimitText,
   cancelTooLateText,
   draftSummaryText,
   staffOutcomeText,
@@ -51,5 +52,16 @@ describe("bot texts", () => {
       expect(t("ru", key)).toBeTruthy();
     }
     expect(cancelTooLateText("ru", "+998712000000")).toMatch(/\+998712000000$/);
+  });
+});
+
+describe("bookingLimitText", () => {
+  it("uses the shared limit constant", async () => {
+    const { MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH } = await import("@/lib/bookings/limits");
+    for (const locale of ["uz", "ru"] as const) {
+      const text = bookingLimitText(locale);
+      expect(text).toContain(String(MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH));
+      expect(text).not.toContain("{max}");
+    }
   });
 });

@@ -2,6 +2,7 @@ import { and, eq, gt, inArray, isNull } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type * as schema from "@/db/schema";
 import { branches, memberships, restaurants, staffInvites } from "@/db/schema";
+import { mergeInviteIntoMembership } from "./membership-merge";
 import type { Role } from "./permissions";
 import { generateToken, hashToken, isWellFormedToken } from "./tokens";
 
@@ -107,67 +108,84 @@ export async function previewStaffInvite(
 
 export type AcceptInviteResult =
   | { ok: true; restaurantId: string; restaurantName: string; role: Role }
-  | { ok: false; reason: "invalid" };
+  /**
+   * `invalid`: expired, revoked, used or unknown. `disabled_member`: the user
+   * was disabled in this restaurant and the invite would lower their role; the
+   * invite stays open so an owner can re-enable them instead.
+   */
+  | { ok: false; reason: "invalid" | "disabled_member" };
+
+class InviteRefused extends Error {
+  constructor(readonly reason: "invalid" | "disabled_member") {
+    super(`Invite refused: ${reason}`);
+    this.name = "InviteRefused";
+  }
+}
 
 /**
- * Atomically claim an open staff invite and create (or reactivate) the user's
- * membership in that restaurant. Never downgrades an existing active owner.
+ * Atomically claim an open staff invite and create or merge the user's
+ * membership in that restaurant. Never lowers privilege (see
+ * mergeInviteIntoMembership). Concurrent accepts by the same user are
+ * serialised by the unique (user_id, restaurant_id) index: the first insert
+ * wins, later ones lock that row and merge into it.
  */
 export async function acceptStaffInvite(
   db: Database,
   { inviteId, userId, now = new Date() }: { inviteId: string; userId: string; now?: Date },
 ): Promise<AcceptInviteResult> {
-  return db.transaction(async (tx) => {
-    const [invite] = await tx
-      .update(staffInvites)
-      .set({ acceptedByUserId: userId, acceptedAt: now })
-      .where(
-        and(
-          eq(staffInvites.id, inviteId),
-          isNull(staffInvites.acceptedAt),
-          isNull(staffInvites.revokedAt),
-          gt(staffInvites.expiresAt, now),
-        ),
-      )
-      .returning();
-    if (!invite) return { ok: false, reason: "invalid" };
+  try {
+    return await db.transaction(async (tx) => {
+      const [invite] = await tx
+        .update(staffInvites)
+        .set({ acceptedByUserId: userId, acceptedAt: now })
+        .where(
+          and(
+            eq(staffInvites.id, inviteId),
+            isNull(staffInvites.acceptedAt),
+            isNull(staffInvites.revokedAt),
+            gt(staffInvites.expiresAt, now),
+          ),
+        )
+        .returning();
+      if (!invite) throw new InviteRefused("invalid");
 
-    const [restaurant] = await tx
-      .select({ name: restaurants.name })
-      .from(restaurants)
-      .where(eq(restaurants.id, invite.restaurantId))
-      .limit(1);
-    if (!restaurant) return { ok: false, reason: "invalid" };
+      const [restaurant] = await tx
+        .select({ name: restaurants.name })
+        .from(restaurants)
+        .where(eq(restaurants.id, invite.restaurantId))
+        .limit(1);
+      if (!restaurant) throw new InviteRefused("invalid");
 
-    const [existing] = await tx
-      .select()
-      .from(memberships)
-      .where(and(eq(memberships.userId, userId), eq(memberships.restaurantId, invite.restaurantId)))
-      .limit(1)
-      .for("update");
+      const fresh = mergeInviteIntoMembership(null, invite);
+      if (!fresh.ok) throw new InviteRefused(fresh.reason);
+      const [inserted] = await tx
+        .insert(memberships)
+        .values({ userId, restaurantId: invite.restaurantId, ...fresh.grant })
+        .onConflictDoNothing({ target: [memberships.userId, memberships.restaurantId] })
+        .returning({ role: memberships.role });
 
-    let finalRole: Role = invite.role;
-    if (existing) {
-      if (existing.role === "owner" && existing.status === "active") {
-        finalRole = "owner";
-      } else {
-        await tx
-          .update(memberships)
-          .set({ role: invite.role, branchIds: invite.branchIds, status: "active" })
-          .where(eq(memberships.id, existing.id));
+      let finalRole: Role = inserted?.role ?? invite.role;
+      if (!inserted) {
+        const [existing] = await tx
+          .select()
+          .from(memberships)
+          .where(and(eq(memberships.userId, userId), eq(memberships.restaurantId, invite.restaurantId)))
+          .limit(1)
+          .for("update");
+        if (!existing) throw new InviteRefused("invalid");
+        const merged = mergeInviteIntoMembership(existing, invite);
+        if (!merged.ok) throw new InviteRefused(merged.reason);
+        await tx.update(memberships).set(merged.grant).where(eq(memberships.id, existing.id));
+        finalRole = merged.grant.role;
       }
-    } else {
-      await tx.insert(memberships).values({
-        userId,
-        restaurantId: invite.restaurantId,
-        branchIds: invite.branchIds,
-        role: invite.role,
-        status: "active",
-      });
-    }
 
-    return { ok: true, restaurantId: invite.restaurantId, restaurantName: restaurant.name, role: finalRole };
-  });
+      return { ok: true as const, restaurantId: invite.restaurantId, restaurantName: restaurant.name, role: finalRole };
+    });
+  } catch (error) {
+    // Throwing rolls the claim back, so a refused invite stays usable.
+    if (error instanceof InviteRefused) return { ok: false, reason: error.reason };
+    throw error;
+  }
 }
 
 export async function revokeStaffInvite(

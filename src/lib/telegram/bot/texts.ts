@@ -1,6 +1,7 @@
 import type { BookingStatus } from "@/db/schema/enums";
 import type { Role } from "@/lib/auth/permissions";
 import type { MessageLocale } from "@/lib/notifications/payload";
+import { MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH } from "@/lib/bookings/limits";
 import { escapeHtml, formatWhen, guestCount } from "@/lib/notifications/templates";
 
 /**
@@ -47,7 +48,7 @@ const COPY = {
     requested: "So'rov restoranga yuborildi. Tasdiqlashsa, shu yerda xabar beramiz.",
     confirmed: "Bron tasdiqlandi! Sizni kutamiz.",
     slotTaken: "Afsuski, bu vaqt band bo'lib qoldi. Saytda boshqa vaqtni tanlang.",
-    bookingLimit: "Bu filialda bir vaqtda ko'pi bilan 3 ta faol bron bo'lishi mumkin.",
+    bookingLimitTemplate: "Bu filialda bir vaqtda ko'pi bilan {max} ta faol bron bo'lishi mumkin.",
     notPending: "Bu bron endi faol emas.",
     draftCancelled: "Bron bekor qilindi.",
     staffConfirmed: "Tasdiqlandi",
@@ -71,6 +72,8 @@ const COPY = {
     inviteOpenAdmin: "Admin panelni ochish",
     inviteDeclined: "Taklif rad etildi.",
     inviteInvalid: "Taklif havolasi eskirgan, bekor qilingan yoki allaqachon ishlatilgan.",
+    inviteDisabledMember:
+      "Bu restoranda kirishingiz o'chirilgan va bu taklif lavozimingizni pasaytiradi. Restoran egasidan kirishingizni qayta yoqishini so'rang.",
     error: "Nimadir xato ketdi. Birozdan keyin qayta urinib ko'ring.",
     role: {
       owner: "Egasi",
@@ -113,7 +116,7 @@ const COPY = {
     requested: "Заявка отправлена в ресторан. Напишем здесь, когда её подтвердят.",
     confirmed: "Бронь подтверждена! Ждём вас.",
     slotTaken: "К сожалению, это время уже заняли. Выберите другое время на сайте.",
-    bookingLimit: "В этом филиале может быть не больше 3 активных броней одновременно.",
+    bookingLimitTemplate: "В этом филиале может быть не больше {max} активных броней одновременно.",
     notPending: "Эта бронь уже не активна.",
     draftCancelled: "Бронь отменена.",
     staffConfirmed: "Подтверждено",
@@ -137,6 +140,8 @@ const COPY = {
     inviteOpenAdmin: "Открыть панель управления",
     inviteDeclined: "Приглашение отклонено.",
     inviteInvalid: "Ссылка приглашения устарела, отозвана или уже использована.",
+    inviteDisabledMember:
+      "Ваш доступ в этом ресторане отключён, а это приглашение понизило бы вашу роль. Попросите владельца снова включить доступ.",
     error: "Что-то пошло не так. Попробуйте чуть позже.",
     role: {
       owner: "Владелец",
@@ -163,6 +168,11 @@ type SimpleKey = { [K in keyof (typeof COPY)["uz"]]: (typeof COPY)["uz"][K] exte
 /** A fixed line of copy (contains no user data). */
 export function t(locale: MessageLocale, key: SimpleKey): string {
   return COPY[locale][key];
+}
+
+/** Per-branch active booking limit, with the number taken from the shared constant. */
+export function bookingLimitText(locale: MessageLocale): string {
+  return COPY[locale].bookingLimitTemplate.replace("{max}", String(MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH));
 }
 
 export function statusLabel(locale: MessageLocale, status: BookingStatus): string {
