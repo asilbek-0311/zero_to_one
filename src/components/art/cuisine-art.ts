@@ -36,14 +36,18 @@ export function cuisineArt(cuisine: string): ArtSpec {
 }
 
 /**
- * The dish that stands in for a restaurant without photos. Picks one of its own
- * cuisines by slug, so two branches of one restaurant do not look the same and
- * the same branch always does.
+ * The dish that stands in for a restaurant without photos: its main (first)
+ * cuisine. Further branches of the same restaurant take the next cuisine, so
+ * neighbours in a list do not look identical. `branchIndex` is the branch's
+ * place among its siblings sorted by name.
  */
-export function restaurantArt(cuisines: readonly string[], slug: string): ArtSpec {
+export function restaurantArt(cuisines: readonly string[], branchIndex = 0): ArtSpec {
   const known = cuisines.filter((c) => c in CUISINE_ART);
   if (known.length === 0) return ALL_CUISINES_ART;
-  let hash = 0;
-  for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) % 9973;
-  return cuisineArt(known[hash % known.length]);
+  return cuisineArt(known[branchIndex % known.length]);
+}
+
+/** Place of a branch among the restaurant's branches, by name. */
+export function branchIndexOf(name: string, siblingNames: readonly string[]): number {
+  return siblingNames.filter((other) => other < name).length;
 }

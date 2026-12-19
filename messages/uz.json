@@ -36,21 +36,35 @@
     "cuisine": "Oshxona",
     "allCuisines": "Hammasi",
     "price": "Narx",
-    "anyPrice": "Istalgan",
     "priceUpTo": "{level} gacha",
     "resultsTitle": "Restoranlar",
-    "resultsCount": "{count, plural, one {# ta joy} other {# ta joy}}",
-    "freeFirst": "Bo'sh stoli borlar birinchi",
-    "freeOn": "{date} uchun bo'sh vaqtlar",
     "noSlots": "Bu kunga onlayn bo'sh vaqt yo'q",
     "noResults": "Bunday joy topilmadi. Filtrlardan birini olib tashlab ko'ring.",
     "clearFilters": "Filtrlarni tozalash",
     "loading": "Restoranlar yuklanmoqda…",
     "emptyCatalog": "Tez orada bu yerda restoranlar paydo bo'ladi.",
-    "openRestaurant": "{name} sahifasini ochish",
     "slotAt": "{time} ga band qilish",
     "seoTitle": "Toshkentda stol band qilish",
-    "seoBody": "Joyband Toshkentdagi restoranlarda stol band qilishga yordam beradi. Oilaviy kechki ovqat, tug'ilgan kun yoki ish uchrashuvi uchun joy tanlang, bo'sh vaqtni ko'ring va restoran bron qilishni bir necha soniyada yakunlang."
+    "seoBody": "Joyband Toshkentdagi restoranlarda stol band qilishga yordam beradi. Oilaviy kechki ovqat, tug'ilgan kun yoki ish uchrashuvi uchun joy tanlang, bo'sh vaqtni ko'ring va restoran bron qilishni bir necha soniyada yakunlang.",
+    "cuisineTitle": "Bugun nima yeymiz?",
+    "rating": "Reyting",
+    "moreTimes": "yana {count} ta bo'sh vaqt",
+    "resultsSummary": "{date}: {count, plural, one {# ta joy} other {# ta joy}}",
+    "how": {
+      "title": "Uch qadamda stol, qo'ng'iroqsiz",
+      "pick": {
+        "title": "Vaqtni tanlang",
+        "body": "Qaysi stollar bo'shligi darrov ko'rinadi."
+      },
+      "confirm": {
+        "title": "Telegramda tasdiqlang",
+        "body": "Siz tasdiqlaguncha stol ushlab turiladi."
+      },
+      "come": {
+        "title": "Tashrif buyuring",
+        "body": "Stol tayyor turadi. Oldindan eslatib qo'yamiz."
+      }
+    }
   },
   "Restaurant": {
     "metaTitle": "{name} — Toshkentda stol band qilish | Joyband",

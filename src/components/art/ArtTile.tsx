@@ -15,6 +15,7 @@ interface ArtTileProps {
   objectClassName?: string;
   shapeClassName?: string;
   eager?: boolean;
+  small?: boolean;
   children?: ReactNode;
 }
 
@@ -30,6 +31,7 @@ export function ArtTile({
   objectClassName = "w-[78%]",
   shapeClassName = "-right-[12%] -bottom-[30%] h-[120%]",
   eager = false,
+  small = false,
   children,
 }: ArtTileProps) {
   const tone = TONE_CLASS[art.tone];
@@ -54,6 +56,7 @@ export function ArtTile({
               name={art.object}
               sizes={sizes}
               eager={eager}
+              small={small}
               className={`transition-transform duration-500 ease-out-expo group-hover:scale-[1.05] ${objectClassName}`}
             />
           </div>

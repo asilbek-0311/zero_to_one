@@ -49,6 +49,11 @@ export function clampPriceLevel(level: number | null | undefined): 1 | 2 | 3 | 4
   return Math.min(4, Math.max(1, Math.round(level))) as 1 | 2 | 3 | 4;
 }
 
+/** "4,5": Uzbek and Russian write a decimal comma. */
+export function formatRating(rating: string): string {
+  return rating.replace(".", ",");
+}
+
 /** "250 000" — UZS with spaces between thousands (SPEC 2). */
 export function formatUzs(amount: number): string {
   return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CUISINES } from "@/lib/restaurants/presentation";
-import { ALL_CUISINES_ART, cuisineArt, restaurantArt } from "./cuisine-art";
+import { ALL_CUISINES_ART, branchIndexOf, cuisineArt, restaurantArt } from "./cuisine-art";
 
 describe("cuisine art", () => {
   it("has its own dish for every cuisine", () => {
@@ -11,13 +11,20 @@ describe("cuisine art", () => {
 
   it("falls back to the covered dish for unknown cuisines", () => {
     expect(cuisineArt("martian")).toBe(ALL_CUISINES_ART);
-    expect(restaurantArt([], "x")).toBe(ALL_CUISINES_ART);
-    expect(restaurantArt(["martian"], "x")).toBe(ALL_CUISINES_ART);
+    expect(restaurantArt([])).toBe(ALL_CUISINES_ART);
+    expect(restaurantArt(["martian"])).toBe(ALL_CUISINES_ART);
   });
 
-  it("always gives a branch the same dish, from its own cuisines", () => {
-    const art = restaurantArt(["uzbek", "grill"], "some-branch");
-    expect(restaurantArt(["uzbek", "grill"], "some-branch")).toBe(art);
-    expect([cuisineArt("uzbek"), cuisineArt("grill")]).toContain(art);
+  it("shows the main cuisine first, then the next one for sibling branches", () => {
+    expect(restaurantArt(["grill", "uzbek"])).toBe(cuisineArt("grill"));
+    expect(restaurantArt(["grill", "uzbek"], 1)).toBe(cuisineArt("uzbek"));
+    expect(restaurantArt(["grill", "uzbek"], 2)).toBe(cuisineArt("grill"));
+    expect(restaurantArt(["uzbek"], 3)).toBe(cuisineArt("uzbek"));
+  });
+
+  it("orders branches by name", () => {
+    expect(branchIndexOf("Bistro Mirobod", ["Bistro Shayxontohur"])).toBe(0);
+    expect(branchIndexOf("Bistro Shayxontohur", ["Bistro Mirobod"])).toBe(1);
+    expect(branchIndexOf("Alone", [])).toBe(0);
   });
 });

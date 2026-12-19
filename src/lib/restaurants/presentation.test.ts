@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { pickNearSlots } from "./slots-loader";
 import {
   clampPriceLevel,
+  formatRating,
   formatUzs,
   localizePerk,
   matchesQuery,
@@ -15,6 +16,11 @@ describe("presentation helpers", () => {
     expect(formatUzs(250000)).toBe("250\u00a0000");
     expect(formatUzs(1_250_000)).toBe("1\u00a0250\u00a0000");
     expect(formatUzs(900)).toBe("900");
+  });
+
+  it("writes ratings with a decimal comma", () => {
+    expect(formatRating("4.5")).toBe("4,5");
+    expect(formatRating("5")).toBe("5");
   });
 
   it("gives a stable tone per key", () => {
