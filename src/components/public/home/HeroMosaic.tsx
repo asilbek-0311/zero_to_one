@@ -1,6 +1,7 @@
 import { Object3D } from "@/components/art/Object3D";
 import type { ObjectName } from "@/components/art/objects";
 import { Shape, type ShapeName } from "@/components/art/shapes";
+import { Steam } from "@/components/art/Steam";
 
 interface Cell {
   /** "pill" spans two columns; the rest are one square. */
@@ -23,6 +24,8 @@ const CELLS: Cell[] = [
   { shape: "circle", color: "text-art-wood", object: "pasta", size: "w-[112%]" },
 ];
 
+const PLOV = CELLS.findIndex((cell) => cell.object === "plov");
+
 /**
  * Phones show one row, or two when the screen is tall enough, so the whole
  * search form fits above the menu bar on the first screen.
@@ -36,7 +39,7 @@ const rowClass = (index: number) =>
  */
 export function HeroMosaic({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden="true" className={`grid grid-cols-4 gap-[3%] ${className}`}>
+    <div aria-hidden="true" className={`relative grid grid-cols-4 gap-[3%] ${className}`}>
       {CELLS.map((cell, i) => (
         <div
           key={i}
@@ -49,6 +52,10 @@ export function HeroMosaic({ className = "" }: { className?: string }) {
           )}
         </div>
       ))}
+      {/* Over the plov. Outside its cell, because the cell's entrance animation would cut off the blending. */}
+      <div className={`absolute inset-0 col-span-2 col-start-3 row-start-2 ${rowClass(PLOV)}`}>
+        <Steam className="absolute bottom-[87.5%] left-1/2 w-[81%] -translate-x-1/2" />
+      </div>
     </div>
   );
 }
