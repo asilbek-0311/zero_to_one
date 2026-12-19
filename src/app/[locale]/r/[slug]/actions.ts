@@ -1,7 +1,10 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
+import { z } from "zod";
 import { db } from "@/db/client";
+import { getCurrentUser } from "@/lib/auth/session";
+import { confirmDraftForUser, releaseDraftForUser, type InAppConfirmFailure } from "@/lib/bookings/confirm-in-app";
 import {
   createBookingDraft,
   DRAFT_COOKIE,
@@ -29,7 +32,16 @@ export async function getSlotsAction(input: unknown): Promise<SlotsResult> {
 }
 
 export type DraftActionResult =
-  | { ok: true; bookingId: string; botUrl: string; expiresAt: string; startsAt: string; endsAt: string }
+  | {
+      ok: true;
+      bookingId: string;
+      botUrl: string;
+      expiresAt: string;
+      startsAt: string;
+      endsAt: string;
+      /** Bound to the signed-in user: the Mini App may confirm it in place. */
+      bound: boolean;
+    }
   | { ok: false; code: DraftErrorCode | "generic" };
 
 /**
@@ -48,7 +60,8 @@ export async function createDraftAction(input: unknown): Promise<DraftActionResu
   if (!branch) return { ok: false, code: "slot_unavailable" };
 
   const ip = clientIpFrom(await headers());
-  const result = await createBookingDraft(db, parsed, { branch, botUsername, ip });
+  const user = await getCurrentUser();
+  const result = await createBookingDraft(db, parsed, { branch, botUsername, ip, userId: user?.id });
   if (!result.ok) return { ok: false, code: result.code };
 
   const store = await cookies();
@@ -66,5 +79,34 @@ export async function createDraftAction(input: unknown): Promise<DraftActionResu
     expiresAt: result.expiresAt.toISOString(),
     startsAt: result.startsAt.toISOString(),
     endsAt: result.endsAt.toISOString(),
+    bound: Boolean(user),
   };
+}
+
+const bookingIdSchema = z.object({ bookingId: z.uuid() });
+
+export type InAppConfirmActionResult =
+  | { ok: true; status: "requested" | "confirmed"; bookingId: string }
+  | { ok: false; reason: InAppConfirmFailure | "signed_out" | "invalid" };
+
+/**
+ * Mini App: confirm the signed-in guest's own draft without the deep link
+ * (SPEC-MVP 2, step 7). The phone must already be verified through the bot.
+ */
+export async function confirmDraftInApp(input: unknown): Promise<InAppConfirmActionResult> {
+  const parsed = bookingIdSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, reason: "invalid" };
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, reason: "signed_out" };
+  const result = await confirmDraftForUser(db, { bookingId: parsed.data.bookingId, userId: user.id });
+  return result.ok ? { ok: true, status: result.status, bookingId: result.bookingId } : result;
+}
+
+/** Mini App: release the signed-in guest's own draft ("Change"). */
+export async function releaseDraftInApp(input: unknown): Promise<{ released: boolean }> {
+  const parsed = bookingIdSchema.safeParse(input);
+  if (!parsed.success) return { released: false };
+  const user = await getCurrentUser();
+  if (!user) return { released: false };
+  return { released: await releaseDraftForUser(db, { bookingId: parsed.data.bookingId, userId: user.id }) };
 }

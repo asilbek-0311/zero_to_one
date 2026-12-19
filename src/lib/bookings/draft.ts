@@ -59,6 +59,12 @@ export interface CreateDraftContext {
   botUsername: string;
   /** Client IP, only ever stored hashed. */
   ip: string;
+  /**
+   * The signed-in user, when there is a session. The draft is bound to them
+   * (`created_by_user_id`), so the Mini App can confirm it without the deep
+   * link (lib/bookings/confirm-in-app.ts).
+   */
+  userId?: string;
   now?: Date;
 }
 
@@ -79,7 +85,7 @@ export function bookingDeepLink(botUsername: string, token: string): string {
 export async function createBookingDraft(
   db: Database,
   input: DraftInput,
-  { branch, botUsername, ip, now = new Date() }: CreateDraftContext,
+  { branch, botUsername, ip, userId, now = new Date() }: CreateDraftContext,
 ): Promise<DraftResult> {
   const limit = await hitRateLimit(db, rateLimitKey("draft", ip), DRAFT_RATE_LIMIT, now);
   if (!limit.allowed) return { ok: false, code: "rate_limited", retryAfterSeconds: limit.retryAfterSeconds };
@@ -103,6 +109,7 @@ export async function createBookingDraft(
       guestName: input.name,
       occasion: input.occasion,
       note: input.note,
+      createdByUserId: userId,
       now,
     });
     bookingId = booking.id;
