@@ -72,7 +72,7 @@ export function CreateRestaurantForm() {
           type="checkbox"
           checked={isDemo}
           onChange={(e) => setIsDemo(e.target.checked)}
-          className="size-5 accent-plum"
+          className="size-5 accent-coal"
         />
         {t("demo")}
       </label>

@@ -15,8 +15,8 @@ interface Props {
 
 const ACTIVE: Record<RestaurantStatus, string> = {
   draft: "bg-tile-strong text-ink",
-  published: "bg-orchid text-ink",
-  hidden: "bg-plum text-white",
+  published: "bg-lime text-ink",
+  hidden: "bg-coal text-white",
 };
 
 /** Segmented draft / published / hidden switch. One tap changes the public listing. */

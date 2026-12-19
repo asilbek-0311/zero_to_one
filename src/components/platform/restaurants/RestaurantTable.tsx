@@ -60,7 +60,7 @@ export function RestaurantTable({ rows, t, locale, filtered }: Props) {
                   href={`/platform/r/${r.id}`}
                   className="flex flex-col gap-0.5 rounded-sm"
                 >
-                  <span className="flex items-center gap-2 font-bold group-hover:text-violet">
+                  <span className="flex items-center gap-2 font-bold group-hover:text-olive">
                     {r.name}
                     {r.isDemo && <Chip tone="clearing">{t("list.demoBadge")}</Chip>}
                   </span>

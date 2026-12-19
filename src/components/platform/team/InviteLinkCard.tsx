@@ -34,7 +34,7 @@ export function InviteLinkCard({ invite, onClose }: { invite: CreatedInvite; onC
   }
 
   return (
-    <div role="status" className="admin-fade-in flex flex-col gap-3 rounded-lg bg-orchid p-5">
+    <div role="status" className="admin-fade-in flex flex-col gap-3 rounded-lg bg-lime p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <p className="type-h3">{t("linkTitle")}</p>

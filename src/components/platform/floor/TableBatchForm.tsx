@@ -92,7 +92,7 @@ export function TableBatchForm({ branchId, zones, nextNumber }: Props) {
               onClick={() => set("shape", s)}
               className={cx(
                 "min-h-10 rounded-full px-4 text-sm font-semibold",
-                form.shape === s ? "bg-plum text-white" : "text-ink-2",
+                form.shape === s ? "bg-coal text-white" : "text-ink-2",
               )}
             >
               {t(`shapes.${s}`)}

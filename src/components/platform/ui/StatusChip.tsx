@@ -10,7 +10,7 @@ export const STATUS_TONE: Record<RestaurantStatus, ChipTone> = {
 
 const DOT: Record<RestaurantStatus, string> = {
   draft: "bg-muted/60",
-  published: "bg-orchid",
+  published: "bg-lime",
   hidden: "bg-warning",
 };
 

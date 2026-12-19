@@ -27,14 +27,14 @@ export function SlugField({ value, onChange, onReset, prefix, white = false }: P
         <span className="flex items-center justify-between">
           {t("label")}
           {onReset && (
-            <button type="button" onClick={onReset} className="text-sm font-semibold text-violet hover:underline">
+            <button type="button" onClick={onReset} className="text-sm font-semibold text-olive hover:underline">
               {t("fromName")}
             </button>
           )}
         </span>
         <span
           className={cx(
-            "flex items-center overflow-hidden rounded-md focus-within:shadow-[inset_0_0_0_2px_var(--color-plum)]",
+            "flex items-center overflow-hidden rounded-md focus-within:shadow-[inset_0_0_0_2px_var(--color-coal)]",
             white ? "bg-surface" : "bg-tile",
             !valid && INVALID,
           )}

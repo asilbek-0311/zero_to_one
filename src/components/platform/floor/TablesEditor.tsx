@@ -16,7 +16,7 @@ interface Props {
 }
 
 const CELL_INPUT =
-  "min-h-11 w-full rounded-sm bg-tile px-3 text-[15px] outline-none hover:bg-tile-strong focus-visible:bg-surface focus-visible:shadow-[inset_0_0_0_2px_var(--color-plum)]";
+  "min-h-11 w-full rounded-sm bg-tile px-3 text-[15px] outline-none hover:bg-tile-strong focus-visible:bg-surface focus-visible:shadow-[inset_0_0_0_2px_var(--color-coal)]";
 
 /** Spreadsheet-like table list: edit a row in place, save the row. Positions are arranged in the staff floor editor. */
 export function TablesEditor({ branchId, zones, tables }: Props) {
@@ -69,7 +69,7 @@ function TableRow({ branchId, zones, table }: { branchId: string; zones: FloorZo
     row.isActive !== table.isActive;
 
   return (
-    <tr className={cx("border-b border-line last:border-0", !row.isActive && "text-muted", dirty && "bg-orchid-note/50")}>
+    <tr className={cx("border-b border-line last:border-0", !row.isActive && "text-muted", dirty && "bg-lime-note/50")}>
       <td className="px-1 py-1">
         <input className={cx(CELL_INPUT, "font-semibold")} value={row.label} maxLength={12} aria-label={t("label")} onChange={(e) => set("label", e.target.value)} />
       </td>
@@ -96,7 +96,7 @@ function TableRow({ branchId, zones, table }: { branchId: string; zones: FloorZo
         </select>
       </td>
       <td className="px-2 py-1">
-        <input type="checkbox" className="size-5 accent-plum" checked={row.isActive} aria-label={t("active")} onChange={(e) => set("isActive", e.target.checked)} />
+        <input type="checkbox" className="size-5 accent-coal" checked={row.isActive} aria-label={t("active")} onChange={(e) => set("isActive", e.target.checked)} />
       </td>
       <td className="px-1 py-1 text-right whitespace-nowrap">
         {dirty && (
