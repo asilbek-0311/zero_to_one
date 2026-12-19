@@ -62,6 +62,7 @@ export interface BranchCapabilities {
   manage: boolean;
   editFloor: boolean;
   seeSpend: boolean;
+  manageTeam: boolean;
 }
 
 export interface BranchAccess {
@@ -97,6 +98,7 @@ function accessFor(ctx: AuthContext, branch: StaffBranch): BranchAccess | null {
       manage: canManageBranch(ctx, branch),
       editFloor: hasPermission(ctx, branch, "editFloor"),
       seeSpend: hasPermission(ctx, branch, "seeSpend"),
+      manageTeam: hasPermission(ctx, branch, "manageTeam"),
     },
   };
 }

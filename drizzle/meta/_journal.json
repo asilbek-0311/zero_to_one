@@ -15,6 +15,13 @@
       "when": 1797616521303,
       "tag": "0001_booking_exclusion",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797649819524,
+      "tag": "0002_staff_invites",
+      "breakpoints": true
     }
   ]
 }

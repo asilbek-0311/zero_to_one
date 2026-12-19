@@ -1,4 +1,5 @@
 import type { BookingStatus } from "@/db/schema/enums";
+import type { Role } from "@/lib/auth/permissions";
 import type { MessageLocale } from "@/lib/notifications/payload";
 import { escapeHtml, formatWhen, guestCount } from "@/lib/notifications/templates";
 
@@ -61,7 +62,21 @@ const COPY = {
     cannotCancel: "Bu bronni bekor qilib bo'lmaydi.",
     myTitle: "Yaqin bronlaringiz",
     myEmpty: "Sizda yaqin bronlar yo'q.",
+    inviteTitle: "Xodim sifatida taklif",
+    inviteRole: "Lavozim",
+    inviteBranches: "Filiallar",
+    inviteAllBranches: "Barcha filiallar",
+    inviteAccept: "Qabul qilish",
+    inviteAccepted: "Tayyor! Siz jamoaga qo'shildingiz.",
+    inviteOpenAdmin: "Admin panelni ochish",
+    inviteDeclined: "Taklif rad etildi.",
+    inviteInvalid: "Taklif havolasi eskirgan, bekor qilingan yoki allaqachon ishlatilgan.",
     error: "Nimadir xato ketdi. Birozdan keyin qayta urinib ko'ring.",
+    role: {
+      owner: "Egasi",
+      manager: "Menejer",
+      host: "Administrator",
+    },
     status: {
       pending: "tasdiq kutilmoqda",
       requested: "restoran javobini kutmoqda",
@@ -113,7 +128,21 @@ const COPY = {
     cannotCancel: "Эту бронь нельзя отменить.",
     myTitle: "Ваши ближайшие брони",
     myEmpty: "У вас нет предстоящих броней.",
+    inviteTitle: "Приглашение в команду",
+    inviteRole: "Роль",
+    inviteBranches: "Филиалы",
+    inviteAllBranches: "Все филиалы",
+    inviteAccept: "Принять",
+    inviteAccepted: "Готово! Вы добавлены в команду.",
+    inviteOpenAdmin: "Открыть панель управления",
+    inviteDeclined: "Приглашение отклонено.",
+    inviteInvalid: "Ссылка приглашения устарела, отозвана или уже использована.",
     error: "Что-то пошло не так. Попробуйте чуть позже.",
+    role: {
+      owner: "Владелец",
+      manager: "Менеджер",
+      host: "Хостес",
+    },
     status: {
       pending: "ждёт подтверждения",
       requested: "ждёт ответа ресторана",
@@ -211,4 +240,36 @@ export function staffAlreadyHandledText(locale: MessageLocale, status: BookingSt
 export function cancelTooLateText(locale: MessageLocale, branchPhone: string | null): string {
   const base = COPY[locale].cancelTooLate;
   return branchPhone ? `${base}: ${branchPhone}` : `${base}.`;
+}
+
+export function invitePromptText(
+  locale: MessageLocale,
+  invite: { restaurantName: string; role: Role; branchNames: readonly string[] },
+): string {
+  const c = COPY[locale];
+  const branches = invite.branchNames.length > 0 ? invite.branchNames.join(", ") : c.inviteAllBranches;
+  return [
+    `<b>${c.inviteTitle}</b>`,
+    "",
+    `<b>${escapeHtml(invite.restaurantName)}</b>`,
+    `${c.inviteRole}: ${escapeHtml(c.role[invite.role])}`,
+    `${c.inviteBranches}: ${escapeHtml(branches)}`,
+  ].join("\n");
+}
+
+export function inviteAcceptedText(
+  locale: MessageLocale,
+  invite: { restaurantName: string; role: Role },
+  siteUrl: string | undefined,
+): string {
+  const c = COPY[locale];
+  const adminUrl = siteUrl ? `${siteUrl.replace(/\/$/, "")}/admin` : undefined;
+  const link = adminUrl ? ["", `<a href="${escapeHtml(adminUrl)}">${c.inviteOpenAdmin}</a>`] : [];
+  return [
+    `<b>${escapeHtml(invite.restaurantName)}</b>`,
+    `${c.inviteRole}: ${escapeHtml(c.role[invite.role])}`,
+    "",
+    c.inviteAccepted,
+    ...link,
+  ].join("\n");
 }

@@ -15,9 +15,9 @@ export function useActionRunner() {
   const [pending, startTransition] = useTransition();
 
   const run = useCallback(
-    (action: () => Promise<ActionResult>, options: { success?: string; onDone?: () => void } = {}) => {
+    <T = undefined,>(action: () => Promise<ActionResult<T>>, options: { success?: string; onDone?: (data: T | undefined) => void } = {}) => {
       startTransition(async () => {
-        let result: ActionResult;
+        let result: ActionResult<T>;
         try {
           result = await action();
         } catch {
@@ -28,7 +28,7 @@ export function useActionRunner() {
           return;
         }
         if (options.success) toast.show(options.success);
-        options.onDone?.();
+        options.onDone?.(result.data);
         router.refresh();
       });
     },

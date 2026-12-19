@@ -47,13 +47,15 @@ describe("parseCommand", () => {
 
 describe("routeStart", () => {
   const token = generateToken();
-  it("routes login and booking payloads", () => {
+  it("routes login, booking and staff invite payloads", () => {
     expect(routeStart(`login_${token}`)).toEqual({ kind: "login", token });
     expect(routeStart(`bk_${token}`)).toEqual({ kind: "booking", token });
+    expect(routeStart(`invite_${token}`)).toEqual({ kind: "invite", token });
   });
   it("treats an empty payload as plain and junk as invalid", () => {
     expect(routeStart("")).toEqual({ kind: "plain" });
     expect(routeStart("login_short")).toEqual({ kind: "invalid" });
+    expect(routeStart("invite_short")).toEqual({ kind: "invalid" });
     expect(routeStart("ref_campaign")).toEqual({ kind: "invalid" });
   });
 });
@@ -72,12 +74,16 @@ describe("parseCallbackData", () => {
       botCallbackData.loginCancel(),
       botCallbackData.draftConfirm(ID),
       botCallbackData.draftCancel(ID),
+      botCallbackData.inviteAccept(ID),
+      botCallbackData.inviteDecline(ID),
     ]) {
       expect(Buffer.byteLength(data)).toBeLessThanOrEqual(64);
       expect(parseCallbackData(data)).not.toBeNull();
     }
     expect(parseCallbackData(botCallbackData.loginConfirm(token))).toEqual({ ns: "lg", action: "confirm", token });
     expect(parseCallbackData(botCallbackData.draftCancel(ID))).toEqual({ ns: "bf", action: "cancel", linkId: ID });
+    expect(parseCallbackData(botCallbackData.inviteAccept(ID))).toEqual({ ns: "iv", action: "accept", inviteId: ID });
+    expect(parseCallbackData(botCallbackData.inviteDecline(ID))).toEqual({ ns: "iv", action: "decline", inviteId: ID });
   });
   it("rejects malformed data", () => {
     expect(parseCallbackData(undefined)).toBeNull();

@@ -3,10 +3,11 @@ import { Forbidden } from "@/components/admin/auth/Forbidden";
 import { BookingSettingsForm } from "@/components/admin/settings/BookingSettingsForm";
 import { FloorSetup } from "@/components/admin/settings/FloorSetup";
 import { OpeningHoursForm } from "@/components/admin/settings/OpeningHoursForm";
+import { TeamSection } from "@/components/admin/settings/TeamSection";
 import { PageSkeleton } from "@/components/admin/shell/PageSkeleton";
 import { getAdminLocale, loadBranchAccess } from "@/lib/admin/access";
 import { adminTranslator } from "@/lib/admin/i18n";
-import { loadLayout } from "@/lib/admin/queries";
+import { loadLayout, loadTeam } from "@/lib/admin/queries";
 import { resolveBookingSettings } from "@/lib/booking-settings";
 
 export const instant = false;
@@ -24,7 +25,11 @@ async function Settings({ params }: PageProps<"/admin/b/[branchSlug]/settings">)
   const { branchSlug } = await params;
   const access = await loadBranchAccess(branchSlug);
   if (!access || !access.can.manage) return <Forbidden />;
-  const [layout, locale] = await Promise.all([loadLayout(access.branch.id), getAdminLocale()]);
+  const [layout, locale, team] = await Promise.all([
+    loadLayout(access.branch.id),
+    getAdminLocale(),
+    access.can.manageTeam ? loadTeam(access.branch.restaurantId, new Date()) : Promise.resolve(null),
+  ]);
   const t = adminTranslator(locale);
 
   return (
@@ -37,6 +42,7 @@ async function Settings({ params }: PageProps<"/admin/b/[branchSlug]/settings">)
         <BookingSettingsForm branchId={access.branch.id} initial={resolveBookingSettings(access.branch.bookingSettings)} />
         <OpeningHoursForm branchId={access.branch.id} initial={access.branch.hours} />
         {access.can.editFloor && <FloorSetup branchId={access.branch.id} zones={layout.zones} tables={layout.tables} />}
+        {team && <TeamSection branchId={access.branch.id} currentUserId={access.userId} team={team} />}
       </main>
     </div>
   );

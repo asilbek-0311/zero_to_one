@@ -2,6 +2,7 @@ import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import * as schema from "@/db/schema";
 import { createLinkToken, getLinkTokenStatus } from "@/lib/auth/link-tokens";
+import { createStaffInvite, revokeStaffInvite } from "@/lib/auth/staff-invites";
 import { openTestDb } from "@/lib/auth/test-db";
 import { createBooking } from "@/lib/bookings/create";
 import type { BotApi, ReplyMarkup, TelegramMessage } from "@/lib/telegram/bot-api";
@@ -122,6 +123,8 @@ beforeEach(async () => {
   await db.delete(schema.bookings).where(eq(schema.bookings.branchId, branchId));
   await db.delete(schema.guests);
   await db.delete(schema.telegramLinkTokens);
+  await db.delete(schema.staffInvites);
+  await db.delete(schema.memberships);
   await db.delete(schema.users);
 });
 
@@ -320,6 +323,63 @@ describe("guest Keep / Cancel", () => {
     await confirmedFor(905);
     await handleUpdate(deps, text(905, "/my"));
     expect(log.at(-1)?.text).toContain("Bot Kitchen (Centre)");
+  });
+});
+
+describe("staff invites", () => {
+  it("creates an active membership on Accept and blocks reuse by a second person", async () => {
+    const invite = await createStaffInvite(db, {
+      restaurantId,
+      branchIds: [branchId],
+      role: "host",
+      now: NOW,
+    });
+    await handleUpdate(deps, text(1101, `/start invite_${invite.token}`));
+    expect(log.at(-1)?.text).toContain("Bot Kitchen");
+    expect(log.at(-1)?.text).toContain("Centre");
+    const [accept] = lastButtons();
+    expect(accept).toBe(`iv:y:${invite.id}`);
+
+    await handleUpdate(deps, press(1101, accept));
+    expect(log.at(-1)).toMatchObject({ method: "edit" });
+    expect(log.at(-1)?.text).toContain("https://joyband.vercel.app/admin");
+
+    const [u] = await db.select().from(schema.users).where(eq(schema.users.telegramId, 1101));
+    const [m] = await db.select().from(schema.memberships).where(eq(schema.memberships.userId, u.id));
+    expect(m).toMatchObject({ restaurantId, role: "host", status: "active", branchIds: [branchId] });
+
+    // Single-use: another user tapping the same button gets inviteInvalid.
+    await handleUpdate(deps, press(1102, accept));
+    expect(log.at(-1)?.text).toBe(t("ru", "inviteInvalid"));
+    const [u2] = await db.select().from(schema.users).where(eq(schema.users.telegramId, 1102));
+    expect(await db.select().from(schema.memberships).where(eq(schema.memberships.userId, u2.id))).toHaveLength(0);
+  });
+
+  it("rejects revoked invites and leaves declined invites unaccepted", async () => {
+    const invite = await createStaffInvite(db, { restaurantId, role: "manager", now: NOW });
+    await handleUpdate(deps, text(1103, `/start invite_${invite.token}`));
+    const [, decline] = lastButtons();
+    await handleUpdate(deps, press(1103, decline));
+    expect(log.at(-1)?.text).toBe(t("ru", "inviteDeclined"));
+    expect(await db.select().from(schema.memberships)).toHaveLength(0);
+
+    expect(await revokeStaffInvite(db, { inviteId: invite.id, restaurantId, now: NOW })).toBe(true);
+    await handleUpdate(deps, text(1104, `/start invite_${invite.token}`));
+    expect(log.at(-1)?.text).toBe(t("ru", "inviteInvalid"));
+  });
+
+  it("never downgrades an existing active owner", async () => {
+    const [owner] = await db.insert(schema.users).values({ name: "Owner", telegramId: 1105 }).returning();
+    await db.insert(schema.memberships).values({ userId: owner.id, restaurantId, role: "owner", status: "active" });
+
+    const invite = await createStaffInvite(db, { restaurantId, branchIds: [branchId], role: "host", now: NOW });
+    await handleUpdate(deps, text(1105, `/start invite_${invite.token}`));
+    const [accept] = lastButtons();
+    await handleUpdate(deps, press(1105, accept));
+
+    const [m] = await db.select().from(schema.memberships).where(eq(schema.memberships.userId, owner.id));
+    expect(m.role).toBe("owner");
+    expect(m.status).toBe("active");
   });
 });
 

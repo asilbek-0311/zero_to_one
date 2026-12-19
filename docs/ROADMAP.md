@@ -76,7 +76,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] Sound/toast on new request (`alert-sound.ts` + `FloorScreen.tsx`); "Change time" (`reschedule.ts` + `ReschedulePicker.tsx`) and "Send reminder" (`send-reminder.ts`) actions; live stats on branch picker (`loadBranchPickerStats` in `/admin`).
 - [ ] Overview/reports screen (prototype).
 - [x] Tokens: Telegram blue (`--color-telegram`, `--color-telegram-hover`) and stronger border (`--color-hairline-strong`) in `src/app/globals.css`, used in admin UI.
-- [ ] Staff invites: owner adds a manager/host (Telegram deep link `invite_…` → membership).
+- [x] Staff invites: owner adds a manager/host (`staff_invites` migration `0002`, `src/lib/auth/staff-invites.ts`, Telegram `/start invite_…` bot flow, owner Team section in `/admin/b/[branchSlug]/settings`).
 - [ ] Photos upload to Neon S3 (restaurant/branch images).
 
 ## Phase 5 — Pilot launch

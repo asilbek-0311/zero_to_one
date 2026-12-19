@@ -1,8 +1,8 @@
 import "server-only";
 import { addDays, addHours } from "date-fns";
-import { and, asc, desc, eq, gt, gte, ilike, inArray, lt, ne, or, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, gt, gte, ilike, inArray, isNull, lt, ne, or, type SQL } from "drizzle-orm";
 import { db } from "@/db/client";
-import { bookings, diningTables, guests, users, zones } from "@/db/schema";
+import { bookings, branches, diningTables, guests, memberships, staffInvites, users, zones } from "@/db/schema";
 import { resolveBookingSettings } from "@/lib/booking-settings";
 import { toMinutes } from "@/lib/hours";
 import { localMidnight, weekdayOf } from "@/lib/time";
@@ -321,4 +321,75 @@ export async function loadBranchPickerStats(
     result.set(branchId, summarizeBranchStats(branchTables, branchBookings, nowMs));
   }
   return result;
+}
+
+export interface TeamMemberRow {
+  id: string;
+  userId: string;
+  name: string;
+  telegramUsername: string | null;
+  role: "owner" | "manager" | "host";
+  status: "invited" | "active" | "disabled";
+  branchIds: string[];
+}
+
+export interface PendingInviteRow {
+  id: string;
+  role: "owner" | "manager" | "host";
+  branchIds: string[];
+  expiresAt: number;
+}
+
+export interface TeamData {
+  members: TeamMemberRow[];
+  invites: PendingInviteRow[];
+  branches: { id: string; name: string }[];
+}
+
+/** Staff members and open invites for a restaurant (owner-only screen). */
+export async function loadTeam(restaurantId: string, now: Date): Promise<TeamData> {
+  const [memberRows, inviteRows, branchRows] = await Promise.all([
+    db
+      .select({
+        id: memberships.id,
+        userId: memberships.userId,
+        name: users.name,
+        telegramUsername: users.telegramUsername,
+        role: memberships.role,
+        status: memberships.status,
+        branchIds: memberships.branchIds,
+      })
+      .from(memberships)
+      .innerJoin(users, eq(users.id, memberships.userId))
+      .where(eq(memberships.restaurantId, restaurantId))
+      .orderBy(asc(memberships.createdAt)),
+    db
+      .select({
+        id: staffInvites.id,
+        role: staffInvites.role,
+        branchIds: staffInvites.branchIds,
+        expiresAt: staffInvites.expiresAt,
+      })
+      .from(staffInvites)
+      .where(
+        and(
+          eq(staffInvites.restaurantId, restaurantId),
+          isNull(staffInvites.acceptedAt),
+          isNull(staffInvites.revokedAt),
+          gt(staffInvites.expiresAt, now),
+        ),
+      )
+      .orderBy(desc(staffInvites.createdAt)),
+    db
+      .select({ id: branches.id, name: branches.name })
+      .from(branches)
+      .where(eq(branches.restaurantId, restaurantId))
+      .orderBy(asc(branches.name)),
+  ]);
+
+  return {
+    members: memberRows,
+    invites: inviteRows.map((i) => ({ ...i, expiresAt: i.expiresAt.getTime() })),
+    branches: branchRows,
+  };
 }

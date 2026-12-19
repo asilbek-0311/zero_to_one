@@ -13,7 +13,7 @@ import {
 } from "drizzle-orm/pg-core";
 import type { BookingSettings } from "@/lib/booking-settings";
 import type { OpeningHours } from "@/lib/hours";
-import { id, timestamps } from "./columns";
+import { id, timestamps, tstz } from "./columns";
 import { membershipRole, membershipStatus, restaurantStatus } from "./enums";
 import { users } from "./identity";
 
@@ -111,4 +111,29 @@ export const memberships = pgTable(
     ...timestamps(),
   },
   (t) => [index("memberships_user_idx").on(t.userId), index("memberships_restaurant_idx").on(t.restaurantId)],
+);
+
+/**
+ * One-time Telegram deep-link invites (`/start invite_<token>`). Only the
+ * SHA-256 hash is stored. Accepting creates or reactivates a membership row.
+ */
+export const staffInvites = pgTable(
+  "staff_invites",
+  {
+    id: id(),
+    tokenHash: text("token_hash").notNull().unique(),
+    restaurantId: uuid("restaurant_id")
+      .notNull()
+      .references(() => restaurants.id, { onDelete: "cascade" }),
+    /** Empty = all branches of the restaurant. */
+    branchIds: uuid("branch_ids").array().notNull().default([]),
+    role: membershipRole("role").notNull(),
+    createdByUserId: uuid("created_by_user_id").references(() => users.id, { onDelete: "set null" }),
+    acceptedByUserId: uuid("accepted_by_user_id").references(() => users.id, { onDelete: "set null" }),
+    acceptedAt: tstz("accepted_at"),
+    revokedAt: tstz("revoked_at"),
+    expiresAt: tstz("expires_at").notNull(),
+    ...timestamps(),
+  },
+  (t) => [index("staff_invites_restaurant_idx").on(t.restaurantId)],
 );

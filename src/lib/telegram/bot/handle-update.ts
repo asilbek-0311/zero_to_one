@@ -2,6 +2,7 @@ import { answer, senderLocale, sendHtml, type BotDeps } from "./context";
 import { handleBookingCallback } from "./handlers/bookings";
 import { handleContact, handleDraftCallback, handleStartBooking } from "./handlers/draft";
 import { handleMy, handleWelcome } from "./handlers/general";
+import { handleInviteCallback, handleStartInvite } from "./handlers/invite";
 import { handleLoginCallback, handleStartLogin } from "./handlers/login";
 import { t } from "./texts";
 import { parseCallbackData, parseCommand, routeStart, type CallbackQuery, type IncomingMessage, type TelegramUpdate } from "./update";
@@ -42,6 +43,7 @@ async function handleMessage(deps: BotDeps, message: IncomingMessage): Promise<v
     const route = routeStart(command.args);
     if (route.kind === "login") await handleStartLogin(deps, message, from, route.token);
     else if (route.kind === "booking") await handleStartBooking(deps, message, from, route.token);
+    else if (route.kind === "invite") await handleStartInvite(deps, message, from, route.token);
     else await handleWelcome(deps, message, from);
     return;
   }
@@ -61,6 +63,7 @@ async function handleCallback(deps: BotDeps, query: CallbackQuery): Promise<void
   try {
     if (action.ns === "bk") await handleBookingCallback(deps, query, action);
     else if (action.ns === "lg") await handleLoginCallback(deps, query, action);
+    else if (action.ns === "iv") await handleInviteCallback(deps, query, action);
     else await handleDraftCallback(deps, query, action);
   } catch (error) {
     // Stop the spinner with a message, then let the webhook log the error.

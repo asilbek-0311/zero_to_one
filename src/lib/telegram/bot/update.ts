@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { parseStartPayload } from "@/lib/auth/link-tokens";
+import { parseInvitePayload } from "@/lib/auth/staff-invites";
 import { isWellFormedToken } from "@/lib/auth/tokens";
 
 /**
@@ -75,11 +76,14 @@ export type StartRoute =
   | { kind: "plain" }
   | { kind: "login"; token: string }
   | { kind: "booking"; token: string }
+  | { kind: "invite"; token: string }
   /** A payload we do not recognise or a malformed token. */
   | { kind: "invalid" };
 
 export function routeStart(args: string): StartRoute {
   if (!args) return { kind: "plain" };
+  const inviteToken = parseInvitePayload(args);
+  if (inviteToken) return { kind: "invite", token: inviteToken };
   const parsed = parseStartPayload(args);
   if (!parsed) return { kind: "invalid" };
   return parsed.purpose === "login" ? { kind: "login", token: parsed.token } : { kind: "booking", token: parsed.token };
@@ -93,12 +97,14 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  * - `bk:k|x:<bookingId>`  guest keep / cancel from the reminder (templates.ts)
  * - `lg:y:<token>`, `lg:n` web sign-in confirm / cancel
  * - `bf:y|n:<linkId>`     confirm / cancel a web draft (telegram_link_tokens.id)
+ * - `iv:y|n:<inviteId>`   accept / decline a staff invite (staff_invites.id)
  */
 export type CallbackAction =
   | { ns: "bk"; action: "confirm" | "decline" | "keep" | "cancel"; bookingId: string }
   | { ns: "lg"; action: "confirm"; token: string }
   | { ns: "lg"; action: "cancel" }
-  | { ns: "bf"; action: "confirm" | "cancel"; linkId: string };
+  | { ns: "bf"; action: "confirm" | "cancel"; linkId: string }
+  | { ns: "iv"; action: "accept" | "decline"; inviteId: string };
 
 const BK_ACTIONS = { c: "confirm", d: "decline", k: "keep", x: "cancel" } as const;
 
@@ -107,6 +113,8 @@ export const botCallbackData = {
   loginCancel: () => "lg:n",
   draftConfirm: (linkId: string) => `bf:y:${linkId}`,
   draftCancel: (linkId: string) => `bf:n:${linkId}`,
+  inviteAccept: (inviteId: string) => `iv:y:${inviteId}`,
+  inviteDecline: (inviteId: string) => `iv:n:${inviteId}`,
 } as const;
 
 export function parseCallbackData(data: string | undefined): CallbackAction | null {
@@ -120,6 +128,9 @@ export function parseCallbackData(data: string | undefined): CallbackAction | nu
   if (ns === "lg" && code === "n" && value === undefined) return { ns, action: "cancel" };
   if (ns === "bf" && (code === "y" || code === "n") && value && UUID.test(value)) {
     return { ns, action: code === "y" ? "confirm" : "cancel", linkId: value.toLowerCase() };
+  }
+  if (ns === "iv" && (code === "y" || code === "n") && value && UUID.test(value)) {
+    return { ns, action: code === "y" ? "accept" : "decline", inviteId: value.toLowerCase() };
   }
   return null;
 }

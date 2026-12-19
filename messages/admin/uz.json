@@ -355,7 +355,40 @@
       "addTable": "Stol qoʻshish",
       "noZone": "Zonasiz",
       "seatsInvalid": "«Kamida» «Koʻpi bilan»dan katta boʻlmasligi kerak.",
-      "cancel": "Bekor qilish"
+      "cancel": "Bekor qilish",
+      "team": {
+        "title": "Jamoa va takliflar",
+        "hint": "Menejer yoki administrator qoʻshish uchun bir martalik Telegram havolasini yarating. Havola 7 kun amal qiladi.",
+        "col": {
+          "member": "Xodim",
+          "role": "Lavozim",
+          "scope": "Filiallar",
+          "status": "Holat",
+          "actions": "Amallar"
+        },
+        "status": {
+          "invited": "Taklif qilingan",
+          "active": "Faol",
+          "disabled": "Oʻchirilgan"
+        },
+        "thisBranch": "Faqat shu filial",
+        "allBranches": "Barcha filiallar",
+        "disable": "Oʻchirish",
+        "enable": "Yoqish",
+        "memberDisabled": "Xodim kirishi oʻchirildi.",
+        "memberEnabled": "Xodim kirishi yoqildi.",
+        "inviteHeading": "Yangi xodim taklif qilish",
+        "createLink": "Taklif havolasini yaratish",
+        "inviteCreated": "Taklif havolasi yaratildi.",
+        "shareHint": "Bu havolani xodimga Telegram orqali yuboring (bir martalik, 7 kun amal qiladi):",
+        "linkLabel": "Taklif havolasi",
+        "copy": "Nusxalash",
+        "copied": "Havola nusxalandi.",
+        "pendingInvites": "Kutilayotgan takliflar",
+        "expires": "{date} gacha",
+        "revoke": "Bekor qilish",
+        "revoked": "Taklif bekor qilindi."
+      }
     }
   }
 }

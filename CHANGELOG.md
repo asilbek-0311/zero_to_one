@@ -11,7 +11,8 @@
 - Upgraded `branches.perks` and demo seeds to per-locale `{ uz, ru, en }` objects (keeping legacy `"uz / ru"` string fallback in `localizePerk`).
 - Added `--color-telegram`, `--color-telegram-hover`, and `--color-hairline-strong` tokens in `src/app/globals.css` and replaced hardcoded hex/border-opacity classes in `/admin`.
 - Staff floor & branch picker: Web Audio chime + toast on incoming online requests, "Change time" (`rescheduleBooking` with overlap protection) and "Send reminder" (`sendManualReminder`) actions in `BookingPanel`, and live stats (open requests, seated tables, free/total tables) on `/admin`.
-- Tests: 307 unit, 78 database.
+- Staff invites: added `staff_invites` table (`drizzle/0002_staff_invites.sql`), one-time Telegram `/start invite_…` deep links with explicit Accept/Decline confirmation, and owner-only team management & invite creation/revocation in `/admin/b/[branchSlug]/settings`.
+- Tests: 307 unit, 81 database.
 
 ## Unreleased — Step 3–5: demo data, auth, notifications, deploy
 
