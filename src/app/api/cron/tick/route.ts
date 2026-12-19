@@ -40,7 +40,10 @@ async function handle(request: Request): Promise<Response> {
   const now = new Date();
   const report = await runSteps({
     expireHolds: async () => ({ expired: await expirePendingHolds(db, now) }),
-    completeClearing: async () => ({ completed: await completeClearingBookings(db, now) }),
+    completeClearing: async () => {
+      const { done, failed } = await completeClearingBookings(db, now);
+      return { completed: done, failed };
+    },
     reminders: async () => ({ queued: await enqueueReminders(db, now) }),
     // Runs last so reminders queued above go out in the same tick.
     notifications: async () => ({ ...(await dispatchAll(new Date())) }),

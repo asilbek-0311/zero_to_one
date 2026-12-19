@@ -160,8 +160,8 @@ describe("completeClearingBookings", () => {
     const fresh = await insertBooking("clearing", at(-2 * HOUR), { clearedAt: at(-5 * 60_000) });
     const seated = await insertBooking("seated", at(-2 * HOUR));
 
-    expect(await completeClearingBookings(db, NOW)).toBe(1);
-    expect(await completeClearingBookings(db, NOW)).toBe(0);
+    expect(await completeClearingBookings(db, NOW)).toEqual({ done: 1, failed: 0 });
+    expect(await completeClearingBookings(db, NOW)).toEqual({ done: 0, failed: 0 });
     expect(await statusOf(due.id)).toBe("completed");
     expect(await statusOf(fresh.id)).toBe("clearing");
     expect(await statusOf(seated.id)).toBe("seated");
@@ -185,8 +185,8 @@ describe("closeStaleBookings", () => {
     const staleClearing = await insertBooking("clearing", at(-1 * HOUR), { clearedAt: at(-2 * 60_000) });
     const confirmed = await insertBooking("confirmed", at(-5 * HOUR));
 
-    expect(await closeStaleBookings(db, NOW)).toBe(2);
-    expect(await closeStaleBookings(db, NOW)).toBe(0);
+    expect(await closeStaleBookings(db, NOW)).toEqual({ done: 2, failed: 0 });
+    expect(await closeStaleBookings(db, NOW)).toEqual({ done: 0, failed: 0 });
     expect(await statusOf(staleSeated.id)).toBe("completed");
     expect(await statusOf(staleClearing.id)).toBe("completed");
     expect(await statusOf(ongoingSeated.id)).toBe("seated");
@@ -226,8 +226,34 @@ describe("cleanupExpired", () => {
       { channel: "telegram", recipient: "3", payload, status: "queued", updatedAt: at(-31 * 24 * HOUR) },
     ]);
 
+    const [restaurant] = await db.select({ id: schema.restaurants.id }).from(schema.restaurants).limit(1);
+    const invite = (tokenHash: string, values: Partial<typeof schema.staffInvites.$inferInsert>) => ({
+      tokenHash,
+      restaurantId: restaurant.id,
+      role: "host" as const,
+      expiresAt: at(HOUR),
+      ...values,
+    });
+    await db.insert(schema.staffInvites).values([
+      invite("revoked-old", { revokedAt: at(-31 * 24 * HOUR) }),
+      invite("revoked-recent", { revokedAt: at(-HOUR) }),
+      invite("expired-old", { expiresAt: at(-31 * 24 * HOUR) }),
+      invite("expired-recent", { expiresAt: at(-HOUR) }),
+      invite("accepted-old", { expiresAt: at(-31 * 24 * HOUR), acceptedAt: at(-40 * 24 * HOUR) }),
+      invite("open", {}),
+    ]);
+
     const result = await cleanupExpired(db, NOW);
-    expect(result).toEqual({ sessions: 1, linkTokens: 1, rateLimits: 1, expiredDrafts: 1, notifications: 1 });
+    expect(result).toEqual({
+      sessions: 1,
+      linkTokens: 1,
+      rateLimits: 1,
+      expiredDrafts: 1,
+      notifications: 1,
+      staffInvites: 2,
+    });
+    const left = (await db.select({ tokenHash: schema.staffInvites.tokenHash }).from(schema.staffInvites)).map((r) => r.tokenHash);
+    expect(left.sort()).toEqual(["accepted-old", "expired-recent", "open", "revoked-recent"]);
     expect(await statusOf(oldDraft.id)).toBeUndefined();
     expect(await statusOf(newDraft.id)).toBe("expired");
   });

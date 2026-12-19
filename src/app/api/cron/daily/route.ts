@@ -18,7 +18,10 @@ async function handle(request: Request): Promise<Response> {
   const now = new Date();
   const report = await runSteps({
     noShows: async () => ({ marked: await markNoShows(db, now) }),
-    closeStale: async () => ({ closed: await closeStaleBookings(db, now) }),
+    closeStale: async () => {
+      const { done, failed } = await closeStaleBookings(db, now);
+      return { closed: done, failed };
+    },
     cleanup: async () => ({ ...(await cleanupExpired(db, now)) }),
   });
   return stepsResponse(report);
