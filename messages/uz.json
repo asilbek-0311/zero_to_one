@@ -156,6 +156,7 @@
     "signInOpen": "Telegramni ochish",
     "signInWaiting": "Botda «Start» tugmasini bosing — sahifa o'zi yangilanadi.",
     "signInExpired": "Havolaning vaqti tugadi.",
+    "signInRateLimited": "Urinishlar juda ko'p. Bir daqiqa kutib, qaytadan urinib ko'ring.",
     "signInError": "Kirishni boshlab bo'lmadi. Qaytadan urinib ko'ring.",
     "retry": "Qayta urinish",
     "upcoming": "Kelgusi",

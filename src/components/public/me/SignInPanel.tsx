@@ -3,12 +3,14 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { pollOutcome, RATE_LIMITED_STATUS } from "@/lib/auth/login-poll";
 
 type State =
   | { kind: "idle" }
   | { kind: "starting" }
   | { kind: "waiting"; token: string; botUrl: string }
   | { kind: "expired" }
+  | { kind: "rate_limited" }
   | { kind: "error" };
 
 const POLL_MS = 2500;
@@ -28,6 +30,11 @@ export function SignInPanel() {
     const tab = window.open("about:blank", "_blank");
     try {
       const res = await fetch("/api/auth/telegram/start", { method: "POST" });
+      if (res.status === RATE_LIMITED_STATUS) {
+        tab?.close();
+        setState({ kind: "rate_limited" });
+        return;
+      }
       if (!res.ok) throw new Error(`start failed: ${res.status}`);
       const body = (await res.json()) as { token: string; botUrl: string };
       if (tab) {
@@ -48,15 +55,15 @@ export function SignInPanel() {
     async function poll() {
       try {
         const res = await fetch(`/api/auth/telegram/status?t=${encodeURIComponent(token as string)}`, { cache: "no-store" });
-        if (!res.ok || stopped) return;
-        const { status } = (await res.json()) as { status: "ok" | "pending" | "expired" };
         if (stopped) return;
-        if (status === "ok") {
+        const outcome = pollOutcome(res.status, await res.json().catch(() => null));
+        if (stopped) return;
+        if (outcome === "ok") {
           stopped = true;
           router.refresh();
-        } else if (status === "expired") {
+        } else if (outcome === "expired" || outcome === "rate_limited") {
           stopped = true;
-          setState({ kind: "expired" });
+          setState({ kind: outcome });
         }
       } catch {
         // Try again on the next tick.
@@ -108,6 +115,11 @@ export function SignInPanel() {
             </button>
           )}
           {state.kind === "expired" && <p className="text-sm text-gold-soft">{t("signInExpired")}</p>}
+          {state.kind === "rate_limited" && (
+            <p role="alert" className="text-sm text-gold-soft">
+              {t("signInRateLimited")}
+            </p>
+          )}
           {state.kind === "error" && (
             <p role="alert" className="text-sm text-gold-soft">
               {t("signInError")}

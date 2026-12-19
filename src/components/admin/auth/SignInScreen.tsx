@@ -4,10 +4,11 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { AdminLocale } from "@/lib/admin/locales";
+import { pollOutcome, RATE_LIMITED_STATUS } from "@/lib/auth/login-poll";
 import { LocaleSwitch } from "../shell/LocaleSwitch";
 import { BUTTON, cx } from "../ui/styles";
 
-type Phase = "idle" | "starting" | "waiting" | "expired" | "error";
+type Phase = "idle" | "starting" | "waiting" | "expired" | "rate_limited" | "error";
 
 const POLL_MS = 2_000;
 
@@ -36,10 +37,10 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
       if (!token || cancelled) return;
       try {
         const res = await fetch(`/api/auth/telegram/status?t=${encodeURIComponent(token)}`, { cache: "no-store" });
-        const body = (await res.json()) as { status?: string };
+        const outcome = pollOutcome(res.status, await res.json().catch(() => null));
         if (cancelled) return;
-        if (body.status === "ok") router.refresh();
-        else if (body.status === "expired") setPhase("expired");
+        if (outcome === "ok") router.refresh();
+        else if (outcome === "expired" || outcome === "rate_limited") setPhase(outcome);
       } catch {
         // Network blip: keep polling.
       }
@@ -57,6 +58,11 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
     const tab = window.open("about:blank", "_blank");
     try {
       const res = await fetch("/api/auth/telegram/start", { method: "POST" });
+      if (res.status === RATE_LIMITED_STATUS) {
+        tab?.close();
+        setPhase("rate_limited");
+        return;
+      }
       if (!res.ok) throw new Error(`start failed: ${res.status}`);
       const body = (await res.json()) as StartResponse;
       tokenRef.current = body.token;
@@ -123,6 +129,11 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
           {phase === "expired" && (
             <p role="alert" className="rounded-md bg-warning-soft p-4 text-sm font-medium text-warning">
               {t("expired")}
+            </p>
+          )}
+          {phase === "rate_limited" && (
+            <p role="alert" className="rounded-md bg-warning-soft p-4 text-sm font-medium text-warning">
+              {t("rateLimited")}
             </p>
           )}
           {phase === "error" && (
