@@ -81,7 +81,15 @@
     "demo": "Demo",
     "demoNote": "Bu namunaviy restoran: ma'lumotlar o'ylab topilgan.",
     "bookCta": "Stol band qilish",
-    "notFound": "Restoran topilmadi"
+    "notFound": "Restoran topilmadi",
+    "gallery": "Rasmlar",
+    "galleryOpen": "{n}-rasmni kattalashtirish",
+    "photoAlt": "{name}: rasm {n}",
+    "lightboxLabel": "Rasmlar: {name}",
+    "close": "Yopish",
+    "prev": "Oldingi rasm",
+    "next": "Keyingi rasm",
+    "counter": "{n} / {total}"
   },
   "Booking": {
     "title": "Stol band qilish",

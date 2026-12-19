@@ -4,12 +4,14 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BookingSection, BookingSectionSkeleton } from "@/components/public/booking/BookingSection";
 import { BranchPicker, RestaurantAbout, RestaurantFacts } from "@/components/public/restaurant/RestaurantInfo";
-import { ToneArt } from "@/components/public/ToneArt";
+import { CoverArt } from "@/components/public/CoverArt";
+import { PhotoGallery } from "@/components/public/restaurant/PhotoGallery";
 import { Link } from "@/i18n/navigation";
 import { restaurantJsonLd } from "@/lib/restaurants/json-ld";
 import { CUISINES, isKnown, pickLocalized, type PublicLocale } from "@/lib/restaurants/presentation";
 import { getBranchBySlug, listPublishedBranches, showDemo } from "@/lib/restaurants/queries";
 import { jsonLdString, localizedPath, pageSeo, siteUrl } from "@/lib/restaurants/seo";
+import { absoluteImageUrl } from "@/lib/media/rules";
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const branches = await listPublishedBranches(showDemo());
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/r/[slug]
       type: "website",
       locale,
       url: localizedPath(locale, `/r/${slug}`),
-      ...(branch.coverUrl ? { images: [{ url: branch.coverUrl }] } : {}),
+      ...(branch.coverUrl ? { images: [{ url: absoluteImageUrl(branch.coverUrl, siteUrl()) }] } : {}),
     },
   };
 }
@@ -76,7 +78,7 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
     cuisines,
     priceLevel: branch.priceLevel,
     hours: branch.hours,
-    image: branch.coverUrl,
+    image: branch.coverUrl ? absoluteImageUrl(branch.coverUrl, siteUrl()) : null,
     menuUrl: branch.menuUrl,
   });
 
@@ -85,9 +87,13 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
       <article aria-labelledby="restaurant-title">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
 
-        <ToneArt
+        <CoverArt
+          coverUrl={branch.coverUrl}
           toneKey={branch.restaurantSlug}
           name={branch.restaurantName}
+          sizes="100vw"
+          preload
+          scrim
           initialClassName="text-[200px] md:text-[340px]"
           className="min-h-[300px] md:min-h-[400px]"
         >
@@ -113,11 +119,24 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
               </p>
             </div>
           </div>
-        </ToneArt>
+        </CoverArt>
 
         <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-10 px-5 pt-8 md:px-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_400px]">
           <div className="flex flex-col gap-8 lg:col-start-1">
             {branch.isDemo && <p className="rounded-[14px] bg-cream px-4 py-3 text-sm text-muted">{t("demoNote")}</p>}
+            <PhotoGallery
+              photos={branch.photos}
+              labels={{
+                title: t("gallery"),
+                open: t("galleryOpen", { n: "{n}" }),
+                photoAlt: t("photoAlt", { name: branch.name, n: "{n}" }),
+                dialog: t("lightboxLabel", { name: branch.name }),
+                close: t("close"),
+                prev: t("prev"),
+                next: t("next"),
+                counter: t("counter", { n: "{n}", total: "{total}" }),
+              }}
+            />
             <BranchPicker branch={branch} />
             <RestaurantAbout branch={branch} locale={loc} />
           </div>

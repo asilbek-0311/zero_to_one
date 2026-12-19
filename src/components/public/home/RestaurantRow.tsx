@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import type { BranchCard } from "@/lib/restaurants/queries";
 import { CUISINES, clampPriceLevel, isKnown, localizePerk, OCCASIONS, type PublicLocale } from "@/lib/restaurants/presentation";
 import { DEFAULT_PARTY } from "@/lib/restaurants/params";
-import { ToneArt } from "../ToneArt";
+import { CoverArt } from "../CoverArt";
 
 interface RestaurantRowProps {
   card: BranchCard;
@@ -38,7 +38,10 @@ export async function RestaurantRow({ card, index, locale, date, party, slots, f
       aria-labelledby={headingId}
       className="group relative grid grid-cols-[96px_minmax(0,1fr)] gap-x-4 gap-y-3 rounded-[22px] border border-hairline bg-surface p-3 transition-[box-shadow,border-color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-green-800/30 hover:shadow-[0_22px_40px_-28px_rgb(12_43_34/0.55)] focus-within:border-green-800/40 sm:grid-cols-[168px_minmax(0,1fr)] md:grid-cols-[200px_minmax(0,1fr)_minmax(0,15rem)] md:items-center md:p-4"
     >
-      <ToneArt
+      <CoverArt
+        coverUrl={card.coverUrl}
+        sizes="(min-width: 768px) 200px, (min-width: 640px) 168px, 96px"
+        scrim
         toneKey={card.restaurantSlug}
         name={card.restaurantName}
         initialClassName="text-[88px] sm:text-[120px]"
@@ -52,7 +55,7 @@ export async function RestaurantRow({ card, index, locale, date, party, slots, f
             {tc("demo")}
           </span>
         )}
-      </ToneArt>
+      </CoverArt>
 
       <div className="flex min-w-0 flex-col gap-1.5 self-start md:self-center">
         <div className="flex items-baseline justify-between gap-3">
