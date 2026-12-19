@@ -121,7 +121,7 @@
     "slotsError": "Bo'sh vaqtlarni yuklab bo'lmadi. Qaytadan urinib ko'ring.",
     "retry": "Qayta urinish",
     "details": "Ma'lumotlaringiz",
-    "summary": "{date}, {time} · {guests}",
+    "summary": "{date}, {time}, {guests}",
     "change": "O'zgartirish",
     "name": "Ismingiz",
     "namePlaceholder": "Masalan, Aziza",
@@ -166,6 +166,11 @@
       "confirmedTitle": "Stol band qilindi",
       "confirmedBody": "Hammasi tayyor. Tashrifdan 3 soat oldin Telegramda eslatma olasiz.",
       "myBookings": "Bronlarimni ko'rish"
+    },
+    "step": "{n}-qadam, jami {total}",
+    "part": {
+      "day": "Kunduzi",
+      "evening": "Kechqurun"
     }
   },
   "Me": {
@@ -258,7 +263,7 @@
   },
   "Common": {
     "bookTable": "Stol band qilish",
-    "guests": "{count, plural, one {# mehmon} other {# mehmon}}",
+    "guests": "{count, plural, one {# mehmon} other {# mehmon}}",
     "loading": "Yuklanmoqda…",
     "demo": "Demo"
   }

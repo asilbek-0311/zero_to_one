@@ -1,15 +1,36 @@
 "use client";
 
+import { Minus, Plus, RotateCw } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { createDraftAction, getSlotsAction } from "@/app/[locale]/r/[slug]/actions";
+import { Notice } from "@/components/ui/Notice";
+import { BTN } from "@/components/ui/styles";
 import { ConfirmPanel } from "./ConfirmPanel";
 import { DetailsForm, type DetailsValues } from "./DetailsForm";
+import { StepBar } from "./StepBar";
 import type { BookingWidgetProps, DraftInfo } from "./types";
 
 type SlotState = { kind: "ready"; times: string[] } | { kind: "loading" } | { kind: "error" };
 
-const pill = "transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97]";
+const press = "transition-[background-color,color,transform] duration-150 active:scale-[0.96]";
+const stepper = `${press} flex size-12 items-center justify-center rounded-[20px] bg-surface hover:bg-tile-strong disabled:opacity-40`;
+
+/** First hour of the evening list; times after midnight belong to the same evening. */
+const EVENING_FROM = 17;
+const NIGHT_UNTIL = 5;
+
+/** Long days read better as two short lists: daytime, then evening. */
+function splitByEvening(times: readonly string[]): { key: "day" | "evening"; times: string[] }[] {
+  const isEvening = (time: string) => {
+    const hour = Number(time.slice(0, 2));
+    return hour >= EVENING_FROM || hour < NIGHT_UNTIL;
+  };
+  return [
+    { key: "day" as const, times: times.filter((x) => !isEvening(x)) },
+    { key: "evening" as const, times: times.filter(isEvening) },
+  ].filter((part) => part.times.length > 0);
+}
 
 export function BookingWidget(props: BookingWidgetProps) {
   const t = useTranslations("Booking");
@@ -24,6 +45,19 @@ export function BookingWidget(props: BookingWidgetProps) {
   const [error, setError] = useState<string | null>(null);
   const [submitting, startSubmit] = useTransition();
   const request = useRef(0);
+
+  // Each step replaces the one before it in the same card, so bring the card
+  // back to its top and move focus along (not on first render).
+  const step = draft ? 3 : time ? 2 : 1;
+  const shownStep = useRef(step);
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    const card = document.getElementById("book");
+    card?.scrollTo({ top: 0 });
+    if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
+    document.getElementById("book-title")?.focus({ preventScroll: true });
+  }, [step]);
 
   const dateLabel = props.dates.find((d) => d.value === date)?.label ?? date;
 
@@ -96,41 +130,63 @@ export function BookingWidget(props: BookingWidgetProps) {
     );
   }
 
+  if (time && slots.kind === "ready") {
+    return (
+      <div className="flex flex-col gap-6">
+        <StepBar step={2} />
+        <DetailsForm
+          time={time}
+          date={dateLabel}
+          guests={tc("guests", { count: party })}
+          occasions={props.occasions}
+          perks={props.perks}
+          holdMinutes={props.holdMinutes}
+          cancelCutoffHours={props.cancelCutoffHours}
+          submitting={submitting}
+          error={error}
+          onBack={() => {
+            setError(null);
+            setTime(null);
+          }}
+          onSubmit={submit}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between gap-3 rounded-[16px] border border-line bg-surface px-4 py-2.5">
-        <span id="party-label" className="text-[15px] font-semibold">
-          {t("party")}
-        </span>
-        <div role="group" aria-labelledby="party-label" className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => changeParty(party - 1)}
-            disabled={party <= 1}
-            aria-label={t("fewer")}
-            className={`${pill} size-11 rounded-[12px] border border-line bg-surface text-xl hover:border-plum disabled:opacity-40`}
-          >
-            −
-          </button>
-          <output aria-live="polite" className="w-8 text-center tracking-tight text-3xl leading-none font-semibold tabular">
-            {party}
-          </output>
-          <button
-            type="button"
-            onClick={() => changeParty(party + 1)}
-            disabled={party >= props.maxParty}
-            aria-label={t("more")}
-            className={`${pill} size-11 rounded-[12px] border border-line bg-surface text-xl hover:border-plum disabled:opacity-40`}
-          >
-            +
-          </button>
+      <StepBar step={1} />
+
+      <div>
+        <div className="flex items-center justify-between gap-3 rounded-lg bg-tile py-2.5 pr-2.5 pl-5">
+          <span id="party-label" className="text-base leading-tight font-bold">
+            {t("party")}
+          </span>
+          <div role="group" aria-labelledby="party-label" className="flex items-center gap-1">
+            <button type="button" onClick={() => changeParty(party - 1)} disabled={party <= 1} aria-label={t("fewer")} className={stepper}>
+              <Minus aria-hidden size={20} strokeWidth={2.6} />
+            </button>
+            <output aria-live="polite" className="w-10 text-center text-xl font-extrabold tabular">
+              {party}
+            </output>
+            <button
+              type="button"
+              onClick={() => changeParty(party + 1)}
+              disabled={party >= props.maxParty}
+              aria-label={t("more")}
+              className={stepper}
+            >
+              <Plus aria-hidden size={20} strokeWidth={2.6} />
+            </button>
+          </div>
         </div>
+        {party >= props.maxParty && <p className="mt-2 px-1 text-sm text-muted">{t("partyMax", { max: props.maxParty })}</p>}
       </div>
-      {party >= props.maxParty && <p className="-mt-4 text-xs text-muted">{t("partyMax", { max: props.maxParty })}</p>}
 
       <fieldset className="min-w-0">
-        <legend className="mb-2.5 text-[15px] font-semibold">{t("date")}</legend>
-        <div className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 md:-mx-1 md:px-1">
+        <legend className="type-h3 mb-3">{t("date")}</legend>
+        <div className="no-scrollbar -mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 sm:-mx-7 sm:scroll-px-7 sm:px-7">
           {props.dates.map((d) => {
             const active = d.value === date;
             return (
@@ -140,12 +196,12 @@ export function BookingWidget(props: BookingWidgetProps) {
                 onClick={() => changeDate(d.value)}
                 aria-pressed={active}
                 aria-label={d.label}
-                className={`${pill} flex h-[70px] w-[62px] shrink-0 snap-start flex-col items-center justify-center gap-0.5 rounded-[16px] border ${
-                  active ? "border-plum bg-plum text-white" : "border-line bg-surface text-ink hover:border-plum/60"
+                className={`${press} flex h-23 w-16 shrink-0 snap-start flex-col items-center justify-center gap-1.5 rounded-full ${
+                  active ? "bg-plum text-white" : "bg-tile text-ink hover:bg-tile-strong"
                 }`}
               >
-                <span className="max-w-full truncate px-1 text-[11px]">{d.top}</span>
-                <span className="tracking-tight text-[26px] leading-none font-semibold tabular">{d.day}</span>
+                <span className={`max-w-full truncate px-1 text-xs font-medium ${active ? "text-white/85" : "text-muted"}`}>{d.top}</span>
+                <span className="text-[1.375rem] leading-none font-extrabold tabular">{d.day}</span>
               </button>
             );
           })}
@@ -153,60 +209,57 @@ export function BookingWidget(props: BookingWidgetProps) {
       </fieldset>
 
       <fieldset className="min-w-0" aria-busy={slots.kind === "loading"}>
-        <legend className="mb-2.5 text-[15px] font-semibold">{t("time")}</legend>
+        <legend className="type-h3 mb-3">{t("time")}</legend>
         <div aria-live="polite">
-          {slots.kind === "loading" && <p className="py-3 text-sm text-muted">{t("loadingSlots")}</p>}
+          {slots.kind === "loading" && (
+            <>
+              <p className="sr-only">{t("loadingSlots")}</p>
+              <div aria-hidden="true" className="grid grid-cols-4 gap-2">
+                {Array.from({ length: 8 }, (_, i) => (
+                  <span key={i} className="h-12 animate-pulse rounded-full bg-tile" />
+                ))}
+              </div>
+            </>
+          )}
           {slots.kind === "error" && (
-            <div className="flex items-center justify-between gap-3 rounded-[14px] bg-alert-soft px-4 py-3 text-sm text-alert">
-              <span>{t("slotsError")}</span>
-              <button type="button" onClick={() => void loadSlots(date, party)} className="h-10 rounded-[10px] border border-alert px-3 font-semibold">
-                {t("retry")}
+            <div className="flex flex-col items-start gap-3">
+              <Notice>{t("slotsError")}</Notice>
+              <button type="button" onClick={() => void loadSlots(date, party)} className={BTN.soft}>
+                <RotateCw aria-hidden size={18} strokeWidth={2.4} /> {t("retry")}
               </button>
             </div>
           )}
           {slots.kind === "ready" && slots.times.length === 0 && (
-            <p className="rounded-[14px] border border-dashed border-line px-4 py-4 text-sm leading-relaxed text-muted">{t("noSlots")}</p>
+            <p className="rounded-lg bg-tile p-5 text-[15px] leading-relaxed text-ink-2">{t("noSlots")}</p>
           )}
         </div>
         {slots.kind === "ready" && slots.times.length > 0 && (
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-3">
-            {slots.times.map((slot) => {
-              const active = slot === time;
-              return (
-                <button
-                  key={slot}
-                  type="button"
-                  onClick={() => setTime(active ? null : slot)}
-                  aria-pressed={active}
-                  className={`${pill} h-12 rounded-[14px] border text-[15px] font-semibold tabular ${
-                    active ? "border-plum bg-plum text-white" : "border-line bg-surface text-ink hover:border-plum hover:text-violet"
-                  }`}
-                >
-                  {slot}
-                </button>
-              );
-            })}
+          <div className="flex flex-col gap-4">
+            {splitByEvening(slots.times).map(({ key, times }) => (
+              <div key={key} className="flex flex-col gap-2">
+                <p className="text-sm text-muted">{t(`part.${key}`)}</p>
+                <div className="grid grid-cols-4 gap-2">
+                  {times.map((slot) => (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => {
+                        setError(null);
+                        setTime(slot);
+                      }}
+                      className={`${press} h-12 rounded-full bg-tile text-[15px] font-semibold text-ink tabular hover:bg-plum hover:text-white`}
+                    >
+                      {slot}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </fieldset>
 
-      {time && slots.kind === "ready" && (
-        <DetailsForm
-          summary={t("summary", { date: dateLabel, time, guests: tc("guests", { count: party }) })}
-          occasions={props.occasions}
-          perks={props.perks}
-          holdMinutes={props.holdMinutes}
-          cancelCutoffHours={props.cancelCutoffHours}
-          submitting={submitting}
-          error={error}
-          onSubmit={submit}
-        />
-      )}
-      {!time && error && (
-        <p role="alert" className="rounded-[14px] bg-alert-soft px-4 py-3 text-sm text-alert">
-          {error}
-        </p>
-      )}
+      {error && <Notice role="alert">{error}</Notice>}
     </div>
   );
 }
