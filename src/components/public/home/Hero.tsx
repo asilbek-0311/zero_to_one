@@ -14,7 +14,8 @@ export function Hero() {
             <MapPin aria-hidden size={17} strokeWidth={2.2} className="text-lime" />
             {t("eyebrow")}
           </p>
-          <h1 id="home-title" className="type-display">
+          {/* Beside the picture the column is narrow and "ovqatlanamiz?" is long, so the size follows the column. */}
+          <h1 id="home-title" className="type-display lg:text-[clamp(2.75rem,1.1rem+3.3vw,4.5rem)]">
             {t("headline")}
           </h1>
           <p className="max-w-md text-[17px] leading-relaxed text-white/80 md:text-lg">{t("subline")}</p>
