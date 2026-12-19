@@ -40,20 +40,29 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 
 - [x] Sessions, Telegram link tokens, initData validation, permissions (`src/lib/auth/*`).
 - [x] Notification queue + Bot API client + jobs (holds, reminders, no-shows, cleanup).
-- [ ] (wip) `transitionBooking` + `finalizeDraft` (`src/lib/bookings/`).
-- [ ] (wip) Bot webhook `/api/telegram/webhook`: `/start login_…` (with confirm button), `/start bk_…` (contact → confirm), staff confirm/decline buttons, guest keep/cancel, `/my`, `/help`.
-- [ ] Run `pnpm telegram:setup https://joyband.vercel.app` after the webhook is deployed; check with a real phone.
+- [x] `transitionBooking` + `finalizeDraft` (`src/lib/bookings/`).
+- [x] Bot webhook `/api/telegram/webhook` (`src/lib/telegram/bot/`): login confirm, booking confirm with contact, staff accept/decline, guest keep/cancel, `/my`, `/help`.
+- [x] Webhook registered (`pnpm telegram:setup https://joyband.vercel.app`), bot @joyband_uz_bot.
+- [ ] Owner test with a real phone: book on site → confirm in bot → staff accept in group → guest notified.
+- [ ] Notify staff (no buttons) about auto-confirmed bookings — now silent.
+- [ ] Limit: max 3 active future bookings per guest per branch (SPEC-MVP).
 - [ ] Auto-complete `clearing` bookings after `clearingMinutes` (SPEC-MVP §4) and close stale `seated` at 04:00 (SPEC §6).
 - [ ] Staff chat language: decide per branch (`branches.staff_locale`) — now defaults to uz.
 - [ ] Decide: phone already on another account (user switched Telegram) — now refused with a message.
 
 ## Phase 3 — Guest site
 
-- [ ] (wip) Home / discovery, restaurant page, booking widget, "Confirm in Telegram" screen with countdown and polling.
-- [ ] (wip) `/me`: sign in with Telegram, upcoming/past bookings, cancel.
-- [ ] (wip) SEO: metadata, hreflang, JSON-LD, sitemap, robots.
-- [ ] (wip) Privacy and terms pages (uz, ru). Owner must fill `[Company name]` / `[contact email]` placeholders.
-- [ ] Rate limits on `/api/auth/telegram/start`, `/status` and draft creation.
+- [x] Home / discovery, restaurant page, booking widget, "Confirm in Telegram" screen with countdown and polling.
+- [x] `/me`: sign in with Telegram, upcoming/past bookings, cancel.
+- [x] SEO: metadata, hreflang, JSON-LD, sitemap, robots.
+- [x] Privacy and terms pages (uz, ru).
+- [ ] Owner: fill company name/address/email in `src/content/legal/entity.ts`; lawyer + native-speaker review.
+- [x] Rate limit on draft creation (5 / IP / 10 min, `src/lib/rate-limit.ts`).
+- [ ] Rate limits on `/api/auth/telegram/start` and `/status`.
+- [ ] "Change" on the confirm screen should release the old draft (now holds its table until expiry).
+- [ ] Unknown restaurant slug returns HTTP 200 (noindex) — make it a real 404.
+- [ ] Per-locale perk fields (seed stores "uz / ru" in one string).
+- [ ] Restaurant photos, city page, "Live tonight", collections.
 - [ ] E2E (Playwright): browse → pick slot → draft created → bot confirm simulated → booking `requested`.
 
 ## Phase 4 — Staff app (`/admin`)
