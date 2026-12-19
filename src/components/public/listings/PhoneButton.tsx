@@ -4,22 +4,9 @@ import { Check, Copy, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Notice } from "@/components/ui/Notice";
+import { visitSource } from "@/lib/visits/source";
 
 type State = { kind: "hidden" } | { kind: "loading" } | { kind: "shown"; phone: string } | { kind: "error"; busy: boolean };
-
-const SOURCE_KEY = "jb_from";
-
-/** Where this visit came from (`?from=instagram` or `utm_source`), remembered while they browse. */
-function visitSource(): string | null {
-  const params = new URLSearchParams(window.location.search);
-  const here = params.get("from") ?? params.get("utm_source");
-  try {
-    if (here) window.sessionStorage.setItem(SOURCE_KEY, here.slice(0, 32));
-    return here ?? window.sessionStorage.getItem(SOURCE_KEY);
-  } catch {
-    return here; // storage can be blocked
-  }
-}
 
 /** "+998901234567" -> "+998 90 123 45 67" */
 const pretty = (phone: string) => phone.replace(/^(\+998)(\d\d)(\d{3})(\d\d)(\d\d)$/, "$1 $2 $3 $4 $5");
@@ -45,8 +32,6 @@ export function PhoneButton({ id, name }: { id: string; name: string }) {
   const call = useRef<HTMLAnchorElement>(null);
   const url = `/api/listings/${id}`;
 
-  // Remember the campaign from the first page, before a search drops it from the address.
-  useEffect(() => void visitSource(), []);
   // The button was replaced by the number: keep the keyboard where it was.
   useEffect(() => {
     if (state.kind === "shown") call.current?.focus({ preventScroll: true });
