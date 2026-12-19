@@ -11,7 +11,7 @@ Goal: 1–3 real pilot restaurants using Joyband daily, with guests booking on t
 ### In the MVP
 
 - **Public:** home (search, "when and who" bar, cuisine and occasion chips, restaurant list with free slots, filters in the URL), city page, restaurant page with SEO (metadata, JSON-LD, sitemap, hreflang), booking flow, `/me`.
-- **Telegram:** Mini App at `/tg`, bot webhook, guest messages (received, confirmed or declined, reminder 3 hours before with Keep and Cancel, thank-you), staff group with Accept and Decline buttons, "Table cleaned" button.
+- **Telegram:** Mini App (the same site, opened from the bot with `?tgwa=1`), bot webhook, guest messages (received, confirmed or declined, reminder 3 hours before with Keep and Cancel, thank-you), staff group with Accept and Decline buttons, "Table cleaned" button.
 - **Admin:** login, branch picker, floor screen (SPEC 6.3), slide-in panel, walk-ins, move table, clearing flow, bookings list with phone bookings, guests (notes, tags, allergies, visits), branch settings (profile, photos, hours, booking settings, perks).
 - **Floor plan setup:** a simple form (zone, label, seats, shape, x, y). Drag-and-drop comes later.
 - **Platform admin** (`/platform`): create restaurant, branch and tables, invite owner, publish and unpublish.

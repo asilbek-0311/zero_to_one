@@ -52,7 +52,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] Staff chat language: decide per branch (`branches.staff_locale`) — now defaults to uz.
 - [ ] Decide: phone already on another account (user switched Telegram) — now refused with a message.
 - [x] Staff "Table cleaned" button in the staff chat (clearing → completed) and guest thank-you message after a completed visit.
-- [ ] Mini App `/tg`: auto sign-in via validated `initData`, one-tap confirm (validator exists: `src/lib/telegram/init-data.ts`). Not blocking for a web + bot pilot.
+- [x] Mini App: the same site opened from the bot (`/<locale>?tgwa=1`, not a separate `/tg`). Auto sign-in via validated `initData` (`POST /api/auth/telegram/webapp`, CHIPS cookie for Telegram's iframe), one-tap confirm with `requestContact` (`src/lib/bookings/confirm-in-app.ts`), Back and main buttons, "Open Joyband" button on `/start` and the bot's menu button (`pnpm telegram:setup`). Website shows "Open in Telegram".
 - [ ] Decide staff sign-in: Telegram-only for pilot (current) vs. email magic link for hosts without Telegram.
 
 ## Phase 3 — Guest site

@@ -28,8 +28,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // X-Frame-Options is left out on purpose: the Telegram Mini App loads /tg in
-  // an iframe on Telegram Web. A frame-ancestors CSP comes with the /tg work.
+  // X-Frame-Options is left out on purpose: Telegram Web and Desktop load the
+  // Mini App (the whole site, opened with ?tgwa=1) in an iframe.
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
