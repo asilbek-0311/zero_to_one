@@ -69,14 +69,14 @@ export function BranchSwitcher({ current, branches }: Props) {
               aria-current={b.id === current.id ? "true" : undefined}
               className={cx(
                 "flex flex-col gap-0.5 rounded-md px-4 py-3 transition-colors",
-                b.id === current.id ? "bg-orchid-soft" : "hover:bg-tile",
+                b.id === current.id ? "bg-lime-soft" : "hover:bg-tile",
               )}
             >
               <span className="text-[15px] font-semibold">{b.restaurantName}</span>
               <span className="text-sm text-muted">{b.name}</span>
             </Link>
           ))}
-          <Link href="/admin" className="rounded-md px-4 py-3 text-sm font-semibold text-violet hover:bg-tile">
+          <Link href="/admin" className="rounded-md px-4 py-3 text-sm font-semibold text-olive hover:bg-tile">
             {t("allBranches")}
           </Link>
         </div>

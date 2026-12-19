@@ -60,7 +60,7 @@
   animation: admin-pulse-ring 1.6s ease-in-out infinite;
 }
 
-/* The time slider: plum track, big orchid knob that is easy to hit on a tablet. */
+/* The time slider: coal track, big lime knob that is easy to hit on a tablet. */
 .admin-range {
   appearance: none;
   background: transparent;
@@ -83,15 +83,15 @@
   width: 28px;
   height: 28px;
   margin-top: -10px;
-  border: 5px solid var(--color-plum);
+  border: 5px solid var(--color-coal);
   border-radius: 999px;
-  background: var(--color-orchid);
+  background: var(--color-lime);
 }
 
 .admin-range::-moz-range-thumb {
   width: 18px;
   height: 18px;
-  border: 5px solid var(--color-plum);
+  border: 5px solid var(--color-coal);
   border-radius: 999px;
-  background: var(--color-orchid);
+  background: var(--color-lime);
 }

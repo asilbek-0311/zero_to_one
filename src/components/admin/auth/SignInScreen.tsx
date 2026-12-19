@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Object3D } from "@/components/art/Object3D";
 import { Shape } from "@/components/art/shapes";
-import { LogoMark } from "@/components/ui/Logo";
+import { Logo } from "@/components/ui/Logo";
 import { Notice } from "@/components/ui/Notice";
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import type { AdminLocale } from "@/lib/admin/locales";
@@ -83,12 +83,9 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
   return (
     <main className="flex min-h-dvh items-center justify-center p-3 md:p-6">
       <div className="grid w-full max-w-6xl gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:min-h-[40rem]">
-        <section className="relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-xl bg-plum p-7 text-white md:p-12">
-          <Shape name="clover" className="absolute -right-24 -bottom-28 -z-10 h-[26rem] text-plum-hi md:h-[38rem]" />
-          <div className="flex items-center gap-3">
-            <LogoMark inverted className="size-11 text-xl" />
-            <span className="text-xl font-extrabold tracking-[-0.03em]">Joyband</span>
-          </div>
+        <section className="relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-xl bg-coal p-7 text-white md:p-12">
+          <Shape name="clover" className="absolute -right-24 -bottom-28 -z-10 h-[26rem] text-coal-hi md:h-[38rem]" />
+          <Logo inverted />
           <Object3D name="table" eager sizes="(min-width: 1024px) 520px, 80vw" className="mx-auto w-full max-w-64 md:max-w-lg" />
           <div className="hidden flex-col gap-3 sm:flex">
             <h1 className="type-h1 max-w-lg">{t("headline")}</h1>
@@ -118,7 +115,7 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
                   {t("waiting")}
                 </p>
                 {botUrl && (
-                  <a href={botUrl} target="_blank" rel="noreferrer" className="rounded-sm font-semibold text-violet underline underline-offset-4">
+                  <a href={botUrl} target="_blank" rel="noreferrer" className="rounded-sm font-semibold text-olive underline underline-offset-4">
                     {t("openAgain")}
                   </a>
                 )}

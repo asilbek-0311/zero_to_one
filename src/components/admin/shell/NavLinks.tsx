@@ -31,7 +31,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
             aria-current={active ? "page" : undefined}
             className={cx(
               "flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors",
-              active ? "bg-plum text-white" : "text-ink hover:bg-tile",
+              active ? "bg-coal text-white" : "text-ink hover:bg-tile",
             )}
           >
             <Icon aria-hidden size={18} strokeWidth={2.2} className="hidden shrink-0 xl:block" />
@@ -48,7 +48,7 @@ export function TabBar({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   return (
     <nav aria-label="Main" className="shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-      <ul className="flex justify-between gap-1 rounded-lg bg-plum p-2">
+      <ul className="flex justify-between gap-1 rounded-lg bg-coal p-2">
         {items.map((item) => {
           const active = isActive(item, pathname);
           const Icon = ICONS[item.icon];
@@ -60,7 +60,7 @@ export function TabBar({ items }: { items: NavItem[] }) {
                 aria-label={item.label}
                 className={cx(
                   "flex h-12 items-center justify-center gap-2 rounded-[20px] text-sm font-bold whitespace-nowrap",
-                  active ? "bg-orchid text-ink" : "text-white",
+                  active ? "bg-lime text-ink" : "text-white",
                 )}
               >
                 <Icon aria-hidden size={22} strokeWidth={2.1} className="shrink-0" />

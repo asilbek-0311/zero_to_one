@@ -38,8 +38,8 @@ export async function BranchTopBar({ params }: Props) {
 
   return (
     <header className="flex h-18 shrink-0 items-center gap-2 px-3 md:gap-3 md:px-4">
-      <Link href="/admin" aria-label="Joyband" className="hidden rounded-md sm:block">
-        <LogoMark className="size-11 text-xl" />
+      <Link href="/admin" aria-label="Joyband" className="group hidden rounded-md sm:block">
+        <LogoMark className="size-12" />
       </Link>
       <BranchSwitcher current={access.branch} branches={branches} />
       <NavLinks items={nav} />
@@ -66,7 +66,7 @@ export async function BranchTabBar({ params }: Props) {
 export function TopBarSkeleton() {
   return (
     <div className="flex h-18 shrink-0 items-center gap-3 px-3 md:px-4" aria-busy="true">
-      <LogoMark className="size-11 text-xl" />
+      <LogoMark className="size-12" />
       <div className="h-12 w-44 animate-pulse rounded-md bg-tile-strong" />
     </div>
   );

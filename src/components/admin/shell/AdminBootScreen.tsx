@@ -4,7 +4,7 @@ import { LogoMark } from "@/components/ui/Logo";
 export function AdminBootScreen() {
   return (
     <div className="flex min-h-dvh items-center justify-center" aria-busy="true">
-      <LogoMark className="admin-pulse size-16 text-3xl" />
+      <LogoMark className="admin-pulse size-18" />
     </div>
   );
 }

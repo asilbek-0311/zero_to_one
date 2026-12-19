@@ -3,14 +3,14 @@ import type { AdminBookingStatus } from "@/lib/admin/types";
 
 /**
  * Status looks (SPEC 6.3, docs/DESIGN.md): free = white, booked later = pale,
- * arriving = soft orchid, seated = plum (a fact), clearing = blue, late = hot
- * pink edge. Always shown with a word as well, never colour alone.
+ * arriving = soft lime, seated = coal (a fact), clearing = teal, late =
+ * orange edge. Always shown with a word as well, never colour alone.
  */
 export const TABLE_STATE_CLASS: Record<TableState, string> = {
   free: "bg-surface border-line-strong text-ink",
   booked: "bg-tile border-line-strong text-ink",
-  soon: "bg-orchid-soft border-orchid text-ink",
-  seated: "bg-plum border-plum text-white",
+  soon: "bg-lime-soft border-lime text-ink",
+  seated: "bg-coal border-coal text-white",
   clearing: "bg-clearing-soft border-clearing/45 text-ink",
   late: "bg-alert-soft border-alert-dot text-ink",
 };
@@ -21,8 +21,8 @@ export type ChipTone = "neutral" | "success" | "warning" | "alert" | "clearing" 
 
 export const CHIP_TONE_CLASS: Record<ChipTone, string> = {
   neutral: "bg-tile text-ink",
-  success: "bg-plum text-white",
-  warning: "bg-orchid-soft text-ink",
+  success: "bg-coal text-white",
+  warning: "bg-lime-soft text-ink",
   alert: "bg-alert-soft text-alert",
   clearing: "bg-clearing-soft text-clearing",
   quiet: "bg-tile text-muted",
@@ -46,12 +46,12 @@ const button =
 
 /** Shared button looks. Touch targets are at least 44px (SPEC 8). */
 export const BUTTON = {
-  primary: `${button} min-h-13 bg-plum px-5 text-base font-bold text-white hover:bg-plum-deep`,
-  accent: `${button} min-h-11 bg-orchid px-4 text-sm font-bold text-ink hover:bg-orchid-hi`,
+  primary: `${button} min-h-13 bg-coal px-5 text-base font-bold text-white hover:bg-coal-deep`,
+  accent: `${button} min-h-11 bg-lime px-4 text-sm font-bold text-ink hover:bg-lime-hi`,
   secondary: `${button} min-h-11 bg-tile px-4 text-sm text-ink hover:bg-tile-strong`,
-  /** The same quiet button on the lilac page instead of a white card. */
+  /** The same quiet button on the sage page instead of a white card. */
   white: `${button} min-h-11 bg-surface px-4 text-sm text-ink hover:bg-tile-strong`,
-  outline: `${button} min-h-11 bg-orchid-soft px-4 text-sm text-ink hover:bg-orchid-hi`,
+  outline: `${button} min-h-11 bg-lime-soft px-4 text-sm text-ink hover:bg-lime-hi`,
   danger: `${button} min-h-11 bg-tile px-4 text-sm text-alert hover:bg-alert-soft`,
   /** A danger button after the first tap, waiting for the second. */
   armed: `${button} min-h-11 bg-alert px-4 text-sm text-white`,
@@ -59,9 +59,9 @@ export const BUTTON = {
 } as const;
 
 const input =
-  "min-h-12 w-full rounded-md px-4 text-base font-medium text-ink outline-none transition-[background-color,box-shadow] placeholder:font-normal placeholder:text-muted focus-visible:shadow-[inset_0_0_0_2px_var(--color-plum)]";
+  "min-h-12 w-full rounded-md px-4 text-base font-medium text-ink outline-none transition-[background-color,box-shadow] placeholder:font-normal placeholder:text-muted focus-visible:shadow-[inset_0_0_0_2px_var(--color-coal)]";
 
-/** Inputs are pale on white cards, and white on the lilac page. */
+/** Inputs are pale on white cards, and white on the sage page. */
 export const INPUT = `${input} bg-tile hover:bg-tile-strong focus-visible:bg-surface`;
 export const INPUT_ON_PAGE = `${input} bg-surface`;
 
@@ -75,14 +75,14 @@ export const SEGMENT = {
   track: "flex rounded-full bg-tile p-1",
   trackOnPage: "flex rounded-full bg-surface p-1",
   item: "flex min-h-10 items-center justify-center rounded-full text-sm font-semibold whitespace-nowrap transition-colors",
-  on: "bg-plum text-white",
+  on: "bg-coal text-white",
   off: "text-ink-2 hover:text-ink",
 } as const;
 
 /** Messages inside panels and forms. */
 export const NOTE = {
   info: "rounded-md bg-tile px-4 py-3 text-[15px] leading-relaxed text-ink-2",
-  strong: "rounded-md bg-orchid-soft px-4 py-3 text-[15px] leading-snug font-semibold text-ink",
+  strong: "rounded-md bg-lime-soft px-4 py-3 text-[15px] leading-snug font-semibold text-ink",
   alert: "rounded-md bg-alert-soft px-4 py-3 text-[15px] leading-snug font-semibold text-alert",
 } as const;
 

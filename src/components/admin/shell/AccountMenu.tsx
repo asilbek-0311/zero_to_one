@@ -40,7 +40,7 @@ export function AccountMenu({ name, role, branchName, locale }: Props) {
         aria-expanded={open}
         aria-label={t("menu")}
         onClick={() => setOpen((v) => !v)}
-        className="flex size-12 items-center justify-center rounded-full bg-plum text-base font-extrabold text-orchid transition-colors hover:bg-plum-deep"
+        className="flex size-12 items-center justify-center rounded-full bg-coal text-base font-extrabold text-lime transition-colors hover:bg-coal-deep"
       >
         {initial}
       </button>

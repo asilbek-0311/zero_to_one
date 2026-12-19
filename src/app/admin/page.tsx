@@ -50,7 +50,7 @@ async function BranchPicker() {
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-6 md:px-8 md:py-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <LogoMark className="size-14 text-2xl" />
+          <LogoMark className="size-15" />
           <div>
             <h1 className="type-h2">{t("picker.title", { name: user?.name ?? "" })}</h1>
             <p className="mt-1 text-[15px] text-muted">{t("picker.subtitle", { count: branches.length })}</p>
@@ -98,7 +98,7 @@ async function BranchPicker() {
                           </span>
                         )}
                       </div>
-                      <span className="flex size-12 shrink-0 items-center justify-center self-end rounded-full bg-plum text-white transition-transform duration-200 group-hover:translate-x-1">
+                      <span className="flex size-12 shrink-0 items-center justify-center self-end rounded-full bg-coal text-white transition-transform duration-200 group-hover:translate-x-1">
                         <ArrowRight aria-hidden size={20} strokeWidth={2.4} />
                         <span className="sr-only">{t("picker.open")}</span>
                       </span>
