@@ -27,22 +27,6 @@ export function isKnown<T extends string>(list: readonly T[], value: string): va
   return (list as readonly string[]).includes(value);
 }
 
-/** Tile colours from the design tokens, as Tailwind classes. */
-const TONES = ["bg-art-orchid", "bg-art-blue", "bg-art-teal", "bg-art-violet", "bg-plum"] as const;
-export type Tone = (typeof TONES)[number];
-
-/** Stable colour for a restaurant, so its cards and hero always match. */
-export function toneFor(key: string): Tone {
-  let hash = 7;
-  for (const char of key) hash = (hash * 31 + char.charCodeAt(0)) % 9973;
-  return TONES[hash % TONES.length];
-}
-
-/** First letter for the monogram on cards and heroes. */
-export function monogram(name: string): string {
-  return name.trim().charAt(0).toUpperCase() || "J";
-}
-
 /** Price level clamped to 1–4, or null when unknown. */
 export function clampPriceLevel(level: number | null | undefined): 1 | 2 | 3 | 4 | null {
   if (!level) return null;

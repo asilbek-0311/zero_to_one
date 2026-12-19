@@ -3,6 +3,10 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Object3D } from "@/components/art/Object3D";
+import { Shape } from "@/components/art/shapes";
+import { BTN } from "@/components/ui/styles";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { pollOutcome, RATE_LIMITED_STATUS } from "@/lib/auth/login-poll";
 
 type State =
@@ -81,50 +85,49 @@ export function SignInPanel() {
     };
   }, [token, router]);
 
-  const button =
-    "flex h-14 w-full items-center justify-center gap-2.5 rounded-[14px] bg-plum px-5 text-base font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-plum-deep active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-72";
+  const note = "text-[15px] leading-relaxed text-white/85";
 
   return (
-    <section
-      aria-labelledby="signin-title"
-      className="relative overflow-hidden rounded-[28px] bg-plum px-6 py-10 text-white md:px-12 md:py-14"
-    >
-      <span aria-hidden="true" className="absolute -top-10 -right-6 tracking-tight text-[220px] leading-none text-orchid/15 select-none">
-        J
-      </span>
-      <div className="relative flex max-w-lg flex-col gap-4">
-        <h2 id="signin-title" className="tracking-tight text-5xl leading-[0.95] font-semibold">
-          {t("signInTitle")}
-        </h2>
-        <p className="text-[15px] leading-relaxed text-white/85">{t("signInBody")}</p>
+    <section aria-labelledby="signin-title" className="relative isolate overflow-hidden rounded-xl bg-plum px-6 pt-8 pb-8 text-white md:px-14 md:py-16">
+      <Shape name="star" className="absolute -top-24 -right-20 -z-10 h-80 text-art-violet md:-top-40 md:-right-10 md:h-[42rem]" />
+      <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
+        <Object3D name="phone" eager sizes="(min-width: 768px) 280px, 180px" className="w-44 md:order-2 md:mr-16 md:w-64" />
+        <div className="flex w-full max-w-lg flex-col gap-4">
+          <h2 id="signin-title" className="type-h1">
+            {t("signInTitle")}
+          </h2>
+          <p className="text-[17px] leading-relaxed text-white/80">{t("signInBody")}</p>
 
-        <div className="mt-2 flex flex-col gap-3" aria-live="polite">
-          {state.kind === "waiting" ? (
-            <>
-              <a href={state.botUrl} target="_blank" rel="noopener noreferrer" className={button}>
-                {t("signInOpen")}
-              </a>
-              <p className="flex items-center gap-2 text-sm text-orchid-soft">
-                <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-orchid-note motion-reduce:animate-none" />
-                {t("signInWaiting")}
+          <div className="mt-3 flex flex-col items-start gap-4" aria-live="polite">
+            {state.kind === "waiting" ? (
+              <>
+                <a href={state.botUrl} target="_blank" rel="noopener noreferrer" className={`${BTN.accent} min-h-16 w-full sm:w-auto sm:px-9`}>
+                  <TelegramIcon />
+                  {t("signInOpen")}
+                </a>
+                <p className={`flex items-center gap-3 ${note}`}>
+                  <span aria-hidden="true" className="size-2.5 shrink-0 animate-pulse rounded-full bg-orchid" />
+                  {t("signInWaiting")}
+                </p>
+              </>
+            ) : (
+              <button type="button" onClick={start} disabled={state.kind === "starting"} className={`${BTN.accent} min-h-16 w-full sm:w-auto sm:px-9`}>
+                <TelegramIcon />
+                {state.kind === "starting" ? t("signInStarting") : state.kind === "idle" ? t("signIn") : t("retry")}
+              </button>
+            )}
+            {state.kind === "expired" && <p className={note}>{t("signInExpired")}</p>}
+            {state.kind === "rate_limited" && (
+              <p role="alert" className={note}>
+                {t("signInRateLimited")}
               </p>
-            </>
-          ) : (
-            <button type="button" onClick={start} disabled={state.kind === "starting"} className={button}>
-              {state.kind === "starting" ? t("signInStarting") : state.kind === "idle" ? t("signIn") : t("retry")}
-            </button>
-          )}
-          {state.kind === "expired" && <p className="text-sm text-orchid-soft">{t("signInExpired")}</p>}
-          {state.kind === "rate_limited" && (
-            <p role="alert" className="text-sm text-orchid-soft">
-              {t("signInRateLimited")}
-            </p>
-          )}
-          {state.kind === "error" && (
-            <p role="alert" className="text-sm text-orchid-soft">
-              {t("signInError")}
-            </p>
-          )}
+            )}
+            {state.kind === "error" && (
+              <p role="alert" className={note}>
+                {t("signInError")}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </section>

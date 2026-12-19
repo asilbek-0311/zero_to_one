@@ -6,9 +6,7 @@ import {
   formatUzs,
   localizePerk,
   matchesQuery,
-  monogram,
   pickLocalized,
-  toneFor,
 } from "./presentation";
 
 describe("presentation helpers", () => {
@@ -21,16 +19,6 @@ describe("presentation helpers", () => {
   it("writes ratings with a decimal comma", () => {
     expect(formatRating("4.5")).toBe("4,5");
     expect(formatRating("5")).toBe("5");
-  });
-
-  it("gives a stable tone per key", () => {
-    expect(toneFor("bahor-bistro")).toBe(toneFor("bahor-bistro"));
-    expect(toneFor("x")).toMatch(/^bg-/);
-  });
-
-  it("builds monograms", () => {
-    expect(monogram(" oltin")).toBe("O");
-    expect(monogram("")).toBe("J");
   });
 
   it("clamps price levels", () => {
