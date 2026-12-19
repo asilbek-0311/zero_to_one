@@ -27,7 +27,7 @@ export function PartyPicker({ value, onChange, max = 40 }: Props) {
             onClick={() => onChange(n)}
             className={cx(
               "h-14 rounded-md text-xl font-extrabold transition-[background-color,color,transform] active:scale-[0.96]",
-              value === n ? "bg-plum text-white" : "bg-tile hover:bg-tile-strong",
+              value === n ? "bg-coal text-white" : "bg-tile hover:bg-tile-strong",
             )}
           >
             {n}

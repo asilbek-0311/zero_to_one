@@ -80,8 +80,8 @@ export function FloorMap({ items, selectedTableId, onPick }: FloorMapProps) {
                 className={cx(
                   "absolute inset-0 flex flex-col items-center justify-center overflow-hidden border-2",
                   round ? "rounded-full px-0.5" : "gap-0.5 rounded-md px-1.5",
-                  moveTarget === true ? "border-orchid bg-orchid text-ink" : TABLE_STATE_CLASS[status.state],
-                  selected && "shadow-[0_0_0_3px_var(--color-surface),0_0_0_7px_var(--color-orchid)]",
+                  moveTarget === true ? "border-lime bg-lime text-ink" : TABLE_STATE_CLASS[status.state],
+                  selected && "shadow-[0_0_0_3px_var(--color-surface),0_0_0_7px_var(--color-lime)]",
                 )}
               >
                 <span className="text-base leading-none font-extrabold">{table.label}</span>

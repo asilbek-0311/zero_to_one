@@ -119,7 +119,7 @@ export function BookingPanel(props: Props) {
     <SlidePanel
       kicker={t("kicker", { time: hhmm(b.startsAt), table })}
       title={b.name ?? tf("walkInGuest")}
-      sub={b.phone ? <a href={`tel:${b.phone}`} className="inline-flex items-center gap-2 font-semibold text-violet underline-offset-4 hover:underline"><Phone aria-hidden size={16} strokeWidth={2.4} />{formatPhone(b.phone)}</a> : undefined}
+      sub={b.phone ? <a href={`tel:${b.phone}`} className="inline-flex items-center gap-2 font-semibold text-olive underline-offset-4 hover:underline"><Phone aria-hidden size={16} strokeWidth={2.4} />{formatPhone(b.phone)}</a> : undefined}
       onClose={props.onClose}
       scrim={!moving}
       footer={
@@ -179,7 +179,7 @@ export function BookingPanel(props: Props) {
             </p>
           )}
           {alerts.length > 0 && (
-            <div className="flex flex-col gap-1 rounded-md bg-orchid-soft px-4 py-3 text-[15px] leading-relaxed font-medium">
+            <div className="flex flex-col gap-1 rounded-md bg-lime-soft px-4 py-3 text-[15px] leading-relaxed font-medium">
               {alerts.map((line) => (
                 <p key={line}>{line}</p>
               ))}

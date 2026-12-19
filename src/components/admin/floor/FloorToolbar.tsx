@@ -57,7 +57,7 @@ export function FloorToolbar({ base, date, today, window, at, live, view, onAt, 
         <label htmlFor="floor-time" className="sr-only">
           {t("time")}
         </label>
-        <output htmlFor="floor-time" className={cx("w-16 text-2xl font-extrabold tracking-[-0.03em] tabular", !live && "text-violet")}>
+        <output htmlFor="floor-time" className={cx("w-16 text-2xl font-extrabold tracking-[-0.03em] tabular", !live && "text-olive")}>
           {hhmm(at)}
         </output>
         <input

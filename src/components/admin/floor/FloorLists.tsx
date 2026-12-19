@@ -31,7 +31,7 @@ export function RequestsList({ requests, tableLabel, today, busy, onAccept, onCh
   return (
     <section
       aria-label={t("requests", { count: requests.length })}
-      className="flex max-h-[55%] shrink-0 flex-col gap-2.5 overflow-y-auto rounded-lg bg-orchid p-2.5"
+      className="flex max-h-[55%] shrink-0 flex-col gap-2.5 overflow-y-auto rounded-lg bg-lime p-2.5"
     >
       <h2 className="flex items-center gap-2.5 px-2.5 pt-1.5 text-[17px] font-extrabold tracking-[-0.015em]">
         <BellRing aria-hidden size={20} strokeWidth={2.4} />
@@ -202,7 +202,7 @@ function BookingRow({ booking: b, mode, now, live, selected, table, onPick }: Ro
       aria-pressed={selected}
       className={cx(
         "flex w-full items-center gap-3 rounded-md px-3 py-3 text-left transition-colors",
-        selected ? "bg-orchid-soft" : "hover:bg-tile",
+        selected ? "bg-lime-soft" : "hover:bg-tile",
       )}
     >
       <span className="w-15 shrink-0">

@@ -9,9 +9,9 @@ import { cx } from "../ui/styles";
 
 const BAR_CLASS: Partial<Record<FloorBooking["status"], string>> = {
   pending: "bg-tile text-muted",
-  requested: "bg-orchid-soft text-ink",
-  confirmed: "bg-orchid text-ink",
-  seated: "bg-plum text-white",
+  requested: "bg-lime-soft text-ink",
+  confirmed: "bg-lime text-ink",
+  seated: "bg-coal text-white",
   clearing: "bg-clearing-soft text-clearing",
   completed: "bg-tile text-muted",
   no_show: "bg-alert-soft text-alert line-through",
@@ -83,7 +83,7 @@ export function FloorTimeline(props: FloorTimelineProps) {
                 {inside(at) && (now === null || Math.abs(at - now) > 60_000) && (
                   <span
                     aria-hidden
-                    className="absolute inset-y-0 z-[5] w-0.5 bg-plum"
+                    className="absolute inset-y-0 z-[5] w-0.5 bg-coal"
                     style={{ left: `${percentOf(window, at)}%` }}
                   />
                 )}
@@ -96,7 +96,7 @@ export function FloorTimeline(props: FloorTimelineProps) {
                     className={cx(
                       "absolute top-2 bottom-2 flex items-center gap-1 overflow-hidden rounded-sm px-3 text-left text-[13px] font-semibold whitespace-nowrap transition-[box-shadow,transform] hover:z-10 hover:-translate-y-px",
                       BAR_CLASS[booking.status] ?? "bg-tile",
-                      selectedBookingId === booking.id && "z-10 shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-violet)]",
+                      selectedBookingId === booking.id && "z-10 shadow-[0_0_0_2px_var(--color-surface),0_0_0_5px_var(--color-olive)]",
                     )}
                     style={{ left: `${left}%`, width: `${width}%` }}
                   >

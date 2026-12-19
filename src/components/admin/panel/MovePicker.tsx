@@ -42,7 +42,7 @@ export function MovePicker({ booking, candidates, busy, onPick, onCancel }: Prop
                 onClick={() => onPick(table.id, !fits)}
                 className={cx(
                   "flex h-18 w-full flex-col items-center justify-center rounded-md transition-[background-color,transform] active:scale-[0.97]",
-                  fits ? "bg-tile hover:bg-orchid" : "bg-alert-soft hover:bg-orchid",
+                  fits ? "bg-tile hover:bg-lime" : "bg-alert-soft hover:bg-lime",
                 )}
               >
                 <span className="text-lg leading-tight font-extrabold">{table.label}</span>
@@ -59,7 +59,7 @@ export function MovePicker({ booking, candidates, busy, onPick, onCancel }: Prop
           type="checkbox"
           checked={override}
           onChange={(e) => setOverride(e.target.checked)}
-          className="size-5 accent-plum"
+          className="size-5 accent-coal"
         />
         {t("ignoreSeats")}
       </label>

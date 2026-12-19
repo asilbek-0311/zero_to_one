@@ -33,7 +33,7 @@ export function ZoneBar({ tabs, current, onPick }: Props) {
             onClick={() => onPick(z.id)}
             className={cx(
               "flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors",
-              current === z.id ? "bg-plum text-white" : "bg-surface text-ink hover:bg-tile-strong",
+              current === z.id ? "bg-coal text-white" : "bg-surface text-ink hover:bg-tile-strong",
             )}
           >
             {z.label}

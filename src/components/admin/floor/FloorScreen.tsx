@@ -207,7 +207,7 @@ export function FloorScreen(props: Props) {
           >
             {t(`phone.${key}`)}
             {key === "list" && requests.length > 0 && (
-              <span className="ml-2 flex size-6 items-center justify-center rounded-full bg-orchid text-xs font-extrabold text-ink">{requests.length}</span>
+              <span className="ml-2 flex size-6 items-center justify-center rounded-full bg-lime text-xs font-extrabold text-ink">{requests.length}</span>
             )}
           </button>
         ))}
@@ -251,7 +251,7 @@ export function FloorScreen(props: Props) {
         />
         <ZoneBar tabs={zoneTabs} current={zone} onPick={setZone} />
         {moving && (
-          <div className="admin-fade-in flex items-center justify-between gap-3 rounded-lg bg-orchid py-2 pr-2 pl-5 text-[15px] font-bold text-ink">
+          <div className="admin-fade-in flex items-center justify-between gap-3 rounded-lg bg-lime py-2 pr-2 pl-5 text-[15px] font-bold text-ink">
             <span>{t("moveBanner", { name: firstName(moving.name) || t("guest"), count: moving.partySize })}</span>
             <button type="button" onClick={() => setMovingId(null)} className={BUTTON.white}>
               {tb("cancelMove")}

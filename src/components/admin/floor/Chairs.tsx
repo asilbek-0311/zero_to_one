@@ -4,8 +4,8 @@ import type { FloorTable } from "@/lib/admin/types";
 const CHAIR_CLASS: Record<TableState, string> = {
   free: "bg-tile-strong",
   booked: "bg-line-strong",
-  soon: "bg-orchid",
-  seated: "bg-art-violet",
+  soon: "bg-lime",
+  seated: "bg-art-teal",
   clearing: "bg-clearing/30",
   late: "bg-alert-dot",
 };

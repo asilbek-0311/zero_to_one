@@ -155,7 +155,7 @@ function TableChip(props: { active: boolean; warn?: boolean; label: string; sub:
       onClick={props.onClick}
       className={cx(
         "flex min-h-14 min-w-17 flex-col items-center justify-center rounded-md px-3.5 transition-colors",
-        props.active ? "bg-plum text-white" : props.warn ? "bg-alert-soft hover:bg-tile-strong" : "bg-tile hover:bg-tile-strong",
+        props.active ? "bg-coal text-white" : props.warn ? "bg-alert-soft hover:bg-tile-strong" : "bg-tile hover:bg-tile-strong",
       )}
     >
       <span className="text-[15px] leading-tight font-extrabold">{props.label}</span>
