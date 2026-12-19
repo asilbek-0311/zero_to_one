@@ -1,6 +1,10 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ArtTile } from "@/components/art/ArtTile";
+import { restaurantArt } from "@/components/art/cuisine-art";
+import { LogoMark } from "@/components/ui/Logo";
 import { Forbidden } from "@/components/admin/auth/Forbidden";
 import { LogoutButton } from "@/components/admin/shell/LogoutButton";
 import { PageSkeleton } from "@/components/admin/shell/PageSkeleton";
@@ -43,52 +47,62 @@ async function BranchPicker() {
   const groups = Map.groupBy(branches, (b: BranchSummary) => b.restaurantName);
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 py-10 md:px-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <p className="text-sm font-semibold tracking-wide text-violet uppercase">Joyband</p>
-          <h1 className="text-3xl font-bold">{t("picker.title", { name: user?.name ?? "" })}</h1>
-          <p className="text-sm text-muted">{t("picker.subtitle", { count: branches.length })}</p>
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-6 md:px-8 md:py-10">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <LogoMark className="size-14 text-2xl" />
+          <div>
+            <h1 className="type-h2">{t("picker.title", { name: user?.name ?? "" })}</h1>
+            <p className="mt-1 text-[15px] text-muted">{t("picker.subtitle", { count: branches.length })}</p>
+          </div>
         </div>
-        <LogoutButton />
+        <LogoutButton className="bg-surface!" />
       </header>
       {[...groups].map(([restaurant, list]) => (
-        <section key={restaurant} aria-labelledby={`r-${list[0].id}`} className="flex flex-col gap-3">
-          <h2 id={`r-${list[0].id}`} className="flex items-baseline gap-3 text-lg font-bold">
+        <section key={restaurant} aria-labelledby={`r-${list[0].id}`} className="flex flex-col gap-4">
+          <h2 id={`r-${list[0].id}`} className="type-h2 flex flex-wrap items-baseline gap-x-3">
             {restaurant}
-            <span className="text-sm font-medium text-muted">{t("picker.branches", { count: list.length })}</span>
+            <span className="text-[15px] font-medium tracking-normal text-muted">{t("picker.branches", { count: list.length })}</span>
           </h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((b) => {
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((b, index) => {
               const stats = statsByBranch.get(b.id);
               return (
                 <li key={b.id}>
                   <Link
                     href={`/admin/b/${b.slug}`}
-                    className="group flex min-h-32 flex-col justify-between gap-3 rounded-lg border border-line bg-surface p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-plum/40 hover:shadow-[0_10px_30px_rgba(20,33,28,0.08)] active:translate-y-0"
+                    className="group flex h-full flex-col gap-5 rounded-lg bg-surface p-3"
                   >
-                    <div className="flex flex-col gap-2">
-                      <span className="text-base font-semibold">{b.name}</span>
-                      {stats && (
-                        <div className="flex flex-wrap gap-1.5">
-                          {stats.requests > 0 && (
-                            <Chip tone="warning">{t("picker.requests", { count: stats.requests })}</Chip>
-                          )}
-                          {stats.seated > 0 && (
-                            <Chip tone="success">{t("picker.seated", { count: stats.seated })}</Chip>
-                          )}
-                          <Chip tone="quiet">
-                            {t("picker.freeTables", { free: stats.freeTables, total: stats.totalTables })}
-                          </Chip>
-                        </div>
+                    <ArtTile
+                      art={restaurantArt(b.cuisines, index)}
+                      sizes="(min-width: 1024px) 360px, 90vw"
+                      small
+                      className="aspect-[2/1] rounded-[22px]"
+                      objectClassName="w-[46%]"
+                      shapeClassName="-right-[4%] -bottom-[50%] h-[150%]"
+                    >
+                      {stats && stats.requests > 0 && (
+                        <span className="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 text-sm font-bold">
+                          <span aria-hidden className="admin-pulse size-2.5 rounded-full bg-alert-dot" />
+                          {t("picker.requests", { count: stats.requests })}
+                        </span>
                       )}
-                    </div>
-                    <span className="flex items-center justify-between text-sm text-muted">
-                      {b.district ?? ""}
-                      <span className="font-semibold text-violet transition-transform duration-200 group-hover:translate-x-1">
-                        {t("picker.open")} →
+                    </ArtTile>
+                    <div className="flex flex-1 items-start justify-between gap-4 px-2 pb-2">
+                      <div className="flex min-w-0 flex-col gap-2.5">
+                        <span className="type-h3">{b.name}</span>
+                        {stats && (
+                          <span className="flex flex-wrap gap-1.5">
+                            {stats.seated > 0 && <Chip tone="success">{t("picker.seated", { count: stats.seated })}</Chip>}
+                            <Chip>{t("picker.freeTables", { free: stats.freeTables, total: stats.totalTables })}</Chip>
+                          </span>
+                        )}
+                      </div>
+                      <span className="flex size-12 shrink-0 items-center justify-center self-end rounded-full bg-plum text-white transition-transform duration-200 group-hover:translate-x-1">
+                        <ArrowRight aria-hidden size={20} strokeWidth={2.4} />
+                        <span className="sr-only">{t("picker.open")}</span>
                       </span>
-                    </span>
+                    </div>
                   </Link>
                 </li>
               );

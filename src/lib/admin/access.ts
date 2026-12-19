@@ -146,6 +146,7 @@ export async function listAccessibleBranches(ctx: AuthContext): Promise<BranchSu
       slug: branches.slug,
       name: branches.name,
       district: branches.district,
+      cuisines: branches.cuisines,
       restaurantId: branches.restaurantId,
       restaurantName: restaurants.name,
     })
@@ -164,6 +165,7 @@ export async function listAccessibleBranches(ctx: AuthContext): Promise<BranchSu
       slug: row.slug,
       name: row.name,
       district: row.district,
+      cuisines: row.cuisines,
       restaurantName: row.restaurantName,
     }));
 }

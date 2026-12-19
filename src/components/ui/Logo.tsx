@@ -1,9 +1,9 @@
 /** The mark: a plum tile with an orchid letter. */
-export function LogoMark({ className = "size-10 text-xl" }: { className?: string }) {
+export function LogoMark({ className = "size-10 text-xl", inverted = false }: { className?: string; /** For plum backgrounds: orchid tile, plum letter. */ inverted?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-[34%] bg-plum leading-none font-extrabold text-orchid ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-[34%] leading-none font-extrabold ${inverted ? "bg-orchid text-plum" : "bg-plum text-orchid"} ${className}`}
     >
       J
     </span>

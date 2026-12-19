@@ -89,6 +89,8 @@ export interface BranchSummary {
   name: string;
   restaurantName: string;
   district: string | null;
+  /** For the dish on its card in the branch picker. */
+  cuisines: string[];
 }
 
 export type ActionErrorCode =
