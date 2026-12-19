@@ -29,7 +29,7 @@ function LocaleLinks({ pathname, query }: LocaleLinksProps) {
             locale={locale}
             hrefLang={locale}
             aria-current={active ? "true" : undefined}
-            className={`flex h-11 min-w-12 items-center justify-center rounded-full px-3.5 text-sm font-semibold transition-colors duration-150 ${
+            className={`flex h-11 min-w-12 items-center justify-center rounded-full px-3.5 text-sm max-[399px]:min-w-10 max-[399px]:px-2 font-semibold transition-colors duration-150 ${
               active ? "bg-tile text-ink" : "text-muted hover:text-ink"
             }`}
           >

@@ -1,5 +1,5 @@
 {
-  "id": "1fb1e99d-27e3-4c46-ad8d-3e9d6464b52b",
+  "id": "300d629b-556d-4b46-9264-9fa819b48681",
   "prevId": "d634ec5d-581a-499e-9d74-953e7709d94d",
   "version": "7",
   "dialect": "postgresql",
@@ -1444,18 +1444,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "bill_total_uzs": {
-          "name": "bill_total_uzs",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "pos_order_id": {
-          "name": "pos_order_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "completed_at": {
           "name": "completed_at",
           "type": "timestamp with time zone",
@@ -2017,8 +2005,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.integrations": {
-      "name": "integrations",
+    "public.listing_events": {
+      "name": "listing_events",
       "schema": "",
       "columns": {
         "id": {
@@ -2028,56 +2016,42 @@
           "notNull": true,
           "default": "gen_random_uuid()"
         },
-        "branch_id": {
-          "name": "branch_id",
-          "type": "uuid",
+        "listing_id": {
+          "name": "listing_id",
+          "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "provider": {
-          "name": "provider",
-          "type": "integration_provider",
-          "typeSchema": "public",
+        "action": {
+          "name": "action",
+          "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "enabled": {
-          "name": "enabled",
-          "type": "boolean",
+        "day": {
+          "name": "day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "visitor": {
+          "name": "visitor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hits": {
+          "name": "hits",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true,
-          "default": false
+          "default": 1
         },
-        "organization_id": {
-          "name": "organization_id",
+        "source": {
+          "name": "source",
           "type": "text",
           "primaryKey": false,
           "notNull": false
-        },
-        "terminal_group_id": {
-          "name": "terminal_group_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "credentials_enc": {
-          "name": "credentials_enc",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "webhook_secret": {
-          "name": "webhook_secret",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "table_mapping": {
-          "name": "table_mapping",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'{}'::jsonb"
         },
         "created_at": {
           "name": "created_at",
@@ -2095,38 +2069,17 @@
         }
       },
       "indexes": {
-        "integrations_branch_provider_uq": {
-          "name": "integrations_branch_provider_uq",
+        "listing_events_listing_idx": {
+          "name": "listing_events_listing_idx",
           "columns": [
             {
-              "expression": "branch_id",
+              "expression": "listing_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
             },
             {
-              "expression": "provider",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "integrations_org_idx": {
-          "name": "integrations_org_idx",
-          "columns": [
-            {
-              "expression": "provider",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "organization_id",
+              "expression": "day",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -2138,23 +2091,20 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "integrations_branch_id_branches_id_fk": {
-          "name": "integrations_branch_id_branches_id_fk",
-          "tableFrom": "integrations",
-          "tableTo": "branches",
-          "columnsFrom": [
-            "branch_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "listing_events_once_a_day": {
+          "name": "listing_events_once_a_day",
+          "nullsNotDistinct": false,
+          "columns": [
+            "day",
+            "visitor",
+            "listing_id",
+            "action"
+          ]
         }
       },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
@@ -2347,13 +2297,6 @@
         "cancelled",
         "no_show",
         "expired"
-      ]
-    },
-    "public.integration_provider": {
-      "name": "integration_provider",
-      "schema": "public",
-      "values": [
-        "iiko"
       ]
     },
     "public.membership_role": {

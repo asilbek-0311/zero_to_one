@@ -22,6 +22,8 @@ export const TONE_CLASS: Record<ArtTone, { tile: string; shape: string }> = {
 const CUISINE_ART: Record<string, ArtSpec> = {
   uzbek: { object: "plov", tone: "teal", shape: "circle" },
   "central-asian": { object: "teapot", tone: "lime", shape: "star" },
+  asian: { object: "sushi", tone: "sage", shape: "pentagon" },
+  turkish: { object: "simit", tone: "teal", shape: "clover" },
   caucasian: { object: "khinkali", tone: "wood", shape: "clover" },
   grill: { object: "shashlik", tone: "lime", shape: "pentagon" },
   european: { object: "pasta", tone: "sage", shape: "star" },

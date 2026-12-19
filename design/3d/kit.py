@@ -250,7 +250,16 @@ def _area(loc, size, power, color, target=(0, 0, 0.6)):
     o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 
 
-def render(path, size=1100, samples=160, elev=24, azim=-28, lens=85, light=1.0):
+def _inside(obj, name):
+    while obj:
+        if obj.name == name:
+            return True
+        obj = obj.parent
+    return False
+
+
+def render(path, size=1100, samples=160, elev=24, azim=-28, lens=85, light=1.0, layers=None):
+    """Render the scene. `layers` maps more files to (group name, keep it?), all with the same camera and light."""
     scene = bpy.context.scene
     bpy.context.view_layer.update()
     deps = bpy.context.evaluated_depsgraph_get()
@@ -317,6 +326,12 @@ def render(path, size=1100, samples=160, elev=24, azim=-28, lens=85, light=1.0):
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
+    shapes = [o for o in scene.objects if o.type in {"MESH", "CURVE"} and not o.hide_render]
+    for file, (name, keep) in (layers or {}).items():
+        for o in shapes:
+            o.hide_render = _inside(o, name) != keep
+        scene.render.filepath = str(file)
+        bpy.ops.render.render(write_still=True)
 
 
 def rnd(seed):

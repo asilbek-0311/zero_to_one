@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Object3D } from "@/components/art/Object3D";
 import type { ObjectName } from "@/components/art/objects";
+import { PhoneMessage } from "@/components/art/PhoneMessage";
 
 const STEPS: { key: "pick" | "confirm" | "come"; object: ObjectName; main?: boolean }[] = [
   { key: "pick", object: "calendar" },
@@ -35,7 +36,11 @@ export function HowItWorks() {
               <p className={`text-[15px] leading-relaxed ${main ? "text-ink-2" : "text-muted"}`}>{t(`${key}.body`)}</p>
             </div>
             <div className="order-2 flex w-28 shrink-0 items-center justify-center md:order-1 md:h-48 md:w-full">
-              <Object3D name={object} sizes="(min-width: 768px) 220px, 120px" className="max-h-36 w-auto max-w-full md:max-h-48" />
+              {object === "phone" ? (
+                <PhoneMessage sizes="(min-width: 768px) 220px, 120px" className="h-36 md:h-48" />
+              ) : (
+                <Object3D name={object} sizes="(min-width: 768px) 220px, 120px" className="max-h-36 w-auto max-w-full md:max-h-48" />
+              )}
             </div>
           </li>
         ))}

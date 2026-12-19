@@ -59,4 +59,6 @@ or use a second line. Keep 20% spare width, Uzbek is longer than Russian.
 ## Motion
 
 Fade and rise by 24 px, 300 to 420 ms, 80 ms apart. Nothing spins or flies in.
+One living detail per section at most: steam over the plov on the home page, the message popping out of the phone in "three steps". How they are made: `design/motion`.
+Generated video is never used for dishes, people or restaurants, only for movement over our own pictures.
 Everything switches off with "reduce motion".

@@ -19,6 +19,7 @@ const myBookingColumns = {
   startsAt: bookings.startsAt,
   endsAt: bookings.endsAt,
   partySize: bookings.partySize,
+  guestName: bookings.guestName,
   occasion: bookings.occasion,
   tableLabel: diningTables.label,
   branchSlug: branches.slug,
@@ -27,6 +28,8 @@ const myBookingColumns = {
   addressUz: branches.addressUz,
   addressRu: branches.addressRu,
   addressEn: branches.addressEn,
+  lat: branches.lat,
+  lng: branches.lng,
   restaurantSlug: restaurants.slug,
   bookingSettings: branches.bookingSettings,
 };
@@ -37,6 +40,7 @@ export interface MyBooking {
   startsAt: Date;
   endsAt: Date;
   partySize: number;
+  guestName: string | null;
   occasion: string | null;
   tableLabel: string | null;
   branchSlug: string;
@@ -45,6 +49,8 @@ export interface MyBooking {
   addressUz: string | null;
   addressRu: string | null;
   addressEn: string | null;
+  lat: number | null;
+  lng: number | null;
   restaurantSlug: string;
   cancelCutoffMinutes: number;
 }

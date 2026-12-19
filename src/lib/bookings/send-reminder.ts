@@ -3,6 +3,7 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "@/db/schema";
 import type { BookingStatus } from "@/db/schema/enums";
 import { enqueueNotification } from "@/lib/notifications/enqueue";
+import { miniAppMeUrl } from "@/lib/telegram/mini-app";
 import { BookingNotFoundError, bookingSummary, loadBookingContext } from "./transition";
 
 type Database = NodePgDatabase<typeof schema>;
@@ -62,13 +63,14 @@ export async function sendManualReminder(db: Database, input: SendReminderInput)
     if (sentAt && now.getTime() - sentAt.getTime() < REMINDER_COOLDOWN_MS) throw new ReminderRecentlySentError(sentAt);
     if (!ctx.guestChatId) throw new NoGuestTelegramError();
 
+    const ticketUrl = miniAppMeUrl(process.env.NEXT_PUBLIC_SITE_URL, ctx.guestLocale) ?? undefined;
     const { id } = await enqueueNotification(tx, {
       channel: "telegram",
       chatId: ctx.guestChatId,
       userId: ctx.guestUserId ?? undefined,
       kind: "booking_reminder",
       locale: ctx.guestLocale,
-      data: bookingSummary(ctx, ctx.guestLocale),
+      data: { ...bookingSummary(ctx, ctx.guestLocale), ...(ticketUrl ? { ticketUrl } : {}) },
     });
 
     await tx.update(schema.bookings).set({ reminderSentAt: now }).where(eq(schema.bookings.id, ctx.booking.id));

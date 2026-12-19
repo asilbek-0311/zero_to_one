@@ -1,0 +1,5336 @@
+[
+{
+"url": "http://12chairs.caravangroup.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://Lublin.uz/",
+"ok": true,
+"pages": [
+"https://lublin.uz/"
+],
+"phones": [
+"+998949940101",
+"+998931359999"
+],
+"links": [
+[
+"telegram",
+"https://t.me/lublinuzbot/app"
+],
+[
+"telegram",
+"https://t.me/mazamilublinuz"
+],
+[
+"instagram",
+"https://instagram.com/lublin.uz"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Restaurant",
+"name": "LUBLIN — Hightown Mall",
+"phone": "+998949940101",
+"address": "ул. Янгишахар, 67",
+"hours": null,
+"cuisine": "Блины и вафли",
+"price": "$$"
+},
+{
+"type": "Restaurant",
+"name": "LUBLIN — ТРЦ Chimgan",
+"phone": "+998931359999",
+"address": "ул. Тимура Малика, 3А",
+"hours": null,
+"cuisine": "Блины и вафли",
+"price": "$$"
+},
+{
+"type": "Restaurant",
+"name": "LUBLIN — Yunusabad Gallery",
+"phone": "+998931359999",
+"address": "Юнусабадский р-н, 4-й квартал, 84",
+"hours": null,
+"cuisine": "Блины и вафли",
+"price": "$$"
+}
+],
+"heads": [
+"LUBLIN — блинная в Ташкенте: блины и вафли на трёх точках",
+"LUBLIN — блинная в Ташкенте. Тонкие блины и бельгийские вафли, кофе и фреши. Три точки: Hightown Mall, ТРЦ Chimgan, Yunusabad Gallery. Каждый день с 10:00, Hightown — до 02:00.",
+"LUBLIN",
+"LUBLIN — блинная в Ташкенте",
+"Блины, которые напомнят о  детстве"
+],
+"food_words": 10,
+"bad_words": 0
+},
+{
+"url": "http://Mazami.uz/",
+"ok": true,
+"pages": [
+"https://mazami.uz/"
+],
+"phones": [
+"+998949940101"
+],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Mazami — ресторан японской кухни в Ташкенте",
+"Роллы, вок, рамен. Норвежский лосось, натуральные соусы, ручная скрутка. Доставка по Ташкенту.",
+"Mazami — ресторан японской кухни в Ташкенте",
+"Вкусно,    честно,    с характером"
+],
+"food_words": 4,
+"bad_words": 0
+},
+{
+"url": "http://Simma.uz/",
+"ok": true,
+"pages": [
+"https://Simma.uz/",
+"https://Simma.uz/kontakty"
+],
+"phones": [
+"+998712072999",
+"+998994044444",
+"+998785553888",
+"+998944443888"
+],
+"links": [],
+"emails": [
+"info@simma.uz"
+],
+"ld": [],
+"heads": [
+"Отель Simma Hotel Spa and Water Park, Ташкент - Официальный сайт",
+"Simma Hotel SPA & Water Park расположенный в столице солнечного Узбекистана является отличным местом для туристов и бизнесменов. Здесь можно реализовать любые планы: проводить не только деловые перего",
+"Отель Simma Hotel Spa and Water Park"
+],
+"food_words": 8,
+"bad_words": 0
+},
+{
+"url": "http://Taksimkebab.uz/",
+"ok": true,
+"pages": [
+"https://taksimkebab.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+""
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://Viet.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://angels.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "http://april.uz",
+"ok": true,
+"pages": [
+"http://april.uz"
+],
+"phones": [
+"+998935551447"
+],
+"links": [
+[
+"telegram",
+"https://telegram.me/vizitkiuz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"APRIL.UZ - SAYT SOTILADI! САЙТ ПРОДАЁТСЯ !",
+"april.uz domeni sotuvga qo'yilgan. Xarid qilish uchun telefon yoki Telegram orqali bog'laning.",
+"SAYT SOTILADI! \n\t\t\t\tСАЙТ ПРОДАЁТСЯ !"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://arb.uz/",
+"ok": true,
+"pages": [
+"https://arb.uz/"
+],
+"phones": [
+"+998338002323",
+"+998990038080"
+],
+"links": [
+[
+"telegram",
+"https://t.me/Arbuzbook"
+],
+[
+"facebook",
+"https://www.facebook.com/ArbuzApp"
+],
+[
+"instagram",
+"https://www.instagram.com/arb.uz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Arb.uz",
+"Arb.uz",
+"Мобильное   приложение   \"Arbuz\"",
+"О приложении"
+],
+"food_words": 19,
+"bad_words": 0
+},
+{
+"url": "http://assorti.uz/",
+"ok": true,
+"pages": [
+"https://assorti.uz/"
+],
+"phones": [
+"+998901290019",
+"+998901290018"
+],
+"links": [
+[
+"telegram",
+"https://t.me/Assortirest_bot"
+],
+[
+"facebook",
+"https://www.facebook.com/assorti.uz"
+],
+[
+"instagram",
+"https://www.instagram.com/assorti_restaurant"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Assorti Restaurant - Лучшие блюда японской, корейской, европейской и восточной кухни",
+"Добро пожаловать в ресторан Assorti, где вы сможете насладиться блюдами японской, корейской, европейской и восточной кухни. В нашем ресторане вас ждут уникальные кулинарные изыски в уютной атмосфере.",
+"Ресторан расположенный в самом сердце города. Наше заведение предлагает уникальную возможность насладиться четырьмя видами кухонь:  японской, южно-корейской, европейской и восточной."
+],
+"food_words": 16,
+"bad_words": 0
+},
+{
+"url": "http://bavaria.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "http://bekgroup.uz/",
+"ok": true,
+"pages": [
+"https://bekgroup.uz/"
+],
+"phones": [
+"+998996002060"
+],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Рестораны БЕК",
+"Рестораны БЕК",
+"Рестораны БЕК"
+],
+"food_words": 7,
+"bad_words": 0
+},
+{
+"url": "http://beshbarmoq.uz/",
+"ok": true,
+"pages": [
+"http://beshbarmoq.uz/"
+],
+"phones": [
+"+998935551447"
+],
+"links": [
+[
+"telegram",
+"https://telegram.me/vizitkiuz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"BESHBARMOQ.UZ - SAYT SOTILADI! САЙТ ПРОДАЁТСЯ !",
+"beshbarmoq.uz domeni sotuvga qo'yilgan. Xarid qilish uchun telefon yoki Telegram orqali bog'laning.",
+"SAYT SOTILADI! \n\t\t\t\tСАЙТ ПРОДАЁТСЯ !"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://bibigonpizza.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://bit.ly/Menu_GuruTandoori",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "http://bit.ly/terrasa_menu",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "http://boscoresto.wixsite.com/bosco",
+"ok": true,
+"pages": [
+"https://boscoresto.wixsite.com/bosco"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Главная | bosco",
+"Главная | bosco",
+"bosco",
+"Restoran"
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "http://brauhaus.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://burgerandlounge.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "http://camistas.com/portfolio/interior/foresta/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://caravan.caravangroup.uz/rus",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://caravanserai.uz/about.html",
+"ok": true,
+"pages": [
+"http://caravanserai.uz/about.html"
+],
+"phones": [
+"+998712563556"
+],
+"links": [],
+"emails": [
+"iksc@b��.uz"
+],
+"ld": [],
+"heads": [
+"��������-�����"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://chenson.uz",
+"ok": true,
+"pages": [
+"http://chenson.uz"
+],
+"phones": [
+"+998712909391",
+"+998903266035",
+"+998712884050",
+"+998983675040",
+"+998555150090",
+"+998942450990",
+"+998981152004"
+],
+"links": [
+[
+"telegram",
+"https://t.me/ChensonUz_bot"
+],
+[
+"instagram",
+"https://www.instagram.com/chenson_restaurant"
+],
+[
+"facebook",
+"https://www.facebook.com/chensonofficial"
+],
+[
+"telegram",
+"https://t.me/s/chenson_official"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"CHENSON — корейский ресторан и европейская кухня в Ташкенте",
+"CHENSON — сеть ресторанов корейской и европейской кухни в Ташкенте. 4 филиала, разнообразное меню, доставка и бронирование столиков. Выберите свой ресторан!",
+"CHENSON — корейский ресторан и европейская кухня в Ташкенте",
+"CHENSON: новый взгляд на классику"
+],
+"food_words": 13,
+"bad_words": 0
+},
+{
+"url": "http://chinatown.uz/zhemchuzhnyj/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://choparpizza.uz/",
+"ok": true,
+"pages": [
+"https://choparpizza.uz/tashkent",
+"https://choparpizza.uz/tashkent/contacts"
+],
+"phones": [
+"+998712051111"
+],
+"links": [
+[
+"telegram",
+"https://t.me/Chopar_bot"
+],
+[
+"telegram",
+"https://telegram.me/chopar_jbot"
+],
+[
+"facebook",
+"https://www.facebook.com/choparpizza"
+],
+[
+"instagram",
+"https://www.instagram.com/choparpizza"
+],
+[
+"telegram",
+"https://t.me/Chopar_jbot"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Restaurant",
+"name": "Chopar Pizza",
+"phone": "+998712051111",
+"address": null,
+"hours": null,
+"cuisine": [
+"Pizza",
+"Italian",
+"Uzbek"
+],
+"price": "$$"
+},
+{
+"type": "Organization",
+"name": "Chopar Pizza",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Заказать пиццу с доставкой в Ташкенте | Chopar Pizza",
+"Бесплатная доставка пиццы в Ташкенте, заказать можно на нашем сайте или через телеграм бот @Chopar_bot",
+"Заказать пиццу с доставкой в Ташкенте | Chopar Pizza",
+"Пицца для всей семьи в Ташкенте"
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "http://citygrill.uz/",
+"ok": true,
+"pages": [
+"https://citygrill.uz:443/",
+"https://citygrill.uz:443/aloqa"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Gril Maktabi — go‘sht va gril pishirish bo‘yicha qo‘llanma",
+"Go‘sht tanlash, marinadlash, gril va olovda pishirish, pishirish darajasi va xavfsizlik bo‘yicha mustaqil oshpazlik qo‘llanmasi o‘zbek tilida.",
+"Go‘sht, olov va  to‘g‘ri  usul"
+],
+"food_words": 5,
+"bad_words": 0
+},
+{
+"url": "http://dayako.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "http://dllp.uz/uncategorized/shahzoda-%d0%b1%d0%b0%d0%bd%d0%ba%d0%b5%d1%82%d0%bd%d1%8b%d0%b9-%d0%ba%d0%be%d0%bc%d0%bf%d0%bb%d0%b5%d0%ba%d1%81/",
+"ok": true,
+"pages": [
+"http://dllp.uz/cgi-sys/suspendedpage.cgi"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://ekameal.ru/restoran-dacha/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://fishandbread.com/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "http://flagman.uz/",
+"ok": true,
+"pages": [
+"http://flagman.uz/"
+],
+"phones": [
+"+998935551447"
+],
+"links": [
+[
+"telegram",
+"https://telegram.me/vizitkiuz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"FLAGMAN.UZ - SAYT SOTILADI! САЙТ ПРОДАЁТСЯ !",
+"flagman.uz domeni sotuvga qo'yilgan. Xarid qilish uchun telefon yoki Telegram orqali bog'laning.",
+"SAYT SOTILADI! \n\t\t\t\tСАЙТ ПРОДАЁТСЯ !"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://giotto.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 403: Forbidden"
+},
+{
+"url": "http://grillades.uz/",
+"ok": true,
+"pages": [
+"http://grillades.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"grillades.uz - Redemption period"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://gruzdv.caravangroup.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://gulshan.uz/",
+"ok": true,
+"pages": [
+"http://gulshan.uz/"
+],
+"phones": [
+"+998935551447"
+],
+"links": [
+[
+"telegram",
+"https://telegram.me/vizitkiuz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"GULSHAN.UZ - SAYT SOTILADI! САЙТ ПРОДАЁТСЯ !",
+"gulshan.uz domeni sotuvga qo'yilgan. Xarid qilish uchun telefon yoki Telegram orqali bog'laning.",
+"SAYT SOTILADI! \n\t\t\t\tСАЙТ ПРОДАЁТСЯ !"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://jononchicken.taplink.ws/",
+"ok": true,
+"pages": [
+"https://jononchicken.taplink.ws/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"jononchicken.taplink.ws",
+"jononchicken.taplink.ws",
+"jononchicken.taplink.ws"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://khachapuri.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://kuddussteak.com/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://kuramen.uz/",
+"ok": true,
+"pages": [
+"https://kuramen.uz/"
+],
+"phones": [
+"+998783333311"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/ku_tashkent"
+]
+],
+"emails": [
+"info@kuramen.uz"
+],
+"ld": [],
+"heads": [
+"[KU:] RAMEN | Toshkent",
+"[KU:]  RAMEN"
+],
+"food_words": 7,
+"bad_words": 0
+},
+{
+"url": "http://laesmeralda.uz/",
+"ok": true,
+"pages": [
+"http://laesmeralda.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"laesmeralda.uz - Redemption period"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://mastersushi.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://mctown_hotdog.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://merhaba.uz/",
+"ok": true,
+"pages": [
+"http://merhaba.uz/"
+],
+"phones": [
+"+998977150070",
+"+998770270070"
+],
+"links": [
+[
+"telegram",
+"https://t.me/merhababaklava"
+],
+[
+"instagram",
+"https://www.instagram.com/merhaba_baklava"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Baklava Tatlılar",
+"Merhaba Baklava – свежие турецкие баклавы в Узбекистане. Натуральные ингредиенты, традиционные рецепты, разнообразие вкусов: фисташковая, ореховая, шоколадная. Доставка по Ташкенту и всей стране.",
+"Baklava Tatlılar"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://multimafe.uz/",
+"ok": true,
+"pages": [
+"http://multimafe.uz/"
+],
+"phones": [
+"+998935551447"
+],
+"links": [
+[
+"telegram",
+"https://telegram.me/vizitkiuz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"MULTIMAFE.UZ - SAYT SOTILADI! САЙТ ПРОДАЁТСЯ !",
+"multimafe.uz domeni sotuvga qo'yilgan. Xarid qilish uchun telefon yoki Telegram orqali bog'laning.",
+"SAYT SOTILADI! \n\t\t\t\tСАЙТ ПРОДАЁТСЯ !"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://navvat.uz/",
+"ok": true,
+"pages": [
+"http://navvat.uz/"
+],
+"phones": [
+"+998935551447"
+],
+"links": [
+[
+"telegram",
+"https://telegram.me/vizitkiuz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"NAVVAT.UZ - SAYT SOTILADI! САЙТ ПРОДАЁТСЯ !",
+"navvat.uz domeni sotuvga qo'yilgan. Xarid qilish uchun telefon yoki Telegram orqali bog'laning.",
+"SAYT SOTILADI! \n\t\t\t\tСАЙТ ПРОДАЁТСЯ !"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://odnoklassniki.ru/",
+"ok": true,
+"pages": [
+"https://ok.ru/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"OK ijtimoiy tarmog‘i. OKda do‘stlar bilan muloqot. Sindoshlar bilan uchrashuv joyingiz",
+"OK – bu eski do‘stlaringizni topishingiz mumkin bo‘lgan ijtimoiy tarmoqdir. Muloqot, onlayn o‘yinlar, do‘stlar uchun sovg‘alar va otkritkalar. OKga kiring, do‘stlar, hamkasblar va sinfdoshlarga hissiy",
+"OK ijtimoiy tarmog‘i. OKda do‘stlar bilan muloqot. Sindoshlar bilan uchrashuv joyingiz",
+"OK | OK.ru"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://olivo.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://openshop.uz/",
+"ok": true,
+"pages": [
+"https://openshop.uz/?lang=uz"
+],
+"phones": [
+"+998712036660"
+],
+"links": [
+[
+"telegram",
+"https://t.me/WWWOPENSHOPUZ"
+],
+[
+"instagram",
+"https://www.instagram.com/openshop_uz"
+],
+[
+"facebook",
+"https://www.facebook.com/openshop.uz"
+]
+],
+"emails": [
+"info@openshop.uz"
+],
+"ld": [
+{
+"type": "Organization",
+"name": "OpenShop",
+"phone": "+998712036660",
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"OpenShop — texnika do'koni, muddatli to'lov, Toshkent",
+"Smartfon, maishiy texnika va elektronika 24 oygacha muddatli to'lov bilan. Toshkentda 11 ta do'kon, O'zbekiston bo'ylab yetkazib berish.",
+"OpenShop — texnika do'koni, muddatli to'lov, Toshkent",
+"OpenShop",
+"OPENSHOP.UZ — O'zbekistondagi eng arzon elektronika va maishiy texnika onlayn do'koni"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "http://oshxona.uz/",
+"ok": true,
+"pages": [
+"http://omax.uz/"
+],
+"phones": [
+"+998909311110"
+],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Awesome Coming Soon Widget Responsive Widget :: w3layouts",
+"Сайт скоро будет доступен",
+"Saytimiz tez kunda ishga tushadi"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://palov.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "http://papajohns.uz/",
+"ok": true,
+"pages": [
+"https://www.papajohns.uz/",
+"https://www.papajohns.uz/contact-us"
+],
+"phones": [
+"+998781407272"
+],
+"links": [
+[
+"facebook",
+"https://www.facebook.com/PapaJohnsPizzaUzbekistan"
+],
+[
+"instagram",
+"https://www.instagram.com/PapaJohnsUzbekistan"
+],
+[
+"telegram",
+"https://t.me/papajohnsdeliverybot"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Organization",
+"name": "Papa Johns Uzbekistan",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Pitsa buyurtma qilish: yetkazib berish yoki olib ketish | Papa Johns O'zbekiston",
+"Qorningiz ochdimi? Bizning amerikalik pitsamizni tatib ko'ring!"
+],
+"food_words": 9,
+"bad_words": 0
+},
+{
+"url": "http://pasado.uz/",
+"ok": true,
+"pages": [
+"https://pasado.uz/",
+"https://pasado.uz/kontakty/"
+],
+"phones": [
+"+998712155044"
+],
+"links": [
+[
+"telegram",
+"https://t.me/pasadouzbot"
+],
+[
+"facebook",
+"https://www.facebook.com/pasado.uz"
+],
+[
+"instagram",
+"https://www.instagram.com/pasado_uz"
+],
+[
+"telegram",
+"http://t.me/pasadouzbot"
+]
+],
+"emails": [
+"info@pasado.uz"
+],
+"ld": [],
+"heads": [
+"Pasado — Авторский ресторан",
+"Блюда",
+"Напитки"
+],
+"food_words": 19,
+"bad_words": 0
+},
+{
+"url": "http://plov-samsa.uz",
+"ok": true,
+"pages": [
+"http://plov-samsa.uz"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Чайхана XXI века !!!",
+"Foody HTML Template by Jewel Theme"
+],
+"food_words": 5,
+"bad_words": 0
+},
+{
+"url": "http://plove.uz/",
+"ok": true,
+"pages": [
+"https://plove.uz/"
+],
+"phones": [
+"+998712094499",
+"+998781509949",
+"+998777810990"
+],
+"links": [
+[
+"telegram",
+"https://t.me/Ploveuz_bot"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Restaurant",
+"name": "Музей плова",
+"phone": "+998712094499",
+"address": "ул. Катта Дархон, 55",
+"hours": null,
+"cuisine": [
+"Узбекская кухня",
+"Uzbek"
+],
+"price": null
+},
+{
+"type": "Organization",
+"name": "Caravan Group",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Музей плова в Ташкенте — пловы всех регионов Узбекистана",
+"Единственный в мире Музей плова: региональные пловы Узбекистана, ресторан, чайхана и Театр плова. Ташкент, ул. Катта Дархон, 55. Ежедневно 11:00–00:00.",
+"Музей плова в Ташкенте — пловы всех регионов Узбекистана"
+],
+"food_words": 11,
+"bad_words": 0
+},
+{
+"url": "http://plovlounge.uz/",
+"ok": true,
+"pages": [
+"http://plovlounge.uz/"
+],
+"phones": [
+"+998909515588"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/plovlounge"
+],
+[
+"facebook",
+"https://www.facebook.com/plovlounge"
+],
+[
+"telegram",
+"https://t.me/Plovlounge"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Restaurant",
+"name": "Plov Lounge",
+"phone": "+998909515588",
+"address": "25 Abdulla Qodiriy ko'chasi",
+"hours": null,
+"cuisine": [
+"Узбекская кухня",
+"Восточная кухня",
+"Европейская кухня"
+],
+"price": "$$"
+}
+],
+"heads": [
+"Plov Lounge | Ресторан узбекской кухни в Ташкенте",
+"Plov Lounge — современный ресторан аутентичной узбекской кухни в Ташкенте. Атмосфера восточного гостеприимства, авторские блюда и безупречный сервис. Забронируйте стол онлайн.",
+"Plov Lounge | Ресторан узбекской кухни в Ташкенте",
+"Plov Lounge",
+"Plov  Lounge"
+],
+"food_words": 17,
+"bad_words": 0
+},
+{
+"url": "http://puteshestvennik.uz/",
+"ok": true,
+"pages": [
+"http://puteshestvennik.uz/uz"
+],
+"phones": [
+"+998333500045"
+],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Sayohat - Sayohat Agentligi | Premium Turizm Xizmatlari",
+"Dunyoji sayohatlarini kashf eting, aviabiletlar va mehmonxonalarni online bronirovalang. Arzon va sifatli tur paketlari bilan sizning ta'tilingizni rejalashtiring.",
+"Sayohat - Sayohat Agentligi | Premium Turizm Xizmatlari"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://quick.azurterrace.uz/",
+"ok": true,
+"pages": [
+"https://quick.azurterrace.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"quick.azurterrace.uz",
+"quick.azurterrace.uz",
+"quick.azurterrace.uz"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://r-rai.ru/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://rasputinrestaurant.uz/",
+"ok": true,
+"pages": [
+"https://rasputinrestaurant.uz/"
+],
+"phones": [
+"+998981280008"
+],
+"links": [
+[
+"instagram",
+"https://instagram.com/rasputin.uz"
+],
+[
+"telegram",
+"https://t.me/bourbonrestaurant"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"РАСПУТИН — ресторан исконно русской кухни",
+"Ресторан исконно русской кухни «Распутин».",
+"РАСПУТИН"
+],
+"food_words": 15,
+"bad_words": 0
+},
+{
+"url": "http://resto-sofiya.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://restoranshirin.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://rings.uz/",
+"ok": true,
+"pages": [
+"https://rings.uz/"
+],
+"phones": [
+"+998909340004"
+],
+"links": [
+[
+"facebook",
+"https://www.facebook.com/rings.uz"
+],
+[
+"telegram",
+"https://t.me/ringsuzcatalog"
+],
+[
+"instagram",
+"https://www.instagram.com/rings.uz_official"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Rings.Uz - Обручальные и помолвочные кольца",
+"Rings.uz \n          ювелирная дизайн-студия",
+"Наш Адрес:"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://ronipizza.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "http://sams.uz/",
+"ok": true,
+"pages": [
+"https://sams.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"XODIMLAR MEHNAT INTIZOMI"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://saroyartchoyhona.com/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://sendwich.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://seryozniyburger.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://sezamgarden.uz/",
+"ok": true,
+"pages": [
+"https://sezamgarden.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [
+{
+"type": "Restaurant",
+"name": "Sezam Garden",
+"phone": "+998712039696",
+"address": "ул. Рихсилий, Юнусабад 4",
+"hours": null,
+"cuisine": [
+"Eastern",
+"Middle Eastern"
+],
+"price": null
+}
+],
+"heads": [
+"Sezam Garden — bog‘i bor oilaviy turk restorani | Toshkent",
+"Sezam Garden — Toshkentdagi bog‘i bor oilaviy turk restorani. Turk va yevropa taomlari, bolalar maydoni, uyga yetkazish. +998 71 203 96 96",
+"Sezam Garden",
+"Sezam Garden — bog‘i bor oilaviy turk restorani"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "http://siralikebap.com",
+"ok": true,
+"pages": [
+"http://www.siralikebap.com/"
+],
+"phones": [
+"+998955553333",
+"+998955554444"
+],
+"links": [
+[
+"instagram",
+"http://instagram.com/siralikebap"
+],
+[
+"instagram",
+"http://instagram.com/siralikebapistanbul"
+],
+[
+"instagram",
+"http://instagram.com/siralikebapankara"
+],
+[
+"instagram",
+"http://instagram.com/siralikebapdubai"
+],
+[
+"instagram",
+"http://instagram.com/siralikebap.tashkent"
+],
+[
+"instagram",
+"http://instagram.com/siralikebapatasehir"
+],
+[
+"instagram",
+"http://instagram.com/siralikebapizmir"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Sıralı Kebap"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "http://sladkiy_oreshek.tashkent/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://sushido.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://sushixl.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "http://sushiyummy.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "http://taplink.cc/yurta.art",
+"ok": true,
+"pages": [
+"https://taplink.cc/yurta.art"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Yurta.art at Taplink",
+"Yurta.art at Taplink",
+"Taplink"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://tepito.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://teriyaki.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://timekeeper.uz/",
+"ok": true,
+"pages": [
+"http://timekeeper.uz/"
+],
+"phones": [
+"+998781132568"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/timekeeper_lounge.uz"
+],
+[
+"telegram",
+"https://t.me/timekeeperclub"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Timekeeper Lounge",
+"Timekeeper Group Site",
+"Timekeeper Site"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "http://tkh-rest.uz/",
+"ok": true,
+"pages": [
+"https://tkh-rest.uz/",
+"https://tkh-rest.uz/contacts"
+],
+"phones": [
+"+998909680060"
+],
+"links": [
+[
+"telegram",
+"https://t.me/TKHRESTAURANT"
+],
+[
+"instagram",
+"https://instagram.com/tkh.uz"
+],
+[
+"instagram",
+"https://www.instagram.com/tkh.uz"
+],
+[
+"facebook",
+"https://facebook.com/tkh.uz"
+]
+],
+"emails": [
+"tkh-rest@sun-group.asia"
+],
+"ld": [],
+"heads": [
+"Такахули / Грузинское необистро",
+"Такахули — проект без осознанного потребления вина и грузинской кухни, в котором правят гедонизм и культура гостеприимства.",
+"Такахули / Грузинское необистро"
+],
+"food_words": 6,
+"bad_words": 0
+},
+{
+"url": "http://tokyo.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://tomatopizza.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://tv-tower.uz/TestForWP/site/index.html",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://twicespice.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "http://vernissage.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "http://viniks.net/",
+"ok": true,
+"pages": [
+"https://viniks.net/",
+"https://viniks.net/contacts/"
+],
+"phones": [
+"+998900067778"
+],
+"links": [
+[
+"telegram",
+"https://t.me/viniks_sale"
+],
+[
+"instagram",
+"https://www.instagram.com/viniks_net"
+]
+],
+"emails": [
+"info@viniks.uz"
+],
+"ld": [
+{
+"type": "Organization",
+"name": "Оборудование для HoReCa OOO VINIKS",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Оборудование для ресторанов, кафе и отелей в Узбекистане | VINIKS",
+"Оборудование для ресторанов, кафе и отелей в Ташкенте. Официальный дилер Abat, Polair и ещё 20 брендов. Подбор, доставка, монтаж и сервис.",
+"Оборудование для ресторанов, кафе и отелей в Узбекистане | VINIKS",
+"Оборудование для HoReCa OOO VINIKS"
+],
+"food_words": 4,
+"bad_words": 0
+},
+{
+"url": "http://wWW.FACEBOK.COM/BRAND910",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "robots.txt says no"
+},
+{
+"url": "http://wok.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "http://wokpanda.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.KLU.uz/",
+"ok": true,
+"pages": [
+"https://www.klu.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://www.abnmbgroup.com",
+"ok": true,
+"pages": [
+"http://www.abnmbgroup.com"
+],
+"phones": [
+"+998712442701",
+"+998712440013"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/abnmbgroup"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Organization",
+"name": null,
+"phone": "+998-71-2442701",
+"address": "5 Furqat Ko'chasi\nTashkent\nUzbekistan",
+"hours": null,
+"cuisine": null,
+"price": null
+},
+{
+"type": "LocalBusiness",
+"name": "ABNMB Group",
+"phone": null,
+"address": "5 Furqat Ko'chasi\nTashkent\nUzbekistan",
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"ABNMB Group",
+"ABNMB Group",
+"ABNMB Group",
+"",
+"Home",
+"One of the leading players in food & beverage production and hospitality in Uzbekistan. Partnering with international players to achieve the highest quality standards."
+],
+"food_words": 5,
+"bad_words": 0
+},
+{
+"url": "http://www.abnmbgroup.com/",
+"ok": true,
+"pages": [
+"http://www.abnmbgroup.com/"
+],
+"phones": [
+"+998712442701",
+"+998712440013"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/abnmbgroup"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Organization",
+"name": null,
+"phone": "+998-71-2442701",
+"address": "5 Furqat Ko'chasi\nTashkent\nUzbekistan",
+"hours": null,
+"cuisine": null,
+"price": null
+},
+{
+"type": "LocalBusiness",
+"name": "ABNMB Group",
+"phone": null,
+"address": "5 Furqat Ko'chasi\nTashkent\nUzbekistan",
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"ABNMB Group",
+"ABNMB Group",
+"ABNMB Group",
+"",
+"Home",
+"One of the leading players in food & beverage production and hospitality in Uzbekistan. Partnering with international players to achieve the highest quality standards."
+],
+"food_words": 5,
+"bad_words": 0
+},
+{
+"url": "http://www.arbat.uz/",
+"ok": true,
+"pages": [
+"http://omax.uz/"
+],
+"phones": [
+"+998909311110"
+],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Awesome Coming Soon Widget Responsive Widget :: w3layouts",
+"Сайт скоро будет доступен",
+"Saytimiz tez kunda ishga tushadi"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://www.arnas.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.arrowsparrows.com/",
+"ok": true,
+"pages": [
+"http://www.arrowsparrows.com/",
+"http://www.arrowsparrows.com/contact-us-1"
+],
+"phones": [],
+"links": [
+[
+"instagram",
+"http://www.instagram.com/arrowsparrows"
+],
+[
+"facebook",
+"http://www.facebook.com/arrowsparrows"
+]
+],
+"emails": [
+"sayhello@arrowsparrows.com"
+],
+"ld": [
+{
+"type": "Organization",
+"name": null,
+"phone": "+971 4 558 8141",
+"address": "Dubai, Dubai\nUnited Arab Emirates",
+"hours": null,
+"cuisine": null,
+"price": null
+},
+{
+"type": "LocalBusiness",
+"name": "Arrows & Sparrows Cafe",
+"phone": null,
+"address": "Dubai, Dubai\nUnited Arab Emirates",
+"hours": "Mo 08:00-22:00, Tu 08:00-22:00, We 08:00-22:00, Th 08:00-22:00, Fr 08:00-22:00, Sa 08:00-22:00, Su 08:00-22:00",
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"ARROWS AND SPARROWS CAFE",
+"ARROWS AND SPARROWS CAFE",
+"ARROWS AND SPARROWS CAFE",
+"",
+"A COZY, HOME GROWN CAFE IN THE GREENS (est. 2015)",
+"Serving the best breakfast in the neighbourhood since 2015"
+],
+"food_words": 2,
+"bad_words": 0
+},
+{
+"url": "http://www.ayvan.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "http://www.bazm.uz/Restoran/Banketniy-zal/Kafe-\"BOGI-CHINOR\"/19-89-0-3200-0-0.html",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "http://www.blackangus.uz/",
+"ok": true,
+"pages": [
+"http://www.blackangus.uz/"
+],
+"phones": [
+"+998953400505"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/blackangus.uz"
+],
+[
+"facebook",
+"https://www.facebook.com/blackangusuzbekistan"
+],
+[
+"telegram",
+"https://t.me/blackangusuz811"
+]
+],
+"emails": [
+"info@blackangus.uz"
+],
+"ld": [],
+"heads": [
+"Black Angus"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://www.bosphorus.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.brasil.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.burgercity.uz/",
+"ok": true,
+"pages": [
+"https://burgercity.uz/"
+],
+"phones": [],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/burgercity_uzb"
+],
+[
+"facebook",
+"https://www.facebook.com/people/Burgercity/61596672775807"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Restaurant",
+"name": "Burgercity",
+"phone": "+998901223388",
+"address": "Istiqbol ko'chasi, 8",
+"hours": null,
+"cuisine": [
+"Fast food",
+"Burger",
+"Lavash",
+"Hot-dog"
+],
+"price": "$"
+}
+],
+"heads": [
+"Burgercity — burger, lavash va hot-dog yetkazib berish | Toshkent",
+"Burgercity — 2015-yildan beri Toshkentda mazali burger, lavash va hot-doglar. Onlayn buyurtma bering: 10–15 daqiqada tayyor, tezkor yetkazib berish, buyurtmani jonli kuzatish.",
+"Burgercity",
+"Burgercity — Toshkentda fast food yetkazib berish"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "http://www.byizzetgroup.com/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.cafeanor.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.caffeine.uz/",
+"ok": true,
+"pages": [
+"https://caffeine.uz/"
+],
+"phones": [
+"+998977088882"
+],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Caffeine"
+],
+"food_words": 5,
+"bad_words": 0
+},
+{
+"url": "http://www.caravangroup.uz/sato",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certific"
+},
+{
+"url": "http://www.chenson.uz/",
+"ok": true,
+"pages": [
+"http://www.chenson.uz/"
+],
+"phones": [
+"+998712909391",
+"+998903266035",
+"+998712884050",
+"+998983675040",
+"+998555150090",
+"+998942450990",
+"+998981152004"
+],
+"links": [
+[
+"telegram",
+"https://t.me/ChensonUz_bot"
+],
+[
+"instagram",
+"https://www.instagram.com/chenson_restaurant"
+],
+[
+"facebook",
+"https://www.facebook.com/chensonofficial"
+],
+[
+"telegram",
+"https://t.me/s/chenson_official"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"CHENSON — корейский ресторан и европейская кухня в Ташкенте",
+"CHENSON — сеть ресторанов корейской и европейской кухни в Ташкенте. 4 филиала, разнообразное меню, доставка и бронирование столиков. Выберите свой ресторан!",
+"CHENSON — корейский ресторан и европейская кухня в Ташкенте",
+"CHENSON: новый взгляд на классику"
+],
+"food_words": 13,
+"bad_words": 0
+},
+{
+"url": "http://www.chinar.uz/",
+"ok": true,
+"pages": [
+"https://www.chinar.uz/"
+],
+"phones": [
+"+998712474041",
+"+998996595555"
+],
+"links": [
+[
+"telegram",
+"https://t.me/chinarmebeluz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Chinar",
+"Откройте для себя коллекцию из более чем 200 уникальных плетеных изделий, способных добавить изысканности и уюта каждому уголку вашего дома.",
+"Chinar",
+"Плетённая  мебель от производителя.",
+"Производим 4 основных категории плетеной мебели"
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "http://www.choparpizza.uz/",
+"ok": true,
+"pages": [
+"https://choparpizza.uz/tashkent",
+"https://choparpizza.uz/tashkent/contacts"
+],
+"phones": [
+"+998712051111"
+],
+"links": [
+[
+"telegram",
+"https://t.me/Chopar_bot"
+],
+[
+"telegram",
+"https://telegram.me/chopar_jbot"
+],
+[
+"facebook",
+"https://www.facebook.com/choparpizza"
+],
+[
+"instagram",
+"https://www.instagram.com/choparpizza"
+],
+[
+"telegram",
+"https://t.me/Chopar_jbot"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Restaurant",
+"name": "Chopar Pizza",
+"phone": "+998712051111",
+"address": null,
+"hours": null,
+"cuisine": [
+"Pizza",
+"Italian",
+"Uzbek"
+],
+"price": "$$"
+},
+{
+"type": "Organization",
+"name": "Chopar Pizza",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Заказать пиццу с доставкой в Ташкенте | Chopar Pizza",
+"Бесплатная доставка пиццы в Ташкенте, заказать можно на нашем сайте или через телеграм бот @Chopar_bot",
+"Заказать пиццу с доставкой в Ташкенте | Chopar Pizza",
+"Пицца для всей семьи в Ташкенте"
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "http://www.citygril.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.citygrill.uz/",
+"ok": true,
+"pages": [
+"https://www.citygrill.uz:443/",
+"https://www.citygrill.uz:443/aloqa"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Gril Maktabi — go‘sht va gril pishirish bo‘yicha qo‘llanma",
+"Go‘sht tanlash, marinadlash, gril va olovda pishirish, pishirish darajasi va xavfsizlik bo‘yicha mustaqil oshpazlik qo‘llanmasi o‘zbek tilida.",
+"Go‘sht, olov va  to‘g‘ri  usul"
+],
+"food_words": 5,
+"bad_words": 0
+},
+{
+"url": "http://www.crystalgarden.uz/",
+"ok": true,
+"pages": [
+"https://maydongroup.com/uz"
+],
+"phones": [
+"+998992888888"
+],
+"links": [
+[
+"telegram",
+"https://t.me/maydongroup"
+],
+[
+"instagram",
+"https://www.instagram.com/maydongroup"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Organization",
+"name": "Maydon Group",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Maydon Group — Kompaniyalar guruhi",
+"Maydon Group — Özbekistonda va undan taşqarida biznes ekotizimini yaratayotgan kompaniyalar guruhi.",
+"Maydon Group — Kompaniyalar guruhi",
+"Maydon Group",
+"Zamonaviy hayot uçun\nşahar ekotizimlarini quramiz"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://www.dar.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.dudek.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.dunyo.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.fornlebnen.com/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "timeout: timed out"
+},
+{
+"url": "http://www.golubiekupola.com",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.gunaydinet.com/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "http://www.intagram.com/cafe_1991",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "robots.txt says no"
+},
+{
+"url": "http://www.jumanji.uz",
+"ok": true,
+"pages": [
+"http://www.jumanji.uz",
+"http://www.jumanji.uz/kontakty"
+],
+"phones": [
+"+998881334422",
+"+998901886159",
+"+998712554200"
+],
+"links": [
+[
+"telegram",
+"https://t.me/jumanji_dostavka_bot"
+],
+[
+"facebook",
+"https://www.facebook.com/Jumanji-Ресторан-1589285954725976"
+],
+[
+"instagram",
+"https://www.instagram.com/jumanji.uz"
+]
+],
+"emails": [
+"jumanjiinfo@gmail.com"
+],
+"ld": [],
+"heads": [
+"Ресторан «Jumanji» в Ташкенте: меню, цены, доставка",
+"Семейный ресторан с живой музыкой, двориком и кабинками — это «Jumanji»! Ресторан китайской и европейской кухни в Ташкенте ждёт вас.",
+"Ресторан Jumanji"
+],
+"food_words": 22,
+"bad_words": 0
+},
+{
+"url": "http://www.korall.uz/",
+"ok": true,
+"pages": [
+"http://www.korall.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"200 Success/Сайт успешно запущен"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://www.kosebasi.com/",
+"ok": true,
+"pages": [
+"http://www.kosebasi.com/"
+],
+"phones": [],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/kosebasi_tr"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Köşebaşı",
+"1995’ten bu yana Köşebaşı, geleneksel ocakbaşı kültürünü modern atmosferle buluşturarak Adana ve Tarsus mutfağının en özel kebaplarını sunar."
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://www.kuvshin.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.kuvshin.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.lasaveur.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.legrand.ru/about/offices/yzbekistan.php",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.manas.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.marakanda.uz/",
+"ok": true,
+"pages": [
+"http://marakanda.uz/",
+"http://marakanda.uz/kontakty"
+],
+"phones": [
+"+998333888998"
+],
+"links": [
+[
+"telegram",
+"https://t.me/marakanda_manager"
+],
+[
+"instagram",
+"https://www.instagram.com/marakanda.jewel"
+],
+[
+"telegram",
+"https://t.me/marakandajewel"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"MARAKANDA | Узбекский бренд ювелирных украшений, ювелирный магазин в Ташкенте.",
+"Большой каталог ювелирных изделий: золотые и серебряные кольца, серьги, браслеты, кулоны и аксессуары с культурным кодом Узбекистана. Заказывайте онлайн!",
+"MARAKANDA | Узбекский бренд ювелирных украшений"
+],
+"food_words": 2,
+"bad_words": 0
+},
+{
+"url": "http://www.matadorsteakhousetashkent.com/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.milliy-taomlar.uz/",
+"ok": true,
+"pages": [
+"http://www.milliy-taomlar.uz/"
+],
+"phones": [
+"+998935551447"
+],
+"links": [
+[
+"telegram",
+"https://telegram.me/vizitkiuz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"MILLIY-TAOMLAR.UZ - SAYT SOTILADI! САЙТ ПРОДАЁТСЯ !",
+"milliy-taomlar.uz domeni sotuvga qo'yilgan. Xarid qilish uchun telefon yoki Telegram orqali bog'laning.",
+"SAYT SOTILADI! \n\t\t\t\tСАЙТ ПРОДАЁТСЯ !"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "http://www.multimafe.uz",
+"ok": true,
+"pages": [
+"http://www.multimafe.uz"
+],
+"phones": [
+"+998935551447"
+],
+"links": [
+[
+"telegram",
+"https://telegram.me/vizitkiuz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"MULTIMAFE.UZ - SAYT SOTILADI! САЙТ ПРОДАЁТСЯ !",
+"multimafe.uz domeni sotuvga qo'yilgan. Xarid qilish uchun telefon yoki Telegram orqali bog'laning.",
+"SAYT SOTILADI! \n\t\t\t\tСАЙТ ПРОДАЁТСЯ !"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://www.pavilion.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "URLError: <urlopen error [Errno 51] Network is unreachable>"
+},
+{
+"url": "http://www.pizzaexpress.uz/",
+"ok": true,
+"pages": [
+"https://pizzaexpress.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"SAYTI SOTILADI",
+"SAYTI SOTILADI!"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://www.randevu.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.resto.uz/catalog-zavedeniy/tashkent/izumrudniy-690/",
+"ok": true,
+"pages": [
+"https://resto.uz/catalog-zavedeniy/tashkent/izumrudniy-690/",
+"https://resto.uz/feedback/"
+],
+"phones": [
+"+998911320801",
+"+998911320802",
+"+998712919800",
+"+998903708921"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/resto.uz"
+],
+[
+"facebook",
+"https://fb.com/resto.uz"
+],
+[
+"telegram",
+"https://t.me/resto_uz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Ресторан Izumrudniy  (Изумрудный) в Ташкенте по адресу ул. Султанали Машхадий, д. 119 - адрес и телефон, фото и меню",
+"Ресторан Izumrudniy  (Изумрудный) в Ташкенте по адресу ул. Султанали Машхадий, д. 119 - адрес и телефон, фото и меню",
+"Ресторан Izumrudniy (Изумрудный) в Ташкенте по ул. Султанали Машхадий, д. 119 — фото, меню с ценами, телефоны, адреса, отзывы с рейтингом и фотографиями, часы работы, схема проезда.",
+"Ресторан Izumrudniy"
+],
+"food_words": 22,
+"bad_words": 0
+},
+{
+"url": "http://www.rohattaomlari.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.sam-prishel.ru",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.sushi-time.uz/",
+"ok": true,
+"pages": [
+"https://www.sushi-time.uz/"
+],
+"phones": [
+"+998977849494",
+"+998882089494",
+"+998979289494"
+],
+"links": [
+[
+"facebook",
+"https://www.facebook.com/sushitimeuz"
+],
+[
+"instagram",
+"https://www.instagram.com/sushitime_uz"
+],
+[
+"telegram",
+"https://t.me/sushitimebot"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Sushi-Time.uz — Ресторан"
+],
+"food_words": 20,
+"bad_words": 0
+},
+{
+"url": "http://www.tanovar.uz/",
+"ok": true,
+"pages": [
+"http://www.tanovar.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [
+"Tanovaruzb@gmail.com"
+],
+"ld": [],
+"heads": [
+"Tanovar. Mo'l-ko'llik raqsi",
+"O'zimizda ishlab chiqarilgan sabzavot va mevalarni O'zbekistonda tarqatish",
+"Tanovar. Mo'l-ko'llik raqsi",
+"Yetkazib berishda biz mavsumiylikni hisobga olamiz, birinchilar qatorida yangi mahsulotlarni yetkazib beramiz."
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "http://www.teppanyaki.uz/",
+"ok": true,
+"pages": [
+"http://teppanyaki.uz/"
+],
+"phones": [
+"+998909555545"
+],
+"links": [
+[
+"facebook",
+"https://www.facebook.com/teppanyaki.uz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Teppanyaki | Japanese seafood & Steakhouse"
+],
+"food_words": 11,
+"bad_words": 0
+},
+{
+"url": "http://www.tgifridays.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.timekeeper.uz/",
+"ok": true,
+"pages": [
+"http://www.timekeeper.uz/"
+],
+"phones": [
+"+998781132568"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/timekeeper_lounge.uz"
+],
+[
+"telegram",
+"https://t.me/timekeeperclub"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Timekeeper Lounge",
+"Timekeeper Group Site",
+"Timekeeper Site"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "http://www.uzbegimtaomlari.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://www.yakkasaroychoyxona.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://xdevochka.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://yakkasaroy.uz/",
+"ok": true,
+"pages": [
+"http://yakkasaroy.uz/"
+],
+"phones": [
+"+998935551447"
+],
+"links": [
+[
+"telegram",
+"https://telegram.me/vizitkiuz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"YAKKASAROY.UZ - SAYT SOTILADI! САЙТ ПРОДАЁТСЯ !",
+"yakkasaroy.uz domeni sotuvga qo'yilgan. Xarid qilish uchun telefon yoki Telegram orqali bog'laning.",
+"SAYT SOTILADI! \n\t\t\t\tСАЙТ ПРОДАЁТСЯ !"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "http://yallavachach.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "http://yaponamama.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "https://12tashkent.uz",
+"ok": true,
+"pages": [
+"https://12tashkent.uz"
+],
+"phones": [
+"+998783332212",
+"+998771331212"
+],
+"links": [
+[
+"telegram",
+"https://t.me/twelve_tashkent"
+],
+[
+"instagram",
+"https://www.instagram.com/12.tashkent"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"12 Tashkent — Rooftop Restaurant & Bar",
+"Premium rooftop dining on the 12th floor of The Tower Hotel. Modern Asian & Mediterranean cuisine with panoramic city views. Book a table now.",
+"12 Tashkent — Rooftop Restaurant & Bar",
+"Sip and dine with bird’s eye view"
+],
+"food_words": 10,
+"bad_words": 0
+},
+{
+"url": "https://a-pizza.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://a-ristorante1.ps.me/",
+"ok": true,
+"pages": [
+"https://menu.ps.me/lbkwjxMr3vs"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [
+{
+"type": "Restaurant",
+"name": "A-Ristorante",
+"phone": "+998991100990",
+"address": null,
+"hours": null,
+"cuisine": [
+"ЗАВТРАК",
+"САЛАТЫ",
+"СУПЫ",
+"ЗАКУСКИ",
+"ПАСТА",
+"STREET FOOD",
+"ПИЦЦА",
+"СУШИ РОЛЛЫ",
+"BEEF",
+"FISH",
+"ПТИЦА / ДИЧЬ",
+"СЛАДКОЕ",
+"ХЛЕБОБУЛОЧНЫЕ ИЗДЕЛИЯ",
+"БЛЮДА НА КОМПАНИЮ",
+"БАР",
+"Сувенирные машинки",
+"Гарниры",
+"Шашлыки",
+"Соусы",
+"Горячие блюда",
+"Долорес Итальянцы меню",
+"ПОКЕМАНИЯ"
+],
+"price": null
+}
+],
+"heads": [
+"A-Ristorante",
+"A-Ristorante",
+"Ташкент Миробадский район  Туркистан 7"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://aile-restaurant.taplink.ws/",
+"ok": true,
+"pages": [
+"https://aile-restaurant.taplink.ws/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"aile-restaurant.taplink.ws",
+"aile-restaurant.taplink.ws",
+"aile-restaurant.taplink.ws"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "https://akmal-oltin-baliq.taplink.ws/",
+"ok": true,
+"pages": [
+"https://akmal-oltin-baliq.taplink.ws/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"akmal-oltin-baliq.taplink.ws",
+"akmal-oltin-baliq.taplink.ws",
+"akmal-oltin-baliq.taplink.ws"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://ankara.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://assorti.uz",
+"ok": true,
+"pages": [
+"https://assorti.uz"
+],
+"phones": [
+"+998901290019",
+"+998901290018"
+],
+"links": [
+[
+"telegram",
+"https://t.me/Assortirest_bot"
+],
+[
+"facebook",
+"https://www.facebook.com/assorti.uz"
+],
+[
+"instagram",
+"https://www.instagram.com/assorti_restaurant"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Assorti Restaurant - Лучшие блюда японской, корейской, европейской и восточной кухни",
+"Добро пожаловать в ресторан Assorti, где вы сможете насладиться блюдами японской, корейской, европейской и восточной кухни. В нашем ресторане вас ждут уникальные кулинарные изыски в уютной атмосфере.",
+"Ресторан расположенный в самом сердце города. Наше заведение предлагает уникальную возможность насладиться четырьмя видами кухонь:  японской, южно-корейской, европейской и восточной."
+],
+"food_words": 16,
+"bad_words": 0
+},
+{
+"url": "https://bekgroup.uz/",
+"ok": true,
+"pages": [
+"https://bekgroup.uz/"
+],
+"phones": [
+"+998996002060"
+],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Рестораны БЕК",
+"Рестораны БЕК",
+"Рестораны БЕК"
+],
+"food_words": 7,
+"bad_words": 0
+},
+{
+"url": "https://beshqozon.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "https://beshqozon.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "https://betteryorganic.uz/un/",
+"ok": true,
+"pages": [
+"https://betteryorganic.uz/un/"
+],
+"phones": [
+"+998995138888",
+"+998555198888"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/bettery.organic"
+]
+],
+"emails": [
+"info@xtramarket.com"
+],
+"ld": [],
+"heads": [
+"un — BETTERY ORGANIC",
+"un"
+],
+"food_words": 4,
+"bad_words": 0
+},
+{
+"url": "https://biolinks.uz/marinovalli",
+"ok": true,
+"pages": [
+"https://site.b-link.store/",
+"https://site.b-link.store/contacts/"
+],
+"phones": [
+"+998901912333",
+"+998911912333"
+],
+"links": [
+[
+"facebook",
+"https://www.facebook.com/first.uz"
+],
+[
+"instagram",
+"https://www.instagram.com/ecard.uz"
+],
+[
+"telegram",
+"https://t.me/b_link_store"
+]
+],
+"emails": [
+"info@b-link.store",
+"support@b-link.store"
+],
+"ld": [],
+"heads": [
+"B-LINK — BE A WINNER. BE THE FIRST",
+"Бизнесу",
+"Популярным людям"
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "https://bravopizza.uz/",
+"ok": true,
+"pages": [
+"https://bravopizza.uz/"
+],
+"phones": [
+"+998909711193"
+],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Bravo Pizza Бесплатная Доставка пиццы в Ташкенте — Звоните — доставка от 35 минут 90 9711193"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "https://caravangroup.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certific"
+},
+{
+"url": "https://chefburakgurme.com/",
+"ok": true,
+"pages": [
+"https://www.chefburakgurme.com/",
+"https://www.chefburakgurme.com/contactus"
+],
+"phones": [],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/cznburakgurme"
+],
+[
+"facebook",
+"https://www.facebook.com/cznburakgurme"
+],
+[
+"facebook",
+"https://www.facebook.com/cznburak"
+]
+],
+"emails": [
+"info@divesholding.com"
+],
+"ld": [],
+"heads": [
+"HOME | Chef Burak Gurme",
+"Not another new place. It",
+"HOME | Chef Burak Gurme",
+"Chef Burak Gurme",
+"DUBAI",
+"Dinner & Lunch"
+],
+"food_words": 12,
+"bad_words": 0
+},
+{
+"url": "https://chinatown.uz/zhemchuzhnyj/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://clck.ru/3Qr6EK",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "robots.txt says no"
+},
+{
+"url": "https://ctrchicken.com/",
+"ok": true,
+"pages": [
+"https://ctrchicken.com/",
+"https://ctrchicken.com/contact"
+],
+"phones": [],
+"links": [
+[
+"facebook",
+"https://www.facebook.com/chickentasterevolution"
+],
+[
+"instagram",
+"https://www.instagram.com/ctrchickenofficial"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"CTR Chicken",
+"FRANCHISE FAST APPLICATION"
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "https://cucucina.uz/",
+"ok": true,
+"pages": [
+"https://cucucina.uz/",
+"https://cucucina.uz/contacts"
+],
+"phones": [
+"+998330880318"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/cucucina.city.mall"
+],
+[
+"telegram",
+"https://t.me/cucucina_tashkent"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Cucucina ресторан итальянской кухни в Ташкенте",
+"Итальянский ресторан ♥ Cucucina Trattotia ♥ - это место, где твои мысли успокаиваются. ▻ Адрес: ул. Олзамор 2А, Ташкент Сити Парк",
+"Cucucina ресторан итальянской кухни в Ташкенте",
+"CUCUCINA: САМЫЙ АУТЕНТИЧНЫЙ ИТАЛЬЯНСКИЙ РЕСТОРАН В ТАШКЕНТЕ!"
+],
+"food_words": 21,
+"bad_words": 0
+},
+{
+"url": "https://davronbek.com/?utm_source=facebook&utm_medium=social&utm_campaign=davronbekr-facebook-page-profile-info",
+"ok": true,
+"pages": [
+"https://davronbek.com/?utm_source=facebook&utm_medium=social&utm_campaign=davronbekr-facebook-page-profile-info"
+],
+"phones": [],
+"links": [
+[
+"telegram",
+"https://t.me/TeleUz/111"
+],
+[
+"telegram",
+"https://t.me/durovschat"
+],
+[
+"telegram",
+"https://t.me/+e_djzSFR3ZgyNDdk"
+],
+[
+"telegram",
+"https://t.me/TeleUzRobot"
+],
+[
+"instagram",
+"https://www.instagram.com/pepsi_uzbekistan"
+],
+[
+"instagram",
+"https://www.instagram.com/adrenalineuz"
+],
+[
+"instagram",
+"https://www.instagram.com/aestheticisland.spa"
+],
+[
+"instagram",
+"https://www.instagram.com/official.team.apocalypse"
+],
+[
+"instagram",
+"https://www.instagram.com/barbequeburger"
+],
+[
+"instagram",
+"https://www.instagram.com/behappystudiouz"
+],
+[
+"instagram",
+"https://www.instagram.com/binaun_inshaat"
+],
+[
+"instagram",
+"https://www.instagram.com/caffeeissimo"
+],
+[
+"instagram",
+"https://www.instagram.com/charmedorientuzbekistan"
+],
+[
+"facebook",
+"https://www.facebook.com/clouds.uz"
+],
+[
+"instagram",
+"https://www.instagram.com/dolcecasa_uz"
+],
+[
+"facebook",
+"https://www.facebook.com/easytaxiuz"
+],
+[
+"instagram",
+"https://www.instagram.com/evosuzbekistan"
+],
+[
+"instagram",
+"https://www.instagram.com/feedupuz"
+],
+[
+"instagram",
+"https://www.instagram.com/goldvisiongroup"
+],
+[
+"instagram",
+"https://www.instagram.com/guinot_uzbekistan"
+],
+[
+"instagram",
+"https://www.instagram.com/hettich_eman"
+],
+[
+"instagram",
+"https://www.instagram.com/ideasbydafna"
+],
+[
+"instagram",
+"https://www.instagram.com/jalinga.uz"
+],
+[
+"facebook",
+"https://www.facebook.com/KarosaUzbekistan"
+],
+[
+"instagram",
+"https://www.instagram.com/xakimovamalikaa"
+],
+[
+"instagram",
+"https://www.instagram.com/mezana_development"
+],
+[
+"instagram",
+"https://www.instagram.com/moltonbrown_uzbekistan"
+],
+[
+"instagram",
+"https://www.instagram.com/mondo.uz"
+],
+[
+"instagram",
+"https://www.instagram.com/restaurant_olivo"
+],
+[
+"facebook",
+"https://www.facebook.com/onafond"
+],
+[
+"instagram",
+"https://www.instagram.com/ozbegimmilliytaomlari"
+],
+[
+"instagram",
+"https://www.instagram.com/lifestylegroup.uzbekistan"
+],
+[
+"instagram",
+"https://www.instagram.com/psh_tashkent"
+],
+[
+"telegram",
+"https://t.me/Davronbek"
+],
+[
+"facebook",
+"https://fb.com/Rustamov.Davronbek"
+],
+[
+"instagram",
+"https://instagram.com/rustamov.davronbek"
+],
+[
+"telegram",
+"https://t.me/+BdQL7xpOg941NTBi"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Davronbek Rustamov | Давронбек Рустамов | Маркетолог",
+"Давронбек Рустамов. Представитель Службы поддержки Telegram в Узбекистане. Маркетолог с 10-летним опытом, таргетолог, редактор, переводчик",
+"Davronbek Rustamov | Давронбек Рустамов | Маркетолог",
+"Давронбек Рустамов"
+],
+"food_words": 9,
+"bad_words": 0
+},
+{
+"url": "https://deeplink.hoverlanding.com/nwgufz",
+"ok": true,
+"pages": [
+"https://www.instagram.com/junglefamilyclub/"
+],
+"phones": [],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/junglefamilyclub"
+],
+[
+"facebook",
+"https://www.facebook.com/help/instagram/261704639352628"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Семейный ресторан|Детская площадка|Фьюжн кухня (@junglefamilyclub) • Instagram photos and videos",
+"Семейный ресторан|Детская площадка|Фьюжн кухня (@junglefamilyclub) • Instagram photos and videos"
+],
+"food_words": 2,
+"bad_words": 0
+},
+{
+"url": "https://dubai.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://dunyosaroyi.uz/",
+"ok": true,
+"pages": [
+"https://dunyosaroyi.uz/"
+],
+"phones": [
+"+998971555999",
+"+998971255999"
+],
+"links": [
+[
+"telegram",
+"https://t.me/+998903556661"
+],
+[
+"instagram",
+"https://instagram.com/dunyosaroyi"
+],
+[
+"telegram",
+"https://t.me/dunyosaroyi"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Dunyo Saroyi",
+"Dunyo Saroyi"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://ergashmeathouse.delever.uz/",
+"ok": true,
+"pages": [
+"https://ergashmeathouse.delever.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Ergash Meat House",
+"Ergash Meat House"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://familygarden.su/",
+"ok": true,
+"pages": [
+"https://familygarden.su/",
+"https://familygarden.su/contacts/"
+],
+"phones": [
+"+998938041044"
+],
+"links": [
+[
+"telegram",
+"https://t.me/familygardengroup"
+]
+],
+"emails": [
+"office@familygarden.su",
+"ak@familygarden.su",
+"e.bayguzina@familygarden.su",
+"ap@familygarden.su",
+"am@familygarden.su",
+"tj@familygarden.su",
+"o.bulygina@familygarden.su",
+"sk@familygarden.su",
+"a.buyukyan@familygarden.su"
+],
+"ld": [],
+"heads": [
+"Family Garden — ресторанный холдинг — Официальный сайт • Family Garden",
+"Добро пожаловать в FAMILY GARDEN — ресторанный холдинг с уникальной сетью ресторановв в России и ближнем зарубежье. Наслаждайтесь изысканными блюдами, атмосферой уюта и качественным обслуживанием. Узн",
+"Добро пожаловать в FAMILY GARDEN — ресторанный холдинг с уникальной сетью ресторановв в России и ближнем зарубежье. Наслаждайтесь изысканными блюдами, атмосферой уюта и качественным обслуживанием. Узн",
+""
+],
+"food_words": 207,
+"bad_words": 0
+},
+{
+"url": "https://fillet-restaurant.uz/",
+"ok": true,
+"pages": [
+"https://fillet-restaurant.uz/",
+"https://fillet-restaurant.uz/contact/"
+],
+"phones": [
+"+998773029090"
+],
+"links": [
+[
+"facebook",
+"https://www.facebook.com/profile.php"
+],
+[
+"instagram",
+"https://www.instagram.com/fillet_restaurant"
+]
+],
+"emails": [
+"info@fillet-restaurant.uz"
+],
+"ld": [
+{
+"type": "Organization",
+"name": "Fillet Restaurant",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+},
+{
+"type": "Restaurant",
+"name": "Fillet",
+"phone": "+998773029090",
+"address": "29 Makhmud Tarobiy Street",
+"hours": null,
+"cuisine": [
+"Steakhouse",
+"Argentine",
+"Latin American"
+],
+"price": "$$$"
+}
+],
+"heads": [
+"Best Steakhouse in Tashkent | Fillet — Aged Bukhara Beef Steaks",
+"Fillet steakhouse in Tashkent: Argentine-style steaks from local Bukhara beef, aged 21–30 days in our own chamber. Private dining for up to 84 guests.",
+"Best Steakhouse in Tashkent | Fillet — Aged Bukhara Beef Steaks",
+"Fillet Restaurant",
+"Fillet Steakhouse  in Tashkent"
+],
+"food_words": 40,
+"bad_words": 0
+},
+{
+"url": "https://foodee.link/actor",
+"ok": true,
+"pages": [
+"https://foodee.link/actor"
+],
+"phones": [
+"+998903186839"
+],
+"links": [
+[
+"instagram",
+"https://instagram.com/actor.restaurant"
+],
+[
+"facebook",
+"https://facebook.com/actor.restaurant"
+],
+[
+"telegram",
+"https://t.me/actor_restaurant"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Actor",
+"Уютный элитный ресторан с живой музыкой, изысканной Азербайджанской кухней и приятной атмосферой.",
+"Actor",
+"Foodee.link"
+],
+"food_words": 6,
+"bad_words": 0
+},
+{
+"url": "https://gosht.uz/",
+"ok": true,
+"pages": [
+"https://gosht.uz/uz"
+],
+"phones": [],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/gosht.nyc"
+]
+],
+"emails": [],
+"ld": [
+{
+"type": "Organization",
+"name": "Gōsht Group",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Gōsht Group — Toshkentdagi restoran xoldingi",
+"Gōsht Group — Toshkentdagi restoran xoldingi: premium Gōsht restorani, fast-food loyihalar, Topor barbershop, catering va boshqa brend yo‘nalishlar.",
+"Gōsht Group — Toshkentdagi restoran xoldingi",
+"Gōsht Group",
+"Gōsht Group"
+],
+"food_words": 21,
+"bad_words": 0
+},
+{
+"url": "https://gruzinskiy.uz/",
+"ok": true,
+"pages": [
+"https://gruzinskiy.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [
+"support@1win.social",
+"security@1win.social",
+"info@gruzinskiy.uz"
+],
+"ld": [
+{
+"type": "Organization",
+"name": "gruzinskiy.uz",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+},
+{
+"type": "Organization",
+"name": "gruzinskiy.uz",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"1win O‘zbekiston 2026: rasmiy sayt, kirish va 500% bonus",
+"1win O‘zbekistonda: UZS hisob, Uzcard, HUMO, Click va Payme orqali depozit, 500% gacha xush kelibsiz bonus, ilova. Ro‘yxatdan o‘ting va bonusni oling.",
+"1win O‘zbekiston 2026: rasmiy sayt, kirish va 500% bonus",
+"gruzinskiy.uz",
+"1win O‘zbekistonda: rasmiy sayt, kirish, ro‘yxatdan o‘tish va bonuslar 2026"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://hotelmanor.uz/",
+"ok": true,
+"pages": [
+"https://hotelmanor.uz/",
+"https://hotelmanor.uz/contacts/"
+],
+"phones": [
+"+998996134040",
+"+998555021313"
+],
+"links": [
+[
+"facebook",
+"https://www.facebook.com/profile.php"
+],
+[
+"instagram",
+"https://www.instagram.com/manor_hotel_tashkent"
+]
+],
+"emails": [
+"reservation@hotelmanor.uz"
+],
+"ld": [
+{
+"type": "Organization",
+"name": "Manor Hotel",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Hotel Manor, Ташкент — официальный сайт отеля",
+"Hotel Manor, Ташкент — официальный сайт отеля",
+"Hotel Manor предоставляет Вам комфортабельные номера различных категорий, которые оснащены всеми современными удобствами и идеально подходят как для деловых, так и для туристических поездок.",
+"Hotel Manor — c вами мы нечто больше, чем отель"
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "https://htrmeals.uz/",
+"ok": true,
+"pages": [
+"https://htrmeals.uz/"
+],
+"phones": [
+"+998712108906",
+"+998949404001",
+"+998712108888",
+"+998949401018"
+],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Лучшие рестораны Ташкента в отеле Hilton Tashkent City",
+"Лучшие рестораны Ташкента в отеле Hilton Tashkent City",
+"CITY 21",
+"SHOSH"
+],
+"food_words": 32,
+"bad_words": 0
+},
+{
+"url": "https://ictashkent.com/",
+"ok": true,
+"pages": [
+"https://ictashkent.com/",
+"https://ictashkent.com/contact-us/"
+],
+"phones": [
+"+998555044444",
+"+998555060255",
+"+998555044441",
+"+998555044445"
+],
+"links": [
+[
+"facebook",
+"https://www.facebook.com/InterContinentalTashkent%20"
+],
+[
+"instagram",
+"https://instagram.com/intercontinental_tashkent"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"InterContinental Tashkent – Tashkent",
+"InterContinental Tashkent — a luxury hotel in central Tashkent with elegant rooms and suites, a spa and fitness club, restaurants, and venues for conferences and celebrations.",
+"WELCOME TO TASHKENT"
+],
+"food_words": 4,
+"bad_words": 0
+},
+{
+"url": "https://induction.pro/20220620-00-2/",
+"ok": true,
+"pages": [
+"https://induction.pro/20220620-00-2/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Профессиональные индукционные плиты с гарантией 18 месяцев",
+"",
+"Новая энергия - надежные индукционные плиты Российского производства",
+"Производство профессиональных индукционных плит для объектов общественного питания",
+"Профессиональные индукционные плиты с гарантией 18 месяцев"
+],
+"food_words": 4,
+"bad_words": 0
+},
+{
+"url": "https://is.gd/thekitchen",
+"ok": true,
+"pages": [
+"https://telegram.me/thekitchenuz"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Telegram: Contact @thekitchenuz",
+"Александр",
+"Telegram"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://jia.tashkent/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://kebabika.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 308: Permanent Redirect"
+},
+{
+"url": "https://kfc.com.uz/",
+"ok": true,
+"pages": [
+"https://kfc.com.uz/",
+"https://kfc.com.uz/uz/contact-us"
+],
+"phones": [
+"+998781297000"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/kfcinuzbekistan"
+],
+[
+"facebook",
+"https://www.facebook.com/KFC.uz"
+],
+[
+"telegram",
+"https://t.me/kfcuzbekistanofficial"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"KFC UZ - Home",
+"Dunyoni o‘zgartirgan original retsept"
+],
+"food_words": 4,
+"bad_words": 0
+},
+{
+"url": "https://khorrot.com",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://khorrot.com/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://kottedj-resto.site/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://kuramen.uz/",
+"ok": true,
+"pages": [
+"https://kuramen.uz/"
+],
+"phones": [
+"+998783333311"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/ku_tashkent"
+]
+],
+"emails": [
+"info@kuramen.uz"
+],
+"ld": [],
+"heads": [
+"[KU:] RAMEN | Toshkent",
+"[KU:]  RAMEN"
+],
+"food_words": 7,
+"bad_words": 0
+},
+{
+"url": "https://l.instagram.com/?u=https%3A%2F%2Ftaplink.cc%2Fsushiwokmaster%3Ffbclid%3DPAAaZig7UBStCZ6LInUgZ6mKRcWaUXWHcaN6dkB7xcolvfHGygcAbuuiKZGSQ_aem_ASe7qtvR_hbVll_HSDyBNZ2fKsOjEoaz3dzd9YnvU8tCOlwbLQM7yUZUhyCyY-jRvA0&e=AT2xjsc4PDwmF8MG9GiOOlI5PNCdxlJwTz6LUle4teLBY7VLVe4Vf9pZQf4sxhYKXLpSsxRIgdvMmfN86D_qLnaSzdYBQ2sqxpcn3w",
+"ok": true,
+"pages": [
+"https://l.instagram.com/?u=https%3A%2F%2Ftaplink.cc%2Fsushiwokmaster%3Ffbclid%3DPAAaZig7UBStCZ6LInUgZ6mKRcWaUXWHcaN6dkB7xcolvfHGygcAbuuiKZGSQ_aem_ASe7qtvR_hbVll_HSDyBNZ2fKsOjEoaz3dzd9YnvU8tCOlwbLQM7yUZUhyCyY-jRvA0&e=AT2xjsc4PDwmF8MG9GiOOlI5PNCdxlJwTz6LUle4teLBY7VLVe4Vf9pZQf4sxhYKXLpSsxRIgdvMmfN86D_qLnaSzdYBQ2sqxpcn3w"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://lali.rest",
+"ok": true,
+"pages": [
+"https://lali.rest",
+"https://lali.rest/contact"
+],
+"phones": [],
+"links": [],
+"emails": [
+"delivery@lali.rest",
+"kk@lali.rest",
+"feedback@lali.rest",
+"zakupki@lali.rest",
+"marketing@lali.rest",
+"fr@lali.rest"
+],
+"ld": [],
+"heads": [
+"Lali - сеть ресторанов узбекской кухни Novikov Group & Family Garden",
+"Аутентичная узбекская кухня и атмосфера восточного гостеприимства. Меню, адреса, доставка и бронирование на официальном сайте. Плов, лагман, самса и другие хиты по традиционным рецептам регионов Узбек",
+"Lali - сеть ресторанов узбекской кухни Novikov Group & Family Garden"
+],
+"food_words": 20,
+"bad_words": 0
+},
+{
+"url": "https://lambic.uz/",
+"ok": true,
+"pages": [
+"https://lambic.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [
+"info@lambic.ru"
+],
+"ld": [],
+"heads": [
+"Пивной ресторан Brasserie Lambic на улице Саида Барака",
+"Пивной ресторан Brasserie Lambic на улице Саида Барака Сеть пивных ресторанов Брассери Lambic. ➤ Подробнее на нашем сайте!",
+"Пивной ресторан Brasserie Lambic на улице Саида Барака",
+"Сеть пивных ресторанов Brasserie Lambic"
+],
+"food_words": 36,
+"bad_words": 0
+},
+{
+"url": "https://manana.uz/",
+"ok": true,
+"pages": [
+"https://manana.uz/",
+"https://manana.uz/contacts"
+],
+"phones": [
+"+998992770888"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/manana.tashkent"
+],
+[
+"telegram",
+"https://t.me/Manana_restaurant"
+]
+],
+"emails": [
+"manana.tashkent@gmail.com"
+],
+"ld": [],
+"heads": [
+"MANANA | Грузинский ресторан в Ташкенте",
+"♡ Manana ♡ — это не только еда. Это атмосфера ✧ Здесь никто не торопится, за столом смеются 🎶 поднимают тосты 🥂 делятся историями и радуются жизни ♡",
+"MANANA | Грузинский ресторан в Ташкенте",
+"MANANA - Ресторан Грузинской кухни"
+],
+"food_words": 26,
+"bad_words": 0
+},
+{
+"url": "https://marmarsharqtaomlari.taplink.ws/",
+"ok": true,
+"pages": [
+"https://marmarsharqtaomlari.taplink.ws/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"marmarsharqtaomlari.taplink.ws",
+"marmarsharqtaomlari.taplink.ws",
+"marmarsharqtaomlari.taplink.ws"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "https://menu.tomyumbar.com/?tashken",
+"ok": true,
+"pages": [
+"https://menu.tomyumbar.com/?tashken"
+],
+"phones": [],
+"links": [
+[
+"telegram",
+"https://t.me/TomYumBar_official"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Меню",
+"TomYumBar — уникальный формат заведений, делающий кулинарные традиции юго-восточной Азии понятными, доступными и горячо любимыми для каждого нашего гостя. О нашем супе TomYum слагают легенды"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "https://momonga.uz/menu",
+"ok": true,
+"pages": [
+"https://momonga.uz/menu"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Momonga · Ташкент — Основное меню",
+"Меню Momonga: Следуй своему вкусу. Блюда, цены и фото — Ждём вас в гости! ☎ +99 892 045 04 05",
+"Momonga · Ташкент — Основное меню",
+"Momonga"
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "https://myurls.co/soyboyi",
+"ok": true,
+"pages": [
+"https://myurls.co/soyboyi"
+],
+"phones": [
+"+998981308081",
+"+998993007343"
+],
+"links": [],
+"emails": [],
+"ld": [
+{
+"type": "Organization",
+"name": "Now, you only need one link.",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"soyboyi | myurls",
+"Узбекская кухня🔸️Уйгурская кухня🔸️Заказ навынос🔸️Живая музыка🔸️Заказ столиков🔸️Летняя терраса🔸️Танцпол🔸️Банкеты ☎️ +998981308081 +998993007343",
+"soyboyi",
+"myurls"
+],
+"food_words": 2,
+"bad_words": 0
+},
+{
+"url": "https://nikarest.uz/",
+"ok": true,
+"pages": [
+"https://nikarest.uz/",
+"https://nikarest.uz/contacts"
+],
+"phones": [
+"+998907870030"
+],
+"links": [
+[
+"telegram",
+"https://t.me/Nika_Restaurant_uz"
+],
+[
+"instagram",
+"https://www.instagram.com/nika.tashkent"
+],
+[
+"facebook",
+"https://www.facebook.com/nikarest.tashkent"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Nika ресторан греческой кухни в Ташкенте",
+"Nika – ресторан греческой кухни в Ташкенте! 🏛️ Ощути вкус Греции в гармонии ароматов и традиций 🍽️ Забронируй столик ☎️ +998 91 773 00 30",
+"Nika ресторан греческой кухни в Ташкенте",
+"Nika — греческий ресторан средиземноморской кухни"
+],
+"food_words": 40,
+"bad_words": 0
+},
+{
+"url": "https://novikov-cafe.uz/",
+"ok": true,
+"pages": [
+"https://novikov-cafe.uz/"
+],
+"phones": [
+"+998783338333",
+"+998777565730"
+],
+"links": [
+[
+"telegram",
+"https://t.me/Novikovcafe_tashkent"
+],
+[
+"instagram",
+"https://www.instagram.com/novikovcafe_tashkent"
+],
+[
+"telegram",
+"https://t.me/+998783338333"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Novikov Café — современная средиземноморская кухня в Ташкенте | Ресторан в Tashkent City",
+"Novikov Café — ресторан современной средиземноморской кухни в сердце Ташкента. Авторские блюда на древесном угле, свежие ингредиенты из Узбекистана, элегантная атмосфера в Tashkent City. Бронирование ",
+"О нашем ресторане"
+],
+"food_words": 23,
+"bad_words": 0
+},
+{
+"url": "https://oscar-hotel.uz/",
+"ok": true,
+"pages": [
+"https://oscar-hotel.uz/",
+"https://oscar-hotel.uz/contacts/"
+],
+"phones": [
+"+998781506611",
+"+998940265566"
+],
+"links": [
+[
+"telegram",
+"https://t.me/OSCAR_BOUTIQUE_HOTEL"
+],
+[
+"instagram",
+"https://www.instagram.com/oscar.boutique_hotel"
+],
+[
+"instagram",
+"https://www.instagram.com/the.mayfairpub"
+],
+[
+"facebook",
+"https://www.facebook.com/OSCAR-Boutique-hotel-107758308164173"
+],
+[
+"facebook",
+"https://www.facebook.com/The-Mayfair-pub-104825328461738"
+]
+],
+"emails": [
+"office@oscar-hotel.uz"
+],
+"ld": [],
+"heads": [
+"Бутик-отель премиум-класса \"OSCAR\", г. Ташкент - официальный сайт",
+"Расположение на карте"
+],
+"food_words": 6,
+"bad_words": 0
+},
+{
+"url": "https://osmanli.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://panarams.uz",
+"ok": true,
+"pages": [
+"https://panarams.uz",
+"https://panarams.uz/contact.php"
+],
+"phones": [
+"+998781133331"
+],
+"links": [
+[
+"facebook",
+"https://www.facebook.com/panarams.uz"
+],
+[
+"instagram",
+"https://www.instagram.com/panarams.uz"
+],
+[
+"telegram",
+"https://t.me/panarams_uz"
+]
+],
+"emails": [
+"reservation@radissonindividuals.com",
+"reservation@panarams.uz",
+"marketing@panarams.uz",
+"info@panarams.uz"
+],
+"ld": [],
+"heads": [
+"PANARAMS Tashkent Hotel",
+"С любовью и страстью к гостеприимству"
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "https://portnoy.uz/catalog_specodejdy/",
+"ok": true,
+"pages": [
+"https://portnoy.uz/catalog_specodejdy/"
+],
+"phones": [
+"+998931831834",
+"+998712073555",
+"+998712882999"
+],
+"links": [],
+"emails": [],
+"ld": [
+{
+"type": "Organization",
+"name": "Rubinovich Stars",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Каталог спецодежды - Спецодежда в наличии и на заказ",
+"Спецодежда и униформа из первых рук, оптом и в розницу. Форма оплаты любая. Звоните и заказывайте! Доставка по Ташкенту, тел:+998 71 288 29 99",
+"Каталог спецодежды - Спецодежда в наличии и на заказ",
+"Спецодежда"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://poytaxtrestaurant.taplink.ws/",
+"ok": true,
+"pages": [
+"https://poytaxtrestaurant.taplink.ws/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"poytaxtrestaurant.taplink.ws",
+"poytaxtrestaurant.taplink.ws",
+"poytaxtrestaurant.taplink.ws"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "https://primerest.uz",
+"ok": true,
+"pages": [
+"https://primerest.uz"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [
+{
+"type": "Organization",
+"name": "Mostbet",
+"phone": null,
+"address": null,
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Mostbet O'zbekiston — kazino va sport tikish",
+"Mostbet onlayn kazino O",
+"Mostbet O",
+"Mostbet",
+"Mostbet"
+],
+"food_words": 0,
+"bad_words": 31
+},
+{
+"url": "https://quadro.uz/",
+"ok": true,
+"pages": [
+"https://quadro.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://quick.taste.ozone.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:112"
+},
+{
+"url": "https://ribambelle.uz/",
+"ok": true,
+"pages": [
+"https://ribambelle.uz/",
+"https://ribambelle.uz/kontakty"
+],
+"phones": [
+"+998781136404",
+"+998555166404",
+"+998900126665"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/ribambelle.uzb"
+],
+[
+"telegram",
+"https://t.me/ribambelle_uz_manager"
+],
+[
+"telegram",
+"http://t.me/ribambelle_uz_manager"
+],
+[
+"instagram",
+"https://www.instagram.com/ribambelle.uz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Семейный ресторан RIBAMBELLE Ташкент",
+"Место, где счастье становится традицией",
+"Семейный ресторан RIBAMBELLE Ташкент"
+],
+"food_words": 23,
+"bad_words": 0
+},
+{
+"url": "https://salama.uz/",
+"ok": true,
+"pages": [
+"https://salama.uz/",
+"https://salama.uz/contacts"
+],
+"phones": [
+"+998900007452"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/salama.tashkent"
+],
+[
+"telegram",
+"https://t.me/salama_tashkent"
+],
+[
+"instagram",
+"https://www.instagram.com/salama.uz"
+]
+],
+"emails": [
+"salama.tashkent@gmail.com"
+],
+"ld": [],
+"heads": [
+"SALAMA: кухня Центральной Азии, Южной Европы и Марокко в Ташкенте.",
+"SALAMA - ресторан в Ташкенте центральноазиатской, южноевропейской и морокканской кухни: ароматные талины 🍲, пряные блюда 🌶️, свежая рыба 🐟 и десерты 🍮 — всё в атмосфере тёплого гостеприимства ✨",
+"SALAMA: кухня Центральной Азии, Южной Европы и Марокко в Ташкенте.",
+"Ресторан центральноазиатской, южноевропейской и марокканской кухни"
+],
+"food_words": 14,
+"bad_words": 0
+},
+{
+"url": "https://salsalgroup.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://sdmall.uz/catering/sulton",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "https://sofcaferestaurant.netlify.app",
+"ok": true,
+"pages": [
+"https://sofcaferestaurant.netlify.app"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Sof cafe & restaurant",
+"Web site created using create-react-app"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "https://solnechnyygorod.uz/",
+"ok": true,
+"pages": [
+"https://solnechnyygorod.uz/",
+"https://solnechnyygorod.uz/contacts"
+],
+"phones": [
+"+998935580908"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/solnechniygorod.uz"
+],
+[
+"telegram",
+"https://t.me/solnechniygoroduz1"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Главная",
+"Главная"
+],
+"food_words": 8,
+"bad_words": 0
+},
+{
+"url": "https://sushibyamina.uz/tashkent/roll",
+"ok": true,
+"pages": [
+"https://sushibyamina.uz/tashkent/roll"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [
+{
+"type": "Organization",
+"name": "Sushi By Amina | Ташкент",
+"phone": "+998881202929",
+"address": [
+{
+"@type": "PostalAddress",
+"addressLocality": "Ташкент",
+"streetAddress": "Aviasozlar3,50"
+},
+{
+"@type": "PostalAddress",
+"addressLocality": "Ташкент",
+"streetAddress": "Niyozbek yuli, 30"
+}
+],
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Sushi By Amina | Ташкент",
+"Sushi By Amina | Ташкент",
+"Sushi By Amina | Ташкент"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://syrovarnya.com/tashkent",
+"ok": true,
+"pages": [
+"https://www.syrovarnya.com/tashkent",
+"https://www.syrovarnya.com/contacts"
+],
+"phones": [
+"+998908153131"
+],
+"links": [
+[
+"telegram",
+"https://t.me/syrovarnya_official"
+]
+],
+"emails": [
+"info@syrovarnya.com",
+"torkhov.ps@syrovarnya.com",
+"tashkent@syrovarnya.com",
+"az@syrovarnya.com",
+"ks@syrovarnya.com",
+"hr@syrovarnya.com"
+],
+"ld": [],
+"heads": [
+"Сыроварня Ташкент",
+"Сыроварня Ташкент . Большой выбор блюд из меню Сыроварни Аркадия Новикова. Ознакомьтесь с меню, интерьерами ресторанов и забронируйте стол на удобное время через официальный сайт",
+"Сыроварня  Ташкент"
+],
+"food_words": 15,
+"bad_words": 0
+},
+{
+"url": "https://syrovarnyatashkent.familygardengroup.ru/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://t-do.ru/ChaplinBurger",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "https://tanukifamily.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 401: Unauthorized"
+},
+{
+"url": "https://tanukifamily.uz/kaspiika_uz/tashkent",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 401: Unauthorized"
+},
+{
+"url": "https://taplink.cc/afsona_restaurant",
+"ok": true,
+"pages": [
+"https://taplink.cc/afsona_restaurant"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Afsona_restaurant at Taplink",
+"Afsona_restaurant at Taplink",
+"Taplink"
+],
+"food_words": 1,
+"bad_words": 0
+},
+{
+"url": "https://taplink.cc/barvilla_acapulco",
+"ok": true,
+"pages": [
+"https://taplink.cc/barvilla_acapulco"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Barvilla_acapulco at Taplink",
+"Barvilla_acapulco at Taplink",
+"Taplink"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://taplink.cc/bellanapoli",
+"ok": true,
+"pages": [
+"https://taplink.cc/bellanapoli"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Bellanapoli at Taplink",
+"Bellanapoli at Taplink",
+"Taplink"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://taplink.cc/caravan_group",
+"ok": true,
+"pages": [
+"https://taplink.cc/caravan_group"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Caravan_group at Taplink",
+"Caravan_group at Taplink",
+"Taplink"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://taplink.cc/jizbiz",
+"ok": true,
+"pages": [
+"https://taplink.cc/jizbiz"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Jizbiz at Taplink",
+"Jizbiz at Taplink",
+"Taplink"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://taplink.cc/lago.uz",
+"ok": true,
+"pages": [
+"https://taplink.cc/lago.uz"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Lago.uz at Taplink",
+"Lago.uz at Taplink",
+"Taplink"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://taplink.cc/munisa_milliy",
+"ok": true,
+"pages": [
+"https://taplink.cc/munisa_milliy"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Munisa_milliy at Taplink",
+"Munisa_milliy at Taplink",
+"Taplink"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://taplink.cc/santini",
+"ok": true,
+"pages": [
+"https://taplink.cc/santini"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Santini at Taplink",
+"Santini at Taplink",
+"Taplink"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://taplink.cc/xibei",
+"ok": true,
+"pages": [
+"https://taplink.cc/xibei"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Xibei at Taplink",
+"Xibei at Taplink",
+"Taplink"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://taplink.cc/yaxshisushi",
+"ok": true,
+"pages": [
+"https://taplink.ru/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Taplink — Мультиссылка для ваших социальных сетей",
+"Создайте удобную страницу с вашими ссылками бесплатно. Улучшите свои социальные сети и объедините все важные ссылки в одном месте",
+"Taplink — Инструмент по развитию бизнеса в соц. сетях",
+"Taplink",
+"Расширяйте возможности ваших соцсетей"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://tarnov.uz/",
+"ok": true,
+"pages": [
+"https://tarnov.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Тарнов - уютный семейный ресторан в Ташкенте | Уйгурская & Турецкая кухня, быстрая доставка в Ташкенте",
+"Тарнов - семейный ресторан в Ташкенте с более чем 25-летней историей. У нас - блюда уйгурской, турецкой и узбекской кухни. Заказывайте с доставкой на дом — свежо, вкусно, быстро.",
+"Tarnov"
+],
+"food_words": 2,
+"bad_words": 0
+},
+{
+"url": "https://thechoyxona.uz/",
+"ok": true,
+"pages": [
+"https://thechoyxona.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"The Choyxona — ресторан-чайхана нового формата в Ташкенте",
+"The Choyxona — ресторан-чайхана нового формата в Ташкенте: блюда национальной и европейской кухни, восточная атмосфера и безупречный сервис."
+],
+"food_words": 3,
+"bad_words": 0
+},
+{
+"url": "https://toku.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://tomyumbar.taplink.ws/",
+"ok": true,
+"pages": [
+"https://tomyumbar.taplink.ws/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"tomyumbar.taplink.ws",
+"tomyumbar.taplink.ws",
+"tomyumbar.taplink.ws"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://turkishvillage.uz/",
+"ok": true,
+"pages": [
+"https://turkishvillage.uz/"
+],
+"phones": [
+"+998949839999"
+],
+"links": [
+[
+"telegram",
+"https://t.me/turkishuzbot/app"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Turkish Village — турецкий ресторан в Ташкенте",
+"Мангал, донер, пиде и десерты. Турецкая кухня в Ташкенте: две точки, доставка по всему городу, каждый день с 10:00 до 22:00.",
+"Turkish Village",
+"Turkish Village — турецкий ресторан в Ташкенте",
+"Мангал,    пиде    и кунафе"
+],
+"food_words": 4,
+"bad_words": 0
+},
+{
+"url": "https://uchbaqaloq.taplink.ws/",
+"ok": true,
+"pages": [
+"https://uchbaqaloq.taplink.ws/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"uchbaqaloq.taplink.ws",
+"uchbaqaloq.taplink.ws",
+"uchbaqaloq.taplink.ws"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://www.coffeewine.uz/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 402: Payment Required"
+},
+{
+"url": "https://www.hilton.com/en/hotels/tastchi-hilton-tashkent-city/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 403: Forbidden"
+},
+{
+"url": "https://www.hilton.com/en/hotels/tastchi-hilton-tashkent-city/dining/",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 403: Forbidden"
+},
+{
+"url": "https://www.hyatt.com/hyatt-regency/en-US/tasrt-hyatt-regency-tashkent",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 403: Forbidden"
+},
+{
+"url": "https://www.hyattrestaurants.com/en/dining/uzbekistan/tashkent/Italian-restaurant-inHyatt%20Regency%20Tashkent-Sette%20Restaurant%20&%20Bar",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "https://www.hyattrestaurants.com/en/dining/uzbekistan/tashkent/restaurant-in-hyatt-regency-tashkent-khiva-restaurant",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 404: Not Found"
+},
+{
+"url": "https://www.jumanji.uz/",
+"ok": true,
+"pages": [
+"https://www.jumanji.uz/",
+"https://www.jumanji.uz/kontakty"
+],
+"phones": [
+"+998881334422",
+"+998901886159",
+"+998712554200"
+],
+"links": [
+[
+"telegram",
+"https://t.me/jumanji_dostavka_bot"
+],
+[
+"facebook",
+"https://www.facebook.com/Jumanji-Ресторан-1589285954725976"
+],
+[
+"instagram",
+"https://www.instagram.com/jumanji.uz"
+]
+],
+"emails": [
+"jumanjiinfo@gmail.com"
+],
+"ld": [],
+"heads": [
+"Ресторан «Jumanji» в Ташкенте: меню, цены, доставка",
+"Семейный ресторан с живой музыкой, двориком и кабинками — это «Jumanji»! Ресторан китайской и европейской кухни в Ташкенте ждёт вас.",
+"Ресторан Jumanji"
+],
+"food_words": 22,
+"bad_words": 0
+},
+{
+"url": "https://www.khachapuri.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://www.musaffo.uz",
+"ok": true,
+"pages": [
+"https://musaffo.uz/",
+"https://musaffo.uz/contacts/"
+],
+"phones": [
+"+998781203334"
+],
+"links": [
+[
+"instagram",
+"https://instagram.com/musaffo.uz"
+],
+[
+"facebook",
+"https://facebook.com/musaffosut"
+]
+],
+"emails": [
+"info@milkhouse.uz"
+],
+"ld": [
+{
+"type": "Organization",
+"name": "Musaffo",
+"phone": "+998781203334",
+"address": "Ташкент, Учтепинский район, улица Заргарлик, 23",
+"hours": null,
+"cuisine": null,
+"price": null
+}
+],
+"heads": [
+"Musaffo - Натуральная молочная продукция в Узбекистане",
+"Musaffo — бренд качественной молочной продукции в Узбекистане. Натуральное молоко, кефир, био-кефир, йогурты и другие продукты, произведенные из отборного сырья с соблюдением высоких стандартов качест",
+"Musaffo",
+"Musaffo - Натуральная молочная продукция в Узбекистане",
+"Вкус, созданный из чистоты!"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://www.radissonblu.com/en/hotel-tashkent/restaurants",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "HTTPError: HTTP Error 403: Forbidden"
+},
+{
+"url": "https://www.ramiz.com",
+"ok": true,
+"pages": [
+"https://www.kofteciramiz.com/"
+],
+"phones": [],
+"links": [
+[
+"facebook",
+"https://facebook.com/kofteciramiz"
+],
+[
+"instagram",
+"https://www.instagram.com/kofteciramiz"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Köfteci Ramiz – Türkiye'nin Köftecisi!"
+],
+"food_words": 2,
+"bad_words": 0
+},
+{
+"url": "https://www.ronipizza.uz/",
+"ok": true,
+"pages": [
+"https://ronipizza.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Пицца из дровяной печи ► Roni Pizza Napoletano",
+"Roni Pizza Napoletano ► Неаполитанская пицца из дровяной печи в Ташкенте",
+"Неаполитанская пицца из дровяной печи в Ташкенте ► А вы пробовали неаполитанскую пиццу? Загляните в одну из наших пиццерий в Ташкенте по адресу Истикбол 8.",
+"Пицца из дровяной печи ► Roni Pizza Napoletano"
+],
+"food_words": 0,
+"bad_words": 0
+},
+{
+"url": "https://www.suzane.uz",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "robots.txt says no"
+},
+{
+"url": "https://www.tarona.asia",
+"ok": false,
+"pages": [],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"error": "OSError: host not found"
+},
+{
+"url": "https://yakkasaroy.com",
+"ok": true,
+"pages": [
+"https://yakkasaroy.com"
+],
+"phones": [
+"+998970400404"
+],
+"links": [
+[
+"instagram",
+"https://www.instagram.com/yakkasaroy.uz"
+],
+[
+"telegram",
+"https://t.me/yakkasaroy_com"
+],
+[
+"facebook",
+"https://www.facebook.com/pages/%D0%AF%D0%BA%D0%BA%D0%B0%D1%81%D0%B0%D1%80%D0%BE%D0%B9%20%D0%A0%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD/378973378971598"
+]
+],
+"emails": [
+"info@yakkasaroy.com"
+],
+"ld": [
+{
+"type": "Restaurant",
+"name": "Home",
+"phone": "+998970400404",
+"address": "ул. Абдулла Каххара, дом 40Г",
+"hours": null,
+"cuisine": "Узбекская кухня",
+"price": "$$"
+}
+],
+"heads": [
+"Home | Yakkasaroy",
+"Описание home",
+"Home | Yakkasaroy",
+"Yakkasaroy",
+"Идеальный выбор для мероприятий",
+"Выездное ресторанное обслуживание от нашего банкетного зала"
+],
+"food_words": 10,
+"bad_words": 0
+},
+{
+"url": "https://yaponamama.uz",
+"ok": true,
+"pages": [
+"https://yaponamama.uz"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Yaponamama",
+"Ресторан паназиатской кухни YAPONAMAMA ♨️ Доставка суши и роллов в Ташкенте, Самарканде и Бухаре ⏰ Номер для заказа - (78)147-89-89 ☎️",
+"Ваша корзина пуста",
+"Доставка японской кухни - ресторан японской кухни в Ташкенте | YAPONAMAMA"
+],
+"food_words": 15,
+"bad_words": 0
+},
+{
+"url": "https://yaponamama.uz/",
+"ok": true,
+"pages": [
+"https://yaponamama.uz/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Yaponamama",
+"Ресторан паназиатской кухни YAPONAMAMA ♨️ Доставка суши и роллов в Ташкенте, Самарканде и Бухаре ⏰ Номер для заказа - (78)147-89-89 ☎️",
+"Ваша корзина пуста",
+"Доставка японской кухни - ресторан японской кухни в Ташкенте | YAPONAMAMA"
+],
+"food_words": 15,
+"bad_words": 0
+},
+{
+"url": "https://yola.menu/20221124073500/",
+"ok": true,
+"pages": [
+"https://yola.menu/20221124073500/"
+],
+"phones": [],
+"links": [],
+"emails": [],
+"ld": [],
+"heads": [
+"Yola Menu — онлайн-меню для ресторанов, кафе и баров",
+"QR-меню для ресторанов, кафе, баров и отелей: гость сканирует код на столе и открывает меню с фото и ценами на своём языке. Цены и стоп-лист меняются в кабинете без перепечатки.",
+"Yola Menu — онлайн-меню для ресторанов, кафе и баров"
+],
+"food_words": 4,
+"bad_words": 0
+},
+{
+"url": "https://zon.uz/foodee/1000082489",
+"ok": true,
+"pages": [
+"https://foodee.menu/1000082489"
+],
+"phones": [
+"+998785553500",
+"+998903186839"
+],
+"links": [
+[
+"telegram",
+"https://t.me/foodee_admin"
+],
+[
+"instagram",
+"https://www.instagram.com/foodee.uz"
+],
+[
+"instagram",
+"https://instagram.com/actor.restaurant"
+]
+],
+"emails": [],
+"ld": [],
+"heads": [
+"Actor",
+"Уютный элитный ресторан с живой музыкой, изысканной Азербайджанской кухней и приятной атмосферой.",
+"Actor",
+"Foodee",
+"Ресторан категория"
+],
+"food_words": 9,
+"bad_words": 0
+}
+]

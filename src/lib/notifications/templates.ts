@@ -79,6 +79,7 @@ const COPY = {
     thanksTitle: "Tashrifingiz uchun rahmat!",
     thanksBody: "Umid qilamizki, sizga yoqdi. Yana kutib qolamiz!",
     bookAgain: "Yana bron qilish",
+    openTicket: "Bronni ochish",
   },
   ru: {
     requestTitle: "Новая заявка на бронь",
@@ -112,6 +113,7 @@ const COPY = {
     thanksTitle: "Спасибо, что были у нас!",
     thanksBody: "Надеемся, вам понравилось. Будем рады видеть вас снова!",
     bookAgain: "Забронировать снова",
+    openTicket: "Открыть бронь",
   },
 } as const satisfies Record<MessageLocale, Record<string, string>>;
 
@@ -185,6 +187,9 @@ export function renderNotification(payload: NotificationPayload): RenderedMessag
       return {
         parseMode: "HTML",
         text: join([`<b>${copy.confirmedTitle}</b>`, ...guestSummary(payload.data, copy, locale), "", copy.confirmedBody]),
+        ...(payload.data.ticketUrl
+          ? { replyMarkup: { inline_keyboard: [[{ text: copy.openTicket, web_app: { url: payload.data.ticketUrl } }]] } }
+          : {}),
       };
     case "booking_declined":
       return {
@@ -202,10 +207,15 @@ export function renderNotification(payload: NotificationPayload): RenderedMessag
       return {
         parseMode: "HTML",
         text: join([`<b>${copy.reminderTitle}</b>`, ...guestSummary(payload.data, copy, locale), "", copy.reminderBody]),
-        replyMarkup: inline(
-          [copy.keep, callbackData.guestKeep(payload.data.bookingId)],
-          [copy.cancel, callbackData.guestCancel(payload.data.bookingId)],
-        ),
+        replyMarkup: {
+          inline_keyboard: [
+            [
+              { text: copy.keep, callback_data: callbackData.guestKeep(payload.data.bookingId) },
+              { text: copy.cancel, callback_data: callbackData.guestCancel(payload.data.bookingId) },
+            ],
+            ...(payload.data.ticketUrl ? [[{ text: copy.openTicket, web_app: { url: payload.data.ticketUrl } }]] : []),
+          ],
+        },
       };
     case "table_cleaning": {
       const d = payload.data;

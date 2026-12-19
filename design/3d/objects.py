@@ -278,6 +278,88 @@ def shashlik():
     _leaf(None, (-0.42, -1.2, 0.2), (0, -14, 160), 0.34)
 
 
+def sushi():
+    plate = box((3.5, 2.3, 0.16), mat("coal", rough=0.3, coat=0.6), r=0.07, loc=(0, 0, 0.16))
+    plate.name = "board"
+    for x in (-1.2, 1.2):
+        box((0.34, 1.9, 0.16), mat("coal", rough=0.35), r=0.06, loc=(x, 0, 0.06))
+    r = rnd(31)
+    white, rice = mat("white", rough=0.5, coat=0.15), ball(0.052, mat("#fffaf0", rough=0.45))
+    for v in rice.data.vertices:
+        v.co.x *= 1.7
+    spots = []
+
+    def grains(x, y, z, count, inside):
+        for _ in range(count):
+            gx, gy, gz = inside()
+            spots.append(((x + gx, y + gy, z + gz), (r.uniform(-60, 60), r.uniform(-60, 60), r.uniform(0, 360)), r.uniform(0.85, 1.1)))
+
+    # Nigiri: a pillow of rice with salmon over it.
+    salmon, stripe = mat("#f58a4e", rough=0.26, coat=0.8), mat("#ffd9bd", rough=0.3, coat=0.7)
+    for x, y, rz in ((-0.98, -0.5, 14), (-0.1, -0.56, 8)):
+        g = group(loc=(x, y, 0.24), rot=(0, 0, rz))
+        box((0.56, 1.14, 0.36), white, r=0.16, loc=(0, 0, 0.2), parent=g)
+        for _ in range(170):
+            a, side = r.uniform(0, TAU), r.uniform(0.06, 0.3)
+            px, py = 0.27 * math.cos(a) / max(abs(math.cos(a)), abs(math.sin(a))), 0.55 * math.sin(a) / max(abs(math.cos(a)), abs(math.sin(a)))
+            c_, s_ = math.cos(math.radians(rz)), math.sin(math.radians(rz))
+            spots.append(((x + px * c_ - py * s_, y + px * s_ + py * c_, 0.24 + side), (r.uniform(-60, 60), r.uniform(-60, 60), r.uniform(0, 360)), r.uniform(0.85, 1.1)))
+        arc = [(0, -0.74, 0.22), (0, -0.62, 0.4), (0, -0.3, 0.5), (0, 0.3, 0.5), (0, 0.62, 0.4), (0, 0.74, 0.22)]
+        for off in (-0.17, 0, 0.17):
+            tube([(off, b, c) for _, b, c in arc], 0.135, salmon, parent=g)
+        for t in (-0.42, -0.14, 0.14, 0.42):
+            tube([(-0.28, t - 0.1, 0.56), (0, t, 0.645), (0.28, t + 0.1, 0.56)], 0.024, stripe, parent=g)
+
+    # Maki: seaweed, rice, and a filling.
+    nori = mat("#1f2a20", rough=0.5, coat=0.25)
+    for x, y, fill in ((0.95, -0.62, "#f58a4e"), (-0.55, 0.62, "leaf"), (0.28, 0.6, "#f58a4e"), (1.1, 0.5, "carrot")):
+        cyl(0.4, 0.5, nori, edge=0.03, loc=(x, y, 0.5))
+        cyl(0.345, 0.05, white, edge=0.02, loc=(x, y, 0.745))
+        grains(x, y, 0.765, 95, lambda: (lambda a, d: (d * math.cos(a), d * math.sin(a), r.uniform(0, 0.02)))(r.uniform(0, TAU), r.uniform(0.17, 0.32)))
+        cyl(0.145, 0.08, mat(fill, rough=0.28, coat=0.7), edge=0.03, loc=(x, y, 0.775))
+    scatter(rice, spots)
+    # Wasabi and ginger.
+    lumpy(ball(0.2, mat("#a9c95a", rough=0.55, coat=0.1), squash=0.75, loc=(-1.38, 0.62, 0.34)), 0.08, 0.2, subdiv=1)
+    # Chopsticks leaning on the board.
+    for k in (0, 0.2):
+        tube([(-1.55, -1.36 - k, 0.12), (1.75, -1.28 - k * 0.6, 0.3)], 0.055, mat("wood", rough=0.4), taper=[0.65, 1.15], smooth_path=False)
+
+
+def simit():
+    dish(1.75, mat("white", rough=0.22, coat=0.7), rim=mat("tomato", rough=0.3), depth=0.22)
+    r = rnd(17)
+    crust = mat("#b9692a", rough=0.42, coat=0.4)
+    g = group(loc=(-0.34, 0.1, 0.36))
+    # Two strands twisted into a ring.
+    big, small, turns = 0.86, 0.15, 9
+    for phase in (0, math.pi):
+        pts = []
+        for i in range(160):
+            a = TAU * i / 160
+            b = turns * a + phase
+            pts.append(((big + small * math.cos(b)) * math.cos(a), (big + small * math.cos(b)) * math.sin(a), small * math.sin(b)))
+        tube(pts, 0.2, crust, closed=True, smooth_path=False, parent=g)
+    seed = ball(0.034, mat("cream", rough=0.5))
+    for v in seed.data.vertices:
+        v.co.x *= 1.6
+    spots = []
+    for _ in range(520):
+        a, b = r.uniform(0, TAU), r.uniform(0.15, math.pi - 0.15)
+        lift = 0.335 + 0.03 * math.cos(2 * turns * a)
+        spots.append(((-0.34 + (big + lift * math.cos(b)) * math.cos(a), 0.1 + (big + lift * math.cos(b)) * math.sin(a), 0.36 + lift * math.sin(b)),
+                      (r.uniform(-30, 30), r.uniform(-30, 30), r.uniform(0, 360)), r.uniform(0.8, 1.15)))
+    scatter(seed, spots)
+    # Tulip glass of tea on its saucer.
+    t = group(loc=(1.16, -0.86, 0.27))
+    dish(0.66, mat("white", rough=0.2, coat=0.8), rim=mat("gold", rough=0.25, metal=0.45), depth=0.12, parent=t)
+    lathe([(0, 0.1), (0.2, 0.1), (0.31, 0.2), (0.34, 0.42), (0.25, 0.68), (0.24, 0.8), (0.31, 0.98)], mat("#b5461c", rough=0.08, coat=1.0), parent=t)
+    cyl(0.29, 0.03, mat("#d9752c", rough=0.08, coat=1.0), edge=0.01, loc=(0, 0, 0.965), parent=t)
+    lathe([(0.315, 0.96), (0.345, 1.06), (0.36, 1.13), (0.335, 1.13), (0.31, 1.02)], mat("white", rough=0.1, coat=1.0), parent=t)
+    ring(0.348, 0.018, mat("gold", rough=0.25, metal=0.45), loc=(0, 0, 1.13), parent=t)
+    for x, y, rz in ((1.45, 0.42, 20), (1.2, 0.62, -15)):
+        box((0.2, 0.2, 0.2), mat("white", rough=0.6, coat=0.1), r=0.035, loc=(x, y, 0.34), rot=(0, 0, rz))
+
+
 def pasta():
     white = mat("white", rough=0.22, coat=0.7)
     lathe([(0, 0), (0.6, 0), (0.64, 0.07), (1.05, 0.24), (1.42, 0.6), (1.62, 0.78), (1.6, 0.84), (1.36, 0.7), (1.0, 0.36), (0.5, 0.2), (0, 0.18)], white)
@@ -390,6 +472,7 @@ def phone():
     plate_shape(rounded_rect(0.5, 0.07, 0.034), 0.05, mat("lime"), edge=0.02, loc=(0, -1.12, 0.28), parent=g)
     # Chat bubble with a tick, popping out of the screen.
     b = group(loc=(0.36, -0.28, 0.52), rot=(0, -6, -5), parent=g)
+    b.name = "bubble"  # rendered on its own too, see LAYERS in build.py
     plate_shape(rounded_rect(1.62, 0.98, 0.36), 0.32, mat("lime", rough=0.24, coat=0.8), edge=0.13, parent=b)
     tail = [(-0.62, -0.28), (-0.2, -0.4), (-0.74, -0.74)]
     plate_shape(tail, 0.24, mat("lime", rough=0.24, coat=0.8), edge=0.08, parent=b)

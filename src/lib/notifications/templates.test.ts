@@ -174,4 +174,27 @@ describe("renderNotification", () => {
     const message = render({ kind: "booking_confirmed", data: summary });
     expect(message.text).toContain("Bron tasdiqlandi");
   });
+
+  it("attaches a Mini App Open ticket button on guest confirmation and reminder when ticketUrl is present", () => {
+    const ticketUrl = "https://joyband.uz/uz/me?tgwa=1";
+    const confirmed = render({ kind: "booking_confirmed", locale: "uz", data: { ...summary, ticketUrl } });
+    expect(confirmed.replyMarkup?.inline_keyboard).toEqual([[{ text: "Bronni ochish", web_app: { url: ticketUrl } }]]);
+
+    const reminder = render({ kind: "booking_reminder", locale: "ru", data: { ...summary, ticketUrl } });
+    expect(reminder.replyMarkup?.inline_keyboard).toEqual([
+      [
+        { text: "Приду", callback_data: `bk:k:${BOOKING_ID}` },
+        { text: "Отменить", callback_data: `bk:x:${BOOKING_ID}` },
+      ],
+      [{ text: "Открыть бронь", web_app: { url: ticketUrl } }],
+    ]);
+  });
+
+  it("rejects non-https ticketUrl values", () => {
+    const parsed = notificationPayloadSchema.safeParse({
+      kind: "booking_confirmed",
+      data: { ...summary, ticketUrl: "http://localhost:3000/uz/me?tgwa=1" },
+    });
+    expect(parsed.success).toBe(false);
+  });
 });

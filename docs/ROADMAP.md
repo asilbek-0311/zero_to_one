@@ -27,7 +27,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] Preview deployments: give Preview env its own Neon branch (never the production DB), so PR previews build.
 - [ ] Error tracking (Sentry, `SENTRY_DSN`) and product analytics (PostHog, `NEXT_PUBLIC_POSTHOG_KEY`).
 - [ ] Upgrade Vercel to Pro before paid/commercial use (Hobby is non-commercial).
-- [ ] Notification latency: tick runs every 5 min (SPEC-MVP wants ~1 min) — consider a 1-min external trigger or sending right after enqueue (bot already does for webhook-driven updates).
+- [x] Notification latency: immediate `after()` dispatch right after enqueue (`src/lib/notifications/dispatch-now.ts`) wired into in-app/web confirm, staff actions, guest cancellation, and `/platform/bookings` actions; 5-min cron tick remains as retry/reminder fallback.
 
 ## Phase 1 — Core (data + booking engine) ✅
 
@@ -72,7 +72,11 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] `.ics` "add to calendar" on the booking done screen and `/me` (`src/lib/bookings/ics.ts`, `AddToCalendarLink.tsx`).
 - [x] "Call to book" visible up front on the restaurant page for guests without Telegram (`BookingWidget.tsx`).
 - [x] New UI for guest site, staff app and platform with own 3D objects (`docs/DESIGN.md`, `design/3d`, branch `frontend`). Supersedes the look of `prototype/`; flows are unchanged.
+- [x] Home page motion: steam over the plov, message popping out of the phone (`design/motion`).
+- [x] Real restaurants from open data, by phone (`listings` table, `src/lib/listings`, `data/README.md`), with counted "Show number", Copy and Call (`listing_events`, `/platform/interest`).
+- [ ] Button in `/platform` to hide a place from the phone list or turn it into a bookable restaurant (for now: `listings.is_visible` in the database, then create it in `/platform`).
 - [x] E2E (Playwright, `pnpm e2e`, dedicated Neon `e2e` branch, fake Telegram): home, booking manual + auto-confirm, cancel in bot, staff accept, 404s. Runs in CI when `E2E_DATABASE_URL` secret is set.
+- [x] Frictionless booking UX, approved ticket pass, and active booking reminder widget: auto-session claim on Telegram booking confirm (`src/app/api/bookings/[id]/status/route.ts`), 1-tap booking for verified web/Mini App guests + pre-filled name + instant Telegram handoff (`BookingWidget.tsx`, `DetailsForm.tsx`), live `requested` → `confirmed` ticket pass (`BookingTicket.tsx`, `DraftOutcome.tsx`, `MyBookings.tsx`), home reminder banner (`ActiveBookingBanner.tsx`), and "Open ticket" Mini App button on guest Telegram notifications (`templates.ts`).
 
 ## Phase 4 — Staff app (`/admin`)
 
@@ -90,6 +94,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 ## Phase 5 — Pilot launch
 
 - [x] Platform admin `/platform`: restaurants, branches (all listing fields, hours, rules, perks), zones/tables batch setup, publish/unpublish, delete restaurant/branch (blocked when active bookings exist), owner invite via Telegram, members, pre-sign-in locale cookie (`path: "/"`).
+- [x] Platform bookings inbox (`/platform/bookings`): central incoming bookings queue across all restaurants with one-click confirm/decline/cancel, pending badge in `PlatformHeader`, and instant guest Telegram notification (`src/app/platform/bookings/page.tsx`, `src/lib/platform/booking-queries.ts`, `src/lib/platform/actions/bookings.ts`).
 - [ ] Onboard 1–3 pilot restaurants (owner provides: branches, zones, tables, hours, photos, phone, staff Telegram group). Consider the scraped list on GitHub branch `data` (`data/tashkent_restaurants.*`) for the directory.
 - [ ] Set `SHOW_DEMO=false` in production once real restaurants are live.
 - [ ] Staff training: one-page guide for hosts (uz/ru).

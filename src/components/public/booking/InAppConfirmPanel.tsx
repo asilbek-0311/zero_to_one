@@ -21,6 +21,8 @@ interface InAppConfirmPanelProps {
   restaurantName: string;
   address: string | null;
   phone: string | null;
+  lat: number | null;
+  lng: number | null;
   onRestart: () => void;
 }
 
@@ -29,7 +31,7 @@ interface InAppConfirmPanelProps {
  * right away (the guest already tapped "Confirm booking" on the form); if it
  * stops (phone not shared, an error), Telegram's main button runs it again.
  */
-export function InAppConfirmPanel({ draft, slug, restaurantName, address, phone, onRestart }: InAppConfirmPanelProps) {
+export function InAppConfirmPanel({ draft, slug, restaurantName, address, phone, lat, lng, onRestart }: InAppConfirmPanelProps) {
   const t = useTranslations("Booking");
   const { phase, run } = useInAppConfirm(draft.bookingId);
   const mainButton = useMiniApp().webApp?.MainButton;
@@ -51,6 +53,9 @@ export function InAppConfirmPanel({ draft, slug, restaurantName, address, phone,
         restaurantName={restaurantName}
         address={address}
         phone={phone}
+        lat={lat}
+        lng={lng}
+        onRestart={onRestart}
       />
     );
   }

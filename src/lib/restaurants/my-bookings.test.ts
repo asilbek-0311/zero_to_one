@@ -11,6 +11,7 @@ function booking(id: string, status: MyBooking["status"], startsAt: Date): MyBoo
     startsAt,
     endsAt: new Date(startsAt.getTime() + 2 * 3_600_000),
     partySize: 2,
+    guestName: "Aziza",
     occasion: null,
     tableLabel: "4",
     branchSlug: "b",
@@ -19,6 +20,8 @@ function booking(id: string, status: MyBooking["status"], startsAt: Date): MyBoo
     addressUz: null,
     addressRu: null,
     addressEn: null,
+    lat: null,
+    lng: null,
     restaurantSlug: "r",
     cancelCutoffMinutes: 120,
   };

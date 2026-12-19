@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { LogoMark, Wordmark } from "@/components/ui/Logo";
 import type { AdminLocale } from "@/lib/admin/locales";
+import { countPendingPlatformBookings } from "@/lib/platform/booking-queries";
 import { platformTranslator } from "@/lib/platform/i18n";
 import { PlatformLocaleSwitch } from "./PlatformLocaleSwitch";
 import { PlatformLogout } from "./PlatformLogout";
@@ -15,11 +16,15 @@ interface Props {
   locale: AdminLocale;
   userName: string;
   crumbs?: Crumb[];
+  activeNav?: "restaurants" | "bookings";
+  pendingBookings?: number;
 }
 
 /** Dark operator bar: sets /platform apart from the light staff app at a glance. */
-export function PlatformHeader({ locale, userName, crumbs = [] }: Props) {
+export async function PlatformHeader({ locale, userName, crumbs = [], activeNav = "restaurants", pendingBookings }: Props) {
   const t = platformTranslator(locale);
+  const pending = pendingBookings ?? (await countPendingPlatformBookings());
+
   return (
     <header className="sticky top-0 z-30 bg-coal text-white">
       <div className="mx-auto flex min-h-18 w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 md:px-8">
@@ -30,8 +35,35 @@ export function PlatformHeader({ locale, userName, crumbs = [] }: Props) {
             <span className="block text-sm leading-none text-white/75">{t("shell.section")}</span>
           </span>
         </Link>
+
+        <nav aria-label={t("shell.section")} className="flex items-center gap-1 rounded-full bg-coal-hi p-1">
+          <Link
+            href="/platform"
+            aria-current={activeNav === "restaurants" && crumbs.length === 0 ? "page" : undefined}
+            className={`inline-flex min-h-9 items-center rounded-full px-3.5 text-sm font-semibold transition-colors focus-visible:outline-lime ${
+              activeNav === "restaurants" ? "bg-surface text-ink" : "text-white/80 hover:text-white"
+            }`}
+          >
+            {t("shell.navRestaurants")}
+          </Link>
+          <Link
+            href="/platform/bookings"
+            aria-current={activeNav === "bookings" ? "page" : undefined}
+            className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-sm font-semibold transition-colors focus-visible:outline-lime ${
+              activeNav === "bookings" ? "bg-surface text-ink" : "text-white/80 hover:text-white"
+            }`}
+          >
+            {t("shell.navBookings")}
+            {pending > 0 && (
+              <span className="inline-flex min-w-5.5 items-center justify-center rounded-full bg-lime px-1.5 py-0.5 text-xs font-extrabold text-ink tabular">
+                {pending}
+              </span>
+            )}
+          </Link>
+        </nav>
+
         {crumbs.length > 0 && (
-          <nav aria-label={t("shell.breadcrumbs")} className="order-last w-full min-w-0 md:order-none md:ml-4 md:w-auto">
+          <nav aria-label={t("shell.breadcrumbs")} className="order-last w-full min-w-0 md:order-none md:ml-2 md:w-auto">
             <ol className="flex min-w-0 items-center gap-1.5 text-[15px] text-white/75">
               {crumbs.map((c, i) => (
                 <li key={`${c.label}-${i}`} className="flex min-w-0 items-center gap-1.5">
@@ -50,6 +82,7 @@ export function PlatformHeader({ locale, userName, crumbs = [] }: Props) {
             </ol>
           </nav>
         )}
+
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden px-2 text-sm text-white/75 lg:inline">{userName}</span>
           <PlatformLocaleSwitch current={locale} />

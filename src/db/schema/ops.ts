@@ -1,4 +1,4 @@
-import { boolean, index, integer, jsonb, pgTable, text, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { boolean, date, index, integer, jsonb, pgTable, text, unique, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 import { id, timestamps, tstz } from "./columns";
 import { integrationProvider, notificationChannel, notificationStatus } from "./enums";
 import { users } from "./identity";
@@ -33,6 +33,33 @@ export const rateLimits = pgTable("rate_limits", {
   count: integer("count").notNull().default(0),
   windowEndsAt: tstz("window_ends_at").notNull(),
 });
+
+/**
+ * Interest in restaurants that are listed by phone (src/lib/listings): who
+ * asked for the number, copied it, or tapped Call. One row per person,
+ * restaurant, action and day; `hits` counts repeats. `visitor` is a keyed hash
+ * that changes every day, so no one can be followed or identified.
+ */
+export const listingEvents = pgTable(
+  "listing_events",
+  {
+    id: id(),
+    /** `listings.id`. No foreign key: the numbers outlive a removed place. */
+    listingId: text("listing_id").notNull(),
+    action: text("action", { enum: ["reveal", "copy", "call"] }).notNull(),
+    /** Tashkent calendar day. */
+    day: date("day", { mode: "string" }).notNull(),
+    visitor: text("visitor").notNull(),
+    hits: integer("hits").notNull().default(1),
+    /** Where they came from, e.g. "instagram" (`?from=instagram`). */
+    source: text("source"),
+    ...timestamps(),
+  },
+  (t) => [
+    unique("listing_events_once_a_day").on(t.day, t.visitor, t.listingId, t.action),
+    index("listing_events_listing_idx").on(t.listingId, t.day),
+  ],
+);
 
 /** Live shows (SPEC 5.2). Deferred in the MVP UI; table kept for later. */
 export const events = pgTable(

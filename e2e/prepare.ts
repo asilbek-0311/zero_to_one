@@ -18,3 +18,5 @@ console.log("[e2e] migrating the E2E database");
 run(["drizzle-kit", "migrate"]);
 console.log("[e2e] seeding demo data");
 run(["tsx", "src/db/seed/index.ts"]);
+console.log("[e2e] importing the phone list");
+run(["tsx", "scripts/import-listings.ts"]);

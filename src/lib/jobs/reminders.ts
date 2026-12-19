@@ -5,6 +5,7 @@ import { users } from "@/db/schema/identity";
 import { branches, restaurants } from "@/db/schema/restaurants";
 import { enqueueNotification } from "@/lib/notifications/enqueue";
 import type { MessageLocale } from "@/lib/notifications/payload";
+import { miniAppMeUrl } from "@/lib/telegram/mini-app";
 import type { Database } from "./types";
 
 /**
@@ -67,6 +68,7 @@ export async function enqueueReminders(db: Database, now: Date): Promise<number>
     for (const row of due) {
       const locale = toLocale(row.userLocale);
       const address = (locale === "ru" ? row.addressRu : row.addressUz) ?? undefined;
+      const ticketUrl = miniAppMeUrl(process.env.NEXT_PUBLIC_SITE_URL, locale) ?? undefined;
       await enqueueNotification(tx, {
         channel: "telegram",
         chatId: String(row.chatId),
@@ -81,6 +83,7 @@ export async function enqueueReminders(db: Database, now: Date): Promise<number>
           startsAt: row.startsAt.toISOString(),
           partySize: row.partySize,
           tableLabel: row.tableLabel ?? undefined,
+          ...(ticketUrl ? { ticketUrl } : {}),
         },
       });
       await tx.update(bookings).set({ reminderSentAt: now }).where(eq(bookings.id, row.id));

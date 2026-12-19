@@ -69,6 +69,15 @@ export function parseDiscoveryParams(raw: RawParams): DiscoveryFilters {
   };
 }
 
+/** The phone list opens with 12 places and grows by 24 (`?show=36`). */
+export const LISTINGS_FIRST = 12;
+export const LISTINGS_STEP = 24;
+
+export function parseShown(raw: RawParams): number {
+  const shown = z.coerce.number().int().min(LISTINGS_FIRST).max(1000).safeParse(first(raw.show));
+  return shown.success ? shown.data : LISTINGS_FIRST;
+}
+
 /** Query string for discovery links, dropping empty values. */
 export function discoveryQuery(filters: Partial<DiscoveryFilters>): Record<string, string> {
   const entries = Object.entries(filters).filter(

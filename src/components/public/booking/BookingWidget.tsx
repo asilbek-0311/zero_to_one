@@ -3,17 +3,19 @@
 import { Minus, Phone, Plus, RotateCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { createDraftAction, getSlotsAction, releaseDraftInApp } from "@/app/[locale]/r/[slug]/actions";
+import { confirmDraftInApp, createDraftAction, getSlotsAction, releaseDraftInApp } from "@/app/[locale]/r/[slug]/actions";
 import { useMiniApp } from "@/components/telegram/TelegramWebAppProvider";
 import { Notice } from "@/components/ui/Notice";
 import { BTN } from "@/components/ui/styles";
 import { ConfirmPanel } from "./ConfirmPanel";
 import { DetailsForm, type DetailsValues } from "./DetailsForm";
+import { DraftDone } from "./DraftOutcome";
 import { InAppConfirmPanel } from "./InAppConfirmPanel";
 import { StepBar } from "./StepBar";
 import type { BookingWidgetProps, DraftInfo } from "./types";
 
 type SlotState = { kind: "ready"; times: string[] } | { kind: "loading" } | { kind: "error" };
+type SettledBooking = { status: "requested" | "confirmed"; draft: DraftInfo };
 
 const press = "transition-[background-color,color,transform] duration-150 active:scale-[0.96]";
 const stepper = `${press} flex size-12 items-center justify-center rounded-[20px] bg-surface hover:bg-tile-strong disabled:opacity-40`;
@@ -44,16 +46,22 @@ export function BookingWidget(props: BookingWidgetProps) {
   );
   const [slots, setSlots] = useState<SlotState>({ kind: "ready", times: props.initialTimes });
   const [draft, setDraft] = useState<DraftInfo | null>(null);
+  const [settled, setSettled] = useState<SettledBooking | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, startSubmit] = useTransition();
   const request = useRef(0);
+
   // Signed in through the Mini App, on a Telegram that can share the contact (6.9+): skip the deep link.
   const miniApp = useMiniApp();
   const inApp = miniApp.status === "signed_in" && Boolean(miniApp.webApp?.requestContact) && miniApp.webApp?.isVersionAtLeast("6.9") === true;
+  const hasVerifiedPhone = Boolean(miniApp.user?.hasPhone || props.initialUser?.hasPhone);
+  const verifiedWeb = !inApp && Boolean(props.initialUser?.hasPhone);
+  const instantConfirm = (inApp && hasVerifiedPhone) || verifiedWeb;
+  const initialName = props.initialUser?.name || miniApp.user?.firstName || "";
 
   // Each step replaces the one before it in the same card, so bring the card
   // back to its top and move focus along (not on first render).
-  const step = draft ? 3 : time ? 2 : 1;
+  const step = settled || draft ? 3 : time ? 2 : 1;
   const shownStep = useRef(step);
   useEffect(() => {
     if (shownStep.current === step) return;
@@ -95,28 +103,97 @@ export function BookingWidget(props: BookingWidgetProps) {
   function submit(values: DetailsValues) {
     if (!time) return;
     setError(null);
+    const chosenTime = time;
+    // First-time web guest: open Telegram synchronously inside the click so
+    // popup blockers allow it, removing the extra click on Step 3.
+    const needsDeepLink = !inApp && !verifiedWeb;
+    const tab = needsDeepLink ? window.open("about:blank", "_blank") : null;
+
     startSubmit(async () => {
       try {
-        const result = await createDraftAction({ slug: props.slug, date, time, party: String(party), ...values });
+        const result = await createDraftAction({ slug: props.slug, date, time: chosenTime, party: String(party), ...values });
         if (!result.ok) {
+          tab?.close();
           setError(t(`errors.${result.code}`));
           if (result.code === "slot_unavailable") void loadSlots(date, party);
           return;
         }
-        setDraft({
+        const nextDraft: DraftInfo = {
           bookingId: result.bookingId,
           botUrl: result.botUrl,
           expiresAt: result.expiresAt,
           startsAt: result.startsAt,
           endsAt: result.endsAt,
           partySize: party,
-          summary: t("summary", { date: dateLabel, time, guests: tc("guests", { count: party }) }),
+          dateLabel,
+          time: chosenTime,
+          guestName: values.name.trim(),
+          summary: t("summary", { date: dateLabel, time: chosenTime, guests: tc("guests", { count: party }) }),
           bound: result.bound,
-        });
+        };
+
+        // Already-verified guest (Mini App with phone on file, or returning signed-in web user):
+        // confirm right here in one step without flashing Step 3 or opening Telegram.
+        if (instantConfirm && result.bound) {
+          const confirmed = await confirmDraftInApp({ bookingId: result.bookingId });
+          if (confirmed.ok) {
+            tab?.close();
+            miniApp.webApp?.HapticFeedback?.notificationOccurred("success");
+            setSettled({
+              status: confirmed.status,
+              draft: { ...nextDraft, bookingId: confirmed.bookingId },
+            });
+            return;
+          }
+          if (confirmed.reason === "booking_limit") {
+            tab?.close();
+            miniApp.webApp?.HapticFeedback?.notificationOccurred("error");
+            setError(t("app.bookingLimit"));
+            return;
+          }
+          if (confirmed.reason === "slot_taken") {
+            tab?.close();
+            setError(t("errors.slot_unavailable"));
+            void loadSlots(date, party);
+            return;
+          }
+          // Fall through to Step 3 (e.g. phone_required) if server still needs contact.
+        }
+
+        if (tab) {
+          try {
+            tab.opener = null;
+            tab.location.href = result.botUrl;
+          } catch {
+            tab.close();
+          }
+        }
+        setDraft(nextDraft);
       } catch {
+        tab?.close();
         setError(t("errors.generic"));
       }
     });
+  }
+
+  if (settled) {
+    return (
+      <DraftDone
+        confirmed={settled.status === "confirmed"}
+        draft={settled.draft}
+        slug={props.slug}
+        restaurantName={props.restaurantName}
+        address={props.address}
+        phone={props.phone}
+        lat={props.lat}
+        lng={props.lng}
+        onRestart={() => {
+          setSettled(null);
+          setTime(null);
+          void loadSlots(date, party);
+        }}
+      />
+    );
   }
 
   if (draft) {
@@ -141,6 +218,8 @@ export function BookingWidget(props: BookingWidgetProps) {
         restaurantName={props.restaurantName}
         address={props.address}
         phone={props.phone}
+        lat={props.lat}
+        lng={props.lng}
         onRestart={restart}
       />
     );
@@ -160,6 +239,9 @@ export function BookingWidget(props: BookingWidgetProps) {
           cancelCutoffHours={props.cancelCutoffHours}
           submitting={submitting}
           inApp={inApp}
+          verified={instantConfirm}
+          initialName={initialName}
+          maskedPhone={props.initialUser?.maskedPhone ?? null}
           error={error}
           onBack={() => {
             setError(null);

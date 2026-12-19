@@ -1,6 +1,8 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { db } from "@/db/client";
+import { getCurrentUser } from "@/lib/auth/session";
+import { maskPhone } from "@/lib/bookings/ticket-code";
 import { clampDate, upcomingDates } from "@/lib/restaurants/dates";
 import { DEFAULT_PARTY, parseDiscoveryParams } from "@/lib/restaurants/params";
 import { isKnown, localizePerk, OCCASIONS, pickLocalized, type PublicLocale } from "@/lib/restaurants/presentation";
@@ -18,7 +20,7 @@ interface BookingSectionProps {
 
 /**
  * Request-time part of the restaurant page: today's date, the guest's
- * preselected date/party/time from the URL, and live free slots.
+ * preselected date/party/time from the URL, signed-in guest info, and live free slots.
  */
 export async function BookingSection({ branch, locale, searchParams }: BookingSectionProps) {
   const query = parseDiscoveryParams(await searchParams);
@@ -29,11 +31,12 @@ export async function BookingSection({ branch, locale, searchParams }: BookingSe
   const date = clampDate(query.date, today, settings.maxDaysAhead);
   const party = Math.min(query.party ?? DEFAULT_PARTY, settings.maxPartyOnline);
 
-  const [t, tx, format, slots] = await Promise.all([
+  const [t, tx, format, slots, user] = await Promise.all([
     getTranslations("Booking"),
     getTranslations("Taxonomy"),
     getFormatter(),
     loadBranchSlots(db, branch, { date, party, now }),
+    getCurrentUser(),
   ]);
 
   const dates: DateChoice[] = upcomingDates(today, settings.maxDaysAhead + 1).map((value, i) => {
@@ -62,6 +65,8 @@ export async function BookingSection({ branch, locale, searchParams }: BookingSe
       restaurantName={branch.name}
       address={address}
       phone={branch.phone}
+      lat={branch.lat}
+      lng={branch.lng}
       maxParty={settings.maxPartyOnline}
       holdMinutes={settings.holdMinutes}
       cancelCutoffHours={Math.round((settings.cancelCutoffMinutes / 60) * 10) / 10}
@@ -72,6 +77,15 @@ export async function BookingSection({ branch, locale, searchParams }: BookingSe
       initialTimes={slots.map((s) => s.time)}
       perks={perks}
       occasions={OCCASIONS.map((key) => ({ key, label: tx(`occasion.${key}`) }))}
+      initialUser={
+        user
+          ? {
+              name: user.name,
+              hasPhone: Boolean(user.phone),
+              maskedPhone: maskPhone(user.phone),
+            }
+          : null
+      }
     />
   );
 }

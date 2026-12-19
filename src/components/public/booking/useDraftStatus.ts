@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 export type DraftPhase = "waiting" | "requested" | "confirmed" | "expired" | "failed";
 
-const POLL_MS = 3000;
+const DRAFT_POLL_MS = 3000;
+const APPROVAL_POLL_MS = 5000;
 
 /** Map a booking status from the status route to what the guest sees. */
 export function phaseFor(status: string): DraftPhase {
@@ -12,9 +13,9 @@ export function phaseFor(status: string): DraftPhase {
     case "pending":
       return "waiting";
     case "requested":
-    case "seated":
       return "requested";
     case "confirmed":
+    case "seated":
       return "confirmed";
     case "declined":
     case "cancelled":
@@ -26,8 +27,8 @@ export function phaseFor(status: string): DraftPhase {
 }
 
 /**
- * Poll /api/bookings/:id/status until the draft is settled. Polls right away
- * when the tab becomes visible again (the guest comes back from Telegram).
+ * Poll /api/bookings/:id/status until the draft is finalized (waiting -> requested/confirmed/expired/failed).
+ * Polls right away when the tab becomes visible again (the guest comes back from Telegram).
  */
 export function useDraftStatus(bookingId: string | null): DraftPhase {
   const [phase, setPhase] = useState<DraftPhase>("waiting");
@@ -56,7 +57,7 @@ export function useDraftStatus(bookingId: string | null): DraftPhase {
       }
     }
 
-    const timer = window.setInterval(poll, POLL_MS);
+    const timer = window.setInterval(poll, DRAFT_POLL_MS);
     const onVisible = () => {
       if (document.visibilityState === "visible") void poll();
     };
@@ -70,6 +71,70 @@ export function useDraftStatus(bookingId: string | null): DraftPhase {
   }, [bookingId]);
 
   return bookingId ? phase : "waiting";
+}
+
+export type LiveTicketStatus = "requested" | "confirmed" | "failed";
+
+/**
+ * Keep watching a `requested` booking until the restaurant approves (`confirmed`)
+ * or declines (`failed`) it, so the ticket flips to lime in real time.
+ */
+export function useLiveApproval(
+  bookingId: string,
+  initial: "requested" | "confirmed",
+  onApproved?: () => void,
+): LiveTicketStatus {
+  const [override, setOverride] = useState<{ bookingId: string; status: LiveTicketStatus } | null>(null);
+  const status: LiveTicketStatus = override?.bookingId === bookingId ? override.status : initial;
+  const onApprovedRef = useRef(onApproved);
+
+  useEffect(() => {
+    onApprovedRef.current = onApproved;
+  }, [onApproved]);
+
+  useEffect(() => {
+    if (status !== "requested") return;
+    let stopped = false;
+    let inFlight = false;
+    const controller = new AbortController();
+
+    async function poll() {
+      if (stopped || inFlight) return;
+      inFlight = true;
+      try {
+        const res = await fetch(`/api/bookings/${bookingId}/status`, { cache: "no-store", signal: controller.signal });
+        if (!res.ok) return;
+        const body = (await res.json()) as { status: string };
+        const next = phaseFor(body.status);
+        if (next === "confirmed") {
+          stopped = true;
+          setOverride({ bookingId, status: "confirmed" });
+          onApprovedRef.current?.();
+        } else if (next === "failed") {
+          stopped = true;
+          setOverride({ bookingId, status: "failed" });
+        }
+      } catch {
+        // Ignore transient network blips; next poll will catch up.
+      } finally {
+        inFlight = false;
+      }
+    }
+
+    const timer = window.setInterval(poll, APPROVAL_POLL_MS);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void poll();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      stopped = true;
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [bookingId, status]);
+
+  return status;
 }
 
 /** Seconds left until `expiresAt`, ticking every second. */

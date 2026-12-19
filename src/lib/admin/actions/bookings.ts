@@ -12,6 +12,7 @@ import { moveBookingTable } from "@/lib/bookings/move-table";
 import { rescheduleBooking } from "@/lib/bookings/reschedule";
 import { sendManualReminder } from "@/lib/bookings/send-reminder";
 import { transitionBooking } from "@/lib/bookings/transition";
+import { scheduleNotificationDispatch } from "@/lib/notifications/dispatch-now";
 import { localDateTime } from "@/lib/time";
 import { loadBranchAccessById, type BranchAccess } from "../access";
 import { phoneBookingSchema, rescheduleSchema } from "../booking-schemas";
@@ -51,6 +52,7 @@ export async function changeBookingStatus(input: z.input<typeof statusSchema>): 
   } catch (error) {
     return fail(error, "changeBookingStatus");
   }
+  scheduleNotificationDispatch();
   revalidateBranch(access.branch.slug);
   return { ok: true };
 }
@@ -91,6 +93,7 @@ export async function rescheduleBookingAction(input: z.input<typeof rescheduleSc
   } catch (error) {
     return fail(error, "rescheduleBookingAction");
   }
+  scheduleNotificationDispatch();
   revalidateBranch(access.branch.slug);
   return { ok: true };
 }
@@ -111,6 +114,7 @@ export async function sendBookingReminder(input: z.input<typeof remindSchema>): 
   } catch (error) {
     return fail(error, "sendBookingReminder");
   }
+  scheduleNotificationDispatch();
   revalidateBranch(access.branch.slug);
   return { ok: true };
 }

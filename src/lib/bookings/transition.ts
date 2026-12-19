@@ -5,6 +5,7 @@ import type { BookingStatus } from "@/db/schema/enums";
 import { bookAgainUrl } from "@/lib/notifications/book-again";
 import { enqueueNotification } from "@/lib/notifications/enqueue";
 import type { BookingSummary, MessageLocale } from "@/lib/notifications/payload";
+import { miniAppMeUrl } from "@/lib/telegram/mini-app";
 import { assertTransition } from "./state-machine";
 
 type Database = NodePgDatabase<typeof schema>;
@@ -215,7 +216,8 @@ async function notifyTransition(tx: Tx, ctx: BookingContext, from: BookingStatus
   const to = input.to;
   const guestMessage = (kind: "booking_confirmed" | "booking_declined" | "booking_cancelled") => {
     if (!ctx.guestChatId) return Promise.resolve();
-    const data = bookingSummary(ctx, ctx.guestLocale);
+    const ticketUrl = kind === "booking_confirmed" ? miniAppMeUrl(process.env.NEXT_PUBLIC_SITE_URL, ctx.guestLocale) ?? undefined : undefined;
+    const data = { ...bookingSummary(ctx, ctx.guestLocale), ...(ticketUrl ? { ticketUrl } : {}) };
     return enqueueNotification(tx, {
       channel: "telegram",
       chatId: ctx.guestChatId,
