@@ -47,7 +47,7 @@ export function BookingSettingsForm({ branchId, initial }: { branchId: string; i
             type="checkbox"
             checked={values.autoConfirm}
             onChange={(e) => setValues({ ...values, autoConfirm: e.target.checked })}
-            className="size-5 accent-plum"
+            className="size-5 accent-coal"
           />
           <span className="flex flex-col">
             {t("field.autoConfirm")}

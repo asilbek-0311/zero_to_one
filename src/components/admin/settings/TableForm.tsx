@@ -83,7 +83,7 @@ export function TableForm({ branchId, zones, table, onDone }: Props) {
         ))}
       </div>
       <label className="flex min-h-11 items-center gap-3 text-[15px]">
-        <input type="checkbox" checked={draft.isActive} onChange={(e) => setDraft({ ...draft, isActive: e.target.checked })} className="size-5 accent-plum" />
+        <input type="checkbox" checked={draft.isActive} onChange={(e) => setDraft({ ...draft, isActive: e.target.checked })} className="size-5 accent-coal" />
         {t("table.active")}
       </label>
       {!valid && draft.label.trim() && <p className="text-sm text-alert">{t("seatsInvalid")}</p>}

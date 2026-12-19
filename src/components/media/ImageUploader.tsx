@@ -124,8 +124,8 @@ export function ImageUploader({ branchId, kind, label, multiple = false, disable
         onDrop={onDrop}
         className={cx(
           "flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-md px-4 py-5 text-center transition-[background-color] duration-150",
-          "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet",
-          dragging ? "bg-orchid" : "bg-orchid-note hover:bg-orchid-soft",
+          "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-olive",
+          dragging ? "bg-lime" : "bg-lime-note hover:bg-lime-soft",
           inactive && "cursor-not-allowed opacity-60",
         )}
       >
@@ -161,7 +161,7 @@ export function ImageUploader({ branchId, kind, label, multiple = false, disable
               {job.error === null ? (
                 <span className="h-2 overflow-hidden rounded-full bg-tile" aria-hidden>
                   <span
-                    className="block h-full origin-left rounded-full bg-plum transition-transform duration-200"
+                    className="block h-full origin-left rounded-full bg-coal transition-transform duration-200"
                     style={{ transform: `scaleX(${job.progress})` }}
                   />
                 </span>

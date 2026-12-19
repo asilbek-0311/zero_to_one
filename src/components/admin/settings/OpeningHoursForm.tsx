@@ -47,7 +47,7 @@ export function OpeningHoursForm({ branchId, initial }: { branchId: string; init
                   type="checkbox"
                   checked={!closed}
                   onChange={(e) => setDay(day, e.target.checked ? [DEFAULT_INTERVAL] : [])}
-                  className="size-5 accent-plum"
+                  className="size-5 accent-coal"
                 />
                 {closed ? t("closed") : t("open")}
               </label>

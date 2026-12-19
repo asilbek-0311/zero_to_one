@@ -83,7 +83,7 @@ export function GuestsView({ branchId, q, guests, canSeeSpend, limited }: Props)
                   className={cx(
                     "grid min-h-16 w-full items-center gap-3 border-b border-line px-6 py-2 text-left text-[15px] transition-colors",
                     cols,
-                    selected === g.id ? "bg-orchid-soft" : "hover:bg-tile",
+                    selected === g.id ? "bg-lime-soft" : "hover:bg-tile",
                   )}
                 >
                   <span className="flex min-w-0 items-center gap-3 font-bold">
@@ -123,10 +123,10 @@ export function GuestsView({ branchId, q, guests, canSeeSpend, limited }: Props)
   );
 }
 
-/** Plum circle with an orchid letter, as on the account button. */
+/** Coal circle with an lime letter, as on the account button. */
 function Avatar({ name }: { name: string }) {
   return (
-    <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-plum text-[15px] font-extrabold text-orchid">
+    <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-coal text-[15px] font-extrabold text-lime">
       {name.trim().charAt(0).toUpperCase() || "?"}
     </span>
   );

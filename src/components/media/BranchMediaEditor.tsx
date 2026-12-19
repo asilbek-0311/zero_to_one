@@ -122,7 +122,7 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
                     sizes="(min-width: 1024px) 200px, 45vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-2 left-2 flex size-7 items-center justify-center rounded-full bg-plum text-[13px] font-bold text-white tabular-nums">
+                  <span className="absolute top-2 left-2 flex size-7 items-center justify-center rounded-full bg-coal text-[13px] font-bold text-white tabular-nums">
                     {i + 1}
                   </span>
                 </div>
@@ -171,7 +171,7 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
       <Block title={t("menu")} hint={t("menuHint")}>
         {media.menuUrl && !menuIsImage ? (
           <div className="flex flex-col gap-2">
-            <a href={media.menuUrl} target="_blank" rel="noreferrer" className="truncate text-sm font-semibold text-violet underline">
+            <a href={media.menuUrl} target="_blank" rel="noreferrer" className="truncate text-sm font-semibold text-olive underline">
               {media.menuUrl}
             </a>
             <ImageUploader branchId={branchId} kind="menu" label={t("replace")} disabled={pending} />

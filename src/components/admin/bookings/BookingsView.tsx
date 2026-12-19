@@ -87,7 +87,7 @@ export function BookingsView({ branchId, filters, today, serverNow, rows, dayBoo
               key={d}
               href={href({ date: d })}
               aria-current={d === filters.date ? "date" : undefined}
-              className={cx(dayPill, "w-15", d === filters.date ? "bg-plum text-white" : "bg-surface hover:bg-tile-strong")}
+              className={cx(dayPill, "w-15", d === filters.date ? "bg-coal text-white" : "bg-surface hover:bg-tile-strong")}
             >
               <span className={cx("text-xs", d === filters.date ? "text-white/85" : "text-muted")}>
                 {d === today ? tf("today") : formatDate(noon(d), "weekdayShort", locale)}
@@ -177,7 +177,7 @@ export function BookingsView({ branchId, filters, today, serverNow, rows, dayBoo
                 onClick={() => setSelected(b.id)}
                 className={cx(
                   "cursor-pointer border-b border-line transition-colors last:border-b-0",
-                  selected === b.id ? "bg-orchid-soft" : "hover:bg-tile",
+                  selected === b.id ? "bg-lime-soft" : "hover:bg-tile",
                 )}
               >
                 <td className="py-3.5 pr-4 pl-6 text-lg font-extrabold tracking-[-0.02em] tabular">{hhmm(b.startsAt)}</td>
