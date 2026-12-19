@@ -1,17 +1,18 @@
-# Joyband
+# Joyband: setup and developer notes
 
 Restaurant table booking for Tashkent. Guests browse without an account and confirm bookings in Telegram; restaurant staff run the floor in `/admin`.
 
-**Taking over? Start with [docs/ROADMAP.md](docs/ROADMAP.md)**: what is done, what is next, and how to claim and tick items.
+**Taking over? Start with [ROADMAP.md](ROADMAP.md)**: what is done, what is next, and how to claim and tick items.
 
 | Doc | What |
 |---|---|
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Checklist of all work, by phase |
-| [docs/SPEC-MVP.md](docs/SPEC-MVP.md) | MVP decisions (wins over SPEC.md) |
-| [docs/SPEC.md](docs/SPEC.md) | Full product spec |
-| [docs/prototype/](docs/prototype/) | Agreed guest and host app designs |
-| [CHANGELOG.md](CHANGELOG.md) | What shipped |
-| [AGENTS.md](AGENTS.md) | Rules for coding agents |
+| [ROADMAP.md](ROADMAP.md) | Checklist of all work, by phase |
+| [SPEC-MVP.md](SPEC-MVP.md) | MVP decisions (wins over SPEC.md) |
+| [SPEC.md](SPEC.md) | Full product spec |
+| [DESIGN.md](DESIGN.md) | UI rules: colours, type, shapes, logo, pictures |
+| [prototype/](prototype/) | Agreed guest and host app flows |
+| [CHANGELOG.md](../CHANGELOG.md) | What shipped |
+| [AGENTS.md](../AGENTS.md) | Rules for coding agents |
 
 ## Stack
 

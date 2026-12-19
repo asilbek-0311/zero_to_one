@@ -7,7 +7,7 @@ import { serverEnv } from "./e2e/support/server-env";
  * E2E for the guest booking flow. Runs against a production build of the app
  * (`next build` + `next start`) on free ports, backed by the dedicated Neon
  * branch in E2E_DATABASE_URL, with the Telegram Bot API replaced by a local fake.
- * See the "E2E tests" section of README.md.
+ * See the "E2E tests" section of docs/SETUP.md.
  */
 loadDotEnv();
 requireE2eDatabaseUrl(); // refuses to run against the app or test database
