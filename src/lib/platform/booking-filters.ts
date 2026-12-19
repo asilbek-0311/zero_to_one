@@ -21,6 +21,8 @@ export interface PlatformBookingRow {
   branchId: string;
   branchSlug: string;
   branchName: string;
+  branchPhone: string | null;
+  bookingVia: "restaurant" | "joyband";
   hasStaffChat: boolean;
   restaurantId: string;
   restaurantName: string;

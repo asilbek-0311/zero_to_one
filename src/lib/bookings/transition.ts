@@ -71,6 +71,7 @@ export interface BookingContext {
   addressRu: string | null;
   branchPhone: string | null;
   branchStaffChatId: number | null;
+  bookingVia: "restaurant" | "joyband";
   bookingSettings: unknown;
   tableLabel: string | null;
   guestPhone: string | null;
@@ -103,6 +104,7 @@ export async function loadBookingContext(
       addressRu: branches.addressRu,
       branchPhone: branches.phone,
       branchStaffChatId: branches.staffChatId,
+      bookingVia: branches.bookingVia,
       bookingSettings: branches.bookingSettings,
       tableLabel: diningTables.label,
       guestPhone: guests.phone,

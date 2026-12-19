@@ -1,9 +1,10 @@
 import "server-only";
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/db/client";
-import { branches, diningTables, restaurants, zones, type PerkValue } from "@/db/schema";
+import { branches, diningTables, listings, restaurants, zones, type PerkValue } from "@/db/schema";
 import type { OpeningHours } from "@/lib/hours";
+import { searchTextOf } from "@/lib/listings/search";
 
 /**
  * Public restaurant data for the guest site. Everything here is the same for
@@ -28,6 +29,8 @@ export interface BranchCard {
   restaurantName: string;
   restaurantSlug: string;
   isDemo: boolean;
+  bookingVia: "restaurant" | "joyband";
+  hoursKnown: boolean;
   city: string;
   district: string | null;
   cuisines: string[];
@@ -43,6 +46,8 @@ export interface BranchCard {
   aboutUz: string | null;
   aboutRu: string | null;
   aboutEn: string | null;
+  /** Pre-normalised Latin/Cyrillic search haystack (including open-data aliases/tags). */
+  searchText: string;
 }
 
 export interface BranchTable {
@@ -84,6 +89,8 @@ const cardColumns = {
   restaurantName: restaurants.name,
   restaurantSlug: restaurants.slug,
   isDemo: restaurants.isDemo,
+  bookingVia: branches.bookingVia,
+  hoursKnown: branches.hoursKnown,
   city: branches.city,
   district: branches.district,
   cuisines: branches.cuisines,
@@ -106,18 +113,39 @@ function visible(includeDemo: boolean) {
   return includeDemo ? published : and(published, eq(restaurants.isDemo, false));
 }
 
-/** All published branches, best rated first. */
+/** All published branches: direct partners first, then curated open-data order, then name. */
 export async function listPublishedBranches(includeDemo: boolean): Promise<BranchCard[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(RESTAURANTS_TAG);
 
-  return db
-    .select(cardColumns)
+  const rows = await db
+    .select({
+      ...cardColumns,
+      addressUz: branches.addressUz,
+      aliases: listings.aliases,
+      tags: listings.tags,
+    })
     .from(branches)
     .innerJoin(restaurants, eq(branches.restaurantId, restaurants.id))
+    .leftJoin(listings, eq(branches.listingId, listings.id))
     .where(visible(includeDemo))
-    .orderBy(asc(branches.name));
+    .orderBy(
+      sql`case when ${branches.bookingVia} = 'restaurant' then 0 else 1 end`,
+      sql`${listings.position} asc nulls last`,
+      asc(branches.name),
+    );
+
+  return rows.map(({ addressUz, aliases, tags, ...card }) => ({
+    ...card,
+    searchText: searchTextOf({
+      name: `${card.name} ${card.restaurantName}`,
+      aliases: aliases ?? [],
+      district: card.district ?? card.city,
+      address: addressUz,
+      tags: [...(tags ?? []), ...card.cuisines, ...card.features],
+    }),
+  }));
 }
 
 /** One published branch with what the page and availability need, or null. */
@@ -178,6 +206,13 @@ export async function getBranchBySlug(slug: string, includeDemo: boolean): Promi
 
   return {
     ...row,
+    searchText: searchTextOf({
+      name: `${row.name} ${row.restaurantName}`,
+      aliases: [],
+      district: row.district ?? row.city,
+      address: row.addressUz,
+      tags: [...row.cuisines, ...row.features],
+    }),
     zones: zoneRows,
     tables: tableRows,
     siblings: siblingRows.filter((s) => s.slug !== slug),

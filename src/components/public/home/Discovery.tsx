@@ -3,10 +3,16 @@ import { connection } from "next/server";
 import { db } from "@/db/client";
 import { Link } from "@/i18n/navigation";
 import { listListings } from "@/lib/listings/queries";
-import { searchListings } from "@/lib/listings/search";
+import { searchKey, searchListings } from "@/lib/listings/search";
 import { clampDate, upcomingDates } from "@/lib/restaurants/dates";
-import { parseDiscoveryParams, parseShown, type DiscoveryFilters } from "@/lib/restaurants/params";
-import { CUISINES, FEATURES, isKnown, matchesQuery, type PublicLocale } from "@/lib/restaurants/presentation";
+import {
+  discoveryQuery,
+  LISTINGS_STEP,
+  parseDiscoveryParams,
+  parseShown,
+  type DiscoveryFilters,
+} from "@/lib/restaurants/params";
+import { CUISINES, FEATURES, isKnown, type PublicLocale } from "@/lib/restaurants/presentation";
 import { listPublishedBranches, listTablesForBranches, showDemo, type BranchCard } from "@/lib/restaurants/queries";
 import { branchSlots, loadBlocks, pickNearSlots } from "@/lib/restaurants/slots-loader";
 import { localMidnight, TIMEZONE, toLocalDate } from "@/lib/time";
@@ -24,14 +30,18 @@ const DISCOVERY_DAYS = 14;
 type Translate = (key: string) => string;
 
 function applyFilters(cards: readonly BranchCard[], filters: DiscoveryFilters, tx: Translate): BranchCard[] {
+  const words = searchKey(filters.q).split(/\s+/).filter(Boolean);
   return cards.filter((card) => {
     if (filters.cuisine && !card.cuisines.includes(filters.cuisine)) return false;
     if (filters.price && (card.priceLevel ?? 0) > filters.price) return false;
+    if (words.length === 0) return true;
     const labels = [
       ...card.cuisines.filter((c) => isKnown(CUISINES, c)).map((c) => tx(`cuisine.${c}`)),
       ...card.features.filter((f) => isKnown(FEATURES, f)).map((f) => tx(`feature.${f}`)),
+      card.district ? tx(`district.${card.district}` as never) : "",
     ];
-    return matchesQuery([card.name, card.restaurantName, card.district, card.city, ...card.cuisines, ...labels], filters.q);
+    const haystack = `${card.searchText} ${searchKey(labels.join(" "))}`;
+    return words.every((word) => haystack.includes(word));
   });
 }
 
@@ -47,12 +57,13 @@ interface DiscoveryProps {
 }
 
 /**
- * Search form, cuisine filters, bookable partner restaurants (only when at
- * least one published branch exists), and the Tashkent listings directory.
+ * Search form, cuisine filters, bookable restaurants (with pagination & live
+ * free slots for the visible page), and any remaining phone-only listings.
  */
 export async function Discovery({ locale, searchParams, city, basePath = "/" }: DiscoveryProps) {
   const raw = await searchParams;
   const filters = parseDiscoveryParams(raw);
+  const shown = parseShown(raw);
   await connection();
   const now = new Date();
   const today = toLocalDate(now);
@@ -66,11 +77,12 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
     getTranslations("Booking"),
     getFormatter(),
     listPublishedBranches(showDemo()),
-    // Real places we only have a phone for. All of them are in Tashkent.
+    // Any remaining places not yet promoted into bookable branches.
     listed ? listListings() : [],
   ]);
   const all = city ? published.filter((card) => card.city.toLowerCase() === city.toLowerCase()) : published;
   const hasBookableCatalog = all.length > 0;
+  const hasPriceLevels = all.some((card) => card.priceLevel !== null);
 
   const dayLabel = (value: string, index: number) =>
     index === 0
@@ -81,12 +93,15 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
   const dates: DateOption[] = upcomingDates(today, DISCOVERY_DAYS).map((value, i) => ({ value, label: dayLabel(value, i) }));
   const dateLabel = dates.find((d) => d.value === date)?.label ?? date;
 
+  const filteredCards = hasBookableCatalog ? applyFilters(all, filters, tx as Translate) : [];
+  const visibleCards = filteredCards.slice(0, shown);
+  const moreBookable = filteredCards.length - visibleCards.length;
+
   let rows: { card: BranchCard; times: string[] }[] = [];
-  if (hasBookableCatalog) {
-    const cards = applyFilters(all, filters, tx as Translate);
-    const ids = cards.map((c) => c.id);
+  if (visibleCards.length > 0) {
+    const ids = visibleCards.map((c) => c.id);
     const [tables, blocks] = await Promise.all([listTablesForBranches(ids), loadBlocks(db, ids, date)]);
-    rows = cards
+    rows = visibleCards
       .map((card) => {
         const times = branchSlots(
           { id: card.id, hours: card.hours, bookingSettings: card.bookingSettings, tables: tables.filter((x) => x.branchId === card.id) },
@@ -98,16 +113,15 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
       .toSorted((a, b) => Number(b.times.length > 0) - Number(a.times.length > 0));
   }
 
-  // None of the phone list has a known price, so a price filter only applies when bookable places exist.
   const listingLabels = (l: { district: string; cuisines: string[] }) => [
     tx(`district.${l.district}` as never),
     ...l.cuisines.map((c) => tx(`cuisine.${c}` as never)),
   ];
-  const listings = hasBookableCatalog && filters.price ? [] : searchListings(known, filters, listingLabels);
+  const listings = hasPriceLevels && filters.price ? [] : searchListings(known, filters, listingLabels);
   const listedCuisines = new Set(known.flatMap((l) => l.cuisines));
 
   const cuisinesPresent = CUISINES.filter((c) => listedCuisines.has(c) || all.some((card) => card.cuisines.includes(c)));
-  const hasFilters = Boolean(filters.q || filters.cuisine || (hasBookableCatalog && filters.price));
+  const hasFilters = Boolean(filters.q || filters.cuisine || (hasPriceLevels && filters.price));
 
   return (
     <>
@@ -130,10 +144,10 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
                 {t("resultsTitle")}
               </h2>
               <p className="text-[15px] text-muted" aria-live="polite">
-                {t("resultsSummary", { count: rows.length, date: dateLabel })}
+                {t("resultsSummary", { count: filteredCards.length, date: dateLabel })}
               </p>
             </div>
-            <PriceFilter filters={filters} basePath={basePath} />
+            {hasPriceLevels && <PriceFilter filters={filters} basePath={basePath} />}
           </div>
 
           {rows.length === 0 && listings.length > 0 ? (
@@ -149,28 +163,40 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
               )}
             </div>
           ) : (
-            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rows.map(({ card, times }) => (
-                <li key={card.id}>
-                  <RestaurantCard
-                    card={card}
-                    branchIndex={branchIndexOf(card.name, siblingNames(all, card))}
-                    locale={locale}
-                    date={date}
-                    party={filters.party}
-                    time={filters.time}
-                    slots={pickNearSlots(times, filters.time)}
-                    freeCount={times.length}
-                  />
-                </li>
-              ))}
-            </ol>
+            <>
+              <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {rows.map(({ card, times }) => (
+                  <li key={card.id}>
+                    <RestaurantCard
+                      card={card}
+                      branchIndex={branchIndexOf(card.name, siblingNames(all, card))}
+                      locale={locale}
+                      date={date}
+                      party={filters.party}
+                      time={filters.time}
+                      slots={pickNearSlots(times, filters.time)}
+                      freeCount={times.length}
+                    />
+                  </li>
+                ))}
+              </ol>
+
+              {moreBookable > 0 && (
+                <Link
+                  href={{ pathname: basePath, query: { ...discoveryQuery(filters), show: String(shown + LISTINGS_STEP) } }}
+                  scroll={false}
+                  className={`${BTN.primary} self-center px-9`}
+                >
+                  {tl("more", { count: Math.min(moreBookable, LISTINGS_STEP) })}
+                </Link>
+              )}
+            </>
           )}
         </section>
       )}
 
       {listings.length > 0 ? (
-        <Listings listings={listings} shown={parseShown(raw)} filters={filters} basePath={basePath} />
+        <Listings listings={listings} shown={shown} filters={filters} basePath={basePath} />
       ) : !hasBookableCatalog ? (
         <div className="mt-12 flex flex-col items-center gap-5 rounded-xl bg-surface px-6 py-12 text-center md:mt-16">
           <Object3D name="plate" sizes="260px" className="w-60" />

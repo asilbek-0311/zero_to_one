@@ -95,6 +95,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 
 - [x] Platform admin `/platform`: restaurants, branches (all listing fields, hours, rules, perks), zones/tables batch setup, publish/unpublish, delete restaurant/branch (blocked when active bookings exist), owner invite via Telegram, members, pre-sign-in locale cookie (`path: "/"`).
 - [x] Platform bookings inbox (`/platform/bookings`): central incoming bookings queue across all restaurants with one-click confirm/decline/cancel, pending badge in `PlatformHeader`, and instant guest Telegram notification (`src/app/platform/bookings/page.tsx`, `src/lib/platform/booking-queries.ts`, `src/lib/platform/actions/bookings.ts`).
+- [x] Bookable Tashkent directory (`booking_via = 'joyband'`): migration `drizzle/0007_request_bookings.sql`, OSM hours parser (`src/lib/osm-hours.ts`), `pnpm listings:promote` (`scripts/promote-listings.ts`, 484 places promoted), paginated discovery with bilingual search, hidden guessed hours, and restaurant phone shown on concierge Telegram alerts & `/platform/bookings`.
 - [ ] Onboard 1–3 pilot restaurants (owner provides: branches, zones, tables, hours, photos, phone, staff Telegram group). Consider the scraped list on GitHub branch `data` (`data/tashkent_restaurants.*`) for the directory.
 - [ ] Set `SHOW_DEMO=false` in production once real restaurants are live.
 - [ ] Staff training: one-page guide for hosts (uz/ru).

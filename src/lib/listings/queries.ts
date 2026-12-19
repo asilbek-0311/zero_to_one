@@ -1,8 +1,9 @@
 import "server-only";
-import { and, asc, eq, isNotNull } from "drizzle-orm";
+import { and, asc, eq, isNotNull, isNull, ne, or } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/db/client";
-import { listings } from "@/db/schema";
+import { branches, listings } from "@/db/schema";
+import { RESTAURANTS_TAG } from "@/lib/restaurants/queries";
 import { searchTextOf } from "./search";
 import type { SearchableListing } from "./types";
 
@@ -21,7 +22,7 @@ const onWebsite = and(eq(listings.isVisible, true), isNotNull(listings.phone));
 export async function listListings(): Promise<SearchableListing[]> {
   "use cache";
   cacheLife("hours");
-  cacheTag(LISTINGS_TAG);
+  cacheTag(LISTINGS_TAG, RESTAURANTS_TAG);
 
   const rows = await db
     .select({
@@ -38,7 +39,8 @@ export async function listListings(): Promise<SearchableListing[]> {
       instagram: listings.instagram,
     })
     .from(listings)
-    .where(onWebsite)
+    .leftJoin(branches, eq(branches.listingId, listings.id))
+    .where(and(onWebsite, or(isNull(branches.id), ne(branches.status, "published"))))
     .orderBy(asc(listings.position));
   return rows.map(({ aliases, tags, ...listing }) => ({ ...listing, searchText: searchTextOf({ ...listing, aliases, tags }) }));
 }

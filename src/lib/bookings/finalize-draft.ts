@@ -269,6 +269,7 @@ async function notifyFinalized(tx: BookingExecutor, ctx: BookingContext, status:
     ...bookingSummary(ctx, STAFF_LOCALE),
     guestName: booking.guestName ?? undefined,
     guestPhone: ctx.guestPhone ?? undefined,
+    branchPhone: ctx.bookingVia === "joyband" ? ctx.branchPhone ?? undefined : undefined,
     occasion: booking.occasion ?? undefined,
     note: booking.note ?? undefined,
   };

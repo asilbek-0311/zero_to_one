@@ -244,8 +244,17 @@ export function PlatformBookingsView({ locale, rows, stats, branches, filters }:
                       <span className="text-[15px] font-semibold text-ink-2">
                         {t("guests", { count: row.partySize })}
                       </span>
-                      {row.tableLabel && (
+                      {row.tableLabel && row.bookingVia === "restaurant" && (
                         <span className="text-sm text-muted">{t("tableLabel", { label: row.tableLabel })}</span>
+                      )}
+                      {row.branchPhone && (
+                        <a
+                          href={`tel:${row.branchPhone.replace(/[^\d+]/g, "")}`}
+                          className="inline-flex items-center gap-1 rounded-full bg-tile px-3 py-1 text-xs font-semibold text-ink hover:bg-tile-strong tabular"
+                        >
+                          <Phone aria-hidden size={13} strokeWidth={2.2} />
+                          {row.branchPhone}
+                        </a>
                       )}
                     </div>
 

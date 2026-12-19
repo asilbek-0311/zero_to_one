@@ -54,6 +54,7 @@ const COPY = {
     table: "Stol",
     name: "Ism",
     phone: "Telefon",
+    branchPhone: "Restoran telefoni",
     occasion: "Sabab",
     note: "Izoh",
     address: "Manzil",
@@ -88,6 +89,7 @@ const COPY = {
     table: "Стол",
     name: "Имя",
     phone: "Телефон",
+    branchPhone: "Телефон ресторана",
     occasion: "Повод",
     note: "Комментарий",
     address: "Адрес",
@@ -156,6 +158,7 @@ function staffDetails(
     ...line(copy.table, d.tableLabel),
     ...line(copy.name, d.guestName),
     ...line(copy.phone, d.guestPhone),
+    ...line(copy.branchPhone, d.branchPhone),
     ...line(copy.occasion, d.occasion),
     ...line(copy.note, d.note),
   ];

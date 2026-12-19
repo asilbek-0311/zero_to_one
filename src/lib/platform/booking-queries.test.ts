@@ -17,6 +17,8 @@ function row(id: string, status: PlatformBookingRow["status"], hoursOffset: numb
     branchId: "00000000-0000-0000-0000-000000000001",
     branchSlug: "bahor",
     branchName: "Bahor",
+    branchPhone: "+998712000000",
+    bookingVia: "restaurant",
     hasStaffChat: true,
     restaurantId: "00000000-0000-0000-0000-000000000002",
     restaurantName: "Bahor Bistro",

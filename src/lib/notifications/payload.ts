@@ -37,6 +37,7 @@ export const bookingSummarySchema = z.object({
 const requestDetailsSchema = bookingSummarySchema.extend({
   guestName: z.string().max(200).optional(),
   guestPhone: z.string().max(32).optional(),
+  branchPhone: z.string().max(32).optional(),
   occasion: z.string().max(200).optional(),
   note: z.string().max(1000).optional(),
 });

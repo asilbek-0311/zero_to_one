@@ -31,6 +31,12 @@ export async function RestaurantCard({ card, branchIndex, locale, date, party, t
   const tc = await getTranslations("Common");
 
   const cuisines = card.cuisines.filter((c) => isKnown(CUISINES, c)).map((c) => tx(`cuisine.${c}`));
+  const district = card.district
+    ? tx.has(`district.${card.district}` as never)
+      ? tx(`district.${card.district}` as never)
+      : card.district
+    : null;
+  const meta = [...cuisines.slice(0, 2), ...(district ? [district] : [])].join(", ");
   const price = clampPriceLevel(card.priceLevel);
   const perkEntry = Object.entries(card.perks).find(([occasion]) => isKnown(OCCASIONS, occasion));
   const baseQuery = { date, ...(party !== DEFAULT_PARTY ? { party: String(party) } : {}) };
@@ -70,7 +76,7 @@ export async function RestaurantCard({ card, branchIndex, locale, date, party, t
           </Link>
         </h3>
         <p className="text-sm leading-relaxed text-muted">
-          {cuisines.slice(0, 2).join(", ")}
+          {meta}
           {price && (
             <span className="ml-2 font-semibold text-ink-2" title={tx(`price.${price}`)}>
               {"$".repeat(price)}

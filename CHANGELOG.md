@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — All Tashkent restaurants bookable (concierge flow)
+
+- **Promoted 484 real Tashkent restaurants to full bookable cards & pages:** added `branches.booking_via` (`restaurant | joyband`), `branches.hours_known`, and `branches.listing_id` (`drizzle/0007_request_bookings.sql`), OSM opening-hours parsing (`src/lib/osm-hours.ts`), and idempotent `pnpm listings:promote` (`scripts/promote-listings.ts`). Every visible Tashkent restaurant now appears like a full Joyband restaurant card (3D dish art, cuisines, district, clickable time slot pills) with a `/r/<slug>` page and Joyband's booking flow instead of only a "Show number" button.
+- **Fast paginated discovery & bilingual search:** `Discovery.tsx` paginates bookable restaurants (24 per page with "Show more") and loads live slot availability only for the visible slice; bilingual Latin/Cyrillic search (`searchKey`) works across bookable restaurants; `generateStaticParams` caps build-time prerendering to the top 24 branches; unverified guessed hours (`hoursKnown = false`) are hidden from the restaurant info table.
+- **Concierge operator phone:** incoming requests for `bookingVia = 'joyband'` restaurants include the restaurant's phone number in both the Telegram staff alert (`templates.ts`) and `/platform/bookings` (`PlatformBookingsView.tsx`) so the team can call and confirm in one tap.
+
 ## Unreleased — Frictionless booking UX, Approved Ticket & Platform Bookings Inbox
 
 - **Frictionless web & Mini App booking:** confirming a booking draft in Telegram now automatically signs the web browser in (`GET /api/bookings/[id]/status`), so `/me` works immediately and repeat bookings on the website confirm in one tap without leaving the site. First-time web guests go straight to Telegram on submit (removing the extra click on Step 3); names are pre-filled from the signed-in session / Telegram profile; returning Mini App guests with a verified phone confirm inline without flashing Step 3.

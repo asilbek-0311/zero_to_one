@@ -19,6 +19,7 @@
     "db:seed": "tsx --env-file=.env src/db/seed/index.ts",
     "db:remove-demo": "tsx --env-file=.env scripts/remove-demo.ts",
     "listings:import": "tsx --env-file=.env scripts/import-listings.ts",
+    "listings:promote": "tsx --env-file=.env scripts/promote-listings.ts",
     "telegram:setup": "tsx --env-file=.env scripts/telegram-setup.ts",
     "iiko:setup": "tsx --env-file=.env scripts/iiko-setup.ts",
     "dev:admin-session": "tsx --env-file=.env scripts/dev-admin-session.ts",

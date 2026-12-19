@@ -17,9 +17,12 @@ import { getBranchBySlug, listPublishedBranches, showDemo } from "@/lib/restaura
 import { jsonLdString, localizedPath, pageSeo, siteUrl } from "@/lib/restaurants/seo";
 import { absoluteImageUrl } from "@/lib/media/rules";
 
+/** Pre-render only the top branches at build time; the rest cache on first visit. */
+const STATIC_BRANCH_LIMIT = 24;
+
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const branches = await listPublishedBranches(showDemo());
-  return branches.map((b) => ({ slug: b.slug }));
+  return branches.slice(0, STATIC_BRANCH_LIMIT).map((b) => ({ slug: b.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/r/[slug]">): Promise<Metadata> {
@@ -68,19 +71,24 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
     getTranslations("Booking"),
   ]);
   const cuisines = branch.cuisines.filter((c) => isKnown(CUISINES, c)).map((c) => tx(`cuisine.${c}`));
+  const districtLabel = branch.district
+    ? tx.has(`district.${branch.district}` as never)
+      ? tx(`district.${branch.district}` as never)
+      : branch.district
+    : null;
   const jsonLd = restaurantJsonLd({
     name: branch.name,
     url: `${siteUrl()}${localizedPath(locale, `/r/${slug}`)}`,
     description: pickLocalized({ uz: branch.aboutUz, ru: branch.aboutRu, en: branch.aboutEn }, loc) || undefined,
     address: pickLocalized({ uz: branch.addressUz, ru: branch.addressRu, en: branch.addressEn }, loc) || undefined,
     city: branch.city,
-    district: branch.district,
+    district: districtLabel,
     phone: branch.phone,
     lat: branch.lat,
     lng: branch.lng,
     cuisines,
     priceLevel: branch.priceLevel,
-    hours: branch.hours,
+    hours: branch.hoursKnown ? branch.hours : {},
     image: branch.coverUrl ? absoluteImageUrl(branch.coverUrl, siteUrl()) : null,
     menuUrl: branch.menuUrl,
   });
@@ -121,9 +129,9 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
                     <UtensilsCrossed aria-hidden size={18} strokeWidth={2.1} /> {cuisines.join(", ")}
                   </li>
                 )}
-                {branch.district && (
+                {districtLabel && (
                   <li className="flex items-center gap-1.5">
-                    <MapPin aria-hidden size={18} strokeWidth={2.1} /> {branch.district}
+                    <MapPin aria-hidden size={18} strokeWidth={2.1} /> {districtLabel}
                   </li>
                 )}
               </ul>

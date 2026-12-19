@@ -177,36 +177,38 @@ export async function RestaurantFacts({ branch, locale }: InfoProps) {
           </section>
         )}
 
-        <section aria-labelledby="hours-title" className="flex flex-col gap-4">
-          <h2 id="hours-title" className="type-h2">
-            {t("hours")}
-          </h2>
-          <table className="w-full flex-1 rounded-lg bg-surface text-[15px]">
-            <tbody>
-              {WEEKDAYS.map((day) => {
-                const intervals = branch.hours[day] ?? [];
-                return (
-                  <tr key={day} className="border-b border-line last:border-0">
-                    <th scope="row" className="py-3 pl-5 text-left font-normal text-ink-2">
-                      {tw(day)}
-                    </th>
-                    <td className="py-3 pr-5 text-right font-semibold tabular">
-                      {intervals.length === 0 ? (
-                        <span className="text-muted">{t("closed")}</span>
-                      ) : (
-                        intervals.map((i) => (
-                          <span key={i.open} className="block">
-                            {i.open}–{i.close}
-                          </span>
-                        ))
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </section>
+        {branch.hoursKnown && (
+          <section aria-labelledby="hours-title" className="flex flex-col gap-4">
+            <h2 id="hours-title" className="type-h2">
+              {t("hours")}
+            </h2>
+            <table className="w-full flex-1 rounded-lg bg-surface text-[15px]">
+              <tbody>
+                {WEEKDAYS.map((day) => {
+                  const intervals = branch.hours[day] ?? [];
+                  return (
+                    <tr key={day} className="border-b border-line last:border-0">
+                      <th scope="row" className="py-3 pl-5 text-left font-normal text-ink-2">
+                        {tw(day)}
+                      </th>
+                      <td className="py-3 pr-5 text-right font-semibold tabular">
+                        {intervals.length === 0 ? (
+                          <span className="text-muted">{t("closed")}</span>
+                        ) : (
+                          intervals.map((i) => (
+                            <span key={i.open} className="block">
+                              {i.open}–{i.close}
+                            </span>
+                          ))
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </section>
+        )}
       </div>
     </>
   );

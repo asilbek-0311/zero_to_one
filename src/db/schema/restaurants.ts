@@ -17,6 +17,7 @@ import type { OpeningHours } from "@/lib/hours";
 import { id, timestamps, tstz } from "./columns";
 import { membershipRole, membershipStatus, restaurantStatus } from "./enums";
 import { users } from "./identity";
+import { listings } from "./listings";
 
 export interface RolePermissions {
   seeSpend: boolean;
@@ -88,6 +89,18 @@ export const branches = pgTable(
     /** Occasion -> per-locale perk text, e.g. { anniversary: { uz: "…", ru: "…" } }. */
     perks: jsonb("perks").$type<Record<string, PerkValue>>().notNull().default({}),
     bookingSettings: jsonb("booking_settings").$type<Partial<BookingSettings>>().notNull().default({}),
+    /**
+     * Who answers booking requests. `restaurant`: its own staff, with live
+     * tables. `joyband`: it has not signed up yet, so our team calls it and
+     * confirms (/platform/bookings); tables are placeholders.
+     */
+    bookingVia: text("booking_via", { enum: ["restaurant", "joyband"] }).notNull().default("restaurant"),
+    /** False when `hours` are our usual guess: bookable, but not shown as a fact. */
+    hoursKnown: boolean("hours_known").notNull().default(true),
+    /** The open-data place this branch was made from. */
+    listingId: text("listing_id")
+      .unique()
+      .references(() => listings.id, { onDelete: "set null" }),
     rating: numeric("rating", { precision: 2, scale: 1 }),
     status: restaurantStatus("status").notNull().default("draft"),
     ...timestamps(),
