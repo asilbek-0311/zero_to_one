@@ -151,6 +151,17 @@ describe("markNoShows", () => {
     expect(await statusOf(seated.id)).toBe("seated");
     expect((await eventsFor(missed.id))[0]).toMatchObject({ type: "no_show", toStatus: "no_show" });
   });
+
+  it("does not guess for restaurants that Joyband books by phone", async () => {
+    const past = await insertBooking("confirmed", at(-5 * HOUR));
+    await db.update(schema.branches).set({ bookingVia: "joyband" }).where(eq(schema.branches.id, branchId));
+    try {
+      expect(await markNoShows(db, NOW)).toBe(0);
+      expect(await statusOf(past.id)).toBe("confirmed");
+    } finally {
+      await db.update(schema.branches).set({ bookingVia: "restaurant" }).where(eq(schema.branches.id, branchId));
+    }
+  });
 });
 
 describe("completeClearingBookings", () => {
