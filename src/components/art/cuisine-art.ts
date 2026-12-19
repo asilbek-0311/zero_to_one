@@ -15,7 +15,7 @@ export const TONE_CLASS: Record<ArtTone, { tile: string; shape: string }> = {
   blue: { tile: "bg-art-blue", shape: "text-art-blue-2" },
   teal: { tile: "bg-art-teal", shape: "text-art-teal-2" },
   violet: { tile: "bg-art-violet", shape: "text-art-violet-2" },
-  plum: { tile: "bg-plum", shape: "text-ink-2" },
+  plum: { tile: "bg-plum", shape: "text-plum-hi" },
 };
 
 /** One dish per cuisine key (see CUISINES in src/lib/restaurants/presentation.ts). */

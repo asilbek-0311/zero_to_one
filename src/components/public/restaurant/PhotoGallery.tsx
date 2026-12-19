@@ -110,7 +110,7 @@ export function PhotoGallery({ photos, labels }: PhotoGalleryProps) {
             </div>
             <div className="flex items-center gap-3 text-white">
               {total > 1 && (
-                <button type="button" onClick={() => step(-1)} aria-label={labels.prev} className="flex size-13 items-center justify-center rounded-full bg-ink-2 hover:bg-plum focus-visible:outline-orchid">
+                <button type="button" onClick={() => step(-1)} aria-label={labels.prev} className="flex size-13 items-center justify-center rounded-full bg-plum-hi hover:bg-plum focus-visible:outline-orchid">
                   <ChevronLeft aria-hidden size={24} strokeWidth={2.2} />
                 </button>
               )}
@@ -118,7 +118,7 @@ export function PhotoGallery({ photos, labels }: PhotoGalleryProps) {
                 {fill(labels.counter, index + 1, total)}
               </span>
               {total > 1 && (
-                <button type="button" onClick={() => step(1)} aria-label={labels.next} className="flex size-13 items-center justify-center rounded-full bg-ink-2 hover:bg-plum focus-visible:outline-orchid">
+                <button type="button" onClick={() => step(1)} aria-label={labels.next} className="flex size-13 items-center justify-center rounded-full bg-plum-hi hover:bg-plum focus-visible:outline-orchid">
                   <ChevronRight aria-hidden size={24} strokeWidth={2.2} />
                 </button>
               )}

@@ -24,12 +24,13 @@
 
   /* Text */
   --color-ink: #2d2233;
-  --color-ink-2: #55405c;
+  --color-ink-2: #42304b;
   --color-muted: #6f6175;
 
   /* Brand */
   --color-plum: #45364b;
   --color-plum-deep: #33263a;
+  --color-plum-hi: #55405c;
   --color-orchid: #de80db;
   --color-orchid-hi: #eba0e8;
   --color-orchid-soft: #f7e0f6;

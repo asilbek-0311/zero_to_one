@@ -19,7 +19,7 @@ export function ToastBar({ text, tone, onClose }: Props) {
         <Icon aria-hidden size={19} strokeWidth={2.6} />
       </span>
       <span>{text}</span>
-      <button type="button" onClick={onClose} className="h-10 shrink-0 rounded-md bg-ink-2 px-4 text-sm font-semibold hover:bg-plum-deep focus-visible:outline-orchid">
+      <button type="button" onClick={onClose} className="h-10 shrink-0 rounded-md bg-plum-hi px-4 text-sm font-semibold hover:bg-plum-deep focus-visible:outline-orchid">
         OK
       </button>
     </div>

@@ -15,7 +15,7 @@ export function PlatformLocaleSwitch({ current }: { current: AdminLocale }) {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div role="group" aria-label={t("language")} className="flex rounded-full bg-ink-2 p-1">
+    <div role="group" aria-label={t("language")} className="flex rounded-full bg-plum-hi p-1">
       {ADMIN_LOCALES.map((locale) => (
         <button
           key={locale}

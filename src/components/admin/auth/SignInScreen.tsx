@@ -84,7 +84,7 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
     <main className="flex min-h-dvh items-center justify-center p-3 md:p-6">
       <div className="grid w-full max-w-6xl gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:min-h-[40rem]">
         <section className="relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-xl bg-plum p-7 text-white md:p-12">
-          <Shape name="clover" className="absolute -right-24 -bottom-28 -z-10 h-[26rem] text-ink-2 md:h-[38rem]" />
+          <Shape name="clover" className="absolute -right-24 -bottom-28 -z-10 h-[26rem] text-plum-hi md:h-[38rem]" />
           <div className="flex items-center gap-3">
             <LogoMark inverted className="size-11 text-xl" />
             <span className="text-xl font-extrabold tracking-[-0.03em]">Joyband</span>

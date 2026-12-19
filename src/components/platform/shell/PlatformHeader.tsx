@@ -53,7 +53,7 @@ export function PlatformHeader({ locale, userName, crumbs = [] }: Props) {
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden px-2 text-sm text-white/75 lg:inline">{userName}</span>
           <PlatformLocaleSwitch current={locale} />
-          <PlatformLogout className="bg-ink-2! text-white! hover:bg-plum-deep!" />
+          <PlatformLogout className="bg-plum-hi! text-white! hover:bg-plum-deep!" />
         </div>
       </div>
     </header>

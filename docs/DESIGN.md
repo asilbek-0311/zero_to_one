@@ -18,7 +18,7 @@ How every screen should look. The tokens live in `src/app/globals.css`.
 | `surface` | `#ffffff` | cards |
 | `tile` | `#f2e7f1` | chips, time slots, anything waiting |
 | `line` | `#ebe0ea` | thin separators |
-| `ink` / `ink-2` / `muted` | `#2d2233` / `#55405c` / `#6f6175` | text |
+| `ink` / `ink-2` / `muted` | `#2d2233` / `#42304b` / `#6f6175` | text |
 | `plum` | `#45364b` | buttons, chosen state |
 | `orchid` | `#de80db` | the one main block, active state |
 | `violet` | `#874a88` | links and small accents on white |

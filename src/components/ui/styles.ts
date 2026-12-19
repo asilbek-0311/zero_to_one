@@ -8,7 +8,7 @@ const base =
 export const BTN = {
   primary: `${base} justify-center min-h-14 bg-plum px-6 text-base text-white hover:bg-plum-deep`,
   /** Full-width main step: words on the left, a round orchid badge on the right. */
-  wide: `${base} min-h-16 w-full justify-between bg-plum pr-2.5 pl-6 text-[17px] text-white hover:bg-plum-deep`,
+  wide: `${base} min-h-16 w-full justify-between bg-plum pr-2.5 pl-5 text-left text-base leading-tight whitespace-normal! text-white sm:pl-6 sm:text-[17px] hover:bg-plum-deep`,
   accent: `${base} justify-center min-h-14 bg-orchid px-6 text-base text-ink hover:bg-orchid-hi`,
   soft: `${base} justify-center min-h-12 bg-tile px-5 text-[15px] text-ink hover:bg-tile-strong`,
   white: `${base} justify-center min-h-12 bg-surface px-5 text-[15px] text-ink hover:bg-tile`,
