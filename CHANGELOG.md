@@ -6,7 +6,7 @@
 - 16 own 3D objects modelled in Blender from code (`design/3d`), one dish per cuisine. A restaurant without photos shows the dish of its cuisine instead of a letter.
 - Home: shape mosaic, search bar with inline labels, cuisine picture tiles, restaurant cards with the nearest free times, three-step explainer.
 - Booking is now three clear steps in one card: day and time (split into daytime and evening), details, Telegram. Each step scrolls the card back to its top.
-- Phones: floating tab bar on the guest site, bottom menu in the staff app, list or room view on the floor screen, bookings and guests as lists.
+- Phones: tab bar along the bottom edge and the whole search form on the first screen of the guest site, bottom menu in the staff app, list or room view on the floor screen, bookings and guests as lists.
 - Floor plan draws chairs around each table. While moving a booking, a free table can be tapped on the plan (the panel's backdrop used to swallow the tap).
 - Fixed: Uzbek dates showed as "M12 19" in Chrome and caused a hydration error (`src/lib/admin/dates.ts`); occasions showed as raw keys in the booking panel; settings scrolled sideways on phones.
 - New logo (`design/logo`): the J is a sofa seen from above hugging a round table, on a clover of four seats; the filled "o" is the same table. "Joy band" means the place is taken.
