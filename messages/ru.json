@@ -82,7 +82,9 @@
     "locating": "Ищем, где вы…",
     "locationDenied": "Разрешите геолокацию",
     "partnersOnly": "Только партнёры",
-    "fromYou": "{distance} от вас"
+    "fromYou": "{distance} от вас",
+    "instantConfirm": "Подтверждение сразу",
+    "byRequestShort": "По запросу"
   },
   "Restaurant": {
     "metaTitle": "{name} — бронирование столика в Ташкенте | Joyband",

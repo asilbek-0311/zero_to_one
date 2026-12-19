@@ -36,12 +36,17 @@ describe("orderCards", () => {
 });
 
 describe("pickFeatured", () => {
-  it("takes partners first, then places with photos, up to the limit", () => {
-    const cards = [card("plain"), card("photo", { coverUrl: "/p.jpg" }), card("p1", { bookingVia: "restaurant" }), card("p2", { bookingVia: "restaurant" })];
+  it("takes partners with photos first, then other places with photos, up to the limit", () => {
+    const cards = [
+      card("plain"),
+      card("photo", { coverUrl: "/p.jpg" }),
+      card("p1", { bookingVia: "restaurant", coverUrl: "/1.jpg" }),
+      card("p2", { bookingVia: "restaurant", coverUrl: "/2.jpg" }),
+    ];
     expect(ids(pickFeatured(cards, 3))).toEqual(["p1", "p2", "photo"]);
   });
 
-  it("never features a plain place without partner status or photo", () => {
-    expect(pickFeatured([card("plain")], 8)).toEqual([]);
+  it("never features a place without a real photo, even a partner", () => {
+    expect(pickFeatured([card("plain"), card("partner", { bookingVia: "restaurant" })], 8)).toEqual([]);
   });
 });

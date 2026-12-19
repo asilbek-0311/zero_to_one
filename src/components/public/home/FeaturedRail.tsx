@@ -2,32 +2,34 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { discoveryQuery, type DiscoveryFilters } from "@/lib/restaurants/params";
-import type { PublicLocale } from "@/lib/restaurants/presentation";
-import { pickNearSlots } from "@/lib/restaurants/slots-loader";
 import type { BranchCard } from "@/lib/restaurants/queries";
-import { RestaurantCard } from "./RestaurantCard";
+import { pickNearSlots } from "@/lib/restaurants/slots-loader";
+import { FeaturedCard } from "./FeaturedCard";
 
 export interface RailRow {
   card: BranchCard;
   times: string[];
-  branchIndex: number;
 }
 
 interface FeaturedRailProps {
   rows: readonly RailRow[];
-  locale: PublicLocale;
   date: string;
   filters: DiscoveryFilters;
   showAllPartners: boolean;
   basePath?: string;
 }
 
+const hasPhoto = (row: RailRow): row is RailRow & { card: BranchCard & { coverUrl: string } } => Boolean(row.card.coverUrl);
+
 /**
- * The "Featured" row of food and booking apps: a swipeable shelf of the places
- * we vouch for (direct partners first, then places with real photos).
+ * The "Featured" shelf of food and booking apps: big swipeable photo cards of
+ * the places we vouch for (partners first). The next card peeks in from the
+ * right so it reads as swipeable.
  */
-export async function FeaturedRail({ rows, locale, date, filters, showAllPartners, basePath = "/" }: FeaturedRailProps) {
+export async function FeaturedRail({ rows, date, filters, showAllPartners, basePath = "/" }: FeaturedRailProps) {
   const t = await getTranslations("Home");
+  const withPhotos = rows.filter(hasPhoto);
+  if (withPhotos.length === 0) return null;
   return (
     <section aria-labelledby="featured-title" className="mt-12 flex flex-col gap-5 md:mt-16">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
@@ -51,18 +53,16 @@ export async function FeaturedRail({ rows, locale, date, filters, showAllPartner
 
       <div className="no-scrollbar -mx-5 scroll-px-5 snap-x snap-mandatory overflow-x-auto px-5 pb-2 md:-mx-8 md:scroll-px-8 md:px-8">
         <ol className="flex w-max gap-4">
-          {rows.map(({ card, times, branchIndex }) => (
-            <li key={card.id} className="w-[82vw] max-w-[380px] shrink-0 snap-start sm:w-[360px]">
-              <RestaurantCard
+          {withPhotos.map(({ card, times }, i) => (
+            <li key={card.id} className="w-[86vw] max-w-[440px] shrink-0 snap-start sm:w-[440px]">
+              <FeaturedCard
                 card={card}
-                branchIndex={branchIndex}
-                locale={locale}
                 date={date}
                 party={filters.party}
                 time={filters.time}
                 slots={pickNearSlots(times, filters.time)}
                 freeCount={times.length}
-                headingPrefix="featured"
+                eager={i === 0}
               />
             </li>
           ))}

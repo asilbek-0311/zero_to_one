@@ -34,9 +34,11 @@ export function orderCards<T extends RankableCard>(cards: readonly T[], origin: 
   return cards.toSorted((a, b) => rank(a) - rank(b));
 }
 
-/** Featured rail: partners first, then places with photos. Never a bare listing. */
+/**
+ * Featured shelf: only places with a real photo (a big card with a 3D
+ * placeholder looks cheap), partners first. Returns a new array.
+ */
 export function pickFeatured<T extends RankableCard>(cards: readonly T[], limit: number): T[] {
-  const partners = cards.filter(isPartner);
-  const withPhotos = cards.filter((card) => !isPartner(card) && card.coverUrl);
-  return [...partners, ...withPhotos].slice(0, limit);
+  const withPhotos = cards.filter((card) => card.coverUrl);
+  return [...withPhotos.filter(isPartner), ...withPhotos.filter((card) => !isPartner(card))].slice(0, limit);
 }

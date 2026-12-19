@@ -82,7 +82,9 @@
     "locating": "Joylashuvingiz aniqlanmoqda…",
     "locationDenied": "Geolokatsiyaga ruxsat bering",
     "partnersOnly": "Faqat hamkorlar",
-    "fromYou": "sizdan {distance}"
+    "fromYou": "sizdan {distance}",
+    "instantConfirm": "Darhol tasdiqlanadi",
+    "byRequestShort": "So'rov bo'yicha"
   },
   "Restaurant": {
     "metaTitle": "{name} — Toshkentda stol band qilish | Joyband",

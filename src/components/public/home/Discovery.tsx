@@ -132,11 +132,7 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
     .map((card) => ({ card, times: timesById.get(card.id) ?? [] }))
     // Places with free tables first (SPEC 5.2); stable within each group.
     .toSorted((a, b) => Number(b.times.length > 0) - Number(a.times.length > 0));
-  const featuredRows = featuredCards.map((card) => ({
-    card,
-    times: timesById.get(card.id) ?? [],
-    branchIndex: branchIndexOf(card.name, siblingNames(all, card)),
-  }));
+  const featuredRows = featuredCards.map((card) => ({ card, times: timesById.get(card.id) ?? [] }));
 
   const listingLabels = (l: { district: string; cuisines: string[] }) => [
     tx(`district.${l.district}` as never),
@@ -161,7 +157,7 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
       </section>
 
       {featuredRows.length > 0 && (
-        <FeaturedRail rows={featuredRows} locale={locale} date={date} filters={filters} showAllPartners={hasPartners} basePath={basePath} />
+        <FeaturedRail rows={featuredRows} date={date} filters={filters} showAllPartners={hasPartners} basePath={basePath} />
       )}
 
       {hasBookableCatalog && (
@@ -193,7 +189,7 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
             </div>
           ) : (
             <>
-              <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ol className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
                 {rows.map(({ card, times }) => (
                   <li key={card.id}>
                     <RestaurantCard
@@ -254,9 +250,9 @@ export function DiscoverySkeleton({ label }: { label: string }) {
           <div key={i} className="h-36 w-44 shrink-0 animate-pulse rounded-lg bg-tile-strong md:h-40 md:w-48" />
         ))}
       </div>
-      <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="h-[400px] animate-pulse rounded-lg bg-surface" />
+      <div className="mt-16 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="h-[260px] animate-pulse rounded-[20px] bg-surface sm:h-[400px] sm:rounded-lg" />
         ))}
       </div>
     </div>
