@@ -23,7 +23,7 @@ export function ZoneBar({ tabs, current, onPick }: Props) {
   const t = useTranslations("Admin.floor");
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <div role="tablist" aria-label={t("zones")} className="flex flex-wrap gap-1.5">
+      <div role="tablist" aria-label={t("zones")} className="no-scrollbar -mx-3 flex max-w-[calc(100%+1.5rem)] gap-1.5 overflow-x-auto px-3 md:mx-0 md:max-w-full md:flex-wrap md:px-0">
         {tabs.map((z) => (
           <button
             key={z.id}
@@ -32,23 +32,21 @@ export function ZoneBar({ tabs, current, onPick }: Props) {
             aria-selected={current === z.id}
             onClick={() => onPick(z.id)}
             className={cx(
-              "flex h-11 items-center gap-2 rounded-md border px-3.5 text-sm font-semibold transition-colors",
-              current === z.id
-                ? "border-plum bg-plum text-white"
-                : "border-line bg-surface text-ink hover:border-line-strong hover:bg-canvas",
+              "flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors",
+              current === z.id ? "bg-plum text-white" : "bg-surface text-ink hover:bg-tile-strong",
             )}
           >
             {z.label}
-            <span className={cx("text-xs font-medium", current === z.id ? "text-white/75" : "text-muted")}>
+            <span className={cx("text-xs font-medium", current === z.id ? "text-white/80" : "text-muted")}>
               {t("freeCount", { count: z.free })}
             </span>
           </button>
         ))}
       </div>
-      <ul className="hidden flex-wrap gap-x-3.5 gap-y-1 text-[13px] text-muted lg:flex">
+      <ul className="hidden flex-wrap gap-x-4 gap-y-1 text-[13px] font-medium text-ink-2 xl:flex">
         {LEGEND.map((state) => (
           <li key={state} className="flex items-center gap-1.5">
-            <i aria-hidden className={cx("block size-3 rounded-[4px] border-[1.5px]", TABLE_STATE_DOT[state])} />
+            <i aria-hidden className={cx("block size-3.5 rounded-[5px] border-2", TABLE_STATE_DOT[state])} />
             {t(`state.${state}`)}
           </li>
         ))}

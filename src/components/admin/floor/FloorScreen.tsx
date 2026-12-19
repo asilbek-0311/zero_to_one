@@ -22,7 +22,7 @@ import { useAutoRefresh, useNow } from "../hooks";
 import { BookingPanel, type StaffTarget } from "../panel/BookingPanel";
 import { NewBookingPanel } from "../panel/NewBookingPanel";
 import { WalkInPanel } from "../panel/WalkInPanel";
-import { BUTTON } from "../ui/styles";
+import { BUTTON, SEGMENT, cx } from "../ui/styles";
 import { useToast } from "../ui/Toast";
 import { useActionRunner } from "../useActionRunner";
 import { ComingGoing, RequestsList } from "./FloorLists";
@@ -85,6 +85,8 @@ export function FloorScreen(props: Props) {
   const [atOverride, setAtOverride] = useState<number | null>(null);
   const [zone, setZone] = useState(ALL);
   const [view, setView] = useState<"map" | "timeline">("map");
+  /** Phones show one side at a time: the guest list or the room. */
+  const [phoneView, setPhoneView] = useState<"list" | "room">("list");
   const [panel, setPanel] = useState<Panel | null>(null);
   const [movingId, setMovingId] = useState<string | null>(null);
 
@@ -193,8 +195,25 @@ export function FloorScreen(props: Props) {
   const going = goingOut(bookings);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-      <aside className="flex max-h-[42vh] shrink-0 flex-col border-b border-line bg-surface md:max-h-none md:w-80 md:border-r md:border-b-0">
+    <div className="flex min-h-0 flex-1 flex-col gap-3 px-3 pb-3 md:flex-row md:gap-4 md:px-4 md:pb-4">
+      <div role="group" aria-label={t("view")} className={cx(SEGMENT.trackOnPage, "shrink-0 md:hidden")}>
+        {(["list", "room"] as const).map((key) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={phoneView === key}
+            onClick={() => setPhoneView(key)}
+            className={cx(SEGMENT.item, "min-h-11 flex-1 px-3", phoneView === key ? SEGMENT.on : SEGMENT.off)}
+          >
+            {t(`phone.${key}`)}
+            {key === "list" && requests.length > 0 && (
+              <span className="ml-2 flex size-6 items-center justify-center rounded-full bg-orchid text-xs font-extrabold text-ink">{requests.length}</span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      <aside className={cx("min-h-0 flex-1 flex-col gap-3 md:flex md:w-84 md:flex-none", phoneView === "list" ? "flex" : "hidden")}>
         <RequestsList
           requests={requests}
           tableLabel={tableLabel}
@@ -218,7 +237,7 @@ export function FloorScreen(props: Props) {
         />
       </aside>
 
-      <section className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 p-3 md:p-4">
+      <section className={cx("min-h-0 min-w-0 flex-1 flex-col gap-3 md:flex", phoneView === "room" ? "flex" : "hidden")}>
         <FloorToolbar
           base={pathname}
           date={date}
@@ -232,9 +251,9 @@ export function FloorScreen(props: Props) {
         />
         <ZoneBar tabs={zoneTabs} current={zone} onPick={setZone} />
         {moving && (
-          <div className="admin-fade-in flex items-center justify-between gap-3 rounded-md bg-orchid-soft py-2 pr-2 pl-4 text-sm font-semibold text-violet">
+          <div className="admin-fade-in flex items-center justify-between gap-3 rounded-lg bg-orchid py-2 pr-2 pl-5 text-[15px] font-bold text-ink">
             <span>{t("moveBanner", { name: firstName(moving.name) || t("guest"), count: moving.partySize })}</span>
-            <button type="button" onClick={() => setMovingId(null)} className={BUTTON.outline}>
+            <button type="button" onClick={() => setMovingId(null)} className={BUTTON.white}>
               {tb("cancelMove")}
             </button>
           </div>
@@ -268,7 +287,10 @@ export function FloorScreen(props: Props) {
           busy={pending}
           onClose={closePanel}
           onStatus={(to) => setStatus(selectedBooking, to)}
-          onStartMove={() => setMovingId(selectedBooking.id)}
+          onStartMove={() => {
+            setMovingId(selectedBooking.id);
+            setPhoneView("room");
+          }}
           onCancelMove={() => setMovingId(null)}
           onMoveTo={(tableId, override) => moveTo(selectedBooking, tableId, override)}
           onReschedule={(nextDate, nextTime, onDone) =>

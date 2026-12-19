@@ -41,7 +41,7 @@
     },
     "picker": {
       "title": "Xush kelibsiz, {name}",
-      "subtitle": "Filialni tanlang · {count, plural, other {# ta filial}}",
+      "subtitle": "Filialni tanlang, jami {count} ta",
       "branches": "{count, plural, other {# ta filial}}",
       "open": "Ochish",
       "requests": "{count, plural, other {# ta soʻrov}}",
@@ -101,13 +101,13 @@
         "walk_in": "Oʻzi keldi",
         "instagram": "Instagram"
       },
-      "acceptAt": "Qabul · {table}-stol",
+      "acceptAt": "Qabul qilish, {table}-stol",
       "accept": "Qabul qilish",
       "change": "Oʻzgartirish",
       "declineConfirm": "Rad etish",
       "decline": "Rad etish",
-      "comingIn": "Keladi · {count}",
-      "goingOut": "Ketadi · {count}",
+      "comingIn": "Keladi: {count}",
+      "goingOut": "Ketadi: {count}",
       "nobody": "Hozircha hech kim yoʻq.",
       "inMinutes": "{minutes} daq dan soʻng",
       "leaving": "Ketmoqda",
@@ -143,6 +143,10 @@
         "cancelled": "Bekor qilingan",
         "no_show": "Kelmadi",
         "expired": "Muddati oʻtgan"
+      },
+      "phone": {
+        "list": "Mehmonlar",
+        "room": "Zal"
       }
     },
     "booking": {
@@ -152,10 +156,10 @@
       "sendReminder": "Eslatma yuborish",
       "rescheduleHint": "Yangi sana va vaqtni tanlang. Stol shu vaqtga boʻsh boʻlishi kerak.",
       "saveTime": "Vaqtni saqlash",
-      "confirmAt": "Tasdiqlash · {table}",
+      "confirmAt": "Tasdiqlash: {table}",
       "seatNow": "Keldi, oʻtqazish",
       "decline": "Rad etish",
-      "seatAt": "Oʻtqazish · {table}",
+      "seatAt": "Oʻtqazish: {table}",
       "cancel": "Bekor qilish",
       "noShow": "Kelmadi",
       "guestsLeft": "Mehmonlar ketdi, stolni tozalash",
@@ -164,7 +168,7 @@
       "tapToConfirm": "Tasdiqlash uchun yana bosing",
       "allergyLine": "Allergiya: {text}",
       "occasionLine": "Sabab: {text}",
-      "kicker": "{time} · {table}",
+      "kicker": "{time}, {table}",
       "noShowHint": "Mehmon {minutes} daqiqa kechikdi. Qoʻngʻiroq qiling yoki «Kelmadi» deb belgilang.",
       "guests": "Mehmonlar",
       "time": "Vaqt",
@@ -195,6 +199,15 @@
         "note": "Izoh saqlandi.",
         "walkIn": "{count, plural, other {# mehmon}} {table}-stolga oʻtqazildi.",
         "created": "{name} uchun bron saqlandi: {time}."
+      },
+      "spendValue": "{amount} soʻm",
+      "occasion": {
+        "anniversary": "Yubiley",
+        "birthday": "Tug'ilgan kun",
+        "date-night": "Uchrashuv",
+        "family": "Oila bilan",
+        "business": "Ish uchrashuvi",
+        "friends": "Do'stlar bilan"
       }
     },
     "walkIn": {
@@ -202,8 +215,8 @@
       "more": "Koʻproq",
       "fewer": "Kamroq",
       "moreOne": "Bittaga koʻp",
-      "kickerTable": "BOʻSH STOL",
-      "kicker": "MEHMON KELDI",
+      "kickerTable": "Boʻsh stol",
+      "kicker": "Mehmon keldi",
       "title": "Mehmonlarni oʻtqazish",
       "seatAt": "{table}-stolga oʻtqazish",
       "pickTable": "Stolni tanlang",
@@ -220,9 +233,9 @@
       "length": "Tashrif: {minutes} daqiqa, {time} gacha."
     },
     "newBooking": {
-      "kicker": "TELEFON ORQALI BRON",
+      "kicker": "Telefon orqali bron",
       "title": "Yangi bron",
-      "save": "Bronni saqlash · {time}",
+      "save": "{time} ga bronni saqlash",
       "typeName": "Mehmon ismini yozing",
       "name": "Mehmon ismi",
       "phone": "Telefon",
@@ -269,12 +282,12 @@
         "notes": "Izohlar"
       },
       "regular": "Doimiy",
-      "allergyShort": "Allergiya ·",
+      "allergyShort": "Allergiya.",
       "noMatch": "Hech kim topilmadi.",
       "empty": "Hali mehmonlar yoʻq. Ular birinchi brondan keyin paydo boʻladi.",
       "spendHidden": "Xarajatlar sizning rolingiz uchun yashirilgan.",
       "limited": "Birinchi 100 ta mehmon koʻrsatilmoqda. Aniqroq qidiring.",
-      "kicker": "MEHMON",
+      "kicker": "Mehmon",
       "saved": "Mehmon maʼlumotlari saqlandi.",
       "save": "Saqlash",
       "allergies": "Allergiyalar",
