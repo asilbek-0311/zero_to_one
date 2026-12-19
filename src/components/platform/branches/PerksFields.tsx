@@ -1,9 +1,10 @@
 "use client";
 
-import { INPUT } from "@/components/admin/ui/styles";
+import { INPUT_ON_PAGE } from "@/components/admin/ui/styles";
 import type { PerkDraft } from "@/lib/platform/branch-draft";
 
 const LOCALES = ["uz", "ru", "en"] as const;
+const LOCALE_LABEL: Record<(typeof LOCALES)[number], string> = { uz: "Oʻz", ru: "Рус", en: "En" };
 const EMPTY: PerkDraft = { uz: "", ru: "", en: "" };
 
 export interface PerksLabels {
@@ -27,7 +28,7 @@ interface Props {
  * the staff app can each use their own message namespaces.
  */
 export function PerksFields({ occasions, perks, onChange, labels }: Props) {
-  if (occasions.length === 0) return <p className="text-sm text-muted">{labels.none}</p>;
+  if (occasions.length === 0) return <p className="text-[15px] text-muted">{labels.none}</p>;
 
   return (
     <div className="flex flex-col gap-3">
@@ -35,20 +36,20 @@ export function PerksFields({ occasions, perks, onChange, labels }: Props) {
         const perk = perks[occasion] ?? EMPTY;
         const name = labels.occasion[occasion] ?? occasion;
         return (
-          <fieldset key={occasion} className="grid gap-2 rounded-md border border-line bg-surface p-3 md:grid-cols-[140px_1fr_1fr_1fr] md:items-center">
+          <fieldset key={occasion} className="grid gap-2 rounded-md bg-tile p-4 md:grid-cols-[140px_1fr_1fr_1fr] md:items-center">
             <legend className="sr-only">{name}</legend>
             <span aria-hidden className="text-sm font-semibold">
               {name}
             </span>
             {LOCALES.map((locale) => (
               <label key={locale} className="flex items-center gap-2">
-                <span className="w-6 text-xs font-semibold text-muted uppercase">{locale}</span>
+                <span className="w-8 text-[13px] font-semibold text-muted">{LOCALE_LABEL[locale]}</span>
                 <input
-                  className={`${INPUT} text-sm`}
+                  className={`${INPUT_ON_PAGE} text-sm`}
                   value={perk[locale]}
                   maxLength={200}
                   placeholder={labels.placeholder}
-                  aria-label={`${name} · ${locale}`}
+                  aria-label={`${name}, ${LOCALE_LABEL[locale]}`}
                   onChange={(e) => onChange({ ...perks, [occasion]: { ...perk, [locale]: e.target.value } })}
                 />
               </label>

@@ -1,11 +1,12 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { deleteTable, deleteZone, saveZone } from "@/lib/admin/actions/settings";
 import type { FloorTable, FloorZone } from "@/lib/admin/types";
 import { Chip } from "../ui/Chip";
-import { BUTTON, INPUT, cx } from "../ui/styles";
+import { BUTTON, INPUT, INPUT_ON_PAGE, cx } from "../ui/styles";
 import { useActionRunner } from "../useActionRunner";
 import { Section } from "./Section";
 import { TableForm } from "./TableForm";
@@ -50,7 +51,7 @@ export function FloorSetup({ branchId, zones, tables }: Props) {
           ))}
         </ul>
         <form
-          className="mt-3 flex gap-2"
+          className="mt-4 flex flex-wrap gap-2"
           onSubmit={(e) => {
             e.preventDefault();
             if (!newZone.trim()) return;
@@ -66,18 +67,18 @@ export function FloorSetup({ branchId, zones, tables }: Props) {
             maxLength={60}
             placeholder={t("zonePlaceholder")}
             aria-label={t("zoneName")}
-            className={cx(INPUT, "max-w-xs")}
+            className={cx(INPUT, "min-w-48 flex-1 sm:max-w-xs")}
           />
           <button type="submit" disabled={pending || !newZone.trim()} className={BUTTON.outline}>
-            + {t("addZone")}
+            <Plus aria-hidden size={18} strokeWidth={2.6} /> {t("addZone")}
           </button>
         </form>
       </Section>
 
       <Section id="tables" title={t("tablesTitle")} hint={t("tablesHint")}>
-        <div className="overflow-x-auto rounded-lg border border-line bg-surface">
-          <table className="w-full min-w-[560px] text-left text-sm">
-            <thead className="text-xs text-muted">
+        <div className="relative overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-[15px]">
+            <thead className="text-[13px] text-muted">
               <tr className="border-b border-line">
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t("table.label")}</th>
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t("table.zone")}</th>
@@ -89,13 +90,13 @@ export function FloorSetup({ branchId, zones, tables }: Props) {
             <tbody>
               {tables.map((table) =>
                 editing === table.id ? (
-                  <tr key={table.id} className="border-b border-line bg-canvas">
-                    <td colSpan={5} className="p-3">
+                  <tr key={table.id} className="border-b border-line">
+                    <td colSpan={5} className="py-4">
                       <TableForm branchId={branchId} zones={zones} table={table} onDone={() => setEditing(null)} />
                     </td>
                   </tr>
                 ) : (
-                  <tr key={table.id} className={cx("border-b border-line/60 last:border-b-0", !table.isActive && "text-muted")}>
+                  <tr key={table.id} className={cx("border-b border-line last:border-b-0", !table.isActive && "text-muted")}>
                     <td className="px-3 py-2 font-bold">
                       {table.label} {!table.isActive && <Chip tone="quiet">{t("inactive")}</Chip>}
                     </td>
@@ -117,7 +118,7 @@ export function FloorSetup({ branchId, zones, tables }: Props) {
                               run(() => deleteTable({ branchId, tableId: table.id }), { success: t("deleted") }),
                             )
                           }
-                          className={cx(BUTTON.danger, armed === `table-${table.id}` && "border-alert bg-alert text-white hover:bg-alert")}
+                          className={armed === `table-${table.id}` ? BUTTON.armed : BUTTON.danger}
                         >
                           {armed === `table-${table.id}` ? t("confirmDelete") : t("delete")}
                         </button>
@@ -131,12 +132,12 @@ export function FloorSetup({ branchId, zones, tables }: Props) {
           {tables.length === 0 && <p className="p-6 text-center text-sm text-muted">{t("noTables")}</p>}
         </div>
         {editing === "new" ? (
-          <div className="mt-3 rounded-lg border border-line bg-canvas p-3">
+          <div className="mt-4 border-t border-line pt-5">
             <TableForm branchId={branchId} zones={zones} table={null} onDone={() => setEditing(null)} />
           </div>
         ) : (
           <button type="button" onClick={() => setEditing("new")} className={cx(BUTTON.outline, "mt-3")}>
-            + {t("addTable")}
+            <Plus aria-hidden size={18} strokeWidth={2.6} /> {t("addTable")}
           </button>
         )}
       </Section>
@@ -159,8 +160,8 @@ function ZoneRow({ zone, busy, armed, onSave, onDelete }: ZoneRowProps) {
   const dirty = name.trim() !== zone.name || sort !== zone.sort;
 
   return (
-    <li className="flex flex-wrap items-center gap-2 rounded-md border border-line bg-surface p-2">
-      <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} aria-label={t("zoneName")} className={cx(INPUT, "max-w-xs flex-1")} />
+    <li className="flex flex-wrap items-center gap-2 rounded-md bg-tile p-2">
+      <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} aria-label={t("zoneName")} className={cx(INPUT_ON_PAGE, "min-w-40 max-w-xs flex-1")} />
       <input
         type="number"
         value={sort}
@@ -168,7 +169,7 @@ function ZoneRow({ zone, busy, armed, onSave, onDelete }: ZoneRowProps) {
         max={999}
         onChange={(e) => setSort(Number(e.target.value))}
         aria-label={t("zoneOrder")}
-        className={cx(INPUT, "w-20 tabular")}
+        className={cx(INPUT_ON_PAGE, "w-22! tabular")}
       />
       {dirty && (
         <button type="button" disabled={busy || !name.trim()} onClick={() => onSave(name.trim(), sort)} className={BUTTON.outline}>
@@ -179,7 +180,7 @@ function ZoneRow({ zone, busy, armed, onSave, onDelete }: ZoneRowProps) {
         type="button"
         disabled={busy}
         onClick={onDelete}
-        className={cx(BUTTON.danger, "ml-auto", armed && "border-alert bg-alert text-white hover:bg-alert")}
+        className={cx(armed ? BUTTON.armed : BUTTON.danger, "ml-auto", !armed && "bg-surface")}
       >
         {armed ? t("confirmDelete") : t("delete")}
       </button>

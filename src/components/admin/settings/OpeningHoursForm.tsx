@@ -1,10 +1,11 @@
 "use client";
 
+import { Plus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { saveOpeningHours } from "@/lib/admin/actions/settings";
 import { openingHoursSchema, WEEKDAYS, type OpeningHours, type OpeningInterval, type Weekday } from "@/lib/hours";
-import { BUTTON, INPUT, cx } from "../ui/styles";
+import { BUTTON, INPUT_ON_PAGE, NOTE, cx } from "../ui/styles";
 import { useActionRunner } from "../useActionRunner";
 import { Section } from "./Section";
 
@@ -38,9 +39,9 @@ export function OpeningHoursForm({ branchId, initial }: { branchId: string; init
           return (
             <div
               key={day}
-              className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-line bg-surface px-3 py-2"
+              className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md bg-tile px-4 py-2.5"
             >
-              <span className="w-24 text-sm font-semibold">{t(`weekday.${day}`)}</span>
+              <span className="w-26 text-[15px] font-semibold">{t(`weekday.${day}`)}</span>
               <label className="flex min-h-11 items-center gap-2 text-sm">
                 <input
                   type="checkbox"
@@ -57,7 +58,7 @@ export function OpeningHoursForm({ branchId, initial }: { branchId: string; init
                     aria-label={t("opens")}
                     value={iv.open}
                     onChange={(e) => setDay(day, intervals.map((x, j) => (j === i ? { ...x, open: e.target.value } : x)))}
-                    className={cx(INPUT, "w-28 tabular")}
+                    className={cx(INPUT_ON_PAGE, "w-30! tabular")}
                   />
                   <span aria-hidden>–</span>
                   <input
@@ -65,7 +66,7 @@ export function OpeningHoursForm({ branchId, initial }: { branchId: string; init
                     aria-label={t("closes")}
                     value={iv.close}
                     onChange={(e) => setDay(day, intervals.map((x, j) => (j === i ? { ...x, close: e.target.value } : x)))}
-                    className={cx(INPUT, "w-28 tabular")}
+                    className={cx(INPUT_ON_PAGE, "w-30! tabular")}
                   />
                   {i > 0 && (
                     <button
@@ -74,7 +75,7 @@ export function OpeningHoursForm({ branchId, initial }: { branchId: string; init
                       onClick={() => setDay(day, intervals.filter((_, j) => j !== i))}
                       className={cx(BUTTON.ghost, "w-11 px-0")}
                     >
-                      ×
+                      <X aria-hidden size={18} strokeWidth={2.4} />
                     </button>
                   )}
                 </span>
@@ -84,12 +85,12 @@ export function OpeningHoursForm({ branchId, initial }: { branchId: string; init
                   <button
                     type="button"
                     onClick={() => setDay(day, [...intervals, { open: "18:00", close: "23:00" }])}
-                    className={BUTTON.ghost}
+                    className={cx(BUTTON.ghost, "hover:bg-surface")}
                   >
-                    + {t("addInterval")}
+                    <Plus aria-hidden size={17} strokeWidth={2.6} /> {t("addInterval")}
                   </button>
                 )}
-                <button type="button" onClick={() => copyToAll(day)} className={BUTTON.ghost}>
+                <button type="button" onClick={() => copyToAll(day)} className={cx(BUTTON.ghost, "hover:bg-surface")}>
                   {t("copyToAll")}
                 </button>
               </span>
@@ -97,7 +98,7 @@ export function OpeningHoursForm({ branchId, initial }: { branchId: string; init
           );
         })}
         {error && (
-          <p role="alert" className="rounded-md bg-alert-soft px-3 py-2 text-sm font-medium text-alert">
+          <p role="alert" className={NOTE.alert}>
             {t("invalid")}
           </p>
         )}

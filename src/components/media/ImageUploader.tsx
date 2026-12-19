@@ -1,5 +1,6 @@
 "use client";
 
+import { ImagePlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useId, useState, type DragEvent } from "react";
@@ -122,14 +123,15 @@ export function ImageUploader({ branchId, kind, label, multiple = false, disable
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
         className={cx(
-          "flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed px-4 py-4 text-center transition-[border-color,background-color] duration-150",
+          "flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-md px-4 py-5 text-center transition-[background-color] duration-150",
           "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet",
-          dragging ? "border-plum bg-orchid-soft" : "border-line-strong bg-surface hover:border-plum hover:bg-canvas",
+          dragging ? "bg-orchid" : "bg-orchid-note hover:bg-orchid-soft",
           inactive && "cursor-not-allowed opacity-60",
         )}
       >
-        <span className="text-sm font-semibold text-violet">{busy ? t("uploading") : label}</span>
-        <span id={hintId} className="text-xs text-muted">
+        <ImagePlus aria-hidden size={24} strokeWidth={2.1} className="mb-1" />
+        <span className="text-[15px] font-semibold">{busy ? t("uploading") : label}</span>
+        <span id={hintId} className="text-sm text-muted">
           {t("hint")}
         </span>
         <input
@@ -151,13 +153,13 @@ export function ImageUploader({ branchId, kind, label, multiple = false, disable
       {jobs.length > 0 && (
         <ul className="flex flex-col gap-1.5" aria-live="polite">
           {jobs.map((job) => (
-            <li key={job.id} className="flex flex-col gap-1 text-xs">
+            <li key={job.id} className="flex flex-col gap-1.5 text-sm">
               <span className="flex justify-between gap-2">
                 <span className="truncate font-medium">{job.name}</span>
                 {job.error === null && <span className="text-muted tabular-nums">{Math.round(job.progress * 100)}%</span>}
               </span>
               {job.error === null ? (
-                <span className="h-1.5 overflow-hidden rounded-full bg-tile" aria-hidden>
+                <span className="h-2 overflow-hidden rounded-full bg-tile" aria-hidden>
                   <span
                     className="block h-full origin-left rounded-full bg-plum transition-transform duration-200"
                     style={{ transform: `scaleX(${job.progress})` }}

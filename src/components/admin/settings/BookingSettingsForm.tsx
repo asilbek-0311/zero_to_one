@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { saveBookingSettings } from "@/lib/admin/actions/settings";
 import { bookingSettingsSchema, type BookingSettings } from "@/lib/booking-settings";
-import { BUTTON, INPUT, LABEL, cx } from "../ui/styles";
+import { BUTTON, INPUT, LABEL, NOTE, cx } from "../ui/styles";
 import { useActionRunner } from "../useActionRunner";
 import { Section } from "./Section";
 
@@ -29,7 +29,8 @@ export function BookingSettingsForm({ branchId, initial }: { branchId: string; i
   const { run, pending } = useActionRunner();
   const [values, setValues] = useState<BookingSettings>(initial);
   const [error, setError] = useState(false);
-  const durations = Object.entries(values.durationByParty);
+  // jsonb does not keep key order: "1-2", "3-6", "7+".
+  const durations = Object.entries(values.durationByParty).toSorted(([a], [b]) => parseInt(a, 10) - parseInt(b, 10));
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,7 +42,7 @@ export function BookingSettingsForm({ branchId, initial }: { branchId: string; i
   return (
     <Section id="booking-rules" title={t("rulesTitle")} hint={t("rulesHint")}>
       <form onSubmit={submit} className="flex flex-col gap-5">
-        <label className="flex min-h-11 items-center gap-3 rounded-md border border-line bg-surface px-4 py-3 text-sm font-semibold">
+        <label className="flex min-h-11 items-center gap-3 rounded-md bg-tile px-4 py-3.5 text-[15px] font-semibold">
           <input
             type="checkbox"
             checked={values.autoConfirm}
@@ -50,12 +51,12 @@ export function BookingSettingsForm({ branchId, initial }: { branchId: string; i
           />
           <span className="flex flex-col">
             {t("field.autoConfirm")}
-            <span className="text-xs font-normal text-muted">{t("field.autoConfirmHint")}</span>
+            <span className="text-sm font-normal text-muted">{t("field.autoConfirmHint")}</span>
           </span>
         </label>
 
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-semibold">{t("durationTitle")}</legend>
+          <legend className="type-h3 mb-3">{t("durationTitle")}</legend>
           <div className="grid gap-3 sm:grid-cols-3">
             {durations.map(([key, minutes]) => (
               <label key={key} className={LABEL}>
@@ -77,7 +78,7 @@ export function BookingSettingsForm({ branchId, initial }: { branchId: string; i
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {FIELDS.map(({ key, min, max }) => (
-            <label key={key} className={LABEL}>
+            <label key={key} className={cx(LABEL, "justify-end")}>
               {t(`field.${key}`)}
               <input
                 type="number"
@@ -91,7 +92,7 @@ export function BookingSettingsForm({ branchId, initial }: { branchId: string; i
           ))}
         </div>
         {error && (
-          <p role="alert" className="rounded-md bg-alert-soft px-3 py-2 text-sm font-medium text-alert">
+          <p role="alert" className={NOTE.alert}>
             {t("invalid")}
           </p>
         )}

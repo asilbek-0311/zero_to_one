@@ -82,7 +82,7 @@ export function TableForm({ branchId, zones, table, onDone }: Props) {
           </label>
         ))}
       </div>
-      <label className="flex min-h-11 items-center gap-3 text-sm">
+      <label className="flex min-h-11 items-center gap-3 text-[15px]">
         <input type="checkbox" checked={draft.isActive} onChange={(e) => setDraft({ ...draft, isActive: e.target.checked })} className="size-5 accent-plum" />
         {t("table.active")}
       </label>
@@ -91,7 +91,7 @@ export function TableForm({ branchId, zones, table, onDone }: Props) {
         <button type="submit" disabled={pending || !valid} className={BUTTON.primary}>
           {t("save")}
         </button>
-        <button type="button" onClick={onDone} className={BUTTON.secondary}>
+        <button type="button" onClick={onDone} className={cx(BUTTON.secondary, "min-h-13")}>
           {t("cancel")}
         </button>
       </div>

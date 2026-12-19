@@ -1,11 +1,12 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { createStaffInviteAction, revokeStaffInviteAction, setMemberStatusAction } from "@/lib/admin/actions/team";
+import { formatDate } from "@/lib/admin/dates";
 import type { TeamData } from "@/lib/admin/queries";
 import { Chip } from "../ui/Chip";
-import { BUTTON, INPUT, LABEL, cx } from "../ui/styles";
+import { BUTTON, INPUT, INPUT_ON_PAGE, LABEL, cx } from "../ui/styles";
 import { useToast } from "../ui/Toast";
 import { useActionRunner } from "../useActionRunner";
 import { Section } from "./Section";
@@ -20,7 +21,7 @@ interface Props {
 export function TeamSection({ branchId, currentUserId, team }: Props) {
   const t = useTranslations("Admin.settings.team");
   const tr = useTranslations("Admin.roles");
-  const format = useFormatter();
+  const locale = useLocale();
   const toast = useToast();
   const { run, pending } = useActionRunner();
   const [role, setRole] = useState<"host" | "manager">("host");
@@ -46,9 +47,9 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
   return (
     <Section id="team" title={t("title")} hint={t("hint")}>
       <div className="flex flex-col gap-5">
-        <div className="overflow-x-auto rounded-lg border border-line bg-surface">
-          <table className="w-full min-w-[560px] text-left text-sm">
-            <thead className="text-xs text-muted">
+        <div className="relative overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-[15px]">
+            <thead className="text-[13px] text-muted">
               <tr className="border-b border-line">
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t("col.member")}</th>
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t("col.role")}</th>
@@ -62,7 +63,7 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
                 const editable = m.role !== "owner" && m.userId !== currentUserId;
                 const nextStatus = m.status === "disabled" ? "active" : "disabled";
                 return (
-                  <tr key={m.id} className={cx("border-b border-line/60 last:border-b-0", m.status === "disabled" && "text-muted")}>
+                  <tr key={m.id} className={cx("border-b border-line last:border-b-0", m.status === "disabled" && "text-muted")}>
                     <td className="px-3 py-2.5">
                       <span className="font-semibold">{m.name}</span>
                       {m.telegramUsername && <span className="ml-2 text-xs text-muted">@{m.telegramUsername}</span>}
@@ -97,7 +98,7 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
         </div>
 
         <form
-          className="flex flex-col gap-3 rounded-lg border border-line bg-canvas p-4"
+          className="flex flex-col gap-3 rounded-lg bg-tile p-5"
           onSubmit={(e) => {
             e.preventDefault();
             run(
@@ -111,14 +112,14 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
             );
           }}
         >
-          <h3 className="text-sm font-bold">{t("inviteHeading")}</h3>
+          <h3 className="type-h3">{t("inviteHeading")}</h3>
           <div className="grid gap-3 sm:grid-cols-3">
             <label className={LABEL}>
               {t("col.role")}
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value === "manager" ? "manager" : "host")}
-                className={INPUT}
+                className={INPUT_ON_PAGE}
               >
                 <option value="host">{tr("host")}</option>
                 <option value="manager">{tr("manager")}</option>
@@ -129,7 +130,7 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
               <select
                 value={allBranches ? "all" : "this"}
                 onChange={(e) => setAllBranches(e.target.value === "all")}
-                className={INPUT}
+                className={INPUT_ON_PAGE}
               >
                 <option value="this">{t("thisBranch")}</option>
                 <option value="all">{t("allBranches")}</option>
@@ -143,15 +144,15 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
           </div>
 
           {inviteUrl && (
-            <div className="mt-1 flex flex-col gap-2 rounded-md border border-plum/30 bg-orchid-soft p-3">
-              <p className="text-xs font-semibold text-violet">{t("shareHint")}</p>
+            <div className="mt-1 flex flex-col gap-2 rounded-md bg-surface p-4">
+              <p className="text-sm text-ink-2">{t("shareHint")}</p>
               <div className="flex flex-wrap gap-2">
                 <input
                   readOnly
                   value={inviteUrl}
                   onFocus={(e) => e.currentTarget.select()}
                   aria-label={t("linkLabel")}
-                  className={cx(INPUT, "min-w-0 flex-1 bg-surface text-xs")}
+                  className={cx(INPUT, "min-w-0 flex-1 text-sm")}
                 />
                 <button type="button" onClick={copyLink} className={BUTTON.outline}>
                   {t("copy")}
@@ -163,18 +164,18 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
 
         {team.invites.length > 0 && (
           <div className="flex flex-col gap-2">
-            <h3 className="text-xs font-semibold tracking-wide text-muted uppercase">{t("pendingInvites")}</h3>
+            <h3 className="type-h3">{t("pendingInvites")}</h3>
             <ul className="flex flex-col gap-2">
               {team.invites.map((inv) => (
                 <li
                   key={inv.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 py-2 text-sm"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-tile py-2 pr-2 pl-4 text-[15px]"
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <Chip tone="warning">{tr(inv.role)}</Chip>
                     <span>{scopeLabel(inv.branchIds, inv.role)}</span>
-                    <span className="text-xs text-muted">
-                      {t("expires", { date: format.dateTime(inv.expiresAt, { day: "numeric", month: "short" }) })}
+                    <span className="text-sm text-muted">
+                      {t("expires", { date: formatDate(inv.expiresAt, "dayMonthShort", locale) })}
                     </span>
                   </div>
                   <button

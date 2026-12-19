@@ -42,7 +42,7 @@ export const STATUS_TONE: Record<AdminBookingStatus, ChipTone> = {
 };
 
 const button =
-  "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0";
+  "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap transition-[background-color,color,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0";
 
 /** Shared button looks. Touch targets are at least 44px (SPEC 8). */
 export const BUTTON = {
@@ -64,6 +64,9 @@ const input =
 /** Inputs are pale on white cards, and white on the lilac page. */
 export const INPUT = `${input} bg-tile hover:bg-tile-strong focus-visible:bg-surface`;
 export const INPUT_ON_PAGE = `${input} bg-surface`;
+
+/** Added to an input that did not pass validation. */
+export const INVALID = "shadow-[inset_0_0_0_2px_var(--color-alert-dot)]";
 
 export const LABEL = "flex flex-col gap-2 text-sm font-semibold text-ink";
 

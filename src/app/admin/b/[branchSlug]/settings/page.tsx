@@ -37,11 +37,11 @@ async function Settings({ params }: PageProps<"/admin/b/[branchSlug]/settings">)
   const t = adminTranslator(locale);
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto">
-      <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-6 md:px-8">
-        <header>
-          <p className="text-sm font-semibold tracking-wide text-violet uppercase">{access.branch.restaurantName}</p>
-          <h1 className="text-3xl font-bold">{t("settings.title", { branch: access.branch.name })}</h1>
+    <div className="relative min-h-0 flex-1 overflow-y-auto">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-3 pt-2 pb-8 md:px-4">
+        <header className="px-2 py-4">
+          <p className="text-[15px] text-muted">{access.branch.restaurantName}</p>
+          <h1 className="type-h1">{t("settings.title", { branch: access.branch.name })}</h1>
         </header>
         {profile && <ProfileSection access={access} data={profile} taxonomy={taxonomyLabels(locale)} t={t} />}
         <BookingSettingsForm branchId={access.branch.id} initial={resolveBookingSettings(access.branch.bookingSettings)} />

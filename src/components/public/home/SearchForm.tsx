@@ -19,7 +19,7 @@ interface SearchFormProps {
 const TIMES = ["12:00", "13:00", "14:00", "18:00", "19:00", "20:00", "21:00", "22:00"];
 
 const input =
-  "size-full min-h-15 cursor-pointer appearance-none truncate rounded-field bg-tile pt-5 pr-9 pb-1 pl-12 text-[15px] font-semibold text-ink outline-none transition-[background-color,box-shadow] hover:bg-tile-strong focus-visible:bg-surface focus-visible:shadow-[inset_0_0_0_2px_var(--color-plum)]";
+  "size-full min-h-15 cursor-pointer truncate bg-none rounded-field bg-tile pt-5 pr-9 pb-1 pl-12 text-[15px] font-semibold text-ink outline-none transition-[background-color,box-shadow] hover:bg-tile-strong focus-visible:bg-surface focus-visible:shadow-[inset_0_0_0_2px_var(--color-plum)]";
 
 /** A field with its label inside: small label on top, the value under it. */
 function Field({ id, label, Icon, select = false, className = "", children }: { id: string; label: string; Icon: LucideIcon; select?: boolean; className?: string; children: ReactNode }) {
