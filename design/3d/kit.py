@@ -9,13 +9,13 @@ import random
 import bpy
 from mathutils import Vector
 
-# Brand colours come from the reference screen; food keeps its natural colours.
+# Brand colours come from the reference screen (black, lime, sage, wood, muted teal); food keeps its natural colours.
 C = dict(
-    plum="#45364b", plum_dark="#33263a", violet="#8f5291", orchid="#de80db", orchid_hi="#ee9aeb",
-    lilac="#e9d3e8", mist="#f6eef6", white="#fffafd", teal="#16af8e", blue="#4f86c6", cobalt="#2f5fae",
-    gold="#f0b64a", cream="#fff1d6", crust="#d98a3d", crust_dark="#a9581f", rice="#ffdf9a", carrot="#f2842b",
-    meat="#8a4a2c", meat_dark="#5f2f1c", tomato="#e2503c", leaf="#4f9b4a", beet="#b3214f", steel="#d9d4df",
-    wood="#b9794a", dough="#fbe9cf", flame="#ffb02e", pasta="#f7cf6e",
+    coal="#1b1d19", coal_dark="#0f100e", lime="#dcf53f", lime_hi="#eaff7a", sage="#b9c39f", sage_light="#dfe4d0",
+    mist="#f4f6ec", white="#fffdf7", teal="#4f7d73", blue="#4f86c6", cobalt="#2f5fae",
+    gold="#f0b64a", wood="#c08a58", wood_light="#d9ab7f", cream="#fff1d6", crust="#d98a3d", crust_dark="#a9581f",
+    rice="#ffdf9a", carrot="#f2842b", meat="#8a4a2c", meat_dark="#5f2f1c", tomato="#e2503c", leaf="#4f9b4a",
+    beet="#b3214f", onion="#f0e4ea", chocolate="#5e3622", steel="#d9d9d2", dough="#fbe9cf", flame="#ffb02e", pasta="#f7cf6e",
 )
 
 
@@ -272,14 +272,14 @@ def render(path, size=1100, samples=160, elev=24, azim=-28, lens=85, light=1.0):
     # Normalise the light to the object's size so every render matches.
     k = span / 3.6
     p = 1.0 * k * k * light
-    _area(center + Vector((-3.6, -4.2, 5.4)) * k, 4.2 * k, 520 * p, "#fff6ee", center)
-    _area(center + Vector((5.2, -3.0, 2.4)) * k, 4.0 * k, 170 * p, "#f3d9ff", center)
-    _area(center + Vector((2.4, 5.0, 4.6)) * k, 3.0 * k, 420 * p, "#ffe3fb", center)
-    _area(center + Vector((-4.6, 2.6, 1.2)) * k, 2.4 * k, 160 * p, "#dfe9ff", center)
+    _area(center + Vector((-3.6, -4.2, 5.4)) * k, 4.2 * k, 520 * p, "#fff7ec", center)
+    _area(center + Vector((5.2, -3.0, 2.4)) * k, 4.0 * k, 170 * p, "#f2f6e2", center)
+    _area(center + Vector((2.4, 5.0, 4.6)) * k, 3.0 * k, 420 * p, "#fff3dc", center)
+    _area(center + Vector((-4.6, 2.6, 1.2)) * k, 2.4 * k, 160 * p, "#e6f0ee", center)
 
     world = bpy.data.worlds.new("world")
     world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs[0].default_value = srgb("#fbf1ff")
+    world.node_tree.nodes["Background"].inputs[0].default_value = srgb("#fbfaf3")
     world.node_tree.nodes["Background"].inputs[1].default_value = 0.55
     scene.world = world
 

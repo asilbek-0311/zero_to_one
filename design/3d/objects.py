@@ -18,12 +18,12 @@ def dish(r, material, rim=None, depth=0.16, **kw):
 
 
 def cloche():
-    tray = mat("plum", rough=0.3)
+    tray = mat("steel", rough=0.3)
     dish(1.5, tray, depth=0.14)
     ring(1.06, 0.05, mat("white", rough=0.3), loc=(0, 0, 0.14))
     dome = [(1.06, 0.12), (1.06, 0.3), (1.0, 0.62), (0.82, 0.93), (0.5, 1.15), (0.2, 1.225), (0, 1.235)]
-    lathe(dome, mat("orchid", rough=0.2, coat=0.9), loc=(0, 0, 0))
-    ring(1.075, 0.065, mat("orchid_hi", rough=0.25), loc=(0, 0, 0.2))
+    lathe(dome, mat("lime", rough=0.2, coat=0.9), loc=(0, 0, 0))
+    ring(1.075, 0.065, mat("lime_hi", rough=0.25), loc=(0, 0, 0.2))
     cyl(0.1, 0.14, mat("white"), loc=(0, 0, 1.28))
     ball(0.17, mat("white", rough=0.25), squash=0.86, loc=(0, 0, 1.45))
 
@@ -43,9 +43,9 @@ def chair(parent, seat, legs):
     return g
 
 
-def glass(parent, loc, wine="violet"):
+def glass(parent, loc, wine="beet"):
     g = group(loc=loc, parent=parent)
-    clear = mat("#f3e6f7", rough=0.08, coat=0.6, glass=0.55)
+    clear = mat("#eef3ee", rough=0.08, coat=0.6, glass=0.55)
     lathe([(0.13, 0), (0.13, 0.012), (0.025, 0.03), (0.02, 0.2), (0.06, 0.24), (0.13, 0.33), (0.135, 0.46), (0.11, 0.56)], clear, parent=g)
     lathe([(0, 0.25), (0.06, 0.255), (0.118, 0.33), (0.122, 0.41), (0, 0.41)], mat(wine, rough=0.2), smooth_profile=False, parent=g)
     return g
@@ -64,16 +64,16 @@ def set_table(parent=None):
         k = max(0.0, (t - 0.5) / 0.5) ** 1.2
         # Four soft points, like a square cloth laid over a round table.
         return r + 0.018 * k * math.cos(8 * a), z - k * 0.2 * (0.5 + 0.5 * math.cos(4 * a))
-    lathe([(0, 1.118), (0.9, 1.118), (1.11, 1.108), (1.195, 1.02), (1.2, 0.9), (1.205, 0.82)], mat("orchid", rough=0.55, coat=0.05), steps=220, wobble=overlay, parent=g)
+    lathe([(0, 1.118), (0.9, 1.118), (1.11, 1.108), (1.195, 1.02), (1.2, 0.9), (1.205, 0.82)], mat("lime", rough=0.55, coat=0.05), steps=220, wobble=overlay, parent=g)
     for side in (-1, 1):
-        dish(0.36, mat("white", rough=0.25), rim=mat("violet"), depth=0.07, loc=(0.62 * side, -0.12, 1.12), parent=g)
-        cyl(0.19, 0.015, mat("lilac"), loc=(0.62 * side, -0.12, 1.16), parent=g)
+        dish(0.36, mat("white", rough=0.25), rim=mat("teal"), depth=0.07, loc=(0.62 * side, -0.12, 1.12), parent=g)
+        cyl(0.19, 0.015, mat("sage_light"), loc=(0.62 * side, -0.12, 1.16), parent=g)
         glass(g, (0.42 * side, 0.42, 1.12))
     # Cloche in the middle.
     d = group(loc=(0, -0.28, 1.13), scale=0.34, parent=g)
-    lathe([(0, 0), (1.2, 0), (1.45, 0.1), (1.4, 0.16), (1.05, 0.1), (0, 0.1)], mat("plum", rough=0.3), parent=d)
+    lathe([(0, 0), (1.2, 0), (1.45, 0.1), (1.4, 0.16), (1.05, 0.1), (0, 0.1)], mat("coal", rough=0.3), parent=d)
     lathe([(1.02, 0.1), (1.04, 0.32), (0.96, 0.66), (0.72, 0.98), (0.36, 1.15), (0, 1.2)], mat("gold", rough=0.22, metal=0.35, coat=0.8), parent=d)
-    ball(0.17, mat("plum"), loc=(0, 0, 1.34), parent=d)
+    ball(0.17, mat("coal"), loc=(0, 0, 1.34), parent=d)
     # Candle.
     cyl(0.07, 0.3, mat("white", rough=0.5), loc=(0, 0.42, 1.27), parent=g)
     lathe([(0, 0), (0.05, 0.05), (0.04, 0.12), (0, 0.22)], mat("flame", emit=2.2), loc=(0, 0.42, 1.43), parent=g)
@@ -82,7 +82,7 @@ def set_table(parent=None):
 
 def table():
     set_table()
-    seat_a, seat_b, legs = mat("violet", rough=0.6, coat=0.1), mat("plum", rough=0.6, coat=0.1), mat("gold", rough=0.3, metal=0.4)
+    seat_a, seat_b, legs = mat("teal", rough=0.6, coat=0.1), mat("wood", rough=0.6, coat=0.1), mat("wood_light", rough=0.45)
     a = group(loc=(-1.78, 0.18, 0), rot=(0, 0, 96), scale=1.12)
     chair(a, seat_a, legs)
     b = group(loc=(1.78, 0.18, 0), rot=(0, 0, -96), scale=1.12)
@@ -90,42 +90,42 @@ def table():
 
 
 def armchair():
-    chair(None, mat("orchid", rough=0.62, coat=0.1), mat("gold", rough=0.3, metal=0.4))
-    cyl(0.43, 0.16, mat("orchid_hi", rough=0.65, coat=0.05), edge=0.08, loc=(0, -0.03, 0.78))
+    chair(None, mat("teal", rough=0.62, coat=0.1), mat("wood", rough=0.45))
+    cyl(0.43, 0.16, mat("#6a9a8f", rough=0.65, coat=0.05), edge=0.08, loc=(0, -0.03, 0.78))
 
 
 def bell():
-    cyl(1.2, 0.26, mat("plum", rough=0.3), edge=0.1, loc=(0, 0, 0.13))
-    cyl(1.02, 0.1, mat("violet", rough=0.35), loc=(0, 0, 0.3))
+    cyl(1.2, 0.26, mat("coal", rough=0.3), edge=0.1, loc=(0, 0, 0.13))
+    cyl(1.02, 0.1, mat("sage", rough=0.35), loc=(0, 0, 0.3))
     lathe([(0.98, 0.36), (1.0, 0.46), (0.93, 0.78), (0.72, 1.1), (0.4, 1.29), (0.12, 1.34), (0, 1.345)], mat("gold", rough=0.2, metal=0.45, coat=0.9))
     ring(0.985, 0.045, mat("gold", rough=0.25, metal=0.45), loc=(0, 0, 0.4))
     cyl(0.09, 0.22, mat("white"), loc=(0, 0, 1.42))
-    ball(0.17, mat("orchid", rough=0.22, coat=0.9), squash=0.75, loc=(0, 0, 1.56))
+    ball(0.17, mat("coal", rough=0.22, coat=0.9), squash=0.75, loc=(0, 0, 1.56))
     # Sound marks.
     for side in (-1, 1):
         for r, z in ((1.42, 1.25), (1.72, 1.28)):
             arc = [(side * r * math.cos(math.radians(d)), 0, 0.55 + r * math.sin(math.radians(d)) * 0.9) for d in range(24, 53, 4)]
-            tube(arc, 0.055, mat("orchid"))
+            tube(arc, 0.055, mat("coal"))
             for p in (arc[0], arc[-1]):
-                ball(0.055, mat("orchid"), loc=p)
+                ball(0.055, mat("coal"), loc=p)
 
 
 def calendar():
     g = group(rot=(90, 0, 0), loc=(0, 0, 1.3))
     box((2.5, 2.4, 0.34), mat("white", rough=0.4), r=0.16, parent=g)
-    plate_shape(rounded_rect(2.5, 0.78, 0.26), 0.42, mat("orchid", rough=0.3), edge=0.09, loc=(0, 0.86, 0.02), parent=g)
+    plate_shape(rounded_rect(2.5, 0.78, 0.26), 0.42, mat("lime", rough=0.3), edge=0.09, loc=(0, 0.86, 0.02), parent=g)
     for x in (-0.68, 0.68):
-        tube([(x, 1.02, -0.26), (x, 1.36, -0.2), (x, 1.46, 0.06), (x, 1.3, 0.3), (x, 1.02, 0.3)], 0.075, mat("plum", rough=0.28), parent=g)
+        tube([(x, 1.02, -0.26), (x, 1.36, -0.2), (x, 1.46, 0.06), (x, 1.3, 0.3), (x, 1.02, 0.3)], 0.075, mat("coal", rough=0.28), parent=g)
     xs, ys = (-0.84, -0.28, 0.28, 0.84), (0.16, -0.36, -0.88)
     for j, y in enumerate(ys):
         for i, x in enumerate(xs):
             if (i, j) == (2, 1):
                 continue
-            box((0.4, 0.36, 0.12), mat("lilac"), r=0.055, loc=(x, y, 0.19), parent=g)
-    box((0.62, 0.58, 0.24), mat("plum", rough=0.28), r=0.11, loc=(0.28, -0.36, 0.26), parent=g)
-    tube([(0.12, -0.36, 0.41), (0.24, -0.48, 0.41), (0.46, -0.22, 0.41)], 0.048, mat("orchid_hi"), smooth_path=False, parent=g)
+            box((0.4, 0.36, 0.12), mat("sage_light"), r=0.055, loc=(x, y, 0.19), parent=g)
+    box((0.62, 0.58, 0.24), mat("coal", rough=0.28), r=0.11, loc=(0.28, -0.36, 0.26), parent=g)
+    tube([(0.12, -0.36, 0.41), (0.24, -0.48, 0.41), (0.46, -0.22, 0.41)], 0.048, mat("lime_hi"), smooth_path=False, parent=g)
     for p in ((0.12, -0.36, 0.41), (0.24, -0.48, 0.41), (0.46, -0.22, 0.41)):
-        ball(0.048, mat("orchid_hi"), loc=p, parent=g)
+        ball(0.048, mat("lime_hi"), loc=p, parent=g)
 
 
 # ---- cuisines -------------------------------------------------------------
@@ -226,7 +226,7 @@ def teapot():
 
 
 def khinkali():
-    dish(1.7, mat("white", rough=0.22, coat=0.7), rim=mat("violet", rough=0.3), depth=0.22)
+    dish(1.7, mat("white", rough=0.22, coat=0.7), rim=mat("teal", rough=0.3), depth=0.22)
     dough = mat("dough", rough=0.42, coat=0.45, sss=0.15)
 
     def dumpling(loc, rot, s):
@@ -250,7 +250,7 @@ def khinkali():
 
 
 def shashlik():
-    dish(1.8, mat("plum", rough=0.28, coat=0.6), depth=0.2)
+    dish(1.8, mat("coal", rough=0.28, coat=0.6), depth=0.2)
     ring(1.78, 0.03, mat("gold", rough=0.3, metal=0.45), loc=(0, 0, 0.225))
     r = rnd(12)
     bread = lathe([(0, 0.0), (0.9, 0.0), (1.22, 0.06), (1.3, 0.15), (1.16, 0.24), (0.85, 0.2), (0.4, 0.15), (0, 0.15)], mat("#e5ad66", rough=0.6, coat=0.1), loc=(0, 0.08, 0.1))
@@ -269,11 +269,11 @@ def shashlik():
             lumpy(o, 0.085, 0.28)
             x += 0.31
             if i < 4:
-                color = ("tomato", "leaf", "orchid_hi", "tomato")[(i + k) % 4]
+                color = ("tomato", "leaf", "onion", "tomato")[(i + k) % 4]
                 cyl(0.23, 0.085, mat(color, rough=0.3, coat=0.6), edge=0.035, loc=(x, 0, 0), rot=(0, 90, 0), parent=g)
                 x += 0.27
     for x, y, t in ((0.95, -1.02, 10), (1.22, -0.78, -16), (-1.02, -0.98, 12)):
-        ring(0.17, 0.034, mat("#f3d3ef", rough=0.25, coat=0.7), loc=(x, y, 0.27), rot=(t, 8, 0))
+        ring(0.17, 0.034, mat("#e8c9d6", rough=0.25, coat=0.7), loc=(x, y, 0.27), rot=(t, 8, 0))
     _leaf(None, (-0.4, -1.22, 0.2), (0, -14, 12), 0.42)
     _leaf(None, (-0.42, -1.2, 0.2), (0, -14, 160), 0.34)
 
@@ -281,7 +281,7 @@ def shashlik():
 def pasta():
     white = mat("white", rough=0.22, coat=0.7)
     lathe([(0, 0), (0.6, 0), (0.64, 0.07), (1.05, 0.24), (1.42, 0.6), (1.62, 0.78), (1.6, 0.84), (1.36, 0.7), (1.0, 0.36), (0.5, 0.2), (0, 0.18)], white)
-    ring(1.61, 0.035, mat("orchid", rough=0.3), loc=(0, 0, 0.81))
+    ring(1.61, 0.035, mat("coal", rough=0.3), loc=(0, 0, 0.81))
     r = rnd(21)
     noodle = mat("pasta", rough=0.36, coat=0.5)
     for i in range(64):
@@ -304,7 +304,7 @@ def pasta():
 
 
 def borscht():
-    clay = mat("blue", rough=0.25, coat=0.7)
+    clay = mat("teal", rough=0.25, coat=0.7)
     lathe([(0, 0), (0.62, 0), (0.7, 0.09), (1.18, 0.34), (1.44, 0.82), (1.46, 1.02), (1.38, 1.03), (1.3, 0.84), (0.9, 0.4), (0, 0.24)], clay)
     ring(1.42, 0.05, mat("white", rough=0.3), loc=(0, 0, 1.03))
     _petals(None, 1.33, 0.6, 22, 0.075, "white", 66)
@@ -329,7 +329,7 @@ def borscht():
 
 
 def croissant():
-    dish(1.75, mat("white", rough=0.22, coat=0.7), rim=mat("orchid", rough=0.3), depth=0.2)
+    dish(1.75, mat("white", rough=0.22, coat=0.7), rim=mat("teal", rough=0.3), depth=0.2)
     g = group(loc=(0, -0.42, 0.62), rot=(0, 0, 0))
     n = 11
     for i in range(n):
@@ -356,18 +356,18 @@ def croissant():
 # ---- moments --------------------------------------------------------------
 
 def cake():
-    dish(1.75, mat("plum", rough=0.28, coat=0.6), depth=0.18)
+    dish(1.75, mat("coal", rough=0.28, coat=0.6), depth=0.18)
     cyl(1.22, 0.78, mat("white", rough=0.5, coat=0.15), edge=0.1, loc=(0, 0, 0.5))
-    cyl(1.235, 0.14, mat("violet", rough=0.45), edge=0.05, loc=(0, 0, 0.46))
+    cyl(1.235, 0.14, mat("lime", rough=0.45), edge=0.05, loc=(0, 0, 0.46))
 
     def drip(base, deep):
         def w(a, t, r, z):
             k = max(0.0, (t - 0.55) / 0.45)
             return r, z - k * deep * (0.5 + 0.5 * math.sin(base * a + math.sin(3 * a))) ** 2
         return w
-    lathe([(0, 0.06), (1.0, 0.06), (1.22, 0.03), (1.27, -0.06), (1.265, -0.14)], mat("orchid", rough=0.22, coat=0.8), steps=240, wobble=drip(12, 0.34), loc=(0, 0, 0.9))
+    lathe([(0, 0.06), (1.0, 0.06), (1.22, 0.03), (1.27, -0.06), (1.265, -0.14)], mat("chocolate", rough=0.22, coat=0.8), steps=240, wobble=drip(12, 0.34), loc=(0, 0, 0.9))
     cyl(0.74, 0.6, mat("white", rough=0.5, coat=0.15), edge=0.09, loc=(0, 0, 1.24))
-    lathe([(0, 0.06), (0.58, 0.06), (0.74, 0.03), (0.785, -0.05), (0.78, -0.12)], mat("orchid", rough=0.22, coat=0.8), steps=240, wobble=drip(8, 0.26), loc=(0, 0, 1.55))
+    lathe([(0, 0.06), (0.58, 0.06), (0.74, 0.03), (0.785, -0.05), (0.78, -0.12)], mat("chocolate", rough=0.22, coat=0.8), steps=240, wobble=drip(8, 0.26), loc=(0, 0, 1.55))
     for i in range(10):
         a = TAU * i / 10 + 0.2
         ball(0.115, mat("white", rough=0.35), squash=0.85, loc=(1.0 * math.cos(a), 1.0 * math.sin(a), 1.02))
@@ -381,22 +381,22 @@ def cake():
 
 def phone():
     g = group(rot=(90, 0, 0), loc=(0, 0, 1.7))
-    plate_shape(rounded_rect(1.72, 3.3, 0.34), 0.3, mat("plum", rough=0.25, coat=0.7), edge=0.09, parent=g)
+    plate_shape(rounded_rect(1.72, 3.3, 0.34), 0.3, mat("coal", rough=0.25, coat=0.7), edge=0.09, parent=g)
     plate_shape(rounded_rect(1.5, 3.08, 0.25), 0.04, mat("mist", rough=0.4), edge=0.015, loc=(0, 0, 0.15), parent=g)
-    plate_shape(rounded_rect(0.46, 0.12, 0.06), 0.04, mat("plum"), edge=0.012, loc=(0, 1.36, 0.175), parent=g)
-    plate_shape(rounded_rect(0.92, 0.34, 0.14), 0.07, mat("lilac"), edge=0.03, loc=(-0.2, 0.92, 0.2), parent=g)
-    plate_shape(rounded_rect(0.7, 0.26, 0.12), 0.07, mat("lilac"), edge=0.03, loc=(-0.31, 0.5, 0.2), parent=g)
-    plate_shape(rounded_rect(1.18, 0.4, 0.16), 0.1, mat("plum", rough=0.3), edge=0.04, loc=(0, -1.12, 0.21), parent=g)
-    plate_shape(rounded_rect(0.5, 0.07, 0.034), 0.05, mat("orchid_hi"), edge=0.02, loc=(0, -1.12, 0.28), parent=g)
+    plate_shape(rounded_rect(0.46, 0.12, 0.06), 0.04, mat("coal"), edge=0.012, loc=(0, 1.36, 0.175), parent=g)
+    plate_shape(rounded_rect(0.92, 0.34, 0.14), 0.07, mat("sage_light"), edge=0.03, loc=(-0.2, 0.92, 0.2), parent=g)
+    plate_shape(rounded_rect(0.7, 0.26, 0.12), 0.07, mat("sage_light"), edge=0.03, loc=(-0.31, 0.5, 0.2), parent=g)
+    plate_shape(rounded_rect(1.18, 0.4, 0.16), 0.1, mat("coal", rough=0.3), edge=0.04, loc=(0, -1.12, 0.21), parent=g)
+    plate_shape(rounded_rect(0.5, 0.07, 0.034), 0.05, mat("lime"), edge=0.02, loc=(0, -1.12, 0.28), parent=g)
     # Chat bubble with a tick, popping out of the screen.
     b = group(loc=(0.36, -0.28, 0.52), rot=(0, -6, -5), parent=g)
-    plate_shape(rounded_rect(1.62, 0.98, 0.36), 0.32, mat("orchid", rough=0.24, coat=0.8), edge=0.13, parent=b)
+    plate_shape(rounded_rect(1.62, 0.98, 0.36), 0.32, mat("lime", rough=0.24, coat=0.8), edge=0.13, parent=b)
     tail = [(-0.62, -0.28), (-0.2, -0.4), (-0.74, -0.74)]
-    plate_shape(tail, 0.24, mat("orchid", rough=0.24, coat=0.8), edge=0.08, parent=b)
+    plate_shape(tail, 0.24, mat("lime", rough=0.24, coat=0.8), edge=0.08, parent=b)
     tick = [(-0.3, 0.02, 0.22), (-0.08, -0.2, 0.22), (0.36, 0.24, 0.22)]
-    tube(tick, 0.085, mat("white", rough=0.3), smooth_path=False, parent=b)
+    tube(tick, 0.085, mat("coal", rough=0.3), smooth_path=False, parent=b)
     for p in tick:
-        ball(0.085, mat("white", rough=0.3), loc=p, parent=b)
+        ball(0.085, mat("coal", rough=0.3), loc=p, parent=b)
     # Paper plane.
     p = group(loc=(-0.92, 1.28, 0.8), rot=(18, 24, 14), scale=0.92, parent=g)
     nose, left, right, keel = (0.72, 0.46, 0.0), (-0.72, 0.28, 0.1), (0.08, -0.66, 0.1), (-0.2, -0.1, -0.06)
@@ -412,8 +412,8 @@ def phone():
 
 def pin():
     cyl(1.15, 0.2, mat("white", rough=0.4), edge=0.09, loc=(0, 0, 0.1))
-    cyl(0.78, 0.1, mat("lilac", rough=0.4), edge=0.04, loc=(0, 0, 0.22))
-    cyl(0.36, 0.08, mat("violet", rough=0.4), edge=0.03, loc=(0, 0, 0.28))
+    cyl(0.78, 0.1, mat("sage_light", rough=0.4), edge=0.04, loc=(0, 0, 0.22))
+    cyl(0.36, 0.08, mat("coal", rough=0.4), edge=0.03, loc=(0, 0, 0.28))
     g = group(loc=(0, 0, 1.86), rot=(90, 0, 0))
     rad, tip, lim = 0.86, -1.5, math.radians(33)
     outline = [(rad * math.cos(a), rad * math.sin(a)) for a in (-lim + (math.pi + 2 * lim) * i / 56 for i in range(57))]
@@ -421,10 +421,10 @@ def pin():
     side = lambda a, b: [(a[0] + (b[0] - a[0]) * t * (2 - t) ** 0.35, a[1] + (b[1] - a[1]) * t) for t in (i / 12 for i in range(1, 12))]  # noqa: E731
     point = [(-0.08, tip + 0.05), (0, tip), (0.08, tip + 0.05)]
     outline = outline + side(left, point[0]) + point + list(reversed(side(right, point[2])))
-    plate_shape(outline, 0.66, mat("orchid", rough=0.2, coat=0.9), edge=0.24, parent=g)
+    plate_shape(outline, 0.66, mat("lime", rough=0.2, coat=0.9), edge=0.24, parent=g)
     cyl(0.5, 0.24, mat("white", rough=0.35), edge=0.08, loc=(0, 0, 0.3), parent=g)
     # Fork and knife on the badge.
-    dark = mat("plum", rough=0.35)
+    dark = mat("coal", rough=0.35)
     tube([(-0.14, -0.3, 0.44), (-0.14, 0.04, 0.44)], 0.04, dark, smooth_path=False, parent=g)
     tube([(-0.235, 0.28, 0.44), (-0.235, 0.12, 0.44), (-0.14, 0.04, 0.44), (-0.045, 0.12, 0.44), (-0.045, 0.28, 0.44)], 0.028, dark, parent=g)
     tube([(-0.14, 0.05, 0.44), (-0.14, 0.28, 0.44)], 0.028, dark, smooth_path=False, parent=g)
@@ -448,8 +448,8 @@ def _cutlery(parent, kind, loc, rot):
 
 
 def plate():
-    dish(1.3, mat("white", rough=0.2, coat=0.8), rim=mat("orchid", rough=0.28), depth=0.2)
-    ring(0.72, 0.018, mat("lilac"), loc=(0, 0, 0.1))
+    dish(1.3, mat("white", rough=0.2, coat=0.8), rim=mat("lime", rough=0.28), depth=0.2)
+    ring(0.72, 0.018, mat("sage_light"), loc=(0, 0, 0.1))
     _cutlery(None, "fork", (-1.72, 0, 0.1), (0, 0, 4))
     _cutlery(None, "knife", (1.72, 0, 0.1), (0, 0, -4))
     r = rnd(7)
