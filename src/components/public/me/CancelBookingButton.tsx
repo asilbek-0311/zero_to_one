@@ -7,7 +7,7 @@ import { Notice } from "@/components/ui/Notice";
 import { BTN } from "@/components/ui/styles";
 
 /** Two-step cancel: ask, then confirm. Errors are shown inline. */
-export function CancelBookingButton({ bookingId, onOrchid = false }: { bookingId: string; onOrchid?: boolean }) {
+export function CancelBookingButton({ bookingId, onLime = false }: { bookingId: string; onLime?: boolean }) {
   const t = useTranslations("Me");
   const [asking, setAsking] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +26,7 @@ export function CancelBookingButton({ bookingId, onOrchid = false }: { bookingId
     });
   }
 
-  const quiet = onOrchid ? BTN.white : BTN.soft;
+  const quiet = onLime ? BTN.white : BTN.soft;
 
   return (
     <div className="flex flex-col items-start gap-3">

@@ -12,7 +12,7 @@ function withEmailLinks(text: string): ReactNode[] {
       <a
         key={index}
         href={`mailto:${part}`}
-        className="font-medium text-violet underline underline-offset-2 hover:text-ink"
+        className="font-medium text-olive underline underline-offset-2 hover:text-ink"
       >
         {part}
       </a>
@@ -25,7 +25,7 @@ function withEmailLinks(text: string): ReactNode[] {
 function Block({ block }: { block: LegalBlock }) {
   if (block.type === "ul") {
     return (
-      <ul className="list-disc space-y-2 pl-6 marker:text-violet">
+      <ul className="list-disc space-y-2 pl-6 marker:text-olive">
         {block.items.map((item) => (
           <li key={item}>{withEmailLinks(item)}</li>
         ))}
@@ -80,7 +80,7 @@ export function LegalDocument({ doc, kind }: LegalDocumentProps) {
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="text-violet underline-offset-2 hover:text-ink hover:underline"
+                    className="text-olive underline-offset-2 hover:text-ink hover:underline"
                   >
                     {section.heading}
                   </a>
@@ -100,7 +100,7 @@ export function LegalDocument({ doc, kind }: LegalDocumentProps) {
                 id={`${section.id}-heading`}
                 className="type-h2"
               >
-                <span className="mr-2 text-violet">{index + 1}.</span>
+                <span className="mr-2 text-olive">{index + 1}.</span>
                 {section.heading}
               </h2>
               {section.blocks.map((block, blockIndex) => (
@@ -113,7 +113,7 @@ export function LegalDocument({ doc, kind }: LegalDocumentProps) {
         <footer className="mt-16 border-t border-line pt-6 text-sm">
           <Link
             href={relatedHref}
-            className="font-medium text-violet underline underline-offset-2 hover:text-ink"
+            className="font-medium text-olive underline underline-offset-2 hover:text-ink"
           >
             {doc.related.label}
           </Link>

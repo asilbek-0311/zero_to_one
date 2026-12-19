@@ -13,10 +13,10 @@ import { CancelBookingButton } from "./CancelBookingButton";
 import { LogoutButton } from "./LogoutButton";
 import { SignInPanel } from "./SignInPanel";
 
-/** Plum: settled in the guest's favour. Pale: waiting or over. */
+/** Coal: settled in the guest's favour. Pale: waiting or over. */
 const STATUS_STYLE: Partial<Record<MyBooking["status"], string>> = {
-  confirmed: "bg-plum text-white",
-  seated: "bg-plum text-white",
+  confirmed: "bg-coal text-white",
+  seated: "bg-coal text-white",
 };
 
 /** What the picture on the nearest booking says. */
@@ -28,7 +28,7 @@ const STATUS_OBJECT: Partial<Record<MyBooking["status"], ObjectName>> = {
 interface CardProps {
   booking: MyBooking;
   now: Date;
-  /** The nearest visit is the one orchid card on the page. */
+  /** The nearest visit is the one lime card on the page. */
   main?: boolean;
   upcoming?: boolean;
 }
@@ -43,7 +43,7 @@ async function BookingCard({ booking, now, main = false, upcoming = false }: Car
   return (
     <li
       className={`relative isolate flex flex-col gap-5 overflow-hidden ${
-        main ? "rounded-xl bg-orchid p-6 md:col-span-2 md:p-10" : `rounded-lg bg-surface p-5 md:p-6 ${upcoming ? "" : "text-ink-2"}`
+        main ? "rounded-xl bg-lime p-6 md:col-span-2 md:p-10" : `rounded-lg bg-surface p-5 md:p-6 ${upcoming ? "" : "text-ink-2"}`
       }`}
     >
       <div className="flex items-start justify-between gap-4">
@@ -72,7 +72,7 @@ async function BookingCard({ booking, now, main = false, upcoming = false }: Car
         </p>
       </div>
 
-      {cancel === "ok" && <CancelBookingButton bookingId={booking.id} onOrchid={main} />}
+      {cancel === "ok" && <CancelBookingButton bookingId={booking.id} onLime={main} />}
       {cancel === "too_late" && (
         <div className="flex flex-col items-start gap-3">
           <p className={`max-w-md text-[15px] ${soft}`}>{t("cancelTooLate")}</p>
@@ -89,7 +89,7 @@ async function BookingCard({ booking, now, main = false, upcoming = false }: Car
           name={STATUS_OBJECT[booking.status] ?? "table"}
           eager
           sizes="(min-width: 768px) 380px, 190px"
-          className={`absolute top-16 right-4 -z-10 md:top-auto md:right-10 md:bottom-10 ${STATUS_OBJECT[booking.status] ? "w-24 md:w-56" : "w-34 md:w-96"}`}
+          className={`absolute top-16 right-4 -z-10 md:top-auto md:right-10 md:bottom-10 ${STATUS_OBJECT[booking.status] ? "w-24 md:w-56" : "w-30 md:w-96"}`}
         />
       )}
     </li>

@@ -88,8 +88,8 @@ export function SignInPanel() {
   const note = "text-[15px] leading-relaxed text-white/85";
 
   return (
-    <section aria-labelledby="signin-title" className="relative isolate overflow-hidden rounded-xl bg-plum px-6 pt-8 pb-8 text-white md:px-14 md:py-16">
-      <Shape name="star" className="absolute -top-24 -right-20 -z-10 h-80 text-art-violet md:-top-40 md:-right-10 md:h-[42rem]" />
+    <section aria-labelledby="signin-title" className="relative isolate overflow-hidden rounded-xl bg-coal px-6 pt-8 pb-8 text-white md:px-14 md:py-16">
+      <Shape name="star" className="absolute -top-24 -right-20 -z-10 h-80 text-art-teal md:-top-40 md:-right-10 md:h-[42rem]" />
       <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
         <Object3D name="phone" eager sizes="(min-width: 768px) 280px, 180px" className="w-44 md:order-2 md:mr-16 md:w-64" />
         <div className="flex w-full max-w-lg flex-col gap-4">
@@ -106,7 +106,7 @@ export function SignInPanel() {
                   {t("signInOpen")}
                 </a>
                 <p className={`flex items-center gap-3 ${note}`}>
-                  <span aria-hidden="true" className="size-2.5 shrink-0 animate-pulse rounded-full bg-orchid" />
+                  <span aria-hidden="true" className="size-2.5 shrink-0 animate-pulse rounded-full bg-lime" />
                   {t("signInWaiting")}
                 </p>
               </>
