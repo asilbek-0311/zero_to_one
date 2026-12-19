@@ -67,7 +67,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] "Change" on the confirm screen releases the old draft (`DELETE /api/bookings/[id]/status` + `releaseBookingDraft` in `src/lib/bookings/draft.ts`).
 - [x] Unknown restaurant slug returns HTTP 404 (moved `notFound()` outside `<Suspense>` in `src/app/[locale]/r/[slug]/page.tsx` + localized `not-found.tsx`).
 - [x] Per-locale perk fields (`LocalizedPerk` in `branches.perks`, `localizePerk` with legacy fallback, demo seed updated).
-- [ ] (wip) Restaurant photos: upload to Neon S3 from `/platform` and `/admin` settings; gallery + cover on restaurant page (now URLs only).
+- [x] Restaurant photos: upload to Neon S3 (private bucket, presigned PUT, `/api/media` proxy) from `/platform` and `/admin` settings (cover, gallery with order, menu image, logo); cover + gallery on restaurant page, cover thumbnails on home. Owner/manager branch profile editing in `/admin` settings. Later: sweep orphaned uploads.
 - [ ] City page (SPEC-MVP scope).
 - [ ] `.ics` "add to calendar" on the booking done screen and `/me`.
 - [ ] "Call to book" visible up front on the restaurant page for guests without Telegram.
@@ -88,7 +88,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 
 ## Phase 5 — Pilot launch
 
-- [x] Platform admin `/platform`: restaurants, branches (all listing fields, hours, rules, perks), zones/tables batch setup, publish/unpublish, owner invite via Telegram, members. Gaps: delete restaurant/branch, image upload, pre-sign-in language switch (cookie path `/admin`).
+- [x] Platform admin `/platform`: restaurants, branches (all listing fields, hours, rules, perks), zones/tables batch setup, publish/unpublish, owner invite via Telegram, members. Gaps: delete restaurant/branch, pre-sign-in language switch (cookie path `/admin`).
 - [ ] Onboard 1–3 pilot restaurants (owner provides: branches, zones, tables, hours, photos, phone, staff Telegram group). Consider the scraped list on GitHub branch `data` (`data/tashkent_restaurants.*`) for the directory.
 - [ ] Set `SHOW_DEMO=false` in production once real restaurants are live.
 - [ ] Staff training: one-page guide for hosts (uz/ru).
