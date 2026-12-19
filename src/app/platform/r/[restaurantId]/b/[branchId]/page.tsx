@@ -1,0 +1,128 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { z } from "zod";
+import { Section } from "@/components/admin/settings/Section";
+import { PageSkeleton } from "@/components/admin/shell/PageSkeleton";
+import { Chip } from "@/components/admin/ui/Chip";
+import { BUTTON } from "@/components/admin/ui/styles";
+import { BookingRulesEditor } from "@/components/platform/branches/BookingRulesEditor";
+import { BranchEditor } from "@/components/platform/branches/BranchEditor";
+import { HoursEditor } from "@/components/platform/branches/HoursEditor";
+import { TableBatchForm } from "@/components/platform/floor/TableBatchForm";
+import { TablesEditor } from "@/components/platform/floor/TablesEditor";
+import { ZonesEditor } from "@/components/platform/floor/ZonesEditor";
+import { PlatformHeader } from "@/components/platform/shell/PlatformHeader";
+import { StatusControl } from "@/components/platform/ui/StatusControl";
+import { loadLayout } from "@/lib/admin/queries";
+import { resolveBookingSettings } from "@/lib/booking-settings";
+import { getPlatformLocale, loadPlatformAdmin } from "@/lib/platform/access";
+import { platformTranslator } from "@/lib/platform/i18n";
+import { loadBranch, loadRestaurant } from "@/lib/platform/queries";
+import { nextTableNumber } from "@/lib/platform/table-batch";
+
+export const instant = false;
+
+const uuid = z.uuid();
+
+type Props = PageProps<"/platform/r/[restaurantId]/b/[branchId]">;
+
+/** `/platform/r/[restaurantId]/b/[branchId]`: listing fields, status, hours, booking rules, zones and tables. */
+export default function BranchPage(props: Props) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <BranchDetail {...props} />
+    </Suspense>
+  );
+}
+
+async function BranchDetail({ params }: Props) {
+  const admin = await loadPlatformAdmin();
+  if (!admin) return null;
+  const { restaurantId, branchId } = await params;
+  if (!uuid.safeParse(restaurantId).success || !uuid.safeParse(branchId).success) notFound();
+
+  const [branch, restaurant, layout, locale] = await Promise.all([
+    loadBranch(restaurantId, branchId),
+    loadRestaurant(restaurantId),
+    loadLayout(branchId),
+    getPlatformLocale(),
+  ]);
+  if (!branch || !restaurant) notFound();
+  const t = platformTranslator(locale);
+  const activeTables = layout.tables.filter((tb) => tb.isActive);
+  const seats = activeTables.reduce((sum, tb) => sum + tb.seatsMax, 0);
+  const live = branch.status === "published" && restaurant.status === "published";
+
+  return (
+    <>
+      <PlatformHeader
+        locale={locale}
+        userName={admin.name}
+        crumbs={[
+          { label: t("list.title"), href: "/platform" },
+          { label: restaurant.name, href: `/platform/r/${restaurant.id}` },
+          { label: branch.name },
+        ]}
+      />
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-8 md:px-8">
+        <header className="flex flex-wrap items-end justify-between gap-5">
+          <div className="flex flex-col gap-2">
+            <p className="text-sm font-semibold tracking-wide text-gold-deep uppercase">{t("branch.eyebrow")}</p>
+            <h1 className="font-display text-5xl leading-none font-semibold">{branch.name}</h1>
+            <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
+              <span className="font-mono">/r/{branch.slug}</span>
+              <Chip tone={live ? "success" : "quiet"}>{live ? t("branch.live") : t("branch.notLive")}</Chip>
+              <Chip tone="neutral">{t("branch.tablesSummary", { tables: activeTables.length, seats })}</Chip>
+              {branch.staffChatId === null && <Chip tone="warning">{t("branches.noStaffChat")}</Chip>}
+            </p>
+          </div>
+          <div className="flex flex-col items-start gap-2 md:items-end">
+            <StatusControl kind="branch" id={branch.id} status={branch.status} />
+            <div className="flex flex-wrap gap-2">
+              {live && (
+                <Link href={`/r/${branch.slug}`} target="_blank" className={BUTTON.ghost}>
+                  {t("branch.viewPublic")} ↗
+                </Link>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {!live && (
+          <p className="rounded-md border border-warning/30 bg-warning-soft px-4 py-3 text-sm text-warning">
+            {restaurant.status !== "published" ? t("branch.restaurantNotPublished") : t("branch.branchNotPublished")}
+          </p>
+        )}
+
+        <Section id="listing" title={t("branch.listingTitle")} hint={t("branch.listingHint")}>
+          <BranchEditor branch={branch} />
+        </Section>
+
+        <Section id="hours" title={t("branch.hoursTitle")} hint={t("branch.hoursHint")}>
+          <HoursEditor branchId={branch.id} initial={branch.hours} />
+        </Section>
+
+        <Section id="rules" title={t("branch.rulesTitle")} hint={t("branch.rulesHint")}>
+          <BookingRulesEditor branchId={branch.id} initial={resolveBookingSettings(branch.bookingSettings)} />
+        </Section>
+
+        <Section id="zones" title={t("floor.zonesTitle")} hint={t("floor.zonesHint")}>
+          <ZonesEditor branchId={branch.id} zones={layout.zones} tables={layout.tables} />
+        </Section>
+
+        <Section id="tables" title={t("floor.tablesTitle")} hint={t("floor.tablesHint")}>
+          <div className="flex flex-col gap-4">
+            <TableBatchForm
+              key={layout.tables.length}
+              branchId={branch.id}
+              zones={layout.zones}
+              nextNumber={nextTableNumber(layout.tables.map((tb) => tb.label))}
+            />
+            <TablesEditor branchId={branch.id} zones={layout.zones} tables={layout.tables} />
+          </div>
+        </Section>
+      </main>
+    </>
+  );
+}
