@@ -1,0 +1,31 @@
+CREATE TABLE "listings" (
+	"id" text PRIMARY KEY NOT NULL,
+	"name" text NOT NULL,
+	"aliases" text[] DEFAULT '{}' NOT NULL,
+	"kind" text NOT NULL,
+	"phone" text,
+	"other_phones" text[] DEFAULT '{}' NOT NULL,
+	"phone_reliability" text NOT NULL,
+	"district" text NOT NULL,
+	"address" text,
+	"lat" double precision NOT NULL,
+	"lon" double precision NOT NULL,
+	"cuisines" text[] DEFAULT '{}' NOT NULL,
+	"tags" text[] DEFAULT '{}' NOT NULL,
+	"hours" text,
+	"opening_hours" text,
+	"instagram" text,
+	"links" jsonb DEFAULT '{}'::jsonb NOT NULL,
+	"email" text,
+	"details" jsonb DEFAULT '{}'::jsonb NOT NULL,
+	"sources" text[] DEFAULT '{}' NOT NULL,
+	"source_ids" text[] DEFAULT '{}' NOT NULL,
+	"osm_url" text,
+	"source_updated_on" date,
+	"position" integer NOT NULL,
+	"is_visible" boolean NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE INDEX "listings_visible_idx" ON "listings" USING btree ("is_visible","position");

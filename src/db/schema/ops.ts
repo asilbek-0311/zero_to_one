@@ -44,7 +44,7 @@ export const listingEvents = pgTable(
   "listing_events",
   {
     id: id(),
-    /** Id in src/lib/listings/listings.json. */
+    /** `listings.id`. No foreign key: the numbers outlive a removed place. */
     listingId: text("listing_id").notNull(),
     action: text("action", { enum: ["reveal", "copy", "call"] }).notNull(),
     /** Tashkent calendar day. */
