@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { canGuestCancel, listMyBookings, splitBookings, type MyBooking } from "@/lib/restaurants/my-bookings";
 import { pickLocalized, type PublicLocale } from "@/lib/restaurants/presentation";
+import { openInTelegramHref } from "@/lib/telegram/mini-app";
 import { TIMEZONE } from "@/lib/time";
 import { Object3D } from "../../art/Object3D";
 import type { ObjectName } from "../../art/objects";
@@ -125,7 +126,7 @@ export async function MyBookings() {
   // Session lookup compares against the current time: wait for the real request.
   await connection();
   const user = await getCurrentUser();
-  if (!user) return <SignInPanel />;
+  if (!user) return <SignInPanel appHref={openInTelegramHref()} />;
 
   const t = await getTranslations("Me");
   const now = new Date();

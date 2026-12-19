@@ -8,6 +8,7 @@ import { Shape } from "@/components/art/shapes";
 import { Logo } from "@/components/ui/Logo";
 import { Notice } from "@/components/ui/Notice";
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
+import { useMiniApp } from "@/components/telegram/TelegramWebAppProvider";
 import type { AdminLocale } from "@/lib/admin/locales";
 import { pollOutcome, RATE_LIMITED_STATUS } from "@/lib/auth/login-poll";
 import { LocaleSwitch } from "../shell/LocaleSwitch";
@@ -33,6 +34,9 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [botUrl, setBotUrl] = useState<string | null>(null);
   const tokenRef = useRef<string | null>(null);
+  // Inside the Mini App the session comes from initData: no sign-in button.
+  const miniApp = useMiniApp();
+  const miniAppSigningIn = miniApp.status === "starting" || miniApp.status === "signed_in";
 
   useEffect(() => {
     if (phase !== "waiting") return;
@@ -103,10 +107,17 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
               <p className="text-base leading-relaxed text-muted">{t("hint")}</p>
             </div>
 
-            <button type="button" onClick={start} disabled={phase === "starting"} className={cx(BUTTON.accent, "min-h-16 w-full text-[17px]")}>
-              <TelegramIcon />
-              {phase === "starting" ? t("starting") : t("button")}
-            </button>
+            {miniAppSigningIn ? (
+              <p role="status" aria-busy="true" className="flex items-center gap-3 rounded-md bg-tile p-5 text-[15px] font-semibold">
+                <span className="admin-pulse size-2.5 rounded-full bg-alert-dot" aria-hidden />
+                {t("miniApp")}
+              </p>
+            ) : (
+              <button type="button" onClick={start} disabled={phase === "starting"} className={cx(BUTTON.accent, "min-h-16 w-full text-[17px]")}>
+                <TelegramIcon />
+                {phase === "starting" ? t("starting") : t("button")}
+              </button>
+            )}
 
             {phase === "waiting" && (
               <div role="status" className="admin-fade-in flex flex-col items-start gap-3 rounded-md bg-tile p-5 text-[15px]">

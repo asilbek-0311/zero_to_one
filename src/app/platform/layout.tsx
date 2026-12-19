@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { AdminBootScreen } from "@/components/admin/shell/AdminBootScreen";
 import { PlatformRoot } from "@/components/platform/shell/PlatformRoot";
+import { TelegramWebAppProvider } from "@/components/telegram/TelegramWebAppProvider";
 import { onest } from "../fonts";
 import "../globals.css";
 import "../admin/admin.css";
@@ -26,9 +27,11 @@ export default function PlatformLayout({ children }: LayoutProps<"/platform">) {
   return (
     <html lang="uz" className={onest.variable}>
       <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
-        <Suspense fallback={<AdminBootScreen />}>
-          <PlatformRoot>{children}</PlatformRoot>
-        </Suspense>
+        <TelegramWebAppProvider>
+          <Suspense fallback={<AdminBootScreen />}>
+            <PlatformRoot>{children}</PlatformRoot>
+          </Suspense>
+        </TelegramWebAppProvider>
       </body>
     </html>
   );

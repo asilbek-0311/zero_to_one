@@ -11,7 +11,8 @@
     "myBookings": "Bronlarim",
     "skipToContent": "Asosiy qismga o'tish",
     "language": "Til",
-    "main": "Asosiy menyu"
+    "main": "Asosiy menyu",
+    "openInTelegram": "Telegramda ochish"
   },
   "Footer": {
     "tagline": "Toshkent restoranlarida stol band qilish. Qo'ng'iroqsiz, Telegram orqali tasdiq.",
@@ -173,7 +174,20 @@
       "day": "Kunduzi",
       "evening": "Kechqurun"
     },
-    "calendarTitle": "{name} — stol broni"
+    "calendarTitle": "{name} — stol broni",
+    "app": {
+      "submit": "Bronni tasdiqlash",
+      "holdNote": "Stol siz uchun {minutes} daqiqa ushlab turiladi. Telegram telefon raqamingizni bir marta so'raydi.",
+      "title": "Bronni tasdiqlang",
+      "body": "Telegram telefon raqamingizni so'raydi — restoran siz bilan bog'lana olishi uchun. Raqam faqat bir marta so'raladi.",
+      "confirm": "Bronni tasdiqlash",
+      "waitingPhone": "Telefon raqami kutilmoqda…",
+      "confirming": "Tasdiqlanmoqda…",
+      "phoneDeclined": "Bronni tasdiqlash uchun telefon raqami kerak. Qaytadan bosing va raqamni yuboring.",
+      "phoneTimeout": "Raqamni olib bo'lmadi. Joyband botidagi xabarni ko'ring va qaytadan urinib ko'ring.",
+      "bookingLimit": "Bu restoranda faol bronlaringiz juda ko'p. Avvalgisini bekor qiling yoki restoranga qo'ng'iroq qiling.",
+      "error": "Nimadir xato ketdi. Qaytadan urinib ko'ring."
+    }
   },
   "Me": {
     "metaTitle": "Bronlarim | Joyband",
@@ -216,7 +230,9 @@
       "expired": "Muddati o'tgan"
     },
     "addToCalendar": "Taqvimga qo'shish",
-    "calendarTitle": "{name} — stol broni"
+    "calendarTitle": "{name} — stol broni",
+    "signInMiniApp": "Telegram orqali kirilmoqda…",
+    "openInTelegram": "Joyband'ni Telegramda ochish"
   },
   "Taxonomy": {
     "cuisine": {

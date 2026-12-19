@@ -23,6 +23,8 @@ interface DetailsFormProps {
   holdMinutes: number;
   cancelCutoffHours: number;
   submitting: boolean;
+  /** Inside the Mini App: the guest confirms here, no trip to the bot. */
+  inApp?: boolean;
   error: string | null;
   /** Back to choosing the day and time. */
   onBack: () => void;
@@ -39,6 +41,7 @@ export function DetailsForm({
   holdMinutes,
   cancelCutoffHours,
   submitting,
+  inApp = false,
   error,
   onBack,
   onSubmit,
@@ -131,13 +134,14 @@ export function DetailsForm({
 
       <div className="flex flex-col gap-4">
         <button type="submit" disabled={submitting} className={BTN.wide}>
-          {submitting ? t("submitting") : t("submit")}
+          {submitting ? t("submitting") : inApp ? t("app.submit") : t("submit")}
           <span className="flex size-11 items-center justify-center rounded-full bg-lime text-ink">
             <TelegramIcon />
           </span>
         </button>
         <p className="text-sm leading-relaxed text-muted">
-          {t("holdNote", { minutes: holdMinutes })} {t("cancelNote", { hours: cancelCutoffHours })}
+          {inApp ? t("app.holdNote", { minutes: holdMinutes }) : t("holdNote", { minutes: holdMinutes })}{" "}
+          {t("cancelNote", { hours: cancelCutoffHours })}
         </p>
       </div>
     </form>

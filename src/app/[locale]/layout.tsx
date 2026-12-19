@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { MobileTabBar } from "@/components/public/NavTabs";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader } from "@/components/public/SiteHeader";
+import { TelegramWebAppProvider } from "@/components/telegram/TelegramWebAppProvider";
 import { routing } from "@/i18n/routing";
 import { showDemo } from "@/lib/restaurants/visibility";
 import { onest } from "../fonts";
@@ -35,6 +36,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} className={onest.variable}>
       <body className="min-h-dvh bg-canvas font-sans text-ink">
         <NextIntlClientProvider>
+          <TelegramWebAppProvider locales={routing.locales}>
           <a
             href="#content"
             className="sr-only z-50 rounded-md bg-coal px-5 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -49,6 +51,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <Suspense fallback={null}>
             <MobileTabBar />
           </Suspense>
+          </TelegramWebAppProvider>
         </NextIntlClientProvider>
       </body>
     </html>

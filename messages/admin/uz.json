@@ -27,7 +27,8 @@
       "expired": "Havola eskirdi. Qaytadan bosing.",
       "error": "Kirishni boshlab boʻlmadi. Birozdan soʻng qayta urinib koʻring.",
       "rateLimited": "Urinishlar juda koʻp. Bir daqiqa kutib, qayta bosing.",
-      "staffOnly": "Faqat restoran xodimlari uchun. Kirish uchun restoran egasi sizni taklif qilgan boʻlishi kerak."
+      "staffOnly": "Faqat restoran xodimlari uchun. Kirish uchun restoran egasi sizni taklif qilgan boʻlishi kerak.",
+      "miniApp": "Telegram orqali kirilmoqda…"
     },
     "account": {
       "language": "Til",

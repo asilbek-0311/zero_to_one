@@ -3,11 +3,13 @@
 import { Minus, Phone, Plus, RotateCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { createDraftAction, getSlotsAction } from "@/app/[locale]/r/[slug]/actions";
+import { createDraftAction, getSlotsAction, releaseDraftInApp } from "@/app/[locale]/r/[slug]/actions";
+import { useMiniApp } from "@/components/telegram/TelegramWebAppProvider";
 import { Notice } from "@/components/ui/Notice";
 import { BTN } from "@/components/ui/styles";
 import { ConfirmPanel } from "./ConfirmPanel";
 import { DetailsForm, type DetailsValues } from "./DetailsForm";
+import { InAppConfirmPanel } from "./InAppConfirmPanel";
 import { StepBar } from "./StepBar";
 import type { BookingWidgetProps, DraftInfo } from "./types";
 
@@ -45,6 +47,9 @@ export function BookingWidget(props: BookingWidgetProps) {
   const [error, setError] = useState<string | null>(null);
   const [submitting, startSubmit] = useTransition();
   const request = useRef(0);
+  // Signed in through the Mini App, on a Telegram that can share the contact (6.9+): skip the deep link.
+  const miniApp = useMiniApp();
+  const inApp = miniApp.status === "signed_in" && Boolean(miniApp.webApp?.requestContact) && miniApp.webApp?.isVersionAtLeast("6.9") === true;
 
   // Each step replaces the one before it in the same card, so bring the card
   // back to its top and move focus along (not on first render).
@@ -106,6 +111,7 @@ export function BookingWidget(props: BookingWidgetProps) {
           endsAt: result.endsAt,
           partySize: party,
           summary: t("summary", { date: dateLabel, time, guests: tc("guests", { count: party }) }),
+          bound: result.bound,
         });
       } catch {
         setError(t("errors.generic"));
@@ -114,23 +120,28 @@ export function BookingWidget(props: BookingWidgetProps) {
   }
 
   if (draft) {
+    const confirmInApp = inApp && draft.bound;
+    const restart = () => {
+      const bookingId = draft.bookingId;
+      setDraft(null);
+      setSlots({ kind: "loading" });
+      setTime(null);
+      // In Telegram's iframe the path-scoped draft cookie is not sent: release through the session.
+      const release = confirmInApp
+        ? releaseDraftInApp({ bookingId })
+        : fetch(`/api/bookings/${bookingId}/status`, { method: "DELETE" });
+      void release.catch(() => undefined).finally(() => void loadSlots(date, party));
+    };
+    const Panel = confirmInApp ? InAppConfirmPanel : ConfirmPanel;
     return (
-      <ConfirmPanel
+      <Panel
         key={draft.bookingId}
         draft={draft}
         slug={props.slug}
         restaurantName={props.restaurantName}
         address={props.address}
         phone={props.phone}
-        onRestart={() => {
-          const bookingId = draft.bookingId;
-          setDraft(null);
-          setSlots({ kind: "loading" });
-          setTime(null);
-          void fetch(`/api/bookings/${bookingId}/status`, { method: "DELETE" })
-            .catch(() => undefined)
-            .finally(() => void loadSlots(date, party));
-        }}
+        onRestart={restart}
       />
     );
   }
@@ -148,6 +159,7 @@ export function BookingWidget(props: BookingWidgetProps) {
           holdMinutes={props.holdMinutes}
           cancelCutoffHours={props.cancelCutoffHours}
           submitting={submitting}
+          inApp={inApp}
           error={error}
           onBack={() => {
             setError(null);

@@ -36,4 +36,6 @@ export interface DraftInfo {
   endsAt: string;
   partySize: number;
   summary: string;
+  /** Bound to the signed-in user, so the Mini App can confirm it in place. */
+  bound: boolean;
 }

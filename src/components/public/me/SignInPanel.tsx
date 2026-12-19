@@ -7,6 +7,7 @@ import { Object3D } from "@/components/art/Object3D";
 import { Shape } from "@/components/art/shapes";
 import { BTN } from "@/components/ui/styles";
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
+import { useMiniApp } from "@/components/telegram/TelegramWebAppProvider";
 import { pollOutcome, RATE_LIMITED_STATUS } from "@/lib/auth/login-poll";
 
 type State =
@@ -22,11 +23,14 @@ const POLL_MS = 2500;
 /**
  * Web sign-in through the bot deep link (SPEC-MVP 2, step 10):
  * POST /api/auth/telegram/start -> open botUrl -> poll status -> refresh.
+ * Inside the Mini App the guest is signed in automatically, so this shows a
+ * short "signing in" state instead (it falls back to the panel if that fails).
  */
-export function SignInPanel() {
+export function SignInPanel({ appHref }: { appHref: string | null }) {
   const t = useTranslations("Me");
   const router = useRouter();
   const [state, setState] = useState<State>({ kind: "idle" });
+  const miniApp = useMiniApp();
 
   async function start() {
     setState({ kind: "starting" });
@@ -87,6 +91,15 @@ export function SignInPanel() {
 
   const note = "text-[15px] leading-relaxed text-white/85";
 
+  if (miniApp.status === "starting" || miniApp.status === "signed_in") {
+    return (
+      <div role="status" aria-busy="true" className="flex items-center gap-3 rounded-xl bg-tile px-6 py-8 text-base font-semibold">
+        <span aria-hidden="true" className="size-2.5 shrink-0 animate-pulse rounded-full bg-alert-dot" />
+        {t("signInMiniApp")}
+      </div>
+    );
+  }
+
   return (
     <section aria-labelledby="signin-title" className="relative isolate overflow-hidden rounded-xl bg-coal px-6 pt-8 pb-8 text-white md:px-14 md:py-16">
       <Shape name="star" className="absolute -top-24 -right-20 -z-10 h-80 text-art-teal md:-top-40 md:-right-10 md:h-[42rem]" />
@@ -117,6 +130,11 @@ export function SignInPanel() {
               </button>
             )}
             {state.kind === "expired" && <p className={note}>{t("signInExpired")}</p>}
+            {appHref && miniApp.status === "off" && (
+              <a href={appHref} target="_blank" rel="noopener noreferrer" className="rounded-sm text-[15px] font-semibold text-lime underline underline-offset-4">
+                {t("openInTelegram")}
+              </a>
+            )}
             {state.kind === "rate_limited" && (
               <p role="alert" className={note}>
                 {t("signInRateLimited")}
