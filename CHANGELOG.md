@@ -13,6 +13,13 @@
 - `lucide-react` added for icons.
 - Tests: 461 unit, 111 database, 22 end-to-end.
 
+## Unreleased — Phase 3 guest site completion & Platform admin polish
+
+- Added city discovery pages (`/[locale]/[city]`, e.g. `/uz/tashkent`, `/ru/tashkent`) with localized city names, SEO metadata, sitemap entries, and HTTP 404 for unknown cities.
+- Added RFC 5545 `.ics` "Add to calendar" downloads (`src/lib/bookings/ics.ts`, `AddToCalendarLink.tsx`) on the booking confirmation done screen and upcoming bookings in `/me`.
+- Made "No Telegram? Call to book" visible up front in the restaurant page booking widget whenever the branch has a phone number.
+- Closed Platform admin gaps: added two-step delete restaurant and delete branch actions (refusing when active/upcoming blocking bookings exist), and widened the pre-sign-in `jb_admin_locale` cookie path to `/` so language switching works on `/platform` before sign-in too.
+
 ## Unreleased — Phase 2–4 follow-ups
 
 - Auto-confirmed bookings now notify the branch staff chat without buttons (`booking_confirmed` with `audience: "staff"`).

@@ -15,6 +15,7 @@ import { TableBatchForm } from "@/components/platform/floor/TableBatchForm";
 import { TablesEditor } from "@/components/platform/floor/TablesEditor";
 import { ZonesEditor } from "@/components/platform/floor/ZonesEditor";
 import { PlatformHeader } from "@/components/platform/shell/PlatformHeader";
+import { DeleteEntityButton } from "@/components/platform/ui/DeleteEntityButton";
 import { StatusControl } from "@/components/platform/ui/StatusControl";
 import { loadLayout } from "@/lib/admin/queries";
 import { resolveBookingSettings } from "@/lib/booking-settings";
@@ -132,6 +133,10 @@ async function BranchDetail({ params }: Props) {
             />
             <TablesEditor branchId={branch.id} zones={layout.zones} tables={layout.tables} />
           </div>
+        </Section>
+
+        <Section id="danger" title={t("branch.dangerTitle")} hint={t("branch.dangerHint")}>
+          <DeleteEntityButton kind="branch" id={branch.id} redirectTo={`/platform/r/${restaurant.id}`} />
         </Section>
       </main>
     </>

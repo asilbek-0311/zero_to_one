@@ -1,6 +1,6 @@
 "use client";
 
-import { Minus, Plus, RotateCw } from "lucide-react";
+import { Minus, Phone, Plus, RotateCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { createDraftAction, getSlotsAction } from "@/app/[locale]/r/[slug]/actions";
@@ -102,6 +102,9 @@ export function BookingWidget(props: BookingWidgetProps) {
           bookingId: result.bookingId,
           botUrl: result.botUrl,
           expiresAt: result.expiresAt,
+          startsAt: result.startsAt,
+          endsAt: result.endsAt,
+          partySize: party,
           summary: t("summary", { date: dateLabel, time, guests: tc("guests", { count: party }) }),
         });
       } catch {
@@ -115,7 +118,9 @@ export function BookingWidget(props: BookingWidgetProps) {
       <ConfirmPanel
         key={draft.bookingId}
         draft={draft}
+        slug={props.slug}
         restaurantName={props.restaurantName}
+        address={props.address}
         phone={props.phone}
         onRestart={() => {
           const bookingId = draft.bookingId;
@@ -260,6 +265,15 @@ export function BookingWidget(props: BookingWidgetProps) {
       </fieldset>
 
       {error && <Notice role="alert">{error}</Notice>}
+
+      {props.phone && (
+        <div className="flex flex-col gap-2 border-t border-line pt-5">
+          <p className="text-[15px] font-semibold">{t("confirm.noTelegram")}</p>
+          <a href={`tel:${props.phone.replace(/[^\d+]/g, "")}`} className={`${BTN.soft} w-full`}>
+            <Phone aria-hidden size={18} strokeWidth={2.4} /> {t("confirm.call", { phone: props.phone })}
+          </a>
+        </div>
+      )}
     </div>
   );
 }

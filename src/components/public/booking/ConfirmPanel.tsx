@@ -6,20 +6,24 @@ import { Object3D } from "@/components/art/Object3D";
 import { BTN } from "@/components/ui/styles";
 import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { Link } from "@/i18n/navigation";
+import { AddToCalendarLink } from "../AddToCalendarLink";
 import { StepBar } from "./StepBar";
 import type { DraftInfo } from "./types";
 import { formatMmSs, useCountdown, useDraftStatus } from "./useDraftStatus";
 
 interface ConfirmPanelProps {
   draft: DraftInfo;
+  slug: string;
   restaurantName: string;
+  address: string | null;
   phone: string | null;
   onRestart: () => void;
 }
 
 /** "Confirm in Telegram" and its outcomes (SPEC-MVP 2, steps 3–6). */
-export function ConfirmPanel({ draft, restaurantName, phone, onRestart }: ConfirmPanelProps) {
+export function ConfirmPanel({ draft, slug, restaurantName, address, phone, onRestart }: ConfirmPanelProps) {
   const t = useTranslations("Booking");
+  const tc = useTranslations("Common");
   const phase = useDraftStatus(draft.bookingId);
   const seconds = useCountdown(draft.expiresAt);
 
@@ -37,9 +41,24 @@ export function ConfirmPanel({ draft, restaurantName, phone, onRestart }: Confir
           </p>
         </div>
         <p className="text-base leading-relaxed text-muted">{confirmed ? t("done.confirmedBody") : t("done.requestedBody")}</p>
-        <Link href="/me" className={`${BTN.primary} w-full`}>
-          {t("done.myBookings")}
-        </Link>
+        <div className="flex flex-col gap-2.5">
+          <Link href="/me" className={`${BTN.primary} w-full`}>
+            {t("done.myBookings")}
+          </Link>
+          <AddToCalendarLink
+            event={{
+              uid: draft.bookingId,
+              summary: t("calendarTitle", { name: restaurantName }),
+              location: address,
+              description: [tc("guests", { count: draft.partySize }), phone].filter(Boolean).join(", "),
+              startsAt: draft.startsAt,
+              endsAt: draft.endsAt,
+            }}
+            filename={`joyband-${slug}.ics`}
+            label={t("done.addToCalendar")}
+            className={`${BTN.soft} w-full`}
+          />
+        </div>
       </div>
     );
   }

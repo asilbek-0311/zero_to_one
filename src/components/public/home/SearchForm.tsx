@@ -14,6 +14,7 @@ interface SearchFormProps {
   filters: DiscoveryFilters;
   dates: readonly DateOption[];
   maxParty?: number;
+  basePath?: string;
 }
 
 const TIMES = ["12:00", "13:00", "14:00", "18:00", "19:00", "20:00", "21:00", "22:00"];
@@ -53,13 +54,14 @@ function Field({ id, label, Icon, select = false, half = false, className = "", 
  * Plain GET form: works without JavaScript, and every filter lands in the URL
  * so a search can be shared (SPEC 5.2).
  */
-export async function SearchForm({ locale, filters, dates, maxParty = 12 }: SearchFormProps) {
+export async function SearchForm({ locale, filters, dates, maxParty = 12, basePath = "/" }: SearchFormProps) {
   const t = await getTranslations("Home");
   const tc = await getTranslations("Common");
+  const action = basePath === "/" ? `/${locale}` : `/${locale}${basePath}`;
   return (
     <form
       role="search"
-      action={`/${locale}`}
+      action={action}
       method="get"
       className="grid grid-cols-2 gap-2.5 rounded-lg bg-surface p-3 shadow-float md:p-4 lg:grid-cols-[minmax(0,1.7fr)_repeat(3,minmax(0,1fr))_auto]"
     >

@@ -165,13 +165,15 @@
       "requestedBody": "Ресторан рассматривает ваш запрос. Ответ придёт в Telegram.",
       "confirmedTitle": "Столик забронирован",
       "confirmedBody": "Всё готово. За 3 часа до визита пришлём напоминание в Telegram.",
-      "myBookings": "Мои брони"
+      "myBookings": "Мои брони",
+      "addToCalendar": "Добавить в календарь (.ics)"
     },
     "step": "Шаг {n} из {total}",
     "part": {
       "day": "Днём",
       "evening": "Вечером"
-    }
+    },
+    "calendarTitle": "{name} — бронь столика"
   },
   "Me": {
     "metaTitle": "Мои брони | Joyband",
@@ -212,7 +214,9 @@
       "cancelled": "Отменена",
       "no_show": "Неявка",
       "expired": "Истекла"
-    }
+    },
+    "addToCalendar": "В календарь",
+    "calendarTitle": "{name} — бронь столика"
   },
   "Taxonomy": {
     "cuisine": {
@@ -266,5 +270,16 @@
     "guests": "{count, plural, one {# гость} few {# гостя} many {# гостей} other {# гостя}}",
     "loading": "Загрузка…",
     "demo": "Демо"
+  },
+  "City": {
+    "metaTitle": "Рестораны ({city}) — бронирование столиков | Joyband",
+    "metaDescription": "Бронирование столиков в ресторанах ({city}): смотрите свободное время и получайте подтверждение в Telegram.",
+    "eyebrow": "{city}",
+    "headline": "Рестораны: {city}",
+    "subline": "Смотрите свободное время в ресторанах ({city}) и бронируйте столик онлайн за несколько секунд.",
+    "seoTitle": "Бронирование столиков: {city}",
+    "seoBody": "Через Joyband легко найти свободные столики в ресторанах ({city}), отфильтровать по кухне и среднему чеку и забронировать онлайн без звонков.",
+    "notFound": "Город не найден",
+    "allRestaurants": "Все рестораны"
   }
 }

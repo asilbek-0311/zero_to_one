@@ -8,10 +8,12 @@ import { discoveryQuery, PRICE_LEVELS, type DiscoveryFilters } from "@/lib/resta
 interface CuisineTilesProps {
   filters: DiscoveryFilters;
   cuisines: readonly string[];
+  /** Page the filter links stay on: the home page or a city page. */
+  basePath?: string;
 }
 
 /** Cuisine filter as picture tiles. Plain links: shareable and back-button friendly. */
-export async function CuisineTiles({ filters, cuisines }: CuisineTilesProps) {
+export async function CuisineTiles({ filters, cuisines, basePath = "/" }: CuisineTilesProps) {
   const t = await getTranslations("Home");
   const tx = await getTranslations("Taxonomy");
 
@@ -26,7 +28,7 @@ export async function CuisineTiles({ filters, cuisines }: CuisineTilesProps) {
         {tiles.map(({ key, label, art, active, cuisine }) => (
           <li key={key} className="snap-start">
             <Link
-              href={{ pathname: "/", query: discoveryQuery({ ...filters, cuisine: active ? null : cuisine }) }}
+              href={{ pathname: basePath, query: discoveryQuery({ ...filters, cuisine: active ? null : cuisine }) }}
               scroll={false}
               aria-current={active ? "true" : undefined}
               className={`group relative block rounded-lg ${active ? "shadow-[0_0_0_3px_var(--color-canvas),0_0_0_6px_var(--color-coal)]" : ""}`}
@@ -57,7 +59,7 @@ export async function CuisineTiles({ filters, cuisines }: CuisineTilesProps) {
 }
 
 /** Price filter as a small segmented control. */
-export async function PriceFilter({ filters }: { filters: DiscoveryFilters }) {
+export async function PriceFilter({ filters, basePath = "/" }: Omit<CuisineTilesProps, "cuisines">) {
   const t = await getTranslations("Home");
   const tx = await getTranslations("Taxonomy");
   return (
@@ -69,7 +71,7 @@ export async function PriceFilter({ filters }: { filters: DiscoveryFilters }) {
           return (
             <li key={level}>
               <Link
-                href={{ pathname: "/", query: discoveryQuery({ ...filters, price: active ? null : level }) }}
+                href={{ pathname: basePath, query: discoveryQuery({ ...filters, price: active ? null : level }) }}
                 scroll={false}
                 aria-current={active ? "true" : undefined}
                 aria-label={`${t("price")}: ${t("priceUpTo", { level: tx(`price.${level}`) })}`}

@@ -1,9 +1,9 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq, gt, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db/client";
-import { branches, restaurants, users } from "@/db/schema";
+import { BLOCKING_STATUSES, bookings, branches, restaurants, users } from "@/db/schema";
 import { createRestaurantSchema, localeSchema, setStatusSchema, updateRestaurantSchema } from "../schemas";
 import type { PlatformResult } from "../types";
 import { fail, requirePlatformAdmin, result, revalidatePublic } from "./shared";
@@ -74,6 +74,52 @@ export async function setRestaurantStatusAction(input: z.input<typeof setStatusS
     return { ok: true };
   } catch (error) {
     return fail(error, "setRestaurantStatus");
+  }
+}
+
+const deleteRestaurantSchema = z.object({ restaurantId: z.uuid() });
+
+/**
+ * Permanently delete a restaurant and its branches. Refuses if any branch
+ * still has active/upcoming blocking bookings (hide it instead).
+ */
+export async function deleteRestaurantAction(
+  input: z.input<typeof deleteRestaurantSchema>,
+): Promise<PlatformResult> {
+  const parsed = deleteRestaurantSchema.safeParse(input);
+  if (!parsed.success) return result("invalid");
+  if (!(await requirePlatformAdmin())) return result("forbidden");
+
+  try {
+    const branchRows = await db
+      .select({ id: branches.id, slug: branches.slug })
+      .from(branches)
+      .where(eq(branches.restaurantId, parsed.data.restaurantId));
+
+    if (branchRows.length > 0) {
+      const [active] = await db
+        .select({ id: bookings.id })
+        .from(bookings)
+        .where(
+          and(
+            inArray(bookings.branchId, branchRows.map((b) => b.id)),
+            inArray(bookings.status, [...BLOCKING_STATUSES]),
+            gt(bookings.blockedUntil, new Date()),
+          ),
+        )
+        .limit(1);
+      if (active) return result("has_bookings");
+    }
+
+    const deleted = await db
+      .delete(restaurants)
+      .where(eq(restaurants.id, parsed.data.restaurantId))
+      .returning({ id: restaurants.id });
+    if (deleted.length === 0) return result("not_found");
+    revalidatePublic(branchRows.map((b) => b.slug));
+    return { ok: true };
+  } catch (error) {
+    return fail(error, "deleteRestaurant");
   }
 }
 

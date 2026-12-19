@@ -44,6 +44,9 @@ const siblingNames = (all: readonly BranchCard[], card: BranchCard) =>
 interface DiscoveryProps {
   locale: PublicLocale;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
+  /** Optional city slug filter (for `/[locale]/[city]` pages). */
+  city?: string;
+  basePath?: string;
 }
 
 /**
@@ -51,20 +54,21 @@ interface DiscoveryProps {
  * Reads the URL and live availability, so it renders per request inside
  * <Suspense>; the branch list itself comes from the cache.
  */
-export async function Discovery({ locale, searchParams }: DiscoveryProps) {
+export async function Discovery({ locale, searchParams, city, basePath = "/" }: DiscoveryProps) {
   const filters = parseDiscoveryParams(await searchParams);
   await connection();
   const now = new Date();
   const today = toLocalDate(now);
   const date = clampDate(filters.date, today, DISCOVERY_DAYS - 1);
 
-  const [t, tx, tb, format, all] = await Promise.all([
+  const [t, tx, tb, format, published] = await Promise.all([
     getTranslations("Home"),
     getTranslations("Taxonomy"),
     getTranslations("Booking"),
     getFormatter(),
     listPublishedBranches(showDemo()),
   ]);
+  const all = city ? published.filter((card) => card.city.toLowerCase() === city.toLowerCase()) : published;
 
   const dayLabel = (value: string, index: number) =>
     index === 0
@@ -96,14 +100,14 @@ export async function Discovery({ locale, searchParams }: DiscoveryProps) {
   return (
     <>
       <div className="relative z-10 -mt-14">
-        <SearchForm locale={locale} filters={{ ...filters, date }} dates={dates} />
+        <SearchForm locale={locale} filters={{ ...filters, date }} dates={dates} basePath={basePath} />
       </div>
 
       <section aria-labelledby="cuisine-title" className="mt-12 flex flex-col gap-5 md:mt-16">
         <h2 id="cuisine-title" className="type-h2">
           {t("cuisineTitle")}
         </h2>
-        <CuisineTiles filters={filters} cuisines={cuisinesPresent} />
+        <CuisineTiles filters={filters} cuisines={cuisinesPresent} basePath={basePath} />
       </section>
 
       <section aria-labelledby="results-title" className="mt-12 flex flex-col gap-5 md:mt-16 md:gap-7">
@@ -116,7 +120,7 @@ export async function Discovery({ locale, searchParams }: DiscoveryProps) {
               {t("resultsSummary", { count: rows.length, date: dateLabel })}
             </p>
           </div>
-          <PriceFilter filters={filters} />
+          <PriceFilter filters={filters} basePath={basePath} />
         </div>
 
         {rows.length === 0 ? (
@@ -124,7 +128,7 @@ export async function Discovery({ locale, searchParams }: DiscoveryProps) {
             <Object3D name="plate" sizes="260px" className="w-60" />
             <p className="max-w-sm text-base leading-relaxed text-muted">{all.length === 0 ? t("emptyCatalog") : t("noResults")}</p>
             {hasFilters && (
-              <Link href="/" className={BTN.primary}>
+              <Link href={basePath} className={BTN.primary}>
                 {t("clearFilters")}
               </Link>
             )}

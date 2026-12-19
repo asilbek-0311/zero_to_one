@@ -12,6 +12,7 @@ export interface DateChoice {
 export interface BookingWidgetProps {
   slug: string;
   restaurantName: string;
+  address: string | null;
   phone: string | null;
   maxParty: number;
   holdMinutes: number;
@@ -31,5 +32,8 @@ export interface DraftInfo {
   bookingId: string;
   botUrl: string;
   expiresAt: string;
+  startsAt: string;
+  endsAt: string;
+  partySize: number;
   summary: string;
 }

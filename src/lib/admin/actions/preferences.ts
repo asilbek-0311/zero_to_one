@@ -24,12 +24,13 @@ export async function setMyLocale(locale: string): Promise<ActionResult> {
   if (!user) {
     const store = await cookies();
     store.set(ADMIN_LOCALE_COOKIE, parsed.data, {
-      path: "/admin",
+      path: "/",
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
       maxAge: 60 * 60 * 24 * 365,
     });
     revalidatePath("/admin", "layout");
+    revalidatePath("/platform", "layout");
     return { ok: true };
   }
   try {
@@ -38,5 +39,6 @@ export async function setMyLocale(locale: string): Promise<ActionResult> {
     return fail(error, "setMyLocale");
   }
   revalidatePath("/admin", "layout");
+  revalidatePath("/platform", "layout");
   return { ok: true };
 }

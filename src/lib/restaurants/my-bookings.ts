@@ -17,12 +17,16 @@ const myBookingColumns = {
   id: bookings.id,
   status: bookings.status,
   startsAt: bookings.startsAt,
+  endsAt: bookings.endsAt,
   partySize: bookings.partySize,
   occasion: bookings.occasion,
   tableLabel: diningTables.label,
   branchSlug: branches.slug,
   branchName: branches.name,
   branchPhone: branches.phone,
+  addressUz: branches.addressUz,
+  addressRu: branches.addressRu,
+  addressEn: branches.addressEn,
   restaurantSlug: restaurants.slug,
   bookingSettings: branches.bookingSettings,
 };
@@ -31,12 +35,16 @@ export interface MyBooking {
   id: string;
   status: BookingStatus;
   startsAt: Date;
+  endsAt: Date;
   partySize: number;
   occasion: string | null;
   tableLabel: string | null;
   branchSlug: string;
   branchName: string;
   branchPhone: string | null;
+  addressUz: string | null;
+  addressRu: string | null;
+  addressEn: string | null;
   restaurantSlug: string;
   cancelCutoffMinutes: number;
 }

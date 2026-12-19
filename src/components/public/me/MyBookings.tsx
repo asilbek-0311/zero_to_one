@@ -1,14 +1,16 @@
 import { Phone } from "lucide-react";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { db } from "@/db/client";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { canGuestCancel, listMyBookings, splitBookings, type MyBooking } from "@/lib/restaurants/my-bookings";
+import { pickLocalized, type PublicLocale } from "@/lib/restaurants/presentation";
 import { TIMEZONE } from "@/lib/time";
 import { Object3D } from "../../art/Object3D";
 import type { ObjectName } from "../../art/objects";
 import { BTN } from "../../ui/styles";
+import { AddToCalendarLink } from "../AddToCalendarLink";
 import { CancelBookingButton } from "./CancelBookingButton";
 import { LogoutButton } from "./LogoutButton";
 import { SignInPanel } from "./SignInPanel";
@@ -34,11 +36,14 @@ interface CardProps {
 }
 
 async function BookingCard({ booking, now, main = false, upcoming = false }: CardProps) {
-  const [t, tc, format] = await Promise.all([getTranslations("Me"), getTranslations("Common"), getFormatter()]);
+  const [t, tc, format, locale] = await Promise.all([getTranslations("Me"), getTranslations("Common"), getFormatter(), getLocale()]);
   const day = format.dateTime(booking.startsAt, { weekday: "long", day: "numeric", month: "long", timeZone: TIMEZONE });
   const time = format.dateTime(booking.startsAt, { hour: "2-digit", minute: "2-digit", timeZone: TIMEZONE });
   const cancel = upcoming ? canGuestCancel(booking, now) : "not_cancellable";
   const soft = main ? "text-ink-2" : "text-muted";
+  const detail = [tc("guests", { count: booking.partySize }), booking.tableLabel ? t("table", { label: booking.tableLabel }) : null].filter(Boolean).join(", ");
+  const showCalendar = upcoming && (booking.status === "confirmed" || booking.status === "requested");
+  const address = pickLocalized({ uz: booking.addressUz, ru: booking.addressRu, en: booking.addressEn }, locale as PublicLocale) || null;
 
   return (
     <li
@@ -68,11 +73,30 @@ async function BookingCard({ booking, now, main = false, upcoming = false }: Car
           <time dateTime={booking.startsAt.toISOString()} className="block first-letter:uppercase">
             {day}
           </time>
-          {[tc("guests", { count: booking.partySize }), booking.tableLabel ? t("table", { label: booking.tableLabel }) : null].filter(Boolean).join(", ")}
+          {detail}
         </p>
       </div>
 
-      {cancel === "ok" && <CancelBookingButton bookingId={booking.id} onLime={main} />}
+      {(showCalendar || cancel === "ok") && (
+        <div className="flex flex-wrap items-start gap-2">
+          {showCalendar && (
+            <AddToCalendarLink
+              event={{
+                uid: booking.id,
+                summary: t("calendarTitle", { name: booking.branchName }),
+                location: address,
+                description: [detail, booking.branchPhone].filter(Boolean).join(", "),
+                startsAt: booking.startsAt,
+                endsAt: booking.endsAt,
+              }}
+              filename={`joyband-${booking.branchSlug}.ics`}
+              label={t("addToCalendar")}
+              className={main ? BTN.white : BTN.soft}
+            />
+          )}
+          {cancel === "ok" && <CancelBookingButton bookingId={booking.id} onLime={main} />}
+        </div>
+      )}
       {cancel === "too_late" && (
         <div className="flex flex-col items-start gap-3">
           <p className={`max-w-md text-[15px] ${soft}`}>{t("cancelTooLate")}</p>

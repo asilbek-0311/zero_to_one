@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { db } from "@/db/client";
 import { clampDate, upcomingDates } from "@/lib/restaurants/dates";
 import { DEFAULT_PARTY, parseDiscoveryParams } from "@/lib/restaurants/params";
-import { isKnown, localizePerk, OCCASIONS, type PublicLocale } from "@/lib/restaurants/presentation";
+import { isKnown, localizePerk, OCCASIONS, pickLocalized, type PublicLocale } from "@/lib/restaurants/presentation";
 import type { BranchDetail } from "@/lib/restaurants/queries";
 import { loadBranchSlots, settingsOf } from "@/lib/restaurants/slots-loader";
 import { localMidnight, TIMEZONE, toLocalDate } from "@/lib/time";
@@ -54,10 +54,13 @@ export async function BookingSection({ branch, locale, searchParams }: BookingSe
       .map(([key, text]) => [key, localizePerk(text, locale)]),
   );
 
+  const address = pickLocalized({ uz: branch.addressUz, ru: branch.addressRu, en: branch.addressEn }, locale) || null;
+
   return (
     <BookingWidget
       slug={branch.slug}
       restaurantName={branch.name}
+      address={address}
       phone={branch.phone}
       maxParty={settings.maxPartyOnline}
       holdMinutes={settings.holdMinutes}

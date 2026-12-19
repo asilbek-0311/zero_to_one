@@ -68,9 +68,9 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] Unknown restaurant slug returns HTTP 404 (moved `notFound()` outside `<Suspense>` in `src/app/[locale]/r/[slug]/page.tsx` + localized `not-found.tsx`).
 - [x] Per-locale perk fields (`LocalizedPerk` in `branches.perks`, `localizePerk` with legacy fallback, demo seed updated).
 - [x] Restaurant photos: upload to Neon S3 (private bucket, presigned PUT, `/api/media` proxy) from `/platform` and `/admin` settings (cover, gallery with order, menu image, logo); cover + gallery on restaurant page, cover thumbnails on home. Owner/manager branch profile editing in `/admin` settings. Later: sweep orphaned uploads.
-- [ ] City page (SPEC-MVP scope).
-- [ ] `.ics` "add to calendar" on the booking done screen and `/me`.
-- [ ] "Call to book" visible up front on the restaurant page for guests without Telegram.
+- [x] City page (`/[locale]/[city]` with SEO metadata, sitemap, localized city names and city-filtered discovery; `src/app/[locale]/[city]/page.tsx`).
+- [x] `.ics` "add to calendar" on the booking done screen and `/me` (`src/lib/bookings/ics.ts`, `AddToCalendarLink.tsx`).
+- [x] "Call to book" visible up front on the restaurant page for guests without Telegram (`BookingWidget.tsx`).
 - [x] New UI for guest site, staff app and platform with own 3D objects (`docs/DESIGN.md`, `design/3d`, branch `frontend`). Supersedes the look of `prototype/`; flows are unchanged.
 - [x] E2E (Playwright, `pnpm e2e`, dedicated Neon `e2e` branch, fake Telegram): home, booking manual + auto-confirm, cancel in bot, staff accept, 404s. Runs in CI when `E2E_DATABASE_URL` secret is set.
 
@@ -85,11 +85,11 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] Overview/reports screen (prototype).
 - [x] Tokens: Telegram blue (`--color-telegram`, `--color-telegram-hover`) and stronger border (`--color-hairline-strong`) in `src/app/globals.css`, used in admin UI.
 - [x] Staff invites: owner adds a manager/host (`staff_invites` migration `0002`, `src/lib/auth/staff-invites.ts`, Telegram `/start invite_…` bot flow, owner Team section in `/admin/b/[branchSlug]/settings`).
-- [ ] Branch profile + perks editor for owners in `/admin` settings (platform admin has it; owners don't yet).
+- [x] Branch profile + perks editor for owners in `/admin` settings (`src/components/admin/settings/profile/ProfileForm.tsx`, commit `8410668`).
 
 ## Phase 5 — Pilot launch
 
-- [x] Platform admin `/platform`: restaurants, branches (all listing fields, hours, rules, perks), zones/tables batch setup, publish/unpublish, owner invite via Telegram, members. Gaps: delete restaurant/branch, pre-sign-in language switch (cookie path `/admin`).
+- [x] Platform admin `/platform`: restaurants, branches (all listing fields, hours, rules, perks), zones/tables batch setup, publish/unpublish, delete restaurant/branch (blocked when active bookings exist), owner invite via Telegram, members, pre-sign-in locale cookie (`path: "/"`).
 - [ ] Onboard 1–3 pilot restaurants (owner provides: branches, zones, tables, hours, photos, phone, staff Telegram group). Consider the scraped list on GitHub branch `data` (`data/tashkent_restaurants.*`) for the directory.
 - [ ] Set `SHOW_DEMO=false` in production once real restaurants are live.
 - [ ] Staff training: one-page guide for hosts (uz/ru).

@@ -165,13 +165,15 @@
       "requestedBody": "Restoran so'rovingizni ko'rib chiqmoqda. Javob Telegramga keladi.",
       "confirmedTitle": "Stol band qilindi",
       "confirmedBody": "Hammasi tayyor. Tashrifdan 3 soat oldin Telegramda eslatma olasiz.",
-      "myBookings": "Bronlarimni ko'rish"
+      "myBookings": "Bronlarimni ko'rish",
+      "addToCalendar": "Taqvimga qo'shish (.ics)"
     },
     "step": "{n}-qadam, jami {total}",
     "part": {
       "day": "Kunduzi",
       "evening": "Kechqurun"
-    }
+    },
+    "calendarTitle": "{name} — stol broni"
   },
   "Me": {
     "metaTitle": "Bronlarim | Joyband",
@@ -212,7 +214,9 @@
       "cancelled": "Bekor qilingan",
       "no_show": "Kelmadingiz",
       "expired": "Muddati o'tgan"
-    }
+    },
+    "addToCalendar": "Taqvimga qo'shish",
+    "calendarTitle": "{name} — stol broni"
   },
   "Taxonomy": {
     "cuisine": {
@@ -266,5 +270,16 @@
     "guests": "{count, plural, one {# mehmon} other {# mehmon}}",
     "loading": "Yuklanmoqda…",
     "demo": "Demo"
+  },
+  "City": {
+    "metaTitle": "{city} restoranlari — stol band qilish | Joyband",
+    "metaDescription": "{city} shahridagi restoranlarda stol band qiling: bo'sh vaqtlarni ko'ring va Telegram orqali tasdiq oling.",
+    "eyebrow": "{city}",
+    "headline": "{city}dagi restoranlar",
+    "subline": "{city} restoranlarining bo'sh vaqtlarini ko'ring va stolni bir necha soniyada onlayn band qiling.",
+    "seoTitle": "{city}da stol band qilish",
+    "seoBody": "Joyband orqali {city} restoranlarida bo'sh stollarni qidiring, oshxona va narx bo'yicha saralang hamda qo'ng'iroqsiz onlayn bron qiling.",
+    "notFound": "Shahar topilmadi",
+    "allRestaurants": "Barcha restoranlar"
   }
 }
