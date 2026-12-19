@@ -21,7 +21,13 @@ Not used: Google Maps, Yandex Maps, 2GIS.
 
 ## Rebuild
 ```
-curl --data-urlencode "data@scripts/tashkent.overpassql" https://overpass-api.de/api/interpreter -o data/raw/osm_tashkent_restaurants.json
-uv run --no-project --python 3.11 --with pyarrow python scripts/fetch_overture.py
-python3 scripts/merge.py && python3 scripts/fetch_sites.py && python3 scripts/build.py
+curl --data-urlencode "data@data/scripts/tashkent.overpassql" https://overpass-api.de/api/interpreter -o data/raw/osm_tashkent_restaurants.json
+uv run --no-project --python 3.11 --with pyarrow python data/scripts/fetch_overture.py
+python3 data/scripts/merge.py && python3 data/scripts/fetch_sites.py && python3 data/scripts/build.py
 ```
+
+## On the website
+`pnpm listings:build` turns `tashkent_restaurants.json` into `src/lib/listings/listings.json`, the list guests see.
+
+- A restaurant signs up: set `partner` to true here, run the command, and create the restaurant in `/platform`. It leaves the phone list and becomes bookable.
+- A restaurant asks to be removed: add its id to `HIDDEN` in `scripts/build-listings.ts` and run the command.
