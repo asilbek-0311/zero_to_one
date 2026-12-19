@@ -1,20 +1,42 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { connection } from "next/server";
+import { db } from "@/db/client";
 import { Link } from "@/i18n/navigation";
-import { clampDate, upcomingDates } from "@/lib/restaurants/dates";
 import { listListings } from "@/lib/listings/queries";
 import { searchListings } from "@/lib/listings/search";
-import { parseDiscoveryParams, parseShown } from "@/lib/restaurants/params";
-import { CUISINES, type PublicLocale } from "@/lib/restaurants/presentation";
+import { clampDate, upcomingDates } from "@/lib/restaurants/dates";
+import { parseDiscoveryParams, parseShown, type DiscoveryFilters } from "@/lib/restaurants/params";
+import { CUISINES, FEATURES, isKnown, matchesQuery, type PublicLocale } from "@/lib/restaurants/presentation";
+import { listPublishedBranches, listTablesForBranches, showDemo, type BranchCard } from "@/lib/restaurants/queries";
+import { branchSlots, loadBlocks, pickNearSlots } from "@/lib/restaurants/slots-loader";
 import { localMidnight, TIMEZONE, toLocalDate } from "@/lib/time";
+import { branchIndexOf } from "../../art/cuisine-art";
 import { Object3D } from "../../art/Object3D";
 import { BTN } from "../../ui/styles";
 import { Listings } from "../listings/Listings";
-import { CuisineTiles } from "./CuisineTiles";
+import { CuisineTiles, PriceFilter } from "./CuisineTiles";
+import { RestaurantCard } from "./RestaurantCard";
 import { SearchForm, type DateOption } from "./SearchForm";
 
 /** Days offered in the home date picker. */
 const DISCOVERY_DAYS = 14;
+
+type Translate = (key: string) => string;
+
+function applyFilters(cards: readonly BranchCard[], filters: DiscoveryFilters, tx: Translate): BranchCard[] {
+  return cards.filter((card) => {
+    if (filters.cuisine && !card.cuisines.includes(filters.cuisine)) return false;
+    if (filters.price && (card.priceLevel ?? 0) > filters.price) return false;
+    const labels = [
+      ...card.cuisines.filter((c) => isKnown(CUISINES, c)).map((c) => tx(`cuisine.${c}`)),
+      ...card.features.filter((f) => isKnown(FEATURES, f)).map((f) => tx(`feature.${f}`)),
+    ];
+    return matchesQuery([card.name, card.restaurantName, card.district, card.city, ...card.cuisines, ...labels], filters.q);
+  });
+}
+
+const siblingNames = (all: readonly BranchCard[], card: BranchCard) =>
+  all.filter((other) => other.restaurantSlug === card.restaurantSlug && other.id !== card.id).map((other) => other.name);
 
 interface DiscoveryProps {
   locale: PublicLocale;
@@ -25,10 +47,8 @@ interface DiscoveryProps {
 }
 
 /**
- * Search form, cuisine filters and the restaurant directory (listings).
- * Bookable restaurants are not shown on the home page; the directory is the
- * phone-only list of Tashkent places. Reads the URL, so it renders per request
- * inside <Suspense>; the list itself comes from the cache.
+ * Search form, cuisine filters, bookable partner restaurants (only when at
+ * least one published branch exists), and the Tashkent listings directory.
  */
 export async function Discovery({ locale, searchParams, city, basePath = "/" }: DiscoveryProps) {
   const raw = await searchParams;
@@ -39,14 +59,18 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
   const date = clampDate(filters.date, today, DISCOVERY_DAYS - 1);
 
   const listed = !city || city === "tashkent";
-  const [t, tx, tb, format, known] = await Promise.all([
+  const [t, tl, tx, tb, format, published, known] = await Promise.all([
     getTranslations("Home"),
+    getTranslations("Listings"),
     getTranslations("Taxonomy"),
     getTranslations("Booking"),
     getFormatter(),
+    listPublishedBranches(showDemo()),
     // Real places we only have a phone for. All of them are in Tashkent.
     listed ? listListings() : [],
   ]);
+  const all = city ? published.filter((card) => card.city.toLowerCase() === city.toLowerCase()) : published;
+  const hasBookableCatalog = all.length > 0;
 
   const dayLabel = (value: string, index: number) =>
     index === 0
@@ -55,13 +79,35 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
         ? tb("tomorrow")
         : format.dateTime(localMidnight(value), { weekday: "short", day: "numeric", month: "short", timeZone: TIMEZONE });
   const dates: DateOption[] = upcomingDates(today, DISCOVERY_DAYS).map((value, i) => ({ value, label: dayLabel(value, i) }));
+  const dateLabel = dates.find((d) => d.value === date)?.label ?? date;
 
-  const listingLabels = (l: { district: string; cuisines: string[] }) => [tx(`district.${l.district}` as never), ...l.cuisines.map((c) => tx(`cuisine.${c}` as never))];
-  const listings = searchListings(known, filters, listingLabels);
+  let rows: { card: BranchCard; times: string[] }[] = [];
+  if (hasBookableCatalog) {
+    const cards = applyFilters(all, filters, tx as Translate);
+    const ids = cards.map((c) => c.id);
+    const [tables, blocks] = await Promise.all([listTablesForBranches(ids), loadBlocks(db, ids, date)]);
+    rows = cards
+      .map((card) => {
+        const times = branchSlots(
+          { id: card.id, hours: card.hours, bookingSettings: card.bookingSettings, tables: tables.filter((x) => x.branchId === card.id) },
+          { date, party: filters.party, now, blocks: blocks.filter((b) => b.branchId === card.id) },
+        ).map((s) => s.time);
+        return { card, times };
+      })
+      // Places with free tables first (SPEC 5.2); stable within each group.
+      .toSorted((a, b) => Number(b.times.length > 0) - Number(a.times.length > 0));
+  }
+
+  // None of the phone list has a known price, so a price filter only applies when bookable places exist.
+  const listingLabels = (l: { district: string; cuisines: string[] }) => [
+    tx(`district.${l.district}` as never),
+    ...l.cuisines.map((c) => tx(`cuisine.${c}` as never)),
+  ];
+  const listings = hasBookableCatalog && filters.price ? [] : searchListings(known, filters, listingLabels);
   const listedCuisines = new Set(known.flatMap((l) => l.cuisines));
 
-  const cuisinesPresent = CUISINES.filter((c) => listedCuisines.has(c));
-  const hasFilters = Boolean(filters.q || filters.cuisine);
+  const cuisinesPresent = CUISINES.filter((c) => listedCuisines.has(c) || all.some((card) => card.cuisines.includes(c)));
+  const hasFilters = Boolean(filters.q || filters.cuisine || (hasBookableCatalog && filters.price));
 
   return (
     <>
@@ -76,9 +122,56 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
         <CuisineTiles filters={filters} cuisines={cuisinesPresent} basePath={basePath} />
       </section>
 
+      {hasBookableCatalog && (
+        <section aria-labelledby="results-title" className="mt-12 flex flex-col gap-5 md:mt-16 md:gap-7">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            <div className="flex flex-col gap-1.5">
+              <h2 id="results-title" className="type-h1">
+                {t("resultsTitle")}
+              </h2>
+              <p className="text-[15px] text-muted" aria-live="polite">
+                {t("resultsSummary", { count: rows.length, date: dateLabel })}
+              </p>
+            </div>
+            <PriceFilter filters={filters} basePath={basePath} />
+          </div>
+
+          {rows.length === 0 && listings.length > 0 ? (
+            <p className="rounded-lg bg-surface px-6 py-5 text-base leading-relaxed text-muted">{tl("onlineNone")}</p>
+          ) : rows.length === 0 ? (
+            <div className="flex flex-col items-center gap-5 rounded-xl bg-surface px-6 py-12 text-center">
+              <Object3D name="plate" sizes="260px" className="w-60" />
+              <p className="max-w-sm text-base leading-relaxed text-muted">{t("noResults")}</p>
+              {hasFilters && (
+                <Link href={basePath} className={BTN.primary}>
+                  {t("clearFilters")}
+                </Link>
+              )}
+            </div>
+          ) : (
+            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {rows.map(({ card, times }) => (
+                <li key={card.id}>
+                  <RestaurantCard
+                    card={card}
+                    branchIndex={branchIndexOf(card.name, siblingNames(all, card))}
+                    locale={locale}
+                    date={date}
+                    party={filters.party}
+                    time={filters.time}
+                    slots={pickNearSlots(times, filters.time)}
+                    freeCount={times.length}
+                  />
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      )}
+
       {listings.length > 0 ? (
         <Listings listings={listings} shown={parseShown(raw)} filters={filters} basePath={basePath} />
-      ) : (
+      ) : !hasBookableCatalog ? (
         <div className="mt-12 flex flex-col items-center gap-5 rounded-xl bg-surface px-6 py-12 text-center md:mt-16">
           <Object3D name="plate" sizes="260px" className="w-60" />
           <p className="max-w-sm text-base leading-relaxed text-muted">{known.length === 0 ? t("emptyCatalog") : t("noResults")}</p>
@@ -88,7 +181,7 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
             </Link>
           )}
         </div>
-      )}
+      ) : null}
     </>
   );
 }
