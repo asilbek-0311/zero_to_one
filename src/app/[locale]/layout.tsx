@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { MobileTabBar } from "@/components/public/NavTabs";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader } from "@/components/public/SiteHeader";
+import { VisitBeacon } from "@/components/public/VisitBeacon";
 import { TelegramWebAppProvider } from "@/components/telegram/TelegramWebAppProvider";
 import { routing } from "@/i18n/routing";
 import { showDemo } from "@/lib/restaurants/visibility";
@@ -50,6 +51,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <SiteFooter showDemoNote={showDemo()} />
           <Suspense fallback={null}>
             <MobileTabBar />
+            <VisitBeacon />
           </Suspense>
           </TelegramWebAppProvider>
         </NextIntlClientProvider>

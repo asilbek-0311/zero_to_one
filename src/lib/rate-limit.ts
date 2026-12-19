@@ -38,6 +38,8 @@ export const DRAFT_RATE_LIMIT: RateLimitRule = { limit: 5, windowMs: 10 * 60 * 1
  * operators put many people behind one address, so this only stops scripts.
  */
 export const LISTING_RATE_LIMIT: RateLimitRule = { limit: 300, windowMs: 10 * 60 * 1000 };
+/** Counted page visits: 600 per IP per 10 minutes, for the same reason. */
+export const VISIT_RATE_LIMIT: RateLimitRule = { limit: 600, windowMs: 10 * 60 * 1000 };
 /** Telegram login start: 10 per IP per 10 minutes. */
 export const AUTH_START_RATE_LIMIT: RateLimitRule = { limit: 10, windowMs: 10 * 60 * 1000 };
 /** Mini App sign-in with initData: 30 per IP per 10 minutes (one per app launch). */
