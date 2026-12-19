@@ -7,7 +7,7 @@ import { useNow } from "../hooks";
 export function Clock({ initial }: { initial: number }) {
   const now = useNow(initial, 15_000);
   return (
-    <time dateTime={new Date(now).toISOString()} className="hidden px-1 text-xl font-semibold tabular lg:block">
+    <time dateTime={new Date(now).toISOString()} className="hidden px-2 text-2xl font-extrabold tracking-[-0.03em] tabular lg:block">
       {hhmm(now)}
     </time>
   );

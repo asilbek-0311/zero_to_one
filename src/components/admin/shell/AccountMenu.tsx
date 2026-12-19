@@ -40,7 +40,7 @@ export function AccountMenu({ name, role, branchName, locale }: Props) {
         aria-expanded={open}
         aria-label={t("menu")}
         onClick={() => setOpen((v) => !v)}
-        className="flex size-11 items-center justify-center rounded-full border border-line bg-tile text-base font-bold transition-colors hover:border-plum/40"
+        className="flex size-12 items-center justify-center rounded-full bg-plum text-base font-extrabold text-orchid transition-colors hover:bg-plum-deep"
       >
         {initial}
       </button>
@@ -48,16 +48,16 @@ export function AccountMenu({ name, role, branchName, locale }: Props) {
         <div
           role="dialog"
           aria-label={t("menu")}
-          className="admin-fade-in fixed top-14 right-3 z-40 flex w-72 flex-col gap-3 rounded-md border border-line bg-surface p-4 shadow-[0_12px_32px_rgba(20,33,28,0.16)]"
+          className="admin-fade-in fixed top-20 right-3 z-40 flex w-76 flex-col gap-4 rounded-lg bg-surface p-5 shadow-float"
         >
           <div>
-            <p className="text-base font-bold">{name}</p>
-            <p className="text-sm text-muted">
-              {role} · {branchName}
+            <p className="type-h3">{name}</p>
+            <p className="mt-0.5 text-sm text-muted">
+              {role}, {branchName}
             </p>
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-semibold text-muted">{t("language")}</span>
+            <span className="text-sm text-muted">{t("language")}</span>
             <LocaleSwitch current={locale} />
           </div>
           <LogoutButton className="w-full" />
