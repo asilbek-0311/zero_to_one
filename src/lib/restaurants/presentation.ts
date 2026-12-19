@@ -82,8 +82,11 @@ export type PerkValue = LocalizedPerk | string;
  * Pick the locale's text from a per-locale perk object. Also handles legacy
  * `"Uzbek / Russian"` strings stored before per-locale perk fields existed.
  */
-export function localizePerk(perk: PerkValue, locale: PublicLocale): string {
-  if (typeof perk !== "string") return pickLocalized(perk, locale);
+export function localizePerk(perk: PerkValue | null | undefined, locale: PublicLocale): string {
+  // jsonb may hold anything (null, numbers) despite the type; never throw while rendering.
+  if (perk === null || perk === undefined) return "";
+  if (typeof perk === "object") return pickLocalized(perk, locale);
+  if (typeof perk !== "string") return "";
   const parts = perk.split(" / ").map((p) => p.trim()).filter(Boolean);
   if (parts.length !== 2) return perk.trim();
   return locale === "uz" ? parts[0] : parts[1];

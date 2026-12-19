@@ -51,6 +51,12 @@ describe("presentation helpers", () => {
     expect(localizePerk("Dessert with a candle", "ru")).toBe("Dessert with a candle");
   });
 
+  it("returns an empty string for null, missing or malformed perks", () => {
+    expect(localizePerk(null, "uz")).toBe("");
+    expect(localizePerk(undefined, "ru")).toBe("");
+    expect(localizePerk(42 as unknown as string, "ru")).toBe("");
+  });
+
   it("matches search queries across fields, folding Uzbek apostrophes", () => {
     expect(matchesQuery(["Oltin Dasturxon", "Mirzo Ulug'bek"], "ulug‘bek")).toBe(true);
     expect(matchesQuery(["Bahor Bistro", null], "BISTRO")).toBe(true);

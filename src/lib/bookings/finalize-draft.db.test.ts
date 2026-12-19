@@ -222,8 +222,10 @@ describe("finalizeDraft", () => {
   it("releaseBookingDraft frees a pending table hold and expires its link token", async () => {
     const d = await draft();
     const link = await createLinkToken(db, { purpose: "booking", bookingId: d.id, now: NOW });
-    expect(await releaseBookingDraft(db, link.token, NOW)).toBe(true);
-    expect(await releaseBookingDraft(db, link.token, NOW)).toBe(false); // idempotent
+    // A token for this draft cannot release a different booking id.
+    expect(await releaseBookingDraft(db, link.token, { bookingId: "00000000-0000-4000-8000-000000000000", now: NOW })).toBe(false);
+    expect(await releaseBookingDraft(db, link.token, { bookingId: d.id, now: NOW })).toBe(true);
+    expect(await releaseBookingDraft(db, link.token, { bookingId: d.id, now: NOW })).toBe(false); // idempotent
 
     const [row] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, d.id));
     expect(row.status).toBe("expired");
@@ -235,7 +237,7 @@ describe("finalizeDraft", () => {
     const finalized = await finalizeDraft(db, { bookingId: next.id, userId, now: NOW });
     expect(finalized.ok).toBe(true);
     const link2 = await createLinkToken(db, { purpose: "booking", bookingId: next.id, now: NOW });
-    expect(await releaseBookingDraft(db, link2.token, NOW)).toBe(false);
+    expect(await releaseBookingDraft(db, link2.token, { now: NOW })).toBe(false);
     const [stillRequested] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, next.id));
     expect(stillRequested.status).toBe("requested");
   });

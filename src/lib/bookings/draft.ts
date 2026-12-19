@@ -121,8 +121,13 @@ export async function createBookingDraft(
  * Release a `pending` web draft when the guest clicks "Change" on the confirm
  * screen, freeing its table hold immediately and expiring its unconfirmed link.
  * Returns true if a pending draft was released, false otherwise (idempotent).
+ * Pass `bookingId` (the id from the URL) to refuse a token issued for another booking.
  */
-export async function releaseBookingDraft(db: Database, token: string | undefined, now: Date = new Date()): Promise<boolean> {
+export async function releaseBookingDraft(
+  db: Database,
+  token: string | undefined,
+  { bookingId, now = new Date() }: { bookingId?: string; now?: Date } = {},
+): Promise<boolean> {
   if (!isWellFormedToken(token)) return false;
   const [link] = await db
     .select({ id: telegramLinkTokens.id, bookingId: telegramLinkTokens.bookingId })
@@ -130,6 +135,7 @@ export async function releaseBookingDraft(db: Database, token: string | undefine
     .where(and(eq(telegramLinkTokens.tokenHash, hashToken(token)), eq(telegramLinkTokens.purpose, "booking")))
     .limit(1);
   if (!link?.bookingId) return false;
+  if (bookingId !== undefined && link.bookingId !== bookingId) return false;
 
   let released = false;
   try {

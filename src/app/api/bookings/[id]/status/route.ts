@@ -55,7 +55,7 @@ export async function DELETE(request: NextRequest, ctx: RouteContext<"/api/booki
   if (!uuid.safeParse(id).success) {
     return Response.json({ ok: false }, { status: 404, headers: NO_STORE });
   }
-  const released = await releaseBookingDraft(db, token);
+  const released = await releaseBookingDraft(db, token, { bookingId: id });
   const response = NextResponse.json({ ok: true, released }, { headers: NO_STORE });
   response.cookies.set(DRAFT_COOKIE, "", {
     httpOnly: true,
