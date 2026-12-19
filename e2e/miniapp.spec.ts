@@ -25,7 +25,8 @@ test.describe("Telegram Mini App", () => {
     await signedIn;
 
     await page.goto("/uz/me");
-    await expect(page.getByText(uz.Me.empty)).toBeVisible();
+    // While the page streams in, React keeps a hidden second copy for a moment, so look inside the section.
+    await expect(page.getByRole("region", { name: uz.Me.upcoming }).getByText(uz.Me.empty)).toBeVisible();
     await expect(page.getByRole("heading", { name: uz.Me.signInTitle })).toHaveCount(0);
     // The website's "Open in Telegram" button is hidden inside Telegram.
     await expect(page.getByRole("link", { name: uz.Nav.openInTelegram })).toHaveCount(0);

@@ -17,6 +17,15 @@ export async function bookingStatus(bookingId: string): Promise<string | null> {
   return rows[0]?.status ?? null;
 }
 
+/** Counted phone actions for a listed restaurant: `["call instagram 1", "reveal instagram 1"]`. */
+export async function listingActions(listingId: string): Promise<string[]> {
+  const { rows } = await getPool().query<{ line: string }>(
+    "select concat_ws(' ', action, coalesce(source, '-'), hits) as line from listing_events where listing_id = $1 order by action, source",
+    [listingId],
+  );
+  return rows.map((r) => r.line);
+}
+
 export async function closeDb(): Promise<void> {
   await pool?.end();
   pool = undefined;
