@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { availableMoods, closesLate, matchesMood, moodLabelKey, type MoodCard } from "./moods";
+import { availableMoods, closesLate, hasMoodTag, matchesMood, moodLabelKey, moodTag, type MoodCard } from "./moods";
 
 const place = (over: Partial<MoodCard> = {}): MoodCard => ({ features: [], occasions: [], hours: {}, hoursKnown: false, ...over });
 
@@ -52,5 +52,19 @@ describe("moodLabelKey", () => {
   it("points at the existing taxonomy labels", () => {
     expect(moodLabelKey("date-night")).toBe("occasion.date-night");
     expect(moodLabelKey("terrace")).toBe("feature.terrace");
+  });
+});
+
+describe("moodTag", () => {
+  it("names the one column value a mood toggle writes", () => {
+    expect(moodTag("date-night")).toEqual({ column: "occasions", value: "date-night" });
+    expect(moodTag("open-late")).toEqual({ column: "features", value: "open-late" });
+  });
+});
+
+describe("hasMoodTag", () => {
+  it("is true only for the tag the toggle writes, not for related tags", () => {
+    expect(hasMoodTag(place({ occasions: ["date-night"] }), "date-night")).toBe(true);
+    expect(hasMoodTag(place({ occasions: ["anniversary"] }), "date-night")).toBe(false);
   });
 });

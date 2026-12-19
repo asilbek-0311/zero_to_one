@@ -370,6 +370,27 @@
         "no_show": "Kelmadi",
         "expired": "Muddati oʻtgan"
       }
+    },
+    "moods": {
+      "link": "Kayfiyatlar",
+      "title": "Restoranlar kayfiyati",
+      "intro": "Joy nimaga mosligini belgilang. Kayfiyat chipi bosh sahifada {min} ta yoki undan ko'p joy bo'lganda chiqadi. O'zgarishlar darhol saqlanadi.",
+      "search": "Qidirish",
+      "searchPlaceholder": "Nomi, tuman yoki oshxona",
+      "submit": "Topish",
+      "all": "Hammasi",
+      "untagged": "Kayfiyatsiz",
+      "onSite": "saytda",
+      "needMore": "ko'rsatishga yana {count} ta",
+      "count": "{count} ta joy",
+      "empty": "Hech narsa topilmadi.",
+      "saveError": "Saqlanmadi. Qayta urinib ko'ring.",
+      "prev": "Orqaga",
+      "next": "Keyingi",
+      "page": "{page}-sahifa, jami {pages}",
+      "open": "Saytda ochish",
+      "partner": "Hamkor",
+      "autoLate": "Yarim tundan keyin ishlaydi: «Kechgacha ochiq» allaqachon bor"
     }
   }
 }

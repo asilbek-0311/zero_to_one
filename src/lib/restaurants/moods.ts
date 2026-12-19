@@ -62,3 +62,23 @@ export function moodLabelKey(mood: Mood): string {
   const occasionMoods: readonly Mood[] = ["date-night", "family", "friends", "business"];
   return occasionMoods.includes(mood) ? `occasion.${mood}` : `feature.${mood}`;
 }
+
+export interface MoodTag {
+  column: "features" | "occasions";
+  value: string;
+}
+
+/**
+ * The single value a mood toggle in /platform/moods adds or removes. Related
+ * tags (anniversary, rooftop, kids-room, real late hours) still count for the
+ * guest-side filter but are left alone by the toggle.
+ */
+export function moodTag(mood: Mood): MoodTag {
+  return moodLabelKey(mood).startsWith("occasion.") ? { column: "occasions", value: mood } : { column: "features", value: mood };
+}
+
+/** Whether the toggle's own tag is set (what the checkbox shows). */
+export function hasMoodTag(card: Pick<MoodCard, "features" | "occasions">, mood: Mood): boolean {
+  const { column, value } = moodTag(mood);
+  return card[column].includes(value);
+}
