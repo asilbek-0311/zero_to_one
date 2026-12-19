@@ -51,6 +51,10 @@ export const privacyUz: LegalDoc = {
         },
         {
           type: "p",
+          text: "Shuningdek, saytga necha kishi kirgani, qaysi sahifalarni ochgani va qayerdan kelganini (masalan, Instagram'dan) sanaymiz. Hisobda ism, telefon raqami va IP-manzil yo'q, tashrif belgisi esa har kuni o'zgaradi. Bronga faqat manba nomini qo'shamiz.",
+        },
+        {
+          type: "p",
           text: "Biz bank kartasi ma'lumotlarini, parollarni yoki pasport ma'lumotlarini so'ramaymiz.",
         },
       ],

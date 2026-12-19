@@ -12,4 +12,4 @@ export const LEGAL_ENTITY = {
 } as const;
 
 /** ISO date of the last substantive change to the legal texts. */
-export const LEGAL_UPDATED = "2026-12-19";
+export const LEGAL_UPDATED = "2026-12-20";

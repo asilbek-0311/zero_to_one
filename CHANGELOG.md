@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Live statistics
+
+- `/platform/stats`, with a button on `/platform`: the path of a guest (visited, opened a restaurant, sent a booking, confirmed, came), people on the site now, answer time, bookings and visitors per day, sources and the latest bookings. It refreshes itself every five seconds and shows no guest names or phones.
+- The numbers are strict: only bookings that a guest made online and confirmed with a phone in Telegram. Demo restaurants, bookings typed in by staff, and the Joyband and restaurant teams are left out, and the page says how many were (`src/lib/platform/stats.ts`).
+- Visits are counted once per person and day after three seconds on a page, without names, phones or IP addresses (`site_visits`, `POST /api/visits`). Bookings remember their source (`bookings.came_from`): a link with `?from=`, Instagram's own browser, Telegram, search engines.
+- `/platform/bookings`: "Guest came" and "Did not come". The 04:00 job no longer marks bookings as no-shows at restaurants that Joyband books by phone, because nobody there can tell it who came.
+- Migration: `drizzle/0009_site_visits.sql`.
+
 ## Unreleased — Dual-group Telegram routing & 1-click restaurant group connect
 
 - **Dual-group booking alerts with backup Confirm/Decline:** incoming booking requests, auto-confirm alerts, and guest cancellations now route to both the branch's own connected Telegram group (`branches.staff_chat_id`) and the central Joyband Ops group (`TELEGRAM_STAFF_CHAT_ID`) via `resolveStaffChatIds` (`src/lib/bookings/transition.ts`, `src/lib/bookings/finalize-draft.ts`). Backup copies in the central group include the restaurant phone and full Confirm/Decline buttons (`src/lib/telegram/bot/authorize.ts`), with atomic state-machine double-tap protection.
