@@ -61,6 +61,28 @@ export const listingEvents = pgTable(
   ],
 );
 
+/**
+ * Visits to the guest site: one row per person per Tashkent day. `visitor` is
+ * the same daily keyed hash as in `listing_events`, so it identifies no one.
+ * Written by POST /api/visits after a few seconds on a page; robots and the
+ * team are left out (src/lib/visits/record.ts).
+ */
+export const siteVisits = pgTable(
+  "site_visits",
+  {
+    id: id(),
+    day: date("day", { mode: "string" }).notNull(),
+    visitor: text("visitor").notNull(),
+    /** Where the first visit of the day came from, e.g. "instagram". Null: typed the address or unknown. */
+    source: text("source"),
+    /** Pages they stayed on. */
+    pages: integer("pages").notNull().default(1),
+    openedRestaurant: boolean("opened_restaurant").notNull().default(false),
+    ...timestamps(),
+  },
+  (t) => [unique("site_visits_once_a_day").on(t.day, t.visitor)],
+);
+
 /** Live shows (SPEC 5.2). Deferred in the MVP UI; table kept for later. */
 export const events = pgTable(
   "events",

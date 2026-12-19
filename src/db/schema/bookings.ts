@@ -71,6 +71,8 @@ export const bookings = pgTable(
     blockedUntil: tstz("blocked_until").notNull(),
     status: bookingStatus("status").notNull(),
     source: bookingSource("source").notNull(),
+    /** Campaign that brought the guest, e.g. "instagram" (src/lib/visits/source.ts). Null: unknown. */
+    cameFrom: text("came_from"),
     /** Name typed on the form or by the host; the CRM row may differ. */
     guestName: text("guest_name"),
     occasion: text("occasion"),
