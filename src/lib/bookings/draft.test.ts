@@ -25,6 +25,12 @@ describe("parseDraftInput", () => {
     });
   });
 
+  it("keeps a clean campaign name and drops anything else", () => {
+    expect(parseDraftInput({ ...valid, from: " Instagram " })?.from).toBe("instagram");
+    expect(parseDraftInput({ ...valid, from: "<script>" })).toMatchObject({ name: "Aziza", from: undefined });
+    expect(parseDraftInput({ ...valid, from: 7 })?.from).toBeUndefined();
+  });
+
   it("treats empty optional fields as missing", () => {
     expect(parseDraftInput({ ...valid, occasion: "" })?.occasion).toBeUndefined();
   });

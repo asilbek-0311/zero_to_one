@@ -9,6 +9,7 @@ import { createBooking, NoTableAvailableError, TableTakenError } from "@/lib/boo
 import { InvalidTransitionError } from "@/lib/bookings/state-machine";
 import { BookingNotFoundError, transitionBooking } from "@/lib/bookings/transition";
 import { DRAFT_RATE_LIMIT, hitRateLimit, rateLimitKey } from "@/lib/rate-limit";
+import { cleanSource } from "@/lib/listings/track";
 import { isoDateSchema, partySchema, slugSchema, timeSchema } from "@/lib/restaurants/params";
 import { OCCASIONS } from "@/lib/restaurants/presentation";
 import { loadBranchSlots, type BranchForSlots } from "@/lib/restaurants/slots-loader";
@@ -42,6 +43,8 @@ export const draftInputSchema = z.object({
   note: z.string().trim().max(300).optional(),
   /** Honeypot: hidden from people, bots fill it in. Must stay empty. */
   website: z.string().max(0).optional(),
+  /** Where the guest came from; anything unexpected is dropped, never an error. */
+  from: z.unknown().optional().transform((value) => cleanSource(value) ?? undefined),
 });
 export type DraftInput = z.infer<typeof draftInputSchema>;
 
@@ -106,6 +109,7 @@ export async function createBookingDraft(
       startsAt: slot.startsAt,
       status: "pending",
       source: "web",
+      cameFrom: input.from,
       guestName: input.name,
       occasion: input.occasion,
       note: input.note,

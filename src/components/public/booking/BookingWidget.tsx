@@ -7,6 +7,7 @@ import { confirmDraftInApp, createDraftAction, getSlotsAction, releaseDraftInApp
 import { useMiniApp } from "@/components/telegram/TelegramWebAppProvider";
 import { Notice } from "@/components/ui/Notice";
 import { BTN } from "@/components/ui/styles";
+import { visitSource } from "@/lib/visits/source";
 import { ConfirmPanel } from "./ConfirmPanel";
 import { DetailsForm, type DetailsValues } from "./DetailsForm";
 import { DraftDone } from "./DraftOutcome";
@@ -111,7 +112,7 @@ export function BookingWidget(props: BookingWidgetProps) {
 
     startSubmit(async () => {
       try {
-        const result = await createDraftAction({ slug: props.slug, date, time: chosenTime, party: String(party), ...values });
+        const result = await createDraftAction({ slug: props.slug, date, time: chosenTime, party: String(party), from: visitSource(), ...values });
         if (!result.ok) {
           tab?.close();
           setError(t(`errors.${result.code}`));

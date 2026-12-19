@@ -166,6 +166,7 @@ async function recreateDraft(db: Database, old: BookingRow, user: User, now: Dat
     startsAt: old.startsAt,
     status: "pending" as const,
     source: old.source,
+    cameFrom: old.cameFrom,
     guestName: old.guestName ?? undefined,
     occasion: old.occasion ?? undefined,
     note: old.note ?? undefined,

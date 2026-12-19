@@ -161,10 +161,10 @@ describe("finalizeDraft", () => {
   });
 
   it("re-books the same slot after the hold expired and moves the link token", async () => {
-    const d = await draft();
+    const d = await draft({ cameFrom: "instagram" });
     const link = await createLinkToken(db, { purpose: "booking", bookingId: d.id, now: NOW });
     const result = await finalizeDraft(db, { bookingId: d.id, userId, now: AFTER_HOLD });
-    expect(result).toMatchObject({ ok: true, status: "requested", recreated: true });
+    expect(result).toMatchObject({ ok: true, status: "requested", recreated: true, booking: { cameFrom: "instagram" } });
     if (!result.ok) throw new Error("unreachable");
     expect(result.booking.id).not.toBe(d.id);
     expect(result.booking.tableId).toBe(tableA);

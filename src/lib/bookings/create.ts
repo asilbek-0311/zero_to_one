@@ -39,6 +39,8 @@ export interface CreateBookingInput {
   startsAt: Date;
   status: Extract<BookingStatus, "pending" | "requested" | "confirmed" | "seated">;
   source: BookingSource;
+  /** Campaign that brought the guest ("instagram"), when known. */
+  cameFrom?: string | null;
   /** Omit to let the engine pick the best free table. */
   tableId?: string;
   guestId?: string;
@@ -111,6 +113,7 @@ async function insertBooking(tx: Executor, input: CreateBookingInput): Promise<B
       blockedUntil,
       status: input.status,
       source: input.source,
+      cameFrom: input.cameFrom,
       guestId: input.guestId,
       guestName: input.guestName,
       occasion: input.occasion,
