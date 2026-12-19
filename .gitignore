@@ -33,3 +33,7 @@ test-results/
 # pnpm
 *.pem
 .env*
+
+# design renders
+design/3d/out/
+__pycache__/
