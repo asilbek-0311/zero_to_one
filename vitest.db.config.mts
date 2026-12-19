@@ -12,6 +12,8 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.db.test.ts"],
+    // One run at a time on the shared test database (CI and local); see the file.
+    globalSetup: ["./vitest.db.setup.ts"],
     fileParallelism: false,
     testTimeout: 30_000,
     hookTimeout: 30_000,
