@@ -47,6 +47,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] Notify staff (no buttons) about auto-confirmed bookings — now silent.
 - [ ] Limit: max 3 active future bookings per guest per branch (SPEC-MVP).
 - [ ] Auto-complete `clearing` bookings after `clearingMinutes` (SPEC-MVP §4) and close stale `seated` at 04:00 (SPEC §6).
+- [ ] Consider grammY only if the bot grows (multi-step conversations, menus, Mini App); now raw Bot API in `src/lib/telegram/bot-api.ts`.
 - [ ] Staff chat language: decide per branch (`branches.staff_locale`) — now defaults to uz.
 - [ ] Decide: phone already on another account (user switched Telegram) — now refused with a message.
 
@@ -67,9 +68,14 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 
 ## Phase 4 — Staff app (`/admin`)
 
-- [ ] (wip) Sign-in gate, branch picker, floor screen (zones, table states, timeline, slide-in panel).
-- [ ] (wip) Actions: confirm/decline, seat, clearing, complete, cancel, no-show, move table, walk-in, notes.
-- [ ] (wip) Bookings list, guests, settings (booking rules, hours, zones/tables CRUD).
+- [x] Sign-in gate, branch picker, floor screen (zones, table states, timeline, slide-in panel).
+- [x] Actions: confirm/decline, seat, clearing, complete, cancel, no-show, move table, walk-in, phone booking, notes.
+- [x] Bookings list, guests, settings (booking rules, hours, zones/tables CRUD).
+- [ ] Owner test of the floor screen on a tablet; fix findings.
+- [ ] Floor map with x/y table positions (now a grid per zone).
+- [ ] Sound/toast on new request; "Change time" and "Send reminder" actions; live stats on branch picker.
+- [ ] Overview/reports screen (prototype).
+- [ ] Tokens: Telegram blue and a stronger border in `globals.css` (admin hardcodes `#229ED9`).
 - [ ] Staff invites: owner adds a manager/host (Telegram deep link `invite_…` → membership).
 - [ ] Photos upload to Neon S3 (restaurant/branch images).
 
