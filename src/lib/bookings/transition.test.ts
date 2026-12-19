@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveStaffChatId, timestampsFor, toMessageLocale, type BookingRow } from "./transition";
+import { resolveOpsChatId, resolveStaffChatId, resolveStaffChatIds, timestampsFor, toMessageLocale, type BookingRow } from "./transition";
 
 const now = new Date("2027-01-15T15:00:00Z");
 const earlier = new Date("2027-01-15T14:00:00Z");
@@ -22,6 +22,18 @@ describe("resolveStaffChatId", () => {
     expect(resolveStaffChatId(null, " -100999 ")).toBe("-100999");
     expect(resolveStaffChatId(null, "")).toBeNull();
     expect(resolveStaffChatId(undefined, undefined)).toBeNull();
+  });
+});
+
+describe("resolveStaffChatIds", () => {
+  it("returns both branch and ops chats deduplicated, branch first", () => {
+    expect(resolveStaffChatIds(-100123, "-100999")).toEqual(["-100123", "-100999"]);
+    expect(resolveStaffChatIds(-100999, "-100999")).toEqual(["-100999"]);
+    expect(resolveStaffChatIds(null, " -100999 ")).toEqual(["-100999"]);
+    expect(resolveStaffChatIds(-100123, "")).toEqual(["-100123"]);
+    expect(resolveStaffChatIds(null, undefined)).toEqual([]);
+    expect(resolveOpsChatId(" -100999 ")).toBe("-100999");
+    expect(resolveOpsChatId("")).toBeNull();
   });
 });
 

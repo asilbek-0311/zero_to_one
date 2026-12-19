@@ -2,6 +2,15 @@ import type { BookingStatus } from "@/db/schema/enums";
 
 export type PlatformBookingFilterStatus = "requested" | "confirmed" | "all";
 
+export type BookingHandledVia =
+  | "telegram_group"
+  | "telegram_ops"
+  | "platform"
+  | "admin"
+  | "guest"
+  | "auto"
+  | null;
+
 export interface PlatformBookingFilters {
   status: PlatformBookingFilterStatus;
   branchId?: string;
@@ -24,9 +33,30 @@ export interface PlatformBookingRow {
   branchPhone: string | null;
   bookingVia: "restaurant" | "joyband";
   hasStaffChat: boolean;
+  staffChatTitle: string | null;
+  handledVia: BookingHandledVia;
   restaurantId: string;
   restaurantName: string;
   createdAt: string;
+}
+
+/** Derive where the latest confirm/decline/cancel decision came from. */
+export function classifyHandledVia(
+  event: { type: string; toStatus: string | null; meta: Record<string, unknown> | null } | null | undefined,
+): BookingHandledVia {
+  if (!event) return null;
+  if (event.type === "finalized" && event.toStatus === "confirmed") return "auto";
+  if (event.type !== "status_changed") return null;
+  const meta = event.meta ?? {};
+  const reason = typeof meta.reason === "string" ? meta.reason : "";
+  const actor = typeof meta.actor === "string" ? meta.actor : "";
+
+  if (reason === "telegram_backup_chat") return "telegram_ops";
+  if (reason === "telegram_staff_chat" || reason === "telegram_membership") return "telegram_group";
+  if (reason === "platform_admin") return "platform";
+  if (actor === "guest" || reason === "guest_cancelled_in_telegram") return "guest";
+  if (actor === "staff") return "admin";
+  return null;
 }
 
 export interface PlatformBookingStats {

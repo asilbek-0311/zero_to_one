@@ -7,6 +7,7 @@ import { openTestDb } from "@/lib/auth/test-db";
 import { createBooking } from "@/lib/bookings/create";
 import { transitionBooking } from "@/lib/bookings/transition";
 import type { BotApi, ReplyMarkup, TelegramMessage } from "@/lib/telegram/bot-api";
+import { createGroupConnectLink } from "@/lib/telegram/group-connect";
 import { localDateTime } from "@/lib/time";
 import type { BotDeps } from "./context";
 import { handleUpdate } from "./handle-update";
@@ -477,5 +478,107 @@ describe("contact from the Mini App (requestContact)", () => {
     const [user] = await db.select().from(schema.users).where(eq(schema.users.telegramId, 1102));
     expect(user.phone).toBeNull();
     expect(log.at(-1)?.text).toBe(t("ru", "contactNotOwn"));
+  });
+});
+
+describe("Telegram group connect and /chatid", () => {
+  const groupText = (fromId: number, chatId: number, value: string, title = "Bot Kitchen Staff") =>
+    update({
+      message: {
+        message_id: updateId,
+        from: person(fromId),
+        chat: { id: chatId, type: "supergroup", title },
+        date: 0,
+        text: value,
+      },
+    });
+
+  it("links a branch group via /start@bot grp_<token>, switches booking_via to restaurant, and blocks unauthorized senders without consuming the token", async () => {
+    await db
+      .update(schema.branches)
+      .set({ staffChatId: null, staffChatTitle: null, bookingVia: "joyband" })
+      .where(eq(schema.branches.id, branchId));
+
+    const { token } = await createGroupConnectLink(db, { branchId, botUsername: "joyband_uz_bot", now: NOW });
+
+    // Private chat gets a hint to use a group.
+    await handleUpdate(deps, text(1201, `/start grp_${token}`));
+    expect(log.at(-1)?.text).toBe(t("ru", "groupConnectPrivateOnly"));
+
+    // Stranger in the group is refused and the token stays valid.
+    expect(await handleUpdate(deps, groupText(1202, -100555111, `/start@joyband_uz_bot grp_${token}`))).toBe("message");
+    expect(log.at(-1)?.text).toBe(t("ru", "groupConnectNotAllowed"));
+    const [stillUnlinked] = await db.select().from(schema.branches).where(eq(schema.branches.id, branchId));
+    expect(stillUnlinked.staffChatId).toBeNull();
+    expect(stillUnlinked.bookingVia).toBe("joyband");
+
+    // Branch manager succeeds, sets staffChatId + staffChatTitle, and switches bookingVia -> restaurant.
+    const [manager] = await db.insert(schema.users).values({ name: "Manager", telegramId: 1203, locale: "uz" }).returning();
+    await db
+      .insert(schema.memberships)
+      .values({ userId: manager.id, restaurantId, role: "manager", status: "active", branchIds: [branchId] });
+
+    expect(
+      await handleUpdate(deps, groupText(1203, -100555111, `/start@joyband_uz_bot grp_${token}`, "Bahor Hostess")),
+    ).toBe("message");
+    expect(log.at(-1)?.text).toContain("Guruh ulandi");
+
+    const [linked] = await db.select().from(schema.branches).where(eq(schema.branches.id, branchId));
+    expect(linked.staffChatId).toBe(-100555111);
+    expect(linked.staffChatTitle).toBe("Bahor Hostess");
+    expect(linked.bookingVia).toBe("restaurant");
+
+    // Single-use: replaying the same token fails.
+    await handleUpdate(deps, groupText(1203, -100555222, `/start grp_${token}`, "Other"));
+    expect(log.at(-1)?.text).toBe(t("ru", "groupConnectInvalid"));
+
+    // Restore branch staffChatId for any later tests.
+    await db
+      .update(schema.branches)
+      .set({ staffChatId: STAFF_CHAT, staffChatTitle: null, bookingVia: "restaurant" })
+      .where(eq(schema.branches.id, branchId));
+  });
+
+  it("answers /chatid only for platform admins and silently ignores non-admins", async () => {
+    expect(await handleUpdate(deps, groupText(1301, -100888999, "/chatid", "Ops Group"))).toBe("ignored");
+    expect(log).toHaveLength(0);
+
+    await db.insert(schema.users).values({ name: "Admin", telegramId: 1302, locale: "uz", isPlatformAdmin: true });
+    expect(await handleUpdate(deps, groupText(1302, -100888999, "/chatid@joyband_uz_bot", "Ops Group"))).toBe("message");
+    expect(log.at(-1)?.text).toContain("<code>-100888999</code>");
+    expect(log.at(-1)?.text).toContain("Ops Group");
+  });
+
+  it("allows backup confirm in the central Joyband ops group and blocks double-tap in the restaurant group", async () => {
+    const prevOps = process.env.TELEGRAM_STAFF_CHAT_ID;
+    const OPS_CHAT = -100777666;
+    process.env.TELEGRAM_STAFF_CHAT_ID = String(OPS_CHAT);
+    try {
+      const [guest] = await db
+        .insert(schema.guests)
+        .values({ restaurantId, branchId, name: "Backup Guest", phone: "+998901234999" })
+        .returning();
+      const booking = await createBooking(db, {
+        branchId,
+        guestId: guest.id,
+        partySize: 2,
+        startsAt: START,
+        status: "requested",
+        source: "web",
+        tableId: tableIds[0],
+        now: NOW,
+      });
+
+      // Confirm from central Joyband ops group.
+      await handleUpdate(deps, press(1401, `bk:c:${booking.id}`, OPS_CHAT, "Backup request"));
+      expect(await bookingStatus(booking.id)).toBe("confirmed");
+
+      // Second tap from restaurant group sees already-handled.
+      await handleUpdate(deps, press(1402, `bk:c:${booking.id}`, STAFF_CHAT, "Branch request"));
+      expect(log.filter((l) => l.method === "answer").at(-1)?.text).toContain(t("ru", "staffAlready"));
+    } finally {
+      if (prevOps === undefined) delete process.env.TELEGRAM_STAFF_CHAT_ID;
+      else process.env.TELEGRAM_STAFF_CHAT_ID = prevOps;
+    }
   });
 });

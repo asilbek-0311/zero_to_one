@@ -21,6 +21,7 @@ const userSchema = z.object({
 const chatSchema = z.object({
   id: z.number().int(),
   type: z.string(),
+  title: z.string().optional(),
 });
 
 const contactSchema = z.object({
@@ -79,6 +80,7 @@ export type StartRoute =
   | { kind: "app" }
   | { kind: "login"; token: string }
   | { kind: "booking"; token: string }
+  | { kind: "connect_group"; token: string }
   | { kind: "invite"; token: string }
   /** A payload we do not recognise or a malformed token. */
   | { kind: "invalid" };
@@ -90,7 +92,9 @@ export function routeStart(args: string): StartRoute {
   if (inviteToken) return { kind: "invite", token: inviteToken };
   const parsed = parseStartPayload(args);
   if (!parsed) return { kind: "invalid" };
-  return parsed.purpose === "login" ? { kind: "login", token: parsed.token } : { kind: "booking", token: parsed.token };
+  if (parsed.purpose === "login") return { kind: "login", token: parsed.token };
+  if (parsed.purpose === "connect_group") return { kind: "connect_group", token: parsed.token };
+  return { kind: "booking", token: parsed.token };
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

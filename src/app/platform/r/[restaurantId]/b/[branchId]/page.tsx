@@ -11,6 +11,7 @@ import { BranchMediaEditor } from "@/components/media/BranchMediaEditor";
 import { BookingRulesEditor } from "@/components/platform/branches/BookingRulesEditor";
 import { BranchEditor } from "@/components/platform/branches/BranchEditor";
 import { HoursEditor } from "@/components/platform/branches/HoursEditor";
+import { TelegramGroupCard } from "@/components/platform/branches/TelegramGroupCard";
 import { TableBatchForm } from "@/components/platform/floor/TableBatchForm";
 import { TablesEditor } from "@/components/platform/floor/TablesEditor";
 import { ZonesEditor } from "@/components/platform/floor/ZonesEditor";
@@ -56,6 +57,8 @@ async function BranchDetail({ params }: Props) {
   const activeTables = layout.tables.filter((tb) => tb.isActive);
   const seats = activeTables.reduce((sum, tb) => sum + tb.seatsMax, 0);
   const live = branch.status === "published" && restaurant.status === "published";
+  const opsChatConfigured = Boolean(process.env.TELEGRAM_STAFF_CHAT_ID?.trim());
+  const botConfigured = Boolean(process.env.TELEGRAM_BOT_USERNAME?.trim());
 
   return (
     <>
@@ -77,7 +80,18 @@ async function BranchDetail({ params }: Props) {
               <span>/r/{branch.slug}</span>
               <Chip tone={live ? "success" : "quiet"}>{live ? t("branch.live") : t("branch.notLive")}</Chip>
               <Chip tone="neutral">{t("branch.tablesSummary", { tables: activeTables.length, seats })}</Chip>
-              {branch.staffChatId === null && <Chip tone="warning">{t("branches.noStaffChat")}</Chip>}
+              <Chip tone={branch.bookingVia === "restaurant" ? "success" : "quiet"}>
+                {t(`branch.telegramGroup.mode.${branch.bookingVia}`)}
+              </Chip>
+              {branch.staffChatId !== null ? (
+                <Chip tone="neutral">
+                  {branch.staffChatTitle ?? t("branches.groupConnected")}
+                </Chip>
+              ) : opsChatConfigured ? (
+                <Chip tone="quiet">{t("branches.joybandGroup")}</Chip>
+              ) : (
+                <Chip tone="warning">{t("branches.noStaffChat")}</Chip>
+              )}
             </p>
           </div>
           <div className="flex flex-col items-start gap-2 md:items-end">
@@ -97,6 +111,21 @@ async function BranchDetail({ params }: Props) {
             {restaurant.status !== "published" ? t("branch.restaurantNotPublished") : t("branch.branchNotPublished")}
           </p>
         )}
+
+        <Section
+          id="telegram"
+          title={t("branch.telegramGroup.title")}
+          hint={t("branch.telegramGroup.hint")}
+        >
+          <TelegramGroupCard
+            branchId={branch.id}
+            staffChatId={branch.staffChatId}
+            staffChatTitle={branch.staffChatTitle}
+            bookingVia={branch.bookingVia}
+            botConfigured={botConfigured}
+            opsChatConfigured={opsChatConfigured}
+          />
+        </Section>
 
         <Section id="listing" title={t("branch.listingTitle")} hint={t("branch.listingHint")}>
           <BranchEditor branch={branch} />

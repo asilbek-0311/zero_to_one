@@ -54,6 +54,9 @@ export interface StaffBranch {
   restaurantId: string;
   restaurantName: string;
   restaurantSlug: string;
+  staffChatId: number | null;
+  staffChatTitle: string | null;
+  bookingVia: "restaurant" | "joyband";
   bookingSettings: Partial<BookingSettings>;
   hours: OpeningHours;
 }
@@ -81,6 +84,9 @@ const branchColumns = {
   restaurantId: branches.restaurantId,
   restaurantName: restaurants.name,
   restaurantSlug: restaurants.slug,
+  staffChatId: branches.staffChatId,
+  staffChatTitle: branches.staffChatTitle,
+  bookingVia: branches.bookingVia,
   bookingSettings: branches.bookingSettings,
   hours: branches.hours,
 };

@@ -93,6 +93,8 @@ export interface PlatformBranchRow {
   district: string | null;
   status: RestaurantStatus;
   hasStaffChat: boolean;
+  staffChatTitle: string | null;
+  bookingVia: "restaurant" | "joyband";
 }
 
 export async function listBranches(restaurantId: string): Promise<PlatformBranchRow[]> {
@@ -105,6 +107,8 @@ export async function listBranches(restaurantId: string): Promise<PlatformBranch
       district: branches.district,
       status: branches.status,
       staffChatId: branches.staffChatId,
+      staffChatTitle: branches.staffChatTitle,
+      bookingVia: branches.bookingVia,
     })
     .from(branches)
     .where(eq(branches.restaurantId, restaurantId))
@@ -129,6 +133,8 @@ export interface PlatformBranch {
   instagram: string | null;
   telegram: string | null;
   staffChatId: number | null;
+  staffChatTitle: string | null;
+  bookingVia: "restaurant" | "joyband";
   cuisines: string[];
   features: string[];
   occasions: string[];
@@ -167,6 +173,8 @@ export async function loadBranch(restaurantId: string, branchId: string): Promis
       instagram: branches.instagram,
       telegram: branches.telegram,
       staffChatId: branches.staffChatId,
+      staffChatTitle: branches.staffChatTitle,
+      bookingVia: branches.bookingVia,
       cuisines: branches.cuisines,
       features: branches.features,
       occasions: branches.occasions,

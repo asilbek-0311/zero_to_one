@@ -38,16 +38,21 @@ beforeAll(async () => {
   userId = user.id;
 });
 
+const ORIGINAL_OPS_CHAT = process.env.TELEGRAM_STAFF_CHAT_ID;
+
 beforeEach(async () => {
+  delete process.env.TELEGRAM_STAFF_CHAT_ID;
   await db.delete(schema.notifications);
   await db.delete(schema.bookings).where(eq(schema.bookings.branchId, branchId));
   await db.delete(schema.guests);
   await db.delete(schema.diningTables).where(eq(schema.diningTables.label, "2"));
-  await db.update(schema.branches).set({ bookingSettings: {} }).where(eq(schema.branches.id, branchId));
+  await db.update(schema.branches).set({ bookingSettings: {}, phone: "+998712000011" }).where(eq(schema.branches.id, branchId));
   await db.update(schema.users).set({ phone: "+998901230001" }).where(eq(schema.users.id, userId));
 });
 
 afterAll(async () => {
+  if (ORIGINAL_OPS_CHAT === undefined) delete process.env.TELEGRAM_STAFF_CHAT_ID;
+  else process.env.TELEGRAM_STAFF_CHAT_ID = ORIGINAL_OPS_CHAT;
   await db.execute(sql`TRUNCATE restaurants, users, notifications, telegram_link_tokens CASCADE`);
   await pool.end();
 });
@@ -240,6 +245,24 @@ describe("finalizeDraft", () => {
     expect(await releaseBookingDraft(db, link2.token, { now: NOW })).toBe(false);
     const [stillRequested] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, next.id));
     expect(stillRequested.status).toBe("requested");
+  });
+
+  it("mirrors requests to both the branch group and the central Joyband ops group", async () => {
+    process.env.TELEGRAM_STAFF_CHAT_ID = "-100999";
+    const d = await draft();
+    const result = await finalizeDraft(db, { bookingId: d.id, userId, now: NOW });
+    expect(result).toMatchObject({ ok: true, status: "requested" });
+
+    const rows = await db.select().from(schema.notifications);
+    expect(rows).toHaveLength(2);
+    const branchNote = rows.find((r) => r.recipient === String(STAFF_CHAT));
+    const opsNote = rows.find((r) => r.recipient === "-100999");
+    expect(branchNote?.payload).toMatchObject({ kind: "booking_requested", data: { bookingId: d.id } });
+    expect((branchNote?.payload as { data: { isBackup?: boolean } }).data.isBackup).toBeUndefined();
+    expect(opsNote?.payload).toMatchObject({
+      kind: "booking_requested",
+      data: { bookingId: d.id, isBackup: true, branchPhone: "+998712000011" },
+    });
   });
 
   it("reports not_found for an unknown booking", async () => {

@@ -5,6 +5,7 @@ import { FloorSetup } from "@/components/admin/settings/FloorSetup";
 import { OpeningHoursForm } from "@/components/admin/settings/OpeningHoursForm";
 import { ProfileSection } from "@/components/admin/settings/profile/ProfileSection";
 import { TeamSection } from "@/components/admin/settings/TeamSection";
+import { TelegramGroupSection } from "@/components/admin/settings/TelegramGroupSection";
 import { PageSkeleton } from "@/components/admin/shell/PageSkeleton";
 import { getAdminLocale, loadBranchAccess } from "@/lib/admin/access";
 import { adminTranslator } from "@/lib/admin/i18n";
@@ -43,6 +44,12 @@ async function Settings({ params }: PageProps<"/admin/b/[branchSlug]/settings">)
           <p className="text-[15px] text-muted">{access.branch.restaurantName}</p>
           <h1 className="type-h1">{t("settings.title", { branch: access.branch.name })}</h1>
         </header>
+        <TelegramGroupSection
+          branchId={access.branch.id}
+          staffChatId={access.branch.staffChatId}
+          staffChatTitle={access.branch.staffChatTitle}
+          botConfigured={Boolean(process.env.TELEGRAM_BOT_USERNAME)}
+        />
         {profile && <ProfileSection access={access} data={profile} taxonomy={taxonomyLabels(locale)} t={t} />}
         <BookingSettingsForm branchId={access.branch.id} initial={resolveBookingSettings(access.branch.bookingSettings)} />
         <OpeningHoursForm branchId={access.branch.id} initial={access.branch.hours} />

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Dual-group Telegram routing & 1-click restaurant group connect
+
+- **Dual-group booking alerts with backup Confirm/Decline:** incoming booking requests, auto-confirm alerts, and guest cancellations now route to both the branch's own connected Telegram group (`branches.staff_chat_id`) and the central Joyband Ops group (`TELEGRAM_STAFF_CHAT_ID`) via `resolveStaffChatIds` (`src/lib/bookings/transition.ts`, `src/lib/bookings/finalize-draft.ts`). Backup copies in the central group include the restaurant phone and full Confirm/Decline buttons (`src/lib/telegram/bot/authorize.ts`), with atomic state-machine double-tap protection.
+- **1-click Telegram group connect & `/chatid`:** added migration `drizzle/0008_staff_chat_group_connect.sql` (`branches.staff_chat_title`, `telegram_link_tokens.branch_id`), 24h `startgroup=grp_<token>` deep links (`src/lib/telegram/group-connect.ts`), and bot handlers (`src/lib/telegram/bot/handlers/group-connect.ts`). Linking a group from `/admin/b/[branchSlug]/settings` or `/platform/r/[restaurantId]/b/[branchId]` saves the group ID + title and automatically switches `branches.booking_via` to `'restaurant'` (self-managed). Platform admins can also run `/chatid` in any group to retrieve its `-100…` ID.
+- **`/admin` & `/platform` visibility:** added `TelegramGroupSection` in `/admin` settings and `TelegramGroupCard` in `/platform` branch pages (1-click connect, copyable link, Send test alert, disconnect, and self-managed/concierge mode toggle), plus live group status chips and `"Handled via …"` attribution (Restaurant Telegram group, Joyband group, `/platform`, `/admin`, Guest, Auto-confirmed) on `/platform/bookings`.
+
 ## Unreleased — All Tashkent restaurants bookable (concierge flow)
 
 - **Promoted 484 real Tashkent restaurants to full bookable cards & pages:** added `branches.booking_via` (`restaurant | joyband`), `branches.hours_known`, and `branches.listing_id` (`drizzle/0007_request_bookings.sql`), OSM opening-hours parsing (`src/lib/osm-hours.ts`), and idempotent `pnpm listings:promote` (`scripts/promote-listings.ts`). Every visible Tashkent restaurant now appears like a full Joyband restaurant card (3D dish art, cuisines, district, clickable time slot pills) with a `/r/<slug>` page and Joyband's booking flow instead of only a "Show number" button.

@@ -13,7 +13,7 @@ const act = (person: string, listingId: string, action: ListingAction, now = DAY
   recordListingEvent(db, "secret", { listingId, action, source, client: { ip: person, userAgent: "phone", language: "ru" } }, now);
 
 beforeEach(async () => {
-  await db.execute(sql`TRUNCATE listing_events, listings`);
+  await db.execute(sql`TRUNCATE listing_events, listings CASCADE`);
 });
 afterAll(async () => {
   await pool.end();

@@ -46,6 +46,7 @@ async function RestaurantDetail({ params }: PageProps<"/platform/r/[restaurantId
   if (!restaurant) notFound();
   const t = platformTranslator(locale);
   const publishedBranches = branchRows.filter((b) => b.status === "published").length;
+  const opsChatConfigured = Boolean(process.env.TELEGRAM_STAFF_CHAT_ID?.trim());
 
   return (
     <>
@@ -91,7 +92,13 @@ async function RestaurantDetail({ params }: PageProps<"/platform/r/[restaurantId
                         <span className="text-sm text-muted">/r/{b.slug}</span>
                       </span>
                       <span className="text-sm text-ink-2">{[b.district, b.city].filter(Boolean).join(", ")}</span>
-                      {!b.hasStaffChat && <Chip tone="warning">{t("branches.noStaffChat")}</Chip>}
+                      {b.hasStaffChat ? (
+                        <Chip tone="neutral">{b.staffChatTitle ?? t("branches.groupConnected")}</Chip>
+                      ) : opsChatConfigured ? (
+                        <Chip tone="quiet">{t("branches.joybandGroup")}</Chip>
+                      ) : (
+                        <Chip tone="warning">{t("branches.noStaffChat")}</Chip>
+                      )}
                       <StatusChip status={b.status} label={t(`status.${b.status}`)} />
                       <ArrowRight aria-hidden size={20} strokeWidth={2.4} className="transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>

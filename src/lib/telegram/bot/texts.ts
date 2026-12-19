@@ -79,6 +79,19 @@ const COPY = {
     inviteInvalid: "Taklif havolasi eskirgan, bekor qilingan yoki allaqachon ishlatilgan.",
     inviteDisabledMember:
       "Bu restoranda kirishingiz o'chirilgan va bu taklif lavozimingizni pasaytiradi. Restoran egasidan kirishingizni qayta yoqishini so'rang.",
+    groupConnectPrivateOnly:
+      "Bu havolani Telegram guruhi ichida oching — botni restoran guruhiga qo'shing.",
+    groupConnectInvalid:
+      "Guruhni ulash havolasi eskirgan yoki allaqachon ishlatilgan. Admin panelda yangisini yarating.",
+    groupConnectNotAllowed:
+      "Guruhni ulash uchun restoran egasi, menejeri yoki Joyband administratori bo'lishingiz kerak.",
+    groupConnectedTitle: "Guruh ulandi",
+    groupConnectedBody:
+      "Endi yangi bron so'rovlari shu guruhga keladi — shu yerning o'zida tasdiqlash yoki rad etishingiz mumkin.",
+    groupTestTitle: "Sinov xabari",
+    groupTestBody:
+      "Bu guruh Joyband'ga muvaffaqiyatli ulangan. Yangi bron so'rovlari shu yerga keladi.",
+    chatIdLabel: "Guruh ID",
     error: "Nimadir xato ketdi. Birozdan keyin qayta urinib ko'ring.",
     role: {
       owner: "Egasi",
@@ -152,6 +165,19 @@ const COPY = {
     inviteInvalid: "Ссылка приглашения устарела, отозвана или уже использована.",
     inviteDisabledMember:
       "Ваш доступ в этом ресторане отключён, а это приглашение понизило бы вашу роль. Попросите владельца снова включить доступ.",
+    groupConnectPrivateOnly:
+      "Откройте эту ссылку в группе Telegram — добавьте бота в группу ресторана.",
+    groupConnectInvalid:
+      "Ссылка для подключения группы устарела или уже использована. Создайте новую в панели управления.",
+    groupConnectNotAllowed:
+      "Подключать группу может только владелец, менеджер ресторана или администратор Joyband.",
+    groupConnectedTitle: "Группа подключена",
+    groupConnectedBody:
+      "Теперь новые заявки на бронь будут приходить сюда — подтверждать или отклонять их можно прямо в этом чате.",
+    groupTestTitle: "Тестовое сообщение",
+    groupTestBody:
+      "Эта группа успешно подключена к Joyband. Новые заявки на бронь будут приходить сюда.",
+    chatIdLabel: "ID группы",
     error: "Что-то пошло не так. Попробуйте чуть позже.",
     role: {
       owner: "Владелец",
@@ -303,4 +329,26 @@ export function inviteAcceptedText(
     c.inviteAccepted,
     ...link,
   ].join("\n");
+}
+
+export function groupConnectedText(
+  locale: MessageLocale,
+  info: { restaurantName: string; branchName: string },
+): string {
+  const c = COPY[locale];
+  return [`<b>${c.groupConnectedTitle}</b>`, venue(info), "", c.groupConnectedBody].join("\n");
+}
+
+export function groupTestAlertText(
+  locale: MessageLocale,
+  info: { restaurantName: string; branchName: string },
+): string {
+  const c = COPY[locale];
+  return [`<b>${c.groupTestTitle}</b>`, venue(info), "", c.groupTestBody].join("\n");
+}
+
+export function chatIdReplyText(locale: MessageLocale, chatId: number, chatTitle: string | undefined): string {
+  const c = COPY[locale];
+  const titleLine = chatTitle ? [`<b>${escapeHtml(chatTitle)}</b>`] : [];
+  return [...titleLine, `${c.chatIdLabel}: <code>${chatId}</code>`].join("\n");
 }

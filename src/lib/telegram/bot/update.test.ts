@@ -23,9 +23,10 @@ describe("parseUpdate", () => {
     expect(contact?.message?.contact?.user_id).toBe(42);
     const cb = parseUpdate({
       update_id: 3,
-      callback_query: { id: "q1", from, data: `bk:c:${ID}`, message: { message_id: 7, chat: { id: -100, type: "supergroup" }, text: "x" } },
+      callback_query: { id: "q1", from, data: `bk:c:${ID}`, message: { message_id: 7, chat: { id: -100, type: "supergroup", title: "Bahor Staff" }, text: "x" } },
     });
     expect(cb?.callback_query?.message?.chat.id).toBe(-100);
+    expect(cb?.callback_query?.message?.chat.title).toBe("Bahor Staff");
   });
 
   it("accepts updates we do not handle and rejects garbage", () => {
@@ -47,9 +48,10 @@ describe("parseCommand", () => {
 
 describe("routeStart", () => {
   const token = generateToken();
-  it("routes login, booking and staff invite payloads", () => {
+  it("routes login, booking, group connect and staff invite payloads", () => {
     expect(routeStart(`login_${token}`)).toEqual({ kind: "login", token });
     expect(routeStart(`bk_${token}`)).toEqual({ kind: "booking", token });
+    expect(routeStart(`grp_${token}`)).toEqual({ kind: "connect_group", token });
     expect(routeStart(`invite_${token}`)).toEqual({ kind: "invite", token });
   });
   it("routes the website's Open in Telegram payload to the Mini App welcome", () => {

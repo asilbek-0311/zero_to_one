@@ -1,10 +1,12 @@
 import { and, asc, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import { db } from "@/db/client";
-import { bookings, branches, diningTables, guests, restaurants } from "@/db/schema";
+import { bookingEvents, bookings, branches, diningTables, guests, restaurants } from "@/db/schema";
 import type { BookingStatus } from "@/db/schema/enums";
 import { localMidnight, toLocalDate } from "@/lib/time";
 import {
+  classifyHandledVia,
   sortPlatformBookings,
+  type BookingHandledVia,
   type PlatformBookingFilters,
   type PlatformBookingRow,
   type PlatformBookingStats,
@@ -12,8 +14,10 @@ import {
 } from "./booking-filters";
 
 export {
+  classifyHandledVia,
   parsePlatformBookingFilters,
   sortPlatformBookings,
+  type BookingHandledVia,
   type PlatformBookingFilters,
   type PlatformBookingFilterStatus,
   type PlatformBookingRow,
@@ -109,6 +113,7 @@ export async function listPlatformBookings(
       branchPhone: branches.phone,
       bookingVia: branches.bookingVia,
       staffChatId: branches.staffChatId,
+      staffChatTitle: branches.staffChatTitle,
       restaurantId: restaurants.id,
       restaurantName: restaurants.name,
       createdAt: bookings.createdAt,
@@ -121,6 +126,32 @@ export async function listPlatformBookings(
     .where(and(...conditions))
     .orderBy(desc(bookings.createdAt))
     .limit(limit);
+
+  const handledByBooking = new Map<string, BookingHandledVia>();
+  const bookingIds = raw.map((r) => r.id);
+  if (bookingIds.length > 0) {
+    const events = await db
+      .select({
+        bookingId: bookingEvents.bookingId,
+        type: bookingEvents.type,
+        toStatus: bookingEvents.toStatus,
+        meta: bookingEvents.meta,
+      })
+      .from(bookingEvents)
+      .where(
+        and(
+          inArray(bookingEvents.bookingId, bookingIds),
+          inArray(bookingEvents.type, ["status_changed", "finalized"]),
+          inArray(bookingEvents.toStatus, ["confirmed", "declined", "cancelled"]),
+        ),
+      )
+      .orderBy(desc(bookingEvents.createdAt));
+
+    for (const ev of events) {
+      if (handledByBooking.has(ev.bookingId)) continue;
+      handledByBooking.set(ev.bookingId, classifyHandledVia(ev));
+    }
+  }
 
   let mapped: PlatformBookingRow[] = raw.map((r) => ({
     id: r.id,
@@ -138,6 +169,8 @@ export async function listPlatformBookings(
     branchPhone: r.branchPhone ?? null,
     bookingVia: r.bookingVia,
     hasStaffChat: r.staffChatId !== null,
+    staffChatTitle: r.staffChatTitle ?? null,
+    handledVia: r.status === "requested" ? null : (handledByBooking.get(r.id) ?? null),
     restaurantId: r.restaurantId,
     restaurantName: r.restaurantName,
     createdAt: r.createdAt.toISOString(),

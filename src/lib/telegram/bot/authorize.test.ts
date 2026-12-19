@@ -17,6 +17,15 @@ describe("decideStaffCallback", () => {
     expect(decideStaffCallback({ chatId: -1001, staffChatId: "-1001", auth: null, branch })).toEqual({ allowed: true, via: "staff_chat" });
   });
 
+  it("allows presses inside the backup Joyband ops chat", () => {
+    expect(
+      decideStaffCallback({ chatId: -1009, staffChatId: "-1001", backupStaffChatId: "-1009", auth: null, branch }),
+    ).toEqual({ allowed: true, via: "backup_chat" });
+    expect(
+      decideStaffCallback({ chatId: -2002, staffChatId: "-1001", backupStaffChatId: "-1009", auth: null, branch }),
+    ).toEqual({ allowed: false });
+  });
+
   it("allows a linked member of the branch anywhere", () => {
     expect(decideStaffCallback({ chatId: 42, staffChatId: "-1001", auth: ctx(grant()), branch })).toEqual({ allowed: true, via: "membership" });
     expect(decideStaffCallback({ chatId: undefined, staffChatId: null, auth: ctx(grant({ role: "owner", branchIds: ["other"] })), branch }).allowed).toBe(true);

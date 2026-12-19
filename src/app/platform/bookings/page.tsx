@@ -34,11 +34,20 @@ async function BookingsInbox({ searchParams }: PageProps<"/platform/bookings">) 
     listPlatformBranchOptions(),
   ]);
 
+  const opsChatConfigured = Boolean(process.env.TELEGRAM_STAFF_CHAT_ID?.trim());
+
   return (
     <>
       <PlatformHeader locale={locale} userName={admin.name} activeNav="bookings" pendingBookings={stats.pending} />
       <main className="mx-auto w-full max-w-6xl px-4 py-8 md:px-8">
-        <PlatformBookingsView locale={locale} rows={rows} stats={stats} branches={branches} filters={filters} />
+        <PlatformBookingsView
+          locale={locale}
+          rows={rows}
+          stats={stats}
+          branches={branches}
+          filters={filters}
+          opsChatConfigured={opsChatConfigured}
+        />
       </main>
     </>
   );

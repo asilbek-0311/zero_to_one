@@ -10,7 +10,7 @@ import { assertTransition } from "./state-machine";
 import {
   bookingSummary,
   loadBookingContext,
-  resolveStaffChatId,
+  resolveStaffChatIds,
   STAFF_LOCALE,
   toMessageLocale,
   type BookingContext,
@@ -263,15 +263,25 @@ async function promoteDraft(
 }
 
 async function notifyFinalized(tx: BookingExecutor, ctx: BookingContext, status: "requested" | "confirmed"): Promise<void> {
-  const staffChatId = resolveStaffChatId(ctx.branchStaffChatId);
+  const staffChatIds = resolveStaffChatIds(ctx.branchStaffChatId);
+  const branchChatId =
+    ctx.branchStaffChatId !== null && ctx.branchStaffChatId !== undefined ? String(ctx.branchStaffChatId) : null;
   const { booking } = ctx;
-  const staffData = {
+  const baseStaffData = {
     ...bookingSummary(ctx, STAFF_LOCALE),
     guestName: booking.guestName ?? undefined,
     guestPhone: ctx.guestPhone ?? undefined,
-    branchPhone: ctx.bookingVia === "joyband" ? ctx.branchPhone ?? undefined : undefined,
     occasion: booking.occasion ?? undefined,
     note: booking.note ?? undefined,
+  };
+
+  const staffPayloadFor = (chatId: string) => {
+    const isBackup = branchChatId !== null && chatId !== branchChatId;
+    return {
+      ...baseStaffData,
+      branchPhone: ctx.bookingVia === "joyband" || isBackup ? ctx.branchPhone ?? undefined : undefined,
+      ...(isBackup ? { isBackup: true } : {}),
+    };
   };
 
   if (status === "confirmed") {
@@ -286,23 +296,24 @@ async function notifyFinalized(tx: BookingExecutor, ctx: BookingContext, status:
         data: { ...bookingSummary(ctx, ctx.guestLocale), ...(ticketUrl ? { ticketUrl } : {}), audience: "guest" },
       });
     }
-    if (staffChatId) {
+    for (const chatId of staffChatIds) {
       await enqueueNotification(tx, {
         channel: "telegram",
-        chatId: staffChatId,
+        chatId,
         kind: "booking_confirmed",
         locale: STAFF_LOCALE,
-        data: { ...staffData, audience: "staff" },
+        data: { ...staffPayloadFor(chatId), audience: "staff" },
       });
     }
     return;
   }
-  if (!staffChatId) return;
-  await enqueueNotification(tx, {
-    channel: "telegram",
-    chatId: staffChatId,
-    kind: "booking_requested",
-    locale: STAFF_LOCALE,
-    data: staffData,
-  });
+  for (const chatId of staffChatIds) {
+    await enqueueNotification(tx, {
+      channel: "telegram",
+      chatId,
+      kind: "booking_requested",
+      locale: STAFF_LOCALE,
+      data: staffPayloadFor(chatId),
+    });
+  }
 }

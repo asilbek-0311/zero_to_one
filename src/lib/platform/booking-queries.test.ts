@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { parsePlatformBookingFilters, sortPlatformBookings, type PlatformBookingRow } from "./booking-filters";
+import {
+  classifyHandledVia,
+  parsePlatformBookingFilters,
+  sortPlatformBookings,
+  type PlatformBookingRow,
+} from "./booking-filters";
 
 const NOW = new Date("2026-12-19T12:00:00Z").getTime();
 
@@ -20,6 +25,8 @@ function row(id: string, status: PlatformBookingRow["status"], hoursOffset: numb
     branchPhone: "+998712000000",
     bookingVia: "restaurant",
     hasStaffChat: true,
+    staffChatTitle: "Bahor Staff",
+    handledVia: null,
     restaurantId: "00000000-0000-0000-0000-000000000002",
     restaurantName: "Bahor Bistro",
     createdAt: new Date(NOW).toISOString(),
@@ -63,5 +70,17 @@ describe("sortPlatformBookings", () => {
       "past-recent",
       "past-old",
     ]);
+  });
+});
+
+describe("classifyHandledVia", () => {
+  it("maps booking events to their handling channel", () => {
+    expect(classifyHandledVia({ type: "status_changed", toStatus: "confirmed", meta: { actor: "staff", reason: "telegram_staff_chat" } })).toBe("telegram_group");
+    expect(classifyHandledVia({ type: "status_changed", toStatus: "confirmed", meta: { actor: "staff", reason: "telegram_backup_chat" } })).toBe("telegram_ops");
+    expect(classifyHandledVia({ type: "status_changed", toStatus: "confirmed", meta: { actor: "staff", reason: "platform_admin" } })).toBe("platform");
+    expect(classifyHandledVia({ type: "status_changed", toStatus: "confirmed", meta: { actor: "staff" } })).toBe("admin");
+    expect(classifyHandledVia({ type: "status_changed", toStatus: "cancelled", meta: { actor: "guest", reason: "guest_cancelled_in_telegram" } })).toBe("guest");
+    expect(classifyHandledVia({ type: "finalized", toStatus: "confirmed", meta: { actor: "guest", via: "telegram" } })).toBe("auto");
+    expect(classifyHandledVia(null)).toBeNull();
   });
 });

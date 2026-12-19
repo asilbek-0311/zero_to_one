@@ -55,6 +55,7 @@ const COPY = {
     name: "Ism",
     phone: "Telefon",
     branchPhone: "Restoran telefoni",
+    backupCopy: "Nusxa: restoran guruhiga ham yuborildi",
     occasion: "Sabab",
     note: "Izoh",
     address: "Manzil",
@@ -90,6 +91,7 @@ const COPY = {
     name: "Имя",
     phone: "Телефон",
     branchPhone: "Телефон ресторана",
+    backupCopy: "Копия: отправлено и в группу ресторана",
     occasion: "Повод",
     note: "Комментарий",
     address: "Адрес",
@@ -161,6 +163,7 @@ function staffDetails(
     ...line(copy.branchPhone, d.branchPhone),
     ...line(copy.occasion, d.occasion),
     ...line(copy.note, d.note),
+    ...(d.isBackup ? ["", `<i>${copy.backupCopy}</i>`] : []),
   ];
 }
 

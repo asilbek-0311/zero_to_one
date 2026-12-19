@@ -1,11 +1,16 @@
 "use server";
 
 import { and, count, eq, gt, inArray } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db/client";
 import { BLOCKING_STATUSES, bookings, branches, diningTables, zones } from "@/db/schema";
 import { bookingSettingsSchema } from "@/lib/booking-settings";
+import { STAFF_LOCALE } from "@/lib/bookings/transition";
 import { openingHoursSchema } from "@/lib/hours";
+import { createBotApi } from "@/lib/telegram/bot-api";
+import { groupTestAlertText } from "@/lib/telegram/bot/texts";
+import { createGroupConnectLink } from "@/lib/telegram/group-connect";
 import { loadBranchAccessById, type BranchAccess } from "../access";
 import type { ActionResult } from "../types";
 import { fail, forbidden, invalid, revalidateBranch } from "./shared";
@@ -179,5 +184,76 @@ export async function deleteTable(input: z.input<typeof tableDeleteInput>): Prom
     return fail(error, "deleteTable");
   }
   revalidateBranch(access.branch.slug);
+  return { ok: true };
+}
+
+const branchOnlyInput = z.object({ branchId: uuid });
+
+export interface GroupConnectLinkData {
+  url: string;
+  expiresAt: string;
+}
+
+/** Generate a 1-click Telegram `startgroup` link that binds a group to this branch. */
+export async function createBranchGroupConnectLink(
+  input: z.input<typeof branchOnlyInput>,
+): Promise<ActionResult<GroupConnectLinkData>> {
+  const parsed = branchOnlyInput.safeParse(input);
+  if (!parsed.success) return invalid();
+  const access = await managerAccess(parsed.data.branchId);
+  if (!access) return forbidden();
+
+  const botUsername = process.env.TELEGRAM_BOT_USERNAME;
+  if (!botUsername) return fail(new Error("TELEGRAM_BOT_USERNAME is not set"), "createBranchGroupConnectLink");
+
+  try {
+    const link = await createGroupConnectLink(db, { branchId: access.branch.id, botUsername });
+    return { ok: true, data: { url: link.url, expiresAt: link.expiresAt.toISOString() } };
+  } catch (error) {
+    return fail(error, "createBranchGroupConnectLink");
+  }
+}
+
+/** Send a test message to the branch's connected Telegram group. */
+export async function sendBranchGroupTestAlert(input: z.input<typeof branchOnlyInput>): Promise<ActionResult> {
+  const parsed = branchOnlyInput.safeParse(input);
+  if (!parsed.success) return invalid();
+  const access = await managerAccess(parsed.data.branchId);
+  if (!access) return forbidden();
+  if (access.branch.staffChatId === null) return { ok: false, error: "no_telegram" };
+
+  try {
+    const bot = createBotApi();
+    await bot.sendMessage(
+      access.branch.staffChatId,
+      groupTestAlertText(STAFF_LOCALE, {
+        restaurantName: access.branch.restaurantName,
+        branchName: access.branch.name,
+      }),
+      { parseMode: "HTML" },
+    );
+    return { ok: true };
+  } catch (error) {
+    return fail(error, "sendBranchGroupTestAlert");
+  }
+}
+
+/** Disconnect the branch's Telegram group. Incoming bookings still reach `/admin` and Joyband ops. */
+export async function disconnectBranchGroup(input: z.input<typeof branchOnlyInput>): Promise<ActionResult> {
+  const parsed = branchOnlyInput.safeParse(input);
+  if (!parsed.success) return invalid();
+  const access = await managerAccess(parsed.data.branchId);
+  if (!access) return forbidden();
+
+  try {
+    await db
+      .update(branches)
+      .set({ staffChatId: null, staffChatTitle: null })
+      .where(eq(branches.id, access.branch.id));
+  } catch (error) {
+    return fail(error, "disconnectBranchGroup");
+  }
+  revalidateBranch(access.branch.slug);
+  revalidatePath("/platform", "layout");
   return { ok: true };
 }

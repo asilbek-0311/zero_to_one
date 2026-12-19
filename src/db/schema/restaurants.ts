@@ -73,6 +73,8 @@ export const branches = pgTable(
     telegram: text("telegram"),
     /** Telegram chat that receives new requests with Accept/Decline. */
     staffChatId: bigint("staff_chat_id", { mode: "number" }),
+    /** Title of the connected Telegram group, captured when the bot links it. */
+    staffChatTitle: text("staff_chat_title"),
     cuisines: text("cuisines").array().notNull().default([]),
     features: text("features").array().notNull().default([]),
     occasions: text("occasions").array().notNull().default([]),

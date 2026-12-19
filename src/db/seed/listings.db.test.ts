@@ -9,10 +9,10 @@ const { pool, db } = openTestDb();
 const rows = prepareListings(JSON.parse(readFileSync("data/tashkent_restaurants.json", "utf8")) as SourcePlace[]);
 
 beforeAll(async () => {
-  await db.execute(sql`TRUNCATE listings`);
+  await db.execute(sql`TRUNCATE listings CASCADE`);
 });
 afterAll(async () => {
-  await db.execute(sql`TRUNCATE listings`);
+  await db.execute(sql`TRUNCATE listings CASCADE`);
   await pool.end();
 });
 

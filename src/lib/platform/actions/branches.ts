@@ -1,9 +1,14 @@
 "use server";
 
 import { and, eq, gt, inArray } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db/client";
 import { BLOCKING_STATUSES, bookings, branches, restaurants } from "@/db/schema";
+import { STAFF_LOCALE } from "@/lib/bookings/transition";
+import { createBotApi } from "@/lib/telegram/bot-api";
+import { groupTestAlertText } from "@/lib/telegram/bot/texts";
+import { createGroupConnectLink } from "@/lib/telegram/group-connect";
 import {
   branchBookingSettingsSchema,
   branchHoursSchema,
@@ -11,15 +16,10 @@ import {
   setStatusSchema,
   updateBranchSchema,
 } from "../schemas";
-import type { PlatformResult } from "../types";
+import type { CreatedInvite, PlatformResult } from "../types";
 import { fail, requirePlatformAdmin, result, revalidatePublic } from "./shared";
 
 /** Branch actions. Platform admin only; each one re-checks the DB user. */
-
-async function branchSlug(branchId: string): Promise<string | null> {
-  const [row] = await db.select({ slug: branches.slug }).from(branches).where(eq(branches.id, branchId)).limit(1);
-  return row?.slug ?? null;
-}
 
 export async function createBranchAction(
   input: z.input<typeof createBranchSchema>,
@@ -53,10 +53,22 @@ export async function updateBranchAction(input: z.input<typeof updateBranchSchem
   const { branchId, ...values } = parsed.data;
 
   try {
-    const before = await branchSlug(branchId);
+    const [before] = await db
+      .select({ slug: branches.slug, staffChatId: branches.staffChatId })
+      .from(branches)
+      .where(eq(branches.id, branchId))
+      .limit(1);
     if (!before) return result("not_found");
-    await db.update(branches).set(values).where(eq(branches.id, branchId));
-    revalidatePublic([before, values.slug]);
+    const staffChatChanged = before.staffChatId !== values.staffChatId;
+    await db
+      .update(branches)
+      .set({
+        ...values,
+        ...(staffChatChanged ? { staffChatTitle: null } : {}),
+      })
+      .where(eq(branches.id, branchId));
+    revalidatePublic([before.slug, values.slug]);
+    revalidatePath("/admin", "layout");
     return { ok: true };
   } catch (error) {
     return fail(error, "updateBranch");
@@ -161,5 +173,118 @@ export async function deleteBranchAction(input: z.input<typeof deleteBranchSchem
     return { ok: true };
   } catch (error) {
     return fail(error, "deleteBranch");
+  }
+}
+
+const branchIdOnlySchema = z.object({ branchId: z.uuid() });
+
+/** Generate a 1-click Telegram `startgroup` link for a branch (valid 24h). */
+export async function createPlatformGroupConnectLinkAction(
+  input: z.input<typeof branchIdOnlySchema>,
+): Promise<PlatformResult<CreatedInvite>> {
+  const parsed = branchIdOnlySchema.safeParse(input);
+  if (!parsed.success) return result("invalid");
+  if (!(await requirePlatformAdmin())) return result("forbidden");
+
+  const botUsername = process.env.TELEGRAM_BOT_USERNAME;
+  if (!botUsername) return result("not_configured");
+
+  try {
+    const [branch] = await db
+      .select({ id: branches.id })
+      .from(branches)
+      .where(eq(branches.id, parsed.data.branchId))
+      .limit(1);
+    if (!branch) return result("not_found");
+
+    const link = await createGroupConnectLink(db, { branchId: branch.id, botUsername });
+    return { ok: true, data: { url: link.url, expiresAt: link.expiresAt.getTime() } };
+  } catch (error) {
+    return fail(error, "createPlatformGroupConnectLink");
+  }
+}
+
+/** Send a live test alert to the branch's connected Telegram group. */
+export async function sendPlatformGroupTestAction(
+  input: z.input<typeof branchIdOnlySchema>,
+): Promise<PlatformResult> {
+  const parsed = branchIdOnlySchema.safeParse(input);
+  if (!parsed.success) return result("invalid");
+  if (!(await requirePlatformAdmin())) return result("forbidden");
+
+  try {
+    const [row] = await db
+      .select({
+        branchName: branches.name,
+        staffChatId: branches.staffChatId,
+        restaurantName: restaurants.name,
+      })
+      .from(branches)
+      .innerJoin(restaurants, eq(restaurants.id, branches.restaurantId))
+      .where(eq(branches.id, parsed.data.branchId))
+      .limit(1);
+    if (!row) return result("not_found");
+    if (row.staffChatId === null) return result("invalid");
+
+    const bot = createBotApi();
+    await bot.sendMessage(
+      row.staffChatId,
+      groupTestAlertText(STAFF_LOCALE, { restaurantName: row.restaurantName, branchName: row.branchName }),
+      { parseMode: "HTML" },
+    );
+    return { ok: true };
+  } catch (error) {
+    return fail(error, "sendPlatformGroupTest");
+  }
+}
+
+/** Disconnect the branch's Telegram group. */
+export async function disconnectPlatformBranchGroupAction(
+  input: z.input<typeof branchIdOnlySchema>,
+): Promise<PlatformResult> {
+  const parsed = branchIdOnlySchema.safeParse(input);
+  if (!parsed.success) return result("invalid");
+  if (!(await requirePlatformAdmin())) return result("forbidden");
+
+  try {
+    const updated = await db
+      .update(branches)
+      .set({ staffChatId: null, staffChatTitle: null })
+      .where(eq(branches.id, parsed.data.branchId))
+      .returning({ slug: branches.slug });
+    if (updated.length === 0) return result("not_found");
+    revalidatePublic([updated[0].slug]);
+    revalidatePath("/admin", "layout");
+    return { ok: true };
+  } catch (error) {
+    return fail(error, "disconnectPlatformBranchGroup");
+  }
+}
+
+const bookingViaSchema = z.object({
+  branchId: z.uuid(),
+  bookingVia: z.enum(["restaurant", "joyband"]),
+});
+
+/** Switch a branch between self-managed (`restaurant`) and concierge (`joyband`). */
+export async function setBranchBookingViaAction(
+  input: z.input<typeof bookingViaSchema>,
+): Promise<PlatformResult> {
+  const parsed = bookingViaSchema.safeParse(input);
+  if (!parsed.success) return result("invalid");
+  if (!(await requirePlatformAdmin())) return result("forbidden");
+
+  try {
+    const updated = await db
+      .update(branches)
+      .set({ bookingVia: parsed.data.bookingVia })
+      .where(eq(branches.id, parsed.data.branchId))
+      .returning({ slug: branches.slug });
+    if (updated.length === 0) return result("not_found");
+    revalidatePublic([updated[0].slug]);
+    revalidatePath("/admin", "layout");
+    return { ok: true };
+  } catch (error) {
+    return fail(error, "setBranchBookingVia");
   }
 }

@@ -20,6 +20,8 @@ const branch: PlatformBranch = {
   instagram: null,
   telegram: null,
   staffChatId: -1001234567890,
+  staffChatTitle: null,
+  bookingVia: "restaurant",
   cuisines: ["uzbek"],
   features: ["terrace"],
   occasions: ["birthday"],

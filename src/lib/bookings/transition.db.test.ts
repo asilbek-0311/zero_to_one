@@ -36,12 +36,17 @@ beforeAll(async () => {
   guestId = guest.id;
 });
 
+const ORIGINAL_OPS_CHAT = process.env.TELEGRAM_STAFF_CHAT_ID;
+
 beforeEach(async () => {
+  delete process.env.TELEGRAM_STAFF_CHAT_ID;
   await db.delete(schema.notifications);
   await db.delete(schema.bookings).where(eq(schema.bookings.branchId, branchId));
 });
 
 afterAll(async () => {
+  if (ORIGINAL_OPS_CHAT === undefined) delete process.env.TELEGRAM_STAFF_CHAT_ID;
+  else process.env.TELEGRAM_STAFF_CHAT_ID = ORIGINAL_OPS_CHAT;
   await db.execute(sql`TRUNCATE restaurants, users, notifications, telegram_link_tokens CASCADE`);
   await pool.end();
 });
@@ -202,6 +207,14 @@ describe("transitionBooking", () => {
     await expect(
       transitionBooking(db, { bookingId: "00000000-0000-4000-8000-000000000000", to: "confirmed", actor: { type: "staff" } }),
     ).rejects.toBeInstanceOf(BookingNotFoundError);
+  });
+
+  it("guest cancellation alerts both branch and central ops groups when both are configured", async () => {
+    process.env.TELEGRAM_STAFF_CHAT_ID = "-100999";
+    const booking = await requested({ status: "confirmed" });
+    await transitionBooking(db, { bookingId: booking.id, to: "cancelled", actor: { type: "guest", userId }, now: NOW });
+    const rows = await notifications();
+    expect(rows.map((r) => r.recipient).sort()).toEqual(["-100999", String(STAFF_CHAT)].sort());
   });
 
   it("serialises concurrent decisions: exactly one of confirm/decline wins", async () => {

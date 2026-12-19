@@ -40,6 +40,8 @@ const requestDetailsSchema = bookingSummarySchema.extend({
   branchPhone: z.string().max(32).optional(),
   occasion: z.string().max(200).optional(),
   note: z.string().max(1000).optional(),
+  /** True on the mirror copy sent to the central Joyband ops group when the branch also has its own group. */
+  isBackup: z.boolean().optional(),
 });
 
 const base = { locale: z.enum(LOCALES).default("uz") };

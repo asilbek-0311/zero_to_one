@@ -16,12 +16,20 @@ export const LINK_TOKEN_TTL_MS = 15 * 60 * 1000;
 export type LinkPurpose = (typeof telegramLinkTokens.$inferSelect)["purpose"];
 export type LinkTokenStatus = "pending" | "confirmed" | "consumed" | "expired" | "not_found";
 
-export const LINK_PREFIX: Readonly<Record<LinkPurpose, string>> = { login: "login_", booking: "bk_" };
+export const LINK_PREFIX: Readonly<Record<LinkPurpose, string>> = {
+  login: "login_",
+  booking: "bk_",
+  connect_group: "grp_",
+};
 
 export interface CreateLinkTokenInput {
   purpose: LinkPurpose;
   /** For `booking`: the pending booking (draft) this token confirms. */
   bookingId?: string;
+  /** For `connect_group`: the branch being linked to a Telegram group. */
+  branchId?: string;
+  /** Override the default 15-minute TTL (e.g. 24h for group connect links). */
+  ttlMs?: number;
   now?: Date;
 }
 
@@ -36,19 +44,20 @@ export interface LinkTokenClaim {
   purpose: LinkPurpose;
   userId: string;
   bookingId: string | null;
+  branchId: string | null;
 }
 
 export async function createLinkToken(
   db: AuthDb,
-  { purpose, bookingId, now = new Date() }: CreateLinkTokenInput,
+  { purpose, bookingId, branchId, ttlMs = LINK_TOKEN_TTL_MS, now = new Date() }: CreateLinkTokenInput,
 ): Promise<NewLinkToken> {
   const token = generateToken();
-  const expiresAt = new Date(now.getTime() + LINK_TOKEN_TTL_MS);
-  await db.insert(telegramLinkTokens).values({ tokenHash: hashToken(token), purpose, bookingId, expiresAt });
+  const expiresAt = new Date(now.getTime() + ttlMs);
+  await db.insert(telegramLinkTokens).values({ tokenHash: hashToken(token), purpose, bookingId, branchId, expiresAt });
   return { token, expiresAt };
 }
 
-/** Split a `/start` payload (`login_<token>`, `bk_<token>`) into purpose and token. */
+/** Split a `/start` payload (`login_<token>`, `bk_<token>`, `grp_<token>`) into purpose and token. */
 export function parseStartPayload(payload: string): { purpose: LinkPurpose; token: string } | null {
   for (const purpose of Object.keys(LINK_PREFIX) as LinkPurpose[]) {
     const prefix = LINK_PREFIX[purpose];
@@ -65,9 +74,12 @@ const claimColumns = {
   purpose: telegramLinkTokens.purpose,
   userId: telegramLinkTokens.userId,
   bookingId: telegramLinkTokens.bookingId,
+  branchId: telegramLinkTokens.branchId,
 };
 
-function toClaim(row: { id: string; purpose: LinkPurpose; userId: string | null; bookingId: string | null } | undefined) {
+function toClaim(
+  row: { id: string; purpose: LinkPurpose; userId: string | null; bookingId: string | null; branchId: string | null } | undefined,
+) {
   return row?.userId ? { ...row, userId: row.userId } : null;
 }
 

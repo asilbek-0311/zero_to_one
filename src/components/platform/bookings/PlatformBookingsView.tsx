@@ -28,6 +28,7 @@ interface Props {
   stats: PlatformBookingStats;
   branches: PlatformBranchOption[];
   filters: PlatformBookingFilters;
+  opsChatConfigured: boolean;
 }
 
 const STATUS_TONE: Record<BookingStatus, ChipTone> = {
@@ -46,7 +47,7 @@ const STATUS_TONE: Record<BookingStatus, ChipTone> = {
 const AUTO_REFRESH_MS = 20_000;
 const TOAST_MS = 5_000;
 
-export function PlatformBookingsView({ locale, rows, stats, branches, filters }: Props) {
+export function PlatformBookingsView({ locale, rows, stats, branches, filters, opsChatConfigured }: Props) {
   const t = useTranslations("Platform.bookings");
   const tx = useTranslations("Taxonomy");
   const te = useTranslations("Platform.errors");
@@ -230,7 +231,16 @@ export function PlatformBookingsView({ locale, rows, stats, branches, filters }:
                     <span className="rounded-full bg-tile px-3 py-1 text-sm font-bold tabular">
                       № {bookingNumber(row.id)}
                     </span>
-                    {!row.hasStaffChat && <Chip tone="warning">{t("noStaffChat")}</Chip>}
+                    {row.hasStaffChat ? (
+                      <Chip tone="neutral">{row.staffChatTitle ?? t("groupConnected")}</Chip>
+                    ) : opsChatConfigured ? (
+                      <Chip tone="quiet">{t("joybandGroup")}</Chip>
+                    ) : (
+                      <Chip tone="warning">{t("noStaffChat")}</Chip>
+                    )}
+                    {row.handledVia && (
+                      <Chip tone="quiet">{t(`handledVia.${row.handledVia}`)}</Chip>
+                    )}
                   </div>
                   <p className="text-lg font-extrabold tracking-[-0.02em] tabular">
                     {formatDateTime(new Date(row.startsAt).getTime(), locale)}
@@ -240,7 +250,14 @@ export function PlatformBookingsView({ locale, rows, stats, branches, filters }:
                 <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
                   <div className="flex flex-col gap-1.5">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <h2 className="type-h3">{venue}</h2>
+                      <h2 className="type-h3">
+                        <Link
+                          href={`/platform/r/${row.restaurantId}/b/${row.branchId}`}
+                          className="underline-offset-4 hover:underline"
+                        >
+                          {venue}
+                        </Link>
+                      </h2>
                       <span className="text-[15px] font-semibold text-ink-2">
                         {t("guests", { count: row.partySize })}
                       </span>

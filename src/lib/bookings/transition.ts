@@ -43,16 +43,36 @@ export class BookingNotFoundError extends Error {
  */
 export const STAFF_LOCALE: MessageLocale = "uz";
 
-/** Telegram chat for staff alerts: the branch's own chat, else the pilot-wide env chat. */
+/** Central Joyband ops Telegram chat from the environment, if configured. */
+export function resolveOpsChatId(envStaffChatId: string | undefined = process.env.TELEGRAM_STAFF_CHAT_ID): string | null {
+  const fromEnv = envStaffChatId?.trim();
+  return fromEnv ? fromEnv : null;
+}
+
+/**
+ * Every Telegram staff chat that should receive alerts for a branch: the
+ * branch's own connected group (first, if set) plus the central Joyband ops
+ * group (`TELEGRAM_STAFF_CHAT_ID`), deduplicated.
+ */
+export function resolveStaffChatIds(
+  branchStaffChatId: number | string | null | undefined,
+  envStaffChatId: string | undefined = process.env.TELEGRAM_STAFF_CHAT_ID,
+): string[] {
+  const ids: string[] = [];
+  if (branchStaffChatId !== null && branchStaffChatId !== undefined && String(branchStaffChatId).trim() !== "") {
+    ids.push(String(branchStaffChatId).trim());
+  }
+  const ops = resolveOpsChatId(envStaffChatId);
+  if (ops && !ids.includes(ops)) ids.push(ops);
+  return ids;
+}
+
+/** Primary Telegram chat for staff alerts: the branch's own chat, else the pilot-wide env chat. */
 export function resolveStaffChatId(
   branchStaffChatId: number | string | null | undefined,
   envStaffChatId: string | undefined = process.env.TELEGRAM_STAFF_CHAT_ID,
 ): string | null {
-  if (branchStaffChatId !== null && branchStaffChatId !== undefined && String(branchStaffChatId).trim() !== "") {
-    return String(branchStaffChatId);
-  }
-  const fromEnv = envStaffChatId?.trim();
-  return fromEnv ? fromEnv : null;
+  return resolveStaffChatIds(branchStaffChatId, envStaffChatId)[0] ?? null;
 }
 
 export function toMessageLocale(value: string | null | undefined): MessageLocale {
@@ -71,6 +91,7 @@ export interface BookingContext {
   addressRu: string | null;
   branchPhone: string | null;
   branchStaffChatId: number | null;
+  branchStaffChatTitle: string | null;
   bookingVia: "restaurant" | "joyband";
   bookingSettings: unknown;
   tableLabel: string | null;
@@ -104,6 +125,7 @@ export async function loadBookingContext(
       addressRu: branches.addressRu,
       branchPhone: branches.phone,
       branchStaffChatId: branches.staffChatId,
+      branchStaffChatTitle: branches.staffChatTitle,
       bookingVia: branches.bookingVia,
       bookingSettings: branches.bookingSettings,
       tableLabel: diningTables.label,
@@ -237,15 +259,16 @@ async function notifyTransition(tx: Tx, ctx: BookingContext, from: BookingStatus
   else if (to === "declined") await guestMessage("booking_declined");
   else if (to === "cancelled" && input.actor.type !== "guest") await guestMessage("booking_cancelled");
   else if (to === "cancelled" && input.actor.type === "guest") {
-    const chatId = resolveStaffChatId(ctx.branchStaffChatId);
-    if (!chatId) return;
-    await enqueueNotification(tx, {
-      channel: "telegram",
-      chatId,
-      kind: "booking_cancelled",
-      locale: STAFF_LOCALE,
-      data: { ...bookingSummary(ctx, STAFF_LOCALE), audience: "staff" },
-    });
+    const chatIds = resolveStaffChatIds(ctx.branchStaffChatId);
+    for (const chatId of chatIds) {
+      await enqueueNotification(tx, {
+        channel: "telegram",
+        chatId,
+        kind: "booking_cancelled",
+        locale: STAFF_LOCALE,
+        data: { ...bookingSummary(ctx, STAFF_LOCALE), audience: "staff" },
+      });
+    }
   }
 }
 

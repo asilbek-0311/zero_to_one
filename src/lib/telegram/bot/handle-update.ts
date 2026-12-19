@@ -2,6 +2,7 @@ import { answer, senderLocale, sendHtml, type BotDeps } from "./context";
 import { handleBookingCallback } from "./handlers/bookings";
 import { handleContact, handleDraftCallback, handleStartBooking } from "./handlers/draft";
 import { handleMy, handleWelcome } from "./handlers/general";
+import { handleChatId, handleConnectGroup } from "./handlers/group-connect";
 import { handleInviteCallback, handleStartInvite } from "./handlers/invite";
 import { handleLoginCallback, handleStartLogin } from "./handlers/login";
 import { t } from "./texts";
@@ -11,8 +12,9 @@ import { parseCallbackData, parseCommand, routeStart, type CallbackQuery, type I
 export type UpdateOutcome = "message" | "callback" | "ignored";
 
 /**
- * Route one Telegram update. Messages are only handled in private chats (the
- * staff group only produces button presses); bots are ignored.
+ * Route one Telegram update. Private chats handle all guest/staff commands;
+ * group chats only handle `/start grp_<token>` (1-click branch group link)
+ * and `/chatid` (platform admins). Bots and general group chatter are ignored.
  */
 export async function handleUpdate(deps: BotDeps, update: TelegramUpdate): Promise<UpdateOutcome> {
   if (update.callback_query) {
@@ -21,7 +23,13 @@ export async function handleUpdate(deps: BotDeps, update: TelegramUpdate): Promi
     return "callback";
   }
   const message = update.message;
-  if (!message?.from || message.from.is_bot || message.chat.type !== "private") return "ignored";
+  if (!message?.from || message.from.is_bot) return "ignored";
+
+  if (message.chat.type === "group" || message.chat.type === "supergroup") {
+    return handleGroupMessage(deps, message);
+  }
+  if (message.chat.type !== "private") return "ignored";
+
   try {
     await handleMessage(deps, message);
   } catch (error) {
@@ -29,6 +37,32 @@ export async function handleUpdate(deps: BotDeps, update: TelegramUpdate): Promi
     throw error;
   }
   return "message";
+}
+
+async function handleGroupMessage(deps: BotDeps, message: IncomingMessage): Promise<UpdateOutcome> {
+  const from = message.from;
+  if (!from) return "ignored";
+  const command = parseCommand(message.text);
+  if (!command) return "ignored";
+
+  if (command.command === "start") {
+    const route = routeStart(command.args);
+    if (route.kind !== "connect_group") return "ignored";
+    try {
+      await handleConnectGroup(deps, message, from, route.token);
+    } catch (error) {
+      await sendHtml(deps, message.chat.id, t(senderLocale(from), "error")).catch(() => undefined);
+      throw error;
+    }
+    return "message";
+  }
+
+  if (command.command === "chatid") {
+    const handled = await handleChatId(deps, message, from);
+    return handled ? "message" : "ignored";
+  }
+
+  return "ignored";
 }
 
 async function handleMessage(deps: BotDeps, message: IncomingMessage): Promise<void> {
@@ -43,6 +77,7 @@ async function handleMessage(deps: BotDeps, message: IncomingMessage): Promise<v
     const route = routeStart(command.args);
     if (route.kind === "login") await handleStartLogin(deps, message, from, route.token);
     else if (route.kind === "booking") await handleStartBooking(deps, message, from, route.token);
+    else if (route.kind === "connect_group") await handleConnectGroup(deps, message, from, route.token);
     else if (route.kind === "invite") await handleStartInvite(deps, message, from, route.token);
     else await handleWelcome(deps, message, from);
     return;
@@ -50,6 +85,10 @@ async function handleMessage(deps: BotDeps, message: IncomingMessage): Promise<v
   if (command?.command === "my") {
     await handleMy(deps, message, from);
     return;
+  }
+  if (command?.command === "chatid") {
+    const handled = await handleChatId(deps, message, from);
+    if (handled) return;
   }
   await handleWelcome(deps, message, from);
 }

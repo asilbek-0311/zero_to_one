@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { bookingEvents, bookings, users } from "@/db/schema";
 import { resolveBookingSettings } from "@/lib/booking-settings";
 import { InvalidTransitionError } from "@/lib/bookings/state-machine";
-import { loadBookingContext, resolveStaffChatId, transitionBooking } from "@/lib/bookings/transition";
+import { loadBookingContext, resolveOpsChatId, resolveStaffChatId, transitionBooking } from "@/lib/bookings/transition";
 import { loadMemberships } from "@/lib/auth/users";
 import type { AuthContext } from "@/lib/auth/permissions";
 import { decideGuestCancel, decideStaffCallback } from "../authorize";
@@ -35,6 +35,7 @@ async function handleStaff(deps: BotDeps, query: CallbackQuery, action: BookingA
   const decision = decideStaffCallback({
     chatId: query.message?.chat.id,
     staffChatId: resolveStaffChatId(ctx.branchStaffChatId),
+    backupStaffChatId: resolveOpsChatId(),
     auth,
     branch: { id: ctx.booking.branchId, restaurantId: ctx.restaurantId },
   });
@@ -79,6 +80,7 @@ async function handleTableCleaned(deps: BotDeps, query: CallbackQuery, action: B
   const decision = decideStaffCallback({
     chatId: query.message?.chat.id,
     staffChatId: resolveStaffChatId(ctx.branchStaffChatId),
+    backupStaffChatId: resolveOpsChatId(),
     auth,
     branch: { id: ctx.booking.branchId, restaurantId: ctx.restaurantId },
   });

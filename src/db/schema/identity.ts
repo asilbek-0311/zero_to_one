@@ -34,15 +34,17 @@ export const sessions = pgTable(
 );
 
 /**
- * One-time tokens that link a browser to a Telegram account through the bot
- * deep link (`/start login_<token>` or `/start bk_<token>`).
+ * One-time tokens that link a browser to a Telegram account or group through
+ * the bot deep link (`/start login_<token>`, `/start bk_<token>`, or
+ * `startgroup=grp_<token>`).
  * The browser polls with the raw token; the bot marks it `confirmed`.
  */
 export const telegramLinkTokens = pgTable("telegram_link_tokens", {
   id: id(),
   tokenHash: text("token_hash").notNull().unique(),
-  purpose: text("purpose", { enum: ["login", "booking"] }).notNull(),
+  purpose: text("purpose", { enum: ["login", "booking", "connect_group"] }).notNull(),
   bookingId: uuid("booking_id"),
+  branchId: uuid("branch_id"),
   userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
   confirmedAt: tstz("confirmed_at"),
   consumedAt: tstz("consumed_at"),
