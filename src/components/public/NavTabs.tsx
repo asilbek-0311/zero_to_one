@@ -9,6 +9,14 @@ const TABS = [
   { href: "/me", key: "myBookings", Icon: CalendarCheck },
 ] as const;
 
+/** The restaurant list lives on the home page and on city pages such as /tashkent. */
+const NOT_A_CITY = ["/me", "/privacy", "/terms"];
+function isActiveTab(href: string, pathname: string | null): boolean {
+  if (pathname === null) return false;
+  if (pathname === href) return true;
+  return href === "/" && pathname.split("/").length === 2 && !NOT_A_CITY.includes(pathname);
+}
+
 /** Wide screens: the main menu in the header. */
 export function HeaderTabs() {
   return <HeaderTabsView pathname={usePathname()} />;
@@ -21,7 +29,7 @@ export function HeaderTabsView({ pathname }: { pathname: string | null }) {
     <nav aria-label={t("main")} className="hidden rounded-full bg-surface p-1.5 md:block">
       <ul className="flex gap-1">
         {TABS.map(({ href, key, Icon }) => {
-          const active = pathname === href;
+          const active = isActiveTab(href, pathname);
           return (
             <li key={href}>
               <Link
@@ -58,7 +66,7 @@ export function MobileTabBar() {
     >
       <ul className="mx-auto grid max-w-md grid-cols-2 gap-1">
         {TABS.map(({ href, key, Icon }) => {
-          const active = pathname === href;
+          const active = isActiveTab(href, pathname);
           return (
             <li key={href}>
               <Link

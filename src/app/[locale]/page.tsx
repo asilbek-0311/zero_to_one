@@ -26,7 +26,7 @@ export default function HomePage({ params, searchParams }: PageProps<"/[locale]"
 
   return (
     <main>
-      <Hero />
+      <Hero eyebrow={t("eyebrow")} title={t("headline")} subline={t("subline")} />
 
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <Suspense fallback={<DiscoverySkeleton label={t("loading")} />}>
