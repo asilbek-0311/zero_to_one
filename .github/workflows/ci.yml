@@ -28,6 +28,10 @@ jobs:
   db-tests:
     # Concurrency tests against the Neon "test" branch. Add the
     # TEST_DATABASE_URL repository secret to enable.
+    # One run at a time across all branches/PRs: the tests wipe the shared DB.
+    concurrency:
+      group: shared-test-db
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -54,6 +58,10 @@ jobs:
   e2e:
     # Playwright guest flow against the Neon "e2e" branch, with a fake Telegram
     # Bot API. Add the E2E_DATABASE_URL repository secret to enable.
+    # One run at a time across all branches/PRs: the suite reseeds the shared DB.
+    concurrency:
+      group: shared-e2e-db
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
