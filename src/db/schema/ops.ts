@@ -1,6 +1,6 @@
-import { index, integer, jsonb, pgTable, text, uuid } from "drizzle-orm/pg-core";
+import { boolean, index, integer, jsonb, pgTable, text, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 import { id, timestamps, tstz } from "./columns";
-import { notificationChannel, notificationStatus } from "./enums";
+import { integrationProvider, notificationChannel, notificationStatus } from "./enums";
 import { users } from "./identity";
 import { branches } from "./restaurants";
 
@@ -55,5 +55,46 @@ export const events = pgTable(
   (t) => [index("events_branch_starts_idx").on(t.branchId, t.startsAt)],
 );
 
-// TODO(spec 11): `payments` and `integrations` tables arrive with the
-// PaymentProvider and IikoClient work; nothing in the MVP depends on them.
+/**
+ * POS integration per branch (SPEC 11.2). One row per branch per provider.
+ *
+ * `credentialsEnc` is an AES-256-GCM blob (see src/lib/crypto/secret-box.ts):
+ * the restaurant's own secrets (iiko apiKey, appId, clientSecret) never sit in
+ * the clear. `organizationId` is iiko's own id for the venue and is not secret,
+ * so it stays plaintext for lookups when a webhook arrives. `tableMapping` maps
+ * an iiko table id to one of our `dining_tables.id`.
+ */
+export interface IikoTableMapping {
+  /** iiko restaurant-section table id -> our dining_tables.id. */
+  [iikoTableId: string]: string;
+}
+
+export const integrations = pgTable(
+  "integrations",
+  {
+    id: id(),
+    branchId: uuid("branch_id")
+      .notNull()
+      .references(() => branches.id, { onDelete: "cascade" }),
+    provider: integrationProvider("provider").notNull(),
+    enabled: boolean("enabled").notNull().default(false),
+    /** iiko organizationId (not secret): the key a webhook is matched on. */
+    organizationId: text("organization_id"),
+    /** iiko terminalGroupId, used to list restaurant sections. */
+    terminalGroupId: text("terminal_group_id"),
+    /** Encrypted JSON of the provider's secrets. Never logged or returned to clients. */
+    credentialsEnc: text("credentials_enc"),
+    /** Shared secret iiko echoes in the webhook Authorization header. */
+    webhookSecret: text("webhook_secret"),
+    tableMapping: jsonb("table_mapping").$type<IikoTableMapping>().notNull().default({}),
+    ...timestamps(),
+  },
+  (t) => [
+    uniqueIndex("integrations_branch_provider_uq").on(t.branchId, t.provider),
+    // Webhooks arrive keyed by organizationId; look the integration up fast.
+    index("integrations_org_idx").on(t.provider, t.organizationId),
+  ],
+);
+
+// TODO(spec 11): the `payments` table arrives with the PaymentProvider work;
+// nothing in the MVP depends on it.

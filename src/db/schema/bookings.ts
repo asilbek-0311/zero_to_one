@@ -80,6 +80,14 @@ export const bookings = pgTable(
     expiresAt: tstz("expires_at"),
     seatedAt: tstz("seated_at"),
     clearedAt: tstz("cleared_at"),
+    /**
+     * Bill total from the POS (iiko) once the bill is closed, in UZS. NULL until
+     * a closed-bill webhook records it; being non-NULL is the idempotency guard
+     * that stops a retried webhook from counting the spend twice (SPEC 11.2).
+     */
+    billTotalUzs: bigint("bill_total_uzs", { mode: "number" }),
+    /** The iiko order id behind billTotalUzs, for tracing and dedupe. */
+    posOrderId: text("pos_order_id"),
     completedAt: tstz("completed_at"),
     cancelledAt: tstz("cancelled_at"),
     cancelledBy: text("cancelled_by", { enum: ["guest", "staff", "system"] }),

@@ -20,6 +20,9 @@ export const membershipStatus = pgEnum("membership_status", [
 
 export const tableShape = pgEnum("table_shape", ["round", "rect"]);
 
+/** POS/integration providers a branch can connect (SPEC 11.2). Only iiko in v1. */
+export const integrationProvider = pgEnum("integration_provider", ["iiko"]);
+
 /**
  * `pending` = web draft awaiting Telegram confirmation (holds its table until
  * `expires_at`). `expired` = draft that was never confirmed.
