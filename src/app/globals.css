@@ -62,22 +62,6 @@
   --color-clearing: #35574f;
   --color-clearing-soft: #dfeae6;
 
-  /* Temporary aliases for the old names while components move over. */
-  --color-plum: var(--color-coal);
-  --color-plum-deep: var(--color-coal-deep);
-  --color-plum-hi: var(--color-coal-hi);
-  --color-orchid: var(--color-lime);
-  --color-orchid-hi: var(--color-lime-hi);
-  --color-orchid-soft: var(--color-lime-soft);
-  --color-orchid-note: var(--color-lime-note);
-  --color-violet: var(--color-olive);
-  --color-art-orchid: var(--color-art-lime);
-  --color-art-orchid-2: var(--color-art-lime-2);
-  --color-art-blue: var(--color-art-wood);
-  --color-art-blue-2: var(--color-art-wood-2);
-  --color-art-violet: var(--color-art-sage);
-  --color-art-violet-2: var(--color-art-sage-2);
-
   /* Type: one family everywhere. */
   --font-sans: var(--font-onest), "Manrope", "Inter", system-ui, sans-serif;
 
