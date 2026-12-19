@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { TableCandidate } from "@/lib/admin/floor-state";
 import type { FloorBooking } from "@/lib/admin/types";
-import { BUTTON, cx } from "../ui/styles";
+import { BUTTON, NOTE, cx } from "../ui/styles";
 
 interface Props {
   booking: FloorBooking;
@@ -27,11 +27,11 @@ export function MovePicker({ booking, candidates, busy, onPick, onCancel }: Prop
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="rounded-md bg-orchid-soft px-3 py-2.5 text-sm font-semibold text-violet">
+      <p className={NOTE.strong}>
         {t("moveHint", { count: booking.partySize })}
       </p>
       {shown.length === 0 ? (
-        <p className="rounded-md bg-alert-soft px-3 py-2.5 text-sm font-semibold text-alert">{t("noFreeTables")}</p>
+        <p className={NOTE.alert}>{t("noFreeTables")}</p>
       ) : (
         <ul className="grid grid-cols-3 gap-2">
           {shown.map(({ table, fits }) => (
@@ -41,12 +41,12 @@ export function MovePicker({ booking, candidates, busy, onPick, onCancel }: Prop
                 disabled={busy}
                 onClick={() => onPick(table.id, !fits)}
                 className={cx(
-                  "flex h-16 w-full flex-col items-center justify-center rounded-md border-2 border-dashed bg-surface transition-[background-color,transform] hover:bg-orchid-soft active:scale-[0.97]",
-                  fits ? "border-plum" : "border-warning",
+                  "flex h-18 w-full flex-col items-center justify-center rounded-md transition-[background-color,transform] active:scale-[0.97]",
+                  fits ? "bg-tile hover:bg-orchid" : "bg-alert-soft hover:bg-orchid",
                 )}
               >
-                <span className="text-base font-bold">{table.label}</span>
-                <span className={cx("text-xs", fits ? "text-muted" : "font-semibold text-warning")}>
+                <span className="text-lg leading-tight font-extrabold">{table.label}</span>
+                <span className={cx("text-xs", fits ? "text-ink-2" : "font-semibold text-alert")}>
                   {tf("seats", { min: table.seatsMin, max: table.seatsMax })}
                 </span>
               </button>
@@ -54,7 +54,7 @@ export function MovePicker({ booking, candidates, busy, onPick, onCancel }: Prop
           ))}
         </ul>
       )}
-      <label className="flex min-h-11 items-center gap-3 text-sm">
+      <label className="flex min-h-11 items-center gap-3 text-[15px]">
         <input
           type="checkbox"
           checked={override}

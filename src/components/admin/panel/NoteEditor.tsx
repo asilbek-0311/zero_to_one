@@ -32,7 +32,7 @@ export function NoteEditor({ initial, busy, onSave }: Props) {
           maxLength={1000}
           rows={3}
           placeholder={t("notePlaceholder")}
-          className={cx(INPUT, "min-h-20 resize-y py-2 text-sm")}
+          className={cx(INPUT, "min-h-22 resize-y py-3")}
         />
       </label>
       {dirty && (

@@ -1,12 +1,14 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
+import { Phone } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { formatDate } from "@/lib/admin/dates";
 import { isOverdue, lateMinutes, suggestsNoShow, type TableCandidate } from "@/lib/admin/floor-state";
 import { formatPhone, formatUzs, hhmm } from "@/lib/admin/format";
 import type { FloorBooking } from "@/lib/admin/types";
 import { Chip } from "../ui/Chip";
-import { BUTTON, STATUS_TONE, cx } from "../ui/styles";
+import { BUTTON, NOTE, STATUS_TONE, cx } from "../ui/styles";
 import { MovePicker } from "./MovePicker";
 import { NoteEditor } from "./NoteEditor";
 import { ReschedulePicker } from "./ReschedulePicker";
@@ -49,7 +51,7 @@ export function BookingPanel(props: Props) {
   const { booking: b, tableLabel, now, live, canMoveHere, moving, candidates, busy } = props;
   const t = useTranslations("Admin.booking");
   const tf = useTranslations("Admin.floor");
-  const format = useFormatter();
+  const locale = useLocale();
   const [armed, setArmed] = useState<string | null>(null);
   const [rescheduling, setRescheduling] = useState(false);
 
@@ -107,7 +109,9 @@ export function BookingPanel(props: Props) {
     a.run();
   };
 
-  const alerts = [b.allergies && t("allergyLine", { text: b.allergies }), b.guestNotes, b.occasion && t("occasionLine", { text: b.occasion })].filter(
+  const occasionKey = `occasion.${b.occasion}` as Parameters<typeof t.has>[0];
+  const occasion = b.occasion && (t.has(occasionKey) ? t(occasionKey as "occasion.birthday") : b.occasion);
+  const alerts = [b.allergies && t("allergyLine", { text: b.allergies }), b.guestNotes, occasion && t("occasionLine", { text: occasion })].filter(
     Boolean,
   ) as string[];
 
@@ -115,8 +119,9 @@ export function BookingPanel(props: Props) {
     <SlidePanel
       kicker={t("kicker", { time: hhmm(b.startsAt), table })}
       title={b.name ?? tf("walkInGuest")}
-      sub={b.phone ? <a href={`tel:${b.phone}`} className="font-medium text-violet underline-offset-2 hover:underline">{formatPhone(b.phone)}</a> : undefined}
+      sub={b.phone ? <a href={`tel:${b.phone}`} className="inline-flex items-center gap-2 font-semibold text-violet underline-offset-4 hover:underline"><Phone aria-hidden size={16} strokeWidth={2.4} />{formatPhone(b.phone)}</a> : undefined}
       onClose={props.onClose}
+      scrim={!moving}
       footer={
         moving || rescheduling ? null : (
           <>
@@ -133,12 +138,7 @@ export function BookingPanel(props: Props) {
                     type="button"
                     disabled={busy}
                     onClick={() => tap(a)}
-                    className={cx(
-                      a.danger ? BUTTON.danger : BUTTON.secondary,
-                      "min-h-12",
-                      armed === a.key && "border-alert bg-alert text-white hover:bg-alert",
-                      a.emphasis && armed !== a.key && "border-alert/50 bg-alert-soft",
-                    )}
+                    className={cx(armed === a.key ? BUTTON.armed : a.danger ? BUTTON.danger : BUTTON.secondary, "min-h-12", a.emphasis && "col-span-2")}
                   >
                     {armed === a.key ? t("tapToConfirm") : a.label}
                   </button>
@@ -174,12 +174,12 @@ export function BookingPanel(props: Props) {
           </div>
 
           {noShowHint && (
-            <p className="rounded-md border border-alert/30 bg-alert-soft px-3 py-2.5 text-sm font-medium text-alert">
+            <p className={NOTE.alert}>
               {t("noShowHint", { minutes: late })}
             </p>
           )}
           {alerts.length > 0 && (
-            <div className="flex flex-col gap-1 rounded-md border border-orchid/30 bg-warning-soft px-3 py-2.5 text-sm leading-relaxed">
+            <div className="flex flex-col gap-1 rounded-md bg-orchid-soft px-4 py-3 text-[15px] leading-relaxed font-medium">
               {alerts.map((line) => (
                 <p key={line}>{line}</p>
               ))}
@@ -191,22 +191,22 @@ export function BookingPanel(props: Props) {
             <Fact label={t("time")} value={`${hhmm(b.startsAt)}`} />
             <Fact label={t("visits")} value={b.visits} />
           </div>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 px-1 text-[15px]">
             <dt className="text-muted">{t("date")}</dt>
-            <dd className="font-medium">{format.dateTime(b.startsAt, { weekday: "short", day: "numeric", month: "long" })}</dd>
+            <dd className="text-right font-semibold">{formatDate(b.startsAt, "full", locale)}</dd>
             <dt className="text-muted">{t("until")}</dt>
-            <dd className="font-medium tabular">{hhmm(b.endsAt)}</dd>
+            <dd className="text-right font-semibold tabular">{hhmm(b.endsAt)}</dd>
             <dt className="text-muted">{t("source")}</dt>
-            <dd className="font-medium">{tf(`source.${b.source}`)}</dd>
+            <dd className="text-right font-semibold">{tf(`source.${b.source}`)}</dd>
             {b.spendUzs !== null && (
               <>
                 <dt className="text-muted">{t("spend")}</dt>
-                <dd className="font-medium tabular">{formatUzs(b.spendUzs)} UZS</dd>
+                <dd className="text-right font-semibold tabular">{t("spendValue", { amount: formatUzs(b.spendUzs) })}</dd>
               </>
             )}
           </dl>
 
-          {b.status === "pending" && <p className="rounded-md bg-tile px-3 py-2.5 text-sm text-muted">{t("pendingHint")}</p>}
+          {b.status === "pending" && <p className={NOTE.info}>{t("pendingHint")}</p>}
 
           <NoteEditor initial={b.note ?? ""} busy={busy} onSave={props.onSaveNote} />
         </>

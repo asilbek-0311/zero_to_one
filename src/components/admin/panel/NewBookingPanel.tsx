@@ -6,7 +6,7 @@ import { freeTablesFor } from "@/lib/admin/floor-state";
 import { localTimeMs } from "@/lib/admin/time-client";
 import type { FloorBooking, FloorRules, FloorTable } from "@/lib/admin/types";
 import { partyDuration } from "@/lib/admin/walk-in";
-import { BUTTON, INPUT, LABEL, cx } from "../ui/styles";
+import { BUTTON, INPUT, LABEL, NOTE, cx } from "../ui/styles";
 import { PartyPicker } from "./PartyPicker";
 import { SlidePanel } from "./SlidePanel";
 
@@ -134,14 +134,14 @@ export function NewBookingPanel({ loadedDate, tables, bookings, rules, busy, onS
             />
           ))}
         </div>
-        {!sameDay && <p className="text-xs text-muted">{t("otherDayHint")}</p>}
+        {!sameDay && <p className="text-sm text-muted">{t("otherDayHint")}</p>}
         {sameDay && party && candidates.length === 0 && (
-          <p className="rounded-md bg-alert-soft px-3 py-2.5 text-sm font-semibold text-alert">{t("noTable")}</p>
+          <p className={NOTE.alert}>{t("noTable")}</p>
         )}
       </div>
       <label className={LABEL}>
         {t("note")}
-        <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={1000} className={cx(INPUT, "py-2 text-sm")} />
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={1000} className={cx(INPUT, "py-3")} />
       </label>
     </SlidePanel>
   );
@@ -154,13 +154,12 @@ function TableChip(props: { active: boolean; warn?: boolean; label: string; sub:
       aria-pressed={props.active}
       onClick={props.onClick}
       className={cx(
-        "flex min-h-12 min-w-16 flex-col items-center justify-center rounded-md border px-3 transition-colors",
-        props.active ? "border-plum bg-plum text-white" : "border-line bg-surface hover:bg-canvas",
-        props.warn && !props.active && "border-warning",
+        "flex min-h-14 min-w-17 flex-col items-center justify-center rounded-md px-3.5 transition-colors",
+        props.active ? "bg-plum text-white" : props.warn ? "bg-alert-soft hover:bg-tile-strong" : "bg-tile hover:bg-tile-strong",
       )}
     >
-      <span className="text-sm font-bold">{props.label}</span>
-      <span className="text-[11px] opacity-75">{props.sub}</span>
+      <span className="text-[15px] leading-tight font-extrabold">{props.label}</span>
+      <span className="text-xs opacity-80">{props.sub}</span>
     </button>
   );
 }
