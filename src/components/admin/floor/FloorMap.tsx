@@ -45,9 +45,10 @@ export function FloorMap({ items, selectedTableId, onPick }: FloorMapProps) {
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
   return (
-    <div className="flex min-h-[340px] flex-1 items-center overflow-auto rounded-lg bg-surface p-4 md:justify-center md:p-6">
+    // m-auto on the plan (not items-center here): centring a plan taller than the box would cut off its first row.
+    <div className="flex min-h-[340px] flex-1 overflow-auto rounded-lg bg-surface p-4 md:p-6">
       <div
-        className="relative mx-auto w-full min-w-[760px] md:min-w-0"
+        className="relative m-auto w-full min-w-[760px] shrink-0 md:min-w-0 md:shrink"
         style={{ aspectRatio: `${width} / ${height}`, maxWidth: `calc((100dvh - 260px) * ${width / height})` }}
       >
         {items.map((item) => {

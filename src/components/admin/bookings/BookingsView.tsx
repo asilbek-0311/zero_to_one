@@ -123,7 +123,7 @@ export function BookingsView({ branchId, filters, today, serverNow, rows, dayBoo
           <button type="submit" className={cx(BUTTON.white, "col-span-2 min-h-12")}>
             {t("apply")}
           </button>
-          <button type="button" onClick={() => setCreating(true)} className={cx(BUTTON.outline, "hidden min-h-12 md:inline-flex")}>
+          <button type="button" onClick={() => setCreating(true)} className={cx(BUTTON.outline, "min-h-12 max-md:hidden")}>
             <Plus aria-hidden size={18} strokeWidth={2.6} /> {tf("newBooking")}
           </button>
         </form>
