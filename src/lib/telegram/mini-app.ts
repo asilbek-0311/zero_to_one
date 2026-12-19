@@ -12,6 +12,15 @@ export const MINI_APP_START_PAYLOAD = "app";
  * rejects web_app buttons with any other scheme.
  */
 export function miniAppUrl(siteUrl: string | undefined, locale: string): string | null {
+  return miniAppPathUrl(siteUrl, `/${encodeURIComponent(locale)}`);
+}
+
+/** `<site>/<locale>/me?tgwa=1` — opens the guest's live bookings & ticket inside Telegram. */
+export function miniAppMeUrl(siteUrl: string | undefined, locale: string): string | null {
+  return miniAppPathUrl(siteUrl, `/${encodeURIComponent(locale)}/me`);
+}
+
+function miniAppPathUrl(siteUrl: string | undefined, path: string): string | null {
   if (!siteUrl) return null;
   let url: URL;
   try {
@@ -20,7 +29,7 @@ export function miniAppUrl(siteUrl: string | undefined, locale: string): string 
     return null;
   }
   if (url.protocol !== "https:") return null;
-  const target = new URL(`/${encodeURIComponent(locale)}`, url.origin);
+  const target = new URL(path, url.origin);
   target.searchParams.set(MINI_APP_PARAM, "1");
   return target.toString();
 }

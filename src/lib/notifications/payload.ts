@@ -29,6 +29,8 @@ export const bookingSummarySchema = z.object({
   startsAt: z.iso.datetime({ offset: true }),
   partySize: z.number().int().positive().max(500),
   tableLabel: z.string().max(50).optional(),
+  /** HTTPS Mini App link to the guest's live booking ticket (/me?tgwa=1). */
+  ticketUrl: z.url({ protocol: /^https$/ }).max(500).optional(),
 });
 
 /** Staff-only details on a new request. */

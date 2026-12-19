@@ -3,6 +3,7 @@ import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "@/db/schema";
 import { resolveBookingSettings } from "@/lib/booking-settings";
 import { enqueueNotification } from "@/lib/notifications/enqueue";
+import { miniAppMeUrl } from "@/lib/telegram/mini-app";
 import { createBooking, NoTableAvailableError, TableDoesNotFitError, TableTakenError } from "./create";
 import { MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH } from "./limits";
 import { assertTransition } from "./state-machine";
@@ -274,13 +275,14 @@ async function notifyFinalized(tx: BookingExecutor, ctx: BookingContext, status:
 
   if (status === "confirmed") {
     if (ctx.guestChatId) {
+      const ticketUrl = miniAppMeUrl(process.env.NEXT_PUBLIC_SITE_URL, ctx.guestLocale) ?? undefined;
       await enqueueNotification(tx, {
         channel: "telegram",
         chatId: ctx.guestChatId,
         userId: ctx.guestUserId ?? undefined,
         kind: "booking_confirmed",
         locale: ctx.guestLocale,
-        data: { ...bookingSummary(ctx, ctx.guestLocale), audience: "guest" },
+        data: { ...bookingSummary(ctx, ctx.guestLocale), ...(ticketUrl ? { ticketUrl } : {}), audience: "guest" },
       });
     }
     if (staffChatId) {

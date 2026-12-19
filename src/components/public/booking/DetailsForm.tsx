@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { Object3D } from "@/components/art/Object3D";
@@ -25,13 +26,19 @@ interface DetailsFormProps {
   submitting: boolean;
   /** Inside the Mini App: the guest confirms here, no trip to the bot. */
   inApp?: boolean;
+  /** Guest already has a verified Telegram phone on file (web or Mini App). */
+  verified?: boolean;
+  /** Pre-filled name from session or Telegram Mini App profile. */
+  initialName?: string;
+  /** Privacy-safe masked phone hint for returning signed-in guests. */
+  maskedPhone?: string | null;
   error: string | null;
   /** Back to choosing the day and time. */
   onBack: () => void;
   onSubmit: (values: DetailsValues) => void;
 }
 
-/** Step 2 of the web flow: name, occasion and note. No phone: Telegram verifies it. */
+/** Step 2 of the booking flow: name, occasion and note. No phone input: Telegram verifies it. */
 export function DetailsForm({
   time,
   date,
@@ -42,12 +49,17 @@ export function DetailsForm({
   cancelCutoffHours,
   submitting,
   inApp = false,
+  verified = false,
+  initialName = "",
+  maskedPhone = null,
   error,
   onBack,
   onSubmit,
 }: DetailsFormProps) {
   const t = useTranslations("Booking");
   const [occasion, setOccasion] = useState("");
+  const [typedName, setTypedName] = useState<string | null>(null);
+  const name = typedName ?? initialName;
   const perk = occasion ? perks[occasion] : undefined;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -60,6 +72,20 @@ export function DetailsForm({
       website: String(data.get("website") ?? ""),
     });
   }
+
+  const submitLabel = submitting
+    ? t("submitting")
+    : inApp
+      ? t("app.submit")
+      : verified
+        ? t("verifiedSubmit")
+        : t("submit");
+
+  const holdNote = verified
+    ? t("verifiedHoldNote")
+    : inApp
+      ? t("app.holdNote", { minutes: holdMinutes })
+      : t("holdNote", { minutes: holdMinutes });
 
   return (
     <form onSubmit={handleSubmit} className="flex animate-rise flex-col gap-6" aria-labelledby="details-title">
@@ -86,7 +112,17 @@ export function DetailsForm({
         <label htmlFor="bk-name" className="text-[15px] font-semibold">
           {t("name")}
         </label>
-        <input id="bk-name" name="name" required maxLength={80} autoComplete="given-name" placeholder={t("namePlaceholder")} className={FIELD} />
+        <input
+          id="bk-name"
+          name="name"
+          required
+          maxLength={80}
+          autoComplete="given-name"
+          value={name}
+          onChange={(e) => setTypedName(e.target.value)}
+          placeholder={t("namePlaceholder")}
+          className={FIELD}
+        />
       </div>
 
       <fieldset>
@@ -132,16 +168,24 @@ export function DetailsForm({
 
       {error && <Notice role="alert">{error}</Notice>}
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
+        {verified && (
+          <div className="flex items-center justify-between gap-2 rounded-field bg-tile px-4 py-3 text-sm font-semibold text-ink-2">
+            <span className="flex items-center gap-2">
+              <CheckCircle2 aria-hidden size={18} strokeWidth={2.2} className="shrink-0 text-olive" />
+              {t("verifiedNote")}
+            </span>
+            {maskedPhone && <span className="text-muted tabular">{maskedPhone}</span>}
+          </div>
+        )}
         <button type="submit" disabled={submitting} className={BTN.wide}>
-          {submitting ? t("submitting") : inApp ? t("app.submit") : t("submit")}
+          {submitLabel}
           <span className="flex size-11 items-center justify-center rounded-full bg-lime text-ink">
             <TelegramIcon />
           </span>
         </button>
         <p className="text-sm leading-relaxed text-muted">
-          {inApp ? t("app.holdNote", { minutes: holdMinutes }) : t("holdNote", { minutes: holdMinutes })}{" "}
-          {t("cancelNote", { hours: cancelCutoffHours })}
+          {holdNote} {t("cancelNote", { hours: cancelCutoffHours })}
         </p>
       </div>
     </form>

@@ -14,6 +14,7 @@ import {
   type DraftErrorCode,
 } from "@/lib/bookings/draft";
 import { clientIpFrom } from "@/lib/rate-limit";
+import { scheduleNotificationDispatch } from "@/lib/notifications/dispatch-now";
 import { slotQuerySchema } from "@/lib/restaurants/params";
 import { getBranchBySlug, showDemo } from "@/lib/restaurants/queries";
 import { loadBranchSlots } from "@/lib/restaurants/slots-loader";
@@ -99,7 +100,11 @@ export async function confirmDraftInApp(input: unknown): Promise<InAppConfirmAct
   const user = await getCurrentUser();
   if (!user) return { ok: false, reason: "signed_out" };
   const result = await confirmDraftForUser(db, { bookingId: parsed.data.bookingId, userId: user.id });
-  return result.ok ? { ok: true, status: result.status, bookingId: result.bookingId } : result;
+  if (result.ok) {
+    scheduleNotificationDispatch();
+    return { ok: true, status: result.status, bookingId: result.bookingId };
+  }
+  return result;
 }
 
 /** Mini App: release the signed-in guest's own draft ("Change"). */

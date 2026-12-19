@@ -4,7 +4,9 @@
       "section": "Platforma",
       "breadcrumbs": "Joylashuv",
       "logout": "Chiqish",
-      "language": "Til"
+      "language": "Til",
+      "navRestaurants": "Restoranlar",
+      "navBookings": "Bronlar"
     },
     "forbidden": {
       "title": "Bu boʻlim faqat platforma administratorlari uchun",
@@ -279,6 +281,47 @@
       "empty": "Hozircha hech kim raqam soʻramadi",
       "emptyHint": "Birinchi mehmon «Raqamni koʻrsatish»ni bosishi bilan raqamlar paydo boʻladi.",
       "gone": "Saytdan olib tashlangan"
+    },
+    "bookings": {
+      "title": "Bronlar",
+      "subtitle": "Barcha restoranlardan kelgan bronlar. Tasdiqlangach, mehmonga darhol Telegramda xabar boradi.",
+      "pending": "Tasdiq kutilmoqda",
+      "confirmedToday": "Bugun tasdiqlangan",
+      "upcomingTotal": "Jami kelgusi",
+      "filterPending": "Kutilayotgan",
+      "filterConfirmed": "Tasdiqlangan",
+      "filterAll": "Hammasi",
+      "allBranches": "Barcha filiallar",
+      "searchPlaceholder": "Mehmon ismi, telefon yoki restoran",
+      "refresh": "Yangilash",
+      "confirm": "Tasdiqlash",
+      "confirming": "Tasdiqlanmoqda…",
+      "decline": "Rad etish",
+      "cancel": "Bekor qilish",
+      "confirmSuccess": "Bron tasdiqlandi, mehmonga xabar yuborildi",
+      "declineSuccess": "Bron rad etildi",
+      "cancelSuccess": "Bron bekor qilindi",
+      "openAdmin": "Xodimlar paneli",
+      "noStaffChat": "Guruh ulanmagan",
+      "emptyPending": "Hozircha tasdiq kutayotgan bron yoʻq",
+      "emptyAll": "Bronlar topilmadi",
+      "guests": "{count} kishi",
+      "noteLabel": "Izoh",
+      "occasionLabel": "Sabab",
+      "tableLabel": "Stol {label}",
+      "alreadyHandled": "Bu bron allaqachon oʻzgartirilgan. Roʻyxat yangilandi.",
+      "status": {
+        "pending": "Qoralama",
+        "requested": "Tasdiq kutilmoqda",
+        "confirmed": "Tasdiqlangan",
+        "seated": "Restoranda",
+        "clearing": "Yakunlanmoqda",
+        "completed": "Boʻlib oʻtdi",
+        "declined": "Rad etilgan",
+        "cancelled": "Bekor qilingan",
+        "no_show": "Kelmadi",
+        "expired": "Muddati oʻtgan"
+      }
     }
   }
 }

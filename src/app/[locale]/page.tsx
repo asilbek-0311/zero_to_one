@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense, use } from "react";
+import { ActiveBookingBanner } from "@/components/public/home/ActiveBookingBanner";
 import { Discovery, DiscoverySkeleton } from "@/components/public/home/Discovery";
 import { Hero } from "@/components/public/home/Hero";
 import { HowItWorks } from "@/components/public/home/HowItWorks";
@@ -26,6 +27,9 @@ export default function HomePage({ params, searchParams }: PageProps<"/[locale]"
 
   return (
     <main>
+      <Suspense fallback={null}>
+        <ActiveBookingBanner />
+      </Suspense>
       <Hero eyebrow={t("eyebrow")} title={t("headline")} subline={t("subline")} />
 
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">

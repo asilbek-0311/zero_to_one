@@ -6,6 +6,7 @@ import { db } from "@/db/client";
 import { getCurrentUser } from "@/lib/auth/session";
 import { InvalidTransitionError } from "@/lib/bookings/state-machine";
 import { BookingNotFoundError, transitionBooking } from "@/lib/bookings/transition";
+import { scheduleNotificationDispatch } from "@/lib/notifications/dispatch-now";
 import { canGuestCancel, findMyBooking } from "@/lib/restaurants/my-bookings";
 
 export type CancelResult = { ok: true } | { ok: false; code: "unauthorized" | "not_found" | "too_late" | "error" };
@@ -35,6 +36,7 @@ export async function cancelMyBookingAction(bookingId: unknown): Promise<CancelR
     }
     throw error;
   }
+  scheduleNotificationDispatch();
   refresh();
   return { ok: true };
 }

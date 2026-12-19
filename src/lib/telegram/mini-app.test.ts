@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { miniAppUrl, openInTelegramUrl } from "./mini-app";
+import { miniAppMeUrl, miniAppUrl, openInTelegramUrl } from "./mini-app";
 
 describe("miniAppUrl", () => {
   it("opens the site in the given locale with the Mini App flag", () => {
@@ -11,6 +11,18 @@ describe("miniAppUrl", () => {
     expect(miniAppUrl("http://127.0.0.1:3000", "uz")).toBeNull();
     expect(miniAppUrl("not a url", "uz")).toBeNull();
     expect(miniAppUrl(undefined, "uz")).toBeNull();
+  });
+});
+
+describe("miniAppMeUrl", () => {
+  it("opens /me in the given locale with the Mini App flag", () => {
+    expect(miniAppMeUrl("https://joyband.uz", "uz")).toBe("https://joyband.uz/uz/me?tgwa=1");
+    expect(miniAppMeUrl("https://joyband.uz/anything", "ru")).toBe("https://joyband.uz/ru/me?tgwa=1");
+  });
+
+  it("rejects non-https URLs", () => {
+    expect(miniAppMeUrl("http://localhost:3000", "uz")).toBeNull();
+    expect(miniAppMeUrl(undefined, "uz")).toBeNull();
   });
 });
 

@@ -4,7 +4,9 @@
       "section": "Платформа",
       "breadcrumbs": "Навигация",
       "logout": "Выйти",
-      "language": "Язык"
+      "language": "Язык",
+      "navRestaurants": "Рестораны",
+      "navBookings": "Брони"
     },
     "forbidden": {
       "title": "Раздел только для администраторов платформы",
@@ -279,6 +281,47 @@
       "empty": "Пока никто не запрашивал номер",
       "emptyHint": "Цифры появятся, как только первый гость нажмёт «Показать номер».",
       "gone": "Убран с сайта"
+    },
+    "bookings": {
+      "title": "Брони",
+      "subtitle": "Все входящие брони по ресторанам. После подтверждения гость сразу получит сообщение в Telegram.",
+      "pending": "Ждут подтверждения",
+      "confirmedToday": "Подтверждено сегодня",
+      "upcomingTotal": "Всего предстоящих",
+      "filterPending": "Ожидают",
+      "filterConfirmed": "Подтверждённые",
+      "filterAll": "Все",
+      "allBranches": "Все филиалы",
+      "searchPlaceholder": "Имя гостя, телефон или ресторан",
+      "refresh": "Обновить",
+      "confirm": "Подтвердить",
+      "confirming": "Подтверждаем…",
+      "decline": "Отклонить",
+      "cancel": "Отменить",
+      "confirmSuccess": "Бронь подтверждена, гостю отправлено сообщение",
+      "declineSuccess": "Бронь отклонена",
+      "cancelSuccess": "Бронь отменена",
+      "openAdmin": "Панель филиала",
+      "noStaffChat": "Чат не подключён",
+      "emptyPending": "Сейчас нет броней, ожидающих подтверждения",
+      "emptyAll": "Брони не найдены",
+      "guests": "{count} гост.",
+      "noteLabel": "Комментарий",
+      "occasionLabel": "Повод",
+      "tableLabel": "Стол {label}",
+      "alreadyHandled": "Эта бронь уже обработана. Список обновлён.",
+      "status": {
+        "pending": "Черновик",
+        "requested": "Ждёт подтверждения",
+        "confirmed": "Подтверждена",
+        "seated": "В ресторане",
+        "clearing": "Завершается",
+        "completed": "Состоялась",
+        "declined": "Отклонена",
+        "cancelled": "Отменена",
+        "no_show": "Неявка",
+        "expired": "Истекла"
+      }
     }
   }
 }

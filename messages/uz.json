@@ -65,6 +65,11 @@
         "title": "Tashrif buyuring",
         "body": "Stol tayyor turadi. Oldindan eslatib qo'yamiz."
       }
+    },
+    "activeBooking": {
+      "label": "Sizning broningiz",
+      "openTicket": "Bronni ochish",
+      "moreCount": "+{count} ta bron"
     }
   },
   "Restaurant": {
@@ -133,6 +138,9 @@
     "perkIncluded": "Siz uchun tayyorlanadi",
     "honeypot": "Bu maydonni bo'sh qoldiring",
     "submit": "Telegramda tasdiqlash",
+    "verifiedSubmit": "Stolni band qilish",
+    "verifiedNote": "Telegram tasdiqlangan",
+    "verifiedHoldNote": "Bron darhol restoranga yuboriladi.",
     "submitting": "Tayyorlanmoqda…",
     "holdNote": "Stol siz uchun {minutes} daqiqa ushlab turiladi. Telegramda telefon raqamingizni yuborib, bronni tasdiqlaysiz.",
     "cancelNote": "Bekor qilish bepul — tashrifdan {hours} soat oldingacha.",
@@ -187,6 +195,26 @@
       "phoneTimeout": "Raqamni olib bo'lmadi. Joyband botidagi xabarni ko'ring va qaytadan urinib ko'ring.",
       "bookingLimit": "Bu restoranda faol bronlaringiz juda ko'p. Avvalgisini bekor qiling yoki restoranga qo'ng'iroq qiling.",
       "error": "Nimadir xato ketdi. Qaytadan urinib ko'ring."
+    },
+    "ticket": {
+      "approvedBadge": "Tasdiqlangan",
+      "waitingBadge": "Tasdiq kutilmoqda",
+      "seatedBadge": "Restoranda",
+      "numberLabel": "Bron raqami",
+      "guestsLabel": "Mehmonlar",
+      "guestLabel": "Ism",
+      "addressLabel": "Manzil",
+      "directions": "Yo'nalish",
+      "yandexMaps": "Yandex Xaritalar",
+      "googleMaps": "Google Maps",
+      "call": "Qo'ng'iroq qilish",
+      "liveHint": "Restoran tasdiqlashi bilan bu sahifa o'zi yangilanadi.",
+      "inHoursMinutes": "{hours} soat {minutes} daq. qoldi",
+      "inHours": "{hours} soat qoldi",
+      "inMinutes": "{minutes} daq. qoldi",
+      "startsNow": "Hozir boshlanadi",
+      "showToHost": "Kirishda ko'rsatish",
+      "hideHostView": "Yopish"
     }
   },
   "Me": {

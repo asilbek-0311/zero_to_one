@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Frictionless booking UX, Approved Ticket & Platform Bookings Inbox
+
+- **Frictionless web & Mini App booking:** confirming a booking draft in Telegram now automatically signs the web browser in (`GET /api/bookings/[id]/status`), so `/me` works immediately and repeat bookings on the website confirm in one tap without leaving the site. First-time web guests go straight to Telegram on submit (removing the extra click on Step 3); names are pre-filled from the signed-in session / Telegram profile; returning Mini App guests with a verified phone confirm inline without flashing Step 3.
+- **Instant Telegram delivery:** added `scheduleNotificationDispatch` (`src/lib/notifications/dispatch-now.ts` via Next.js `after()`) and wired it into in-app/web confirm, `/admin` booking actions, `/platform/bookings` actions, and `/me` cancellations so staff groups and guests receive Telegram updates in ~1 second instead of waiting for the 5-minute cron.
+- **Live Approved Ticket & Home Reminder Widget:** added a shared `BookingTicket` pass (`src/components/public/BookingTicket.tsx`) with live `requested` → `confirmed` polling (flipping to lime with haptic feedback), reservation number (`№ 4829`), relative countdown, Yandex/Google Maps directions, and a full-screen "Show to host" pass. Used on both the booking done screen and `/me`. Added `ActiveBookingBanner` at the top of the home page (web & Mini App) for signed-in guests with upcoming bookings, and an "Open ticket" Mini App button (`web_app`) on guest confirmation and reminder Telegram messages.
+- **Platform bookings inbox (`/platform/bookings`):** added a central incoming bookings queue across all restaurants in `/platform` (with a live pending counter badge in `PlatformHeader`), status/branch/search filters, auto-refresh, and one-click Confirm / Decline / Cancel actions that transition via `transitionBooking` and notify guests immediately.
+
 ## Unreleased — Real restaurants of Tashkent
 
 - The data branch is merged: 1,651 places from open data (`data/`), stored in the new `listings` table with everything we know (`pnpm listings:import`, safe to run again). The 484 with a phone we trust (`is_visible`) are on the home page and the Tashkent page under the bookable ones, with search in both alphabets, cuisine filter, map and Instagram links.

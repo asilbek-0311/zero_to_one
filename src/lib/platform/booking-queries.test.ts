@@ -1,0 +1,65 @@
+import { describe, expect, it } from "vitest";
+import { parsePlatformBookingFilters, sortPlatformBookings, type PlatformBookingRow } from "./booking-filters";
+
+const NOW = new Date("2026-12-19T12:00:00Z").getTime();
+
+function row(id: string, status: PlatformBookingRow["status"], hoursOffset: number): PlatformBookingRow {
+  return {
+    id,
+    status,
+    startsAt: new Date(NOW + hoursOffset * 3_600_000).toISOString(),
+    partySize: 2,
+    guestName: "Aziza",
+    guestPhone: "+998901234567",
+    occasion: null,
+    note: null,
+    tableLabel: "4",
+    branchId: "00000000-0000-0000-0000-000000000001",
+    branchSlug: "bahor",
+    branchName: "Bahor",
+    hasStaffChat: true,
+    restaurantId: "00000000-0000-0000-0000-000000000002",
+    restaurantName: "Bahor Bistro",
+    createdAt: new Date(NOW).toISOString(),
+  };
+}
+
+describe("parsePlatformBookingFilters", () => {
+  it("defaults to status=all and ignores invalid UUIDs", () => {
+    expect(parsePlatformBookingFilters({ status: "bogus", branch: "not-a-uuid", q: "  aziza " })).toEqual({
+      status: "all",
+      branchId: undefined,
+      q: "aziza",
+    });
+  });
+
+  it("keeps valid status and branch UUID", () => {
+    const id = "0b5e8f0c-7a39-4a3a-9b1e-2f6f1d2c3a4b";
+    expect(parsePlatformBookingFilters({ status: "requested", branch: id })).toEqual({
+      status: "requested",
+      branchId: id,
+      q: undefined,
+    });
+  });
+});
+
+describe("sortPlatformBookings", () => {
+  it("places pending requests first, then upcoming confirmed soonest first, then past newest first", () => {
+    const rows = [
+      row("past-old", "completed", -48),
+      row("conf-later", "confirmed", 6),
+      row("req-later", "requested", 5),
+      row("past-recent", "declined", -2),
+      row("conf-soon", "confirmed", 2),
+      row("req-soon", "requested", 1),
+    ];
+    expect(sortPlatformBookings(rows, NOW).map((r) => r.id)).toEqual([
+      "req-soon",
+      "req-later",
+      "conf-soon",
+      "conf-later",
+      "past-recent",
+      "past-old",
+    ]);
+  });
+});

@@ -16,11 +16,13 @@ interface ConfirmPanelProps {
   restaurantName: string;
   address: string | null;
   phone: string | null;
+  lat: number | null;
+  lng: number | null;
   onRestart: () => void;
 }
 
 /** "Confirm in Telegram" and its outcomes (SPEC-MVP 2, steps 3–6). */
-export function ConfirmPanel({ draft, slug, restaurantName, address, phone, onRestart }: ConfirmPanelProps) {
+export function ConfirmPanel({ draft, slug, restaurantName, address, phone, lat, lng, onRestart }: ConfirmPanelProps) {
   const t = useTranslations("Booking");
   const phase = useDraftStatus(draft.bookingId);
   const seconds = useCountdown(draft.expiresAt);
@@ -34,6 +36,9 @@ export function ConfirmPanel({ draft, slug, restaurantName, address, phone, onRe
         restaurantName={restaurantName}
         address={address}
         phone={phone}
+        lat={lat}
+        lng={lng}
+        onRestart={onRestart}
       />
     );
   }

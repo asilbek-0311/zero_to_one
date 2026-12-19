@@ -65,6 +65,11 @@
         "title": "Приходите",
         "body": "Столик уже ждёт. Мы напомним заранее."
       }
+    },
+    "activeBooking": {
+      "label": "Ваша бронь",
+      "openTicket": "Открыть бронь",
+      "moreCount": "ещё {count}"
     }
   },
   "Restaurant": {
@@ -133,6 +138,9 @@
     "perkIncluded": "Для вас подготовят",
     "honeypot": "Оставьте это поле пустым",
     "submit": "Подтвердить в Telegram",
+    "verifiedSubmit": "Забронировать столик",
+    "verifiedNote": "Telegram подтверждён",
+    "verifiedHoldNote": "Бронь сразу отправится в ресторан.",
     "submitting": "Готовим бронь…",
     "holdNote": "Столик держится за вами {minutes} минут. В Telegram вы отправите номер телефона и подтвердите бронь.",
     "cancelNote": "Бесплатная отмена — до {hours} ч. до визита.",
@@ -187,6 +195,26 @@
       "phoneTimeout": "Не удалось получить номер. Посмотрите сообщение от бота Joyband и попробуйте ещё раз.",
       "bookingLimit": "У вас слишком много активных броней в этом ресторане. Отмените одну или позвоните в ресторан.",
       "error": "Что-то пошло не так. Попробуйте ещё раз."
+    },
+    "ticket": {
+      "approvedBadge": "Подтверждена",
+      "waitingBadge": "Ждём подтверждения",
+      "seatedBadge": "В ресторане",
+      "numberLabel": "Номер брони",
+      "guestsLabel": "Гости",
+      "guestLabel": "Имя",
+      "addressLabel": "Адрес",
+      "directions": "Маршрут",
+      "yandexMaps": "Яндекс Карты",
+      "googleMaps": "Google Maps",
+      "call": "Позвонить",
+      "liveHint": "Как только ресторан подтвердит, этот экран обновится сам.",
+      "inHoursMinutes": "Через {hours} ч {minutes} мин",
+      "inHours": "Через {hours} ч",
+      "inMinutes": "Через {minutes} мин",
+      "startsNow": "Уже скоро",
+      "showToHost": "Показать хостес",
+      "hideHostView": "Закрыть"
     }
   },
   "Me": {
