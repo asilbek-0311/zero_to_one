@@ -20,10 +20,10 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 
 - [x] Repo, CI (`.github/workflows/ci.yml`), branch `main` is default.
 - [x] Neon Postgres (main branch = production, `test` branch = DB tests). Neon S3 bucket for files.
-- [x] Vercel project `joyband` connected to GitHub; production at https://joyband.vercel.app, `www.joyband.uz` attached.
+- [x] Vercel project `joyband` connected to GitHub; production at https://joyband.uz (www and joyband.vercel.app also attached).
 - [x] Env vars on Vercel (production) and GitHub secrets (`APP_URL`, `CRON_SECRET`, `TEST_DATABASE_URL`).
 - [x] Cron: `/api/cron/tick` every 5 min via GitHub Actions, `/api/cron/daily` via Vercel cron.
-- [ ] Apex `joyband.uz` live after nameserver change; then set `AUTH_URL`, `NEXT_PUBLIC_SITE_URL` and GitHub `APP_URL` to `https://joyband.uz`, redeploy, re-run `pnpm telegram:setup https://joyband.uz`.
+- [x] `joyband.uz` is the primary domain (www → apex 308); `AUTH_URL`, `NEXT_PUBLIC_SITE_URL`, GitHub `APP_URL` and the bot webhook/menu button use it.
 - [ ] Preview deployments: give Preview env its own Neon branch (never the production DB), so PR previews build.
 - [ ] Error tracking (Sentry, `SENTRY_DSN`) and product analytics (PostHog, `NEXT_PUBLIC_POSTHOG_KEY`).
 - [ ] Upgrade Vercel to Pro before paid/commercial use (Hobby is non-commercial).
@@ -43,7 +43,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] Notification queue + Bot API client + jobs (holds, reminders, no-shows, cleanup).
 - [x] `transitionBooking` + `finalizeDraft` (`src/lib/bookings/`).
 - [x] Bot webhook `/api/telegram/webhook` (`src/lib/telegram/bot/`): login confirm, booking confirm with contact, staff accept/decline, guest keep/cancel, `/my`, `/help`.
-- [x] Webhook registered (`pnpm telegram:setup https://joyband.vercel.app`), bot @joyband_uz_bot.
+- [x] Webhook registered (`pnpm telegram:setup https://joyband.uz`), bot @joyband_uz_bot.
 - [ ] Owner test with a real phone: book on site → confirm in bot → staff accept in group → guest notified.
 - [x] Notify staff (no buttons) about auto-confirmed bookings (`booking_confirmed` with `audience: "staff"` in `finalize-draft.ts` and `templates.ts`).
 - [x] Limit: max 3 active future bookings per guest per branch (`MAX_ACTIVE_FUTURE_BOOKINGS_PER_BRANCH` in `src/lib/bookings/finalize-draft.ts` + bot reply).

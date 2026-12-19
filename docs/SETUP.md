@@ -54,7 +54,7 @@ Playwright drives the guest flow (browse, pick a slot, confirm in Telegram, staf
 
 ## Deploy
 
-Push or merge to `main` → Vercel builds and deploys production (`vercel-build` runs migrations first). Production: https://joyband.vercel.app (moving to https://joyband.uz).
+Push or merge to `main` → Vercel builds and deploys production (`vercel-build` runs migrations first). Production: https://joyband.uz (also reachable at https://joyband.vercel.app; www redirects to the apex).
 
 Environment variables live in Vercel (Production) and in `.env` locally; the list is in `.env.example`. GitHub Actions secrets: `APP_URL`, `CRON_SECRET`, `TEST_DATABASE_URL`, `E2E_DATABASE_URL`.
 
