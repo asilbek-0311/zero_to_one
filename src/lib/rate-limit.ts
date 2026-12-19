@@ -35,6 +35,10 @@ export interface RateLimitResult extends WindowState {
 export const DRAFT_RATE_LIMIT: RateLimitRule = { limit: 5, windowMs: 10 * 60 * 1000 };
 /** Telegram login start: 10 per IP per 10 minutes. */
 export const AUTH_START_RATE_LIMIT: RateLimitRule = { limit: 10, windowMs: 10 * 60 * 1000 };
+/** Mini App sign-in with initData: 30 per IP per 10 minutes (one per app launch). */
+export const WEBAPP_AUTH_RATE_LIMIT: RateLimitRule = { limit: 30, windowMs: 10 * 60 * 1000 };
+/** Mini App phone-status polling while the guest shares the contact: 60 per IP per minute. */
+export const PHONE_STATUS_RATE_LIMIT: RateLimitRule = { limit: 60, windowMs: 60 * 1000 };
 /** Telegram login status polling: 120 per IP per minute. */
 export const AUTH_STATUS_RATE_LIMIT: RateLimitRule = { limit: 120, windowMs: 60 * 1000 };
 

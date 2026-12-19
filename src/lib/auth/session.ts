@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 import { db } from "@/db/client";
 import type { AuthContext } from "./permissions";
+import { sessionCookieOptions, type SessionCookieContext } from "./session-cookie";
 import { createSessionRecord, deleteSessionByToken, findUserBySessionToken } from "./session-store";
 import type { User } from "./types";
 import { loadMemberships } from "./users";
@@ -16,16 +17,11 @@ export const SESSION_COOKIE = "jb_session";
  * render its callers inside <Suspense>.
  */
 
-export async function createSession(userId: string): Promise<void> {
+/** Start a session. `context: "miniapp"` sets a cookie that works inside Telegram's iframe (./session-cookie). */
+export async function createSession(userId: string, context: SessionCookieContext = "web"): Promise<void> {
   const { token, expiresAt } = await createSessionRecord(db, userId);
   const store = await cookies();
-  store.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    expires: expiresAt,
-  });
+  store.set(SESSION_COOKIE, token, sessionCookieOptions(context, expiresAt));
 }
 
 /** The signed-in user, or null. Deduplicated per request. */
