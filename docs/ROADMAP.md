@@ -51,7 +51,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] Consider grammY only if the bot grows (multi-step conversations, menus, Mini App); now raw Bot API in `src/lib/telegram/bot-api.ts`.
 - [ ] Staff chat language: decide per branch (`branches.staff_locale`) — now defaults to uz.
 - [ ] Decide: phone already on another account (user switched Telegram) — now refused with a message.
-- [ ] (wip) Staff "Table cleaned" button in the staff chat (clearing → completed) and guest thank-you message after a completed visit.
+- [x] Staff "Table cleaned" button in the staff chat (clearing → completed) and guest thank-you message after a completed visit.
 - [ ] Mini App `/tg`: auto sign-in via validated `initData`, one-tap confirm (validator exists: `src/lib/telegram/init-data.ts`). Not blocking for a web + bot pilot.
 - [ ] Decide staff sign-in: Telegram-only for pilot (current) vs. email magic link for hosts without Telegram.
 
@@ -71,7 +71,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] City page (SPEC-MVP scope).
 - [ ] `.ics` "add to calendar" on the booking done screen and `/me`.
 - [ ] "Call to book" visible up front on the restaurant page for guests without Telegram.
-- [ ] (wip) E2E (Playwright): browse → pick slot → draft created → bot confirm simulated → booking `requested`.
+- [x] E2E (Playwright, `pnpm e2e`, dedicated Neon `e2e` branch, fake Telegram): home, booking manual + auto-confirm, cancel in bot, staff accept, 404s. Runs in CI when `E2E_DATABASE_URL` secret is set.
 
 ## Phase 4 — Staff app (`/admin`)
 
