@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Real restaurants of Tashkent
+
+- The data branch is merged: 1,651 places from open data (`data/`). The 484 with a phone we trust are on the home page and the Tashkent page under the bookable ones, with search in both alphabets, cuisine filter, map and Instagram links. `pnpm listings:build` makes the website's list (`src/lib/listings/listings.json`).
+- "Show number" reveals the phone, then offers Call and Copy. The phone is never in the page source. Every step is counted in the new `listing_events` table: one person counts once per restaurant and day, robots and platform admins do not count, and no personal data is stored.
+- `/platform/interest`: people who asked for a number, copied it or tapped Call, by period, restaurant and source (`?from=instagram`).
+- Two new cuisines, Asian and Turkish, with their own 3D dishes (sushi, simit with tea).
+- Fixed: the header was wider than the screen on phones under 400 px and on tablets.
+- Migration: `drizzle/0004_listing_events.sql`.
+
 ## Unreleased — Home page motion
 
 - Steam rises from the plov in the opening picture (a 31 KB loop laid over our own render) and the confirmation pops out of the phone in "three steps". Both stay still with "reduce motion"; the steam also with data saving, and it stops when it is off screen. Sources and steps in `design/motion`.
