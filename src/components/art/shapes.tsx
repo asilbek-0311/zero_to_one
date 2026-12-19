@@ -15,9 +15,9 @@ function polar(radius: (angle: number) => number, steps = 120): string {
 
 const PATHS = {
   circle: polar(() => 50),
-  star: polar((a) => 21 + 37 * Math.abs(Math.sin(2 * a)) ** 2.6),
+  star: polar((a) => 27 + 33 * Math.abs(Math.sin(2 * a)) ** 1.9),
   clover: polar((a) => 34 + 16 * Math.abs(Math.sin(2 * a)) ** 0.8),
-  pentagon: polar((a) => 45 + 3.4 * Math.cos(5 * (a + Math.PI / 2))),
+  pentagon: polar((a) => 46 + 2.4 * Math.cos(5 * (a + Math.PI / 2))),
 } as const;
 
 export type ShapeName = keyof typeof PATHS;

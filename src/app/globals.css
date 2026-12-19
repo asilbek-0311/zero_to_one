@@ -72,7 +72,8 @@
 
   /* Depth belongs to 3D objects and floating bars only, never to cards. */
   --shadow-float: 0 18px 40px rgb(45 34 51 / 0.18);
-  --drop-shadow-object: 0 18px 22px rgb(45 34 51 / 0.22);
+  --drop-shadow-object: 0 16px 18px rgb(45 34 51 / 0.2);
+  --drop-shadow-object-sm: 0 7px 7px rgb(45 34 51 / 0.22);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

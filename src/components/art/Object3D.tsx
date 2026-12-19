@@ -8,12 +8,14 @@ interface Object3DProps {
   className?: string;
   /** Above the fold: load straight away. */
   eager?: boolean;
+  /** Small pictures get a smaller shadow, so it stays under the object. */
+  small?: boolean;
   /** Text alternative; leave empty when the words next to it say the same. */
   alt?: string;
 }
 
 /** A 3D object with its soft shadow. Size it with width or height only, so it never distorts. */
-export function Object3D({ name, sizes, className = "", eager = false, alt = "" }: Object3DProps) {
+export function Object3D({ name, sizes, className = "", eager = false, small = false, alt = "" }: Object3DProps) {
   return (
     <Image
       src={OBJECTS[name]}
@@ -21,7 +23,7 @@ export function Object3D({ name, sizes, className = "", eager = false, alt = "" 
       sizes={sizes}
       loading={eager ? "eager" : "lazy"}
       draggable={false}
-      className={`pointer-events-none h-auto object-contain drop-shadow-object select-none ${className}`}
+      className={`pointer-events-none h-auto object-contain select-none ${small ? "drop-shadow-object-sm" : "drop-shadow-object"} ${className}`}
     />
   );
 }
