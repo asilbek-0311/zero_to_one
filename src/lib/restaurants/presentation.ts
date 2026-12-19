@@ -6,7 +6,7 @@
 export type PublicLocale = "uz" | "ru" | "en";
 
 /** Known taxonomy keys with translations in messages/*.json (`Taxonomy.*`). */
-export const CUISINES = ["uzbek", "central-asian", "caucasian", "grill", "european", "russian", "bakery"] as const;
+export const CUISINES = ["uzbek", "central-asian", "asian", "turkish", "grill", "caucasian", "european", "russian", "bakery"] as const;
 export const FEATURES = [
   "terrace",
   "rooftop",

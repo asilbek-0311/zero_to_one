@@ -13,6 +13,8 @@ import pin from "@/assets/3d/pin.webp";
 import plate from "@/assets/3d/plate.webp";
 import plov from "@/assets/3d/plov.webp";
 import shashlik from "@/assets/3d/shashlik.webp";
+import simit from "@/assets/3d/simit.webp";
+import sushi from "@/assets/3d/sushi.webp";
 import table from "@/assets/3d/table.webp";
 import teapot from "@/assets/3d/teapot.webp";
 
@@ -32,6 +34,8 @@ export const OBJECTS = {
   plate,
   plov,
   shashlik,
+  simit,
+  sushi,
   table,
   teapot,
 } satisfies Record<string, StaticImageData>;

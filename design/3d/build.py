@@ -31,6 +31,8 @@ SET = {
     "teapot": dict(elev=22, azim=-8),
     "khinkali": dict(elev=30, azim=-12),
     "shashlik": dict(elev=40, azim=-14),
+    "sushi": dict(elev=36, azim=-16),
+    "simit": dict(elev=38, azim=-12),
     "pasta": dict(elev=34, azim=-14),
     "borscht": dict(elev=36, azim=-14),
     "croissant": dict(elev=34, azim=-10),

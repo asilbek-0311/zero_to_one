@@ -18,7 +18,7 @@
     "tagline": "Toshkent restoranlarida stol band qilish. Qo'ng'iroqsiz, Telegram orqali tasdiq.",
     "privacy": "Maxfiylik siyosati",
     "terms": "Foydalanish shartlari",
-    "demoNote": "Hozircha saytda namunaviy (demo) restoranlar ko'rsatilgan.",
+    "demoNote": "«Demo» belgisi bor restoranlar namuna sifatida ko'rsatilgan.",
     "legal": "Huquqiy ma'lumot",
     "copyright": "© Joyband, Toshkent"
   },
@@ -242,7 +242,9 @@
       "grill": "Grill",
       "european": "Yevropa",
       "russian": "Rus",
-      "bakery": "Qandolatchilik"
+      "bakery": "Qandolatchilik",
+      "asian": "Osiyo",
+      "turkish": "Turk"
     },
     "feature": {
       "terrace": "Terrasa",
@@ -270,6 +272,20 @@
       "2": "O'rtacha",
       "3": "Qimmatroq",
       "4": "Premium"
+    },
+    "district": {
+      "bektemir": "Bektemir",
+      "chilonzor": "Chilonzor",
+      "mirobod": "Mirobod",
+      "mirzo-ulugbek": "Mirzo Ulug'bek",
+      "olmazor": "Olmazor",
+      "sergeli": "Sergeli",
+      "shayxontohur": "Shayxontohur",
+      "uchtepa": "Uchtepa",
+      "yakkasaroy": "Yakkasaroy",
+      "yangihayot": "Yangihayot",
+      "yashnobod": "Yashnobod",
+      "yunusobod": "Yunusobod"
     }
   },
   "Weekday": {
@@ -297,5 +313,24 @@
     "seoBody": "Joyband orqali {city} restoranlarida bo'sh stollarni qidiring, oshxona va narx bo'yicha saralang hamda qo'ng'iroqsiz onlayn bron qiling.",
     "notFound": "Shahar topilmadi",
     "allRestaurants": "Barcha restoranlar"
+  },
+  "Listings": {
+    "title": "Toshkentdagi boshqa restoranlar",
+    "summary": "{count} ta joy, telefon orqali band qilinadi",
+    "more": "Yana {count} tasini ko'rsatish",
+    "showPhone": "Raqamni ko'rsatish",
+    "showPhoneOf": "Raqamni ko'rsatish: {name}",
+    "loading": "Bir soniya…",
+    "call": "Qo'ng'iroq qilish",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "error": "Raqamni ko'rsatib bo'lmadi. Qaytadan urinib ko'ring.",
+    "busy": "So'rovlar juda ko'p. Bir necha daqiqadan keyin urinib ko'ring.",
+    "map": "{address}, xaritada ochish",
+    "onMap": "Xaritada",
+    "daily": "Har kuni {hours}",
+    "always": "Kun-u tun ochiq",
+    "credit": "Restoranlar haqidagi ma'lumot:",
+    "onlineNone": "Bu so'rov bo'yicha hozircha onlayn bron yo'q, lekin qo'ng'iroq qilish mumkin."
   }
 }
