@@ -16,10 +16,10 @@ export interface BookedDraft {
 }
 
 /**
- * Drive the restaurant page as a guest: pick a free slot, fill in a name and
- * submit. Ends on the "Confirm in Telegram" screen.
+ * Open the restaurant page, pick the first free slot in the next week and
+ * type a name. Stops right before submitting the details form.
  */
-export async function bookTableInUi(page: Page, slug: string, guestName: string): Promise<BookedDraft> {
+export async function fillBookingForm(page: Page, slug: string, guestName: string): Promise<void> {
   await page.goto(`/uz/r/${slug}`);
   const booking = page.locator("#book");
   await expect(booking.getByRole("heading", { level: 2 })).toBeVisible();
@@ -43,9 +43,20 @@ export async function bookTableInUi(page: Page, slug: string, guestName: string)
   await slotButtons.first().click();
 
   await page.locator("#bk-name").fill(guestName);
+}
+
+export const DETAILS_SUBMIT = "form[aria-labelledby=details-title] button[type=submit]";
+
+/**
+ * Drive the restaurant page as a guest: pick a free slot, fill in a name and
+ * submit. Ends on the "Confirm in Telegram" screen.
+ */
+export async function bookTableInUi(page: Page, slug: string, guestName: string): Promise<BookedDraft> {
+  await fillBookingForm(page, slug, guestName);
+  const booking = page.locator("#book");
 
   const statusResponse = page.waitForResponse((r) => /\/api\/bookings\/[0-9a-f-]{36}\/status/.test(r.url()));
-  await page.locator("form[aria-labelledby=details-title] button[type=submit]").click();
+  await page.locator(DETAILS_SUBMIT).click();
 
   const link = booking.locator('a[href^="https://t.me/"][href*="start=bk_"]');
   await expect(link).toBeVisible();

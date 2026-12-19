@@ -21,3 +21,13 @@ export async function closeDb(): Promise<void> {
   await pool?.end();
   pool = undefined;
 }
+
+/** Status of the newest booking the given Telegram user created (Mini App drafts are bound to the user). */
+export async function latestBookingStatusOfTelegramUser(telegramId: number): Promise<string | null> {
+  const { rows } = await getPool().query<{ status: string }>(
+    `select b.status from bookings b join users u on u.id = b.created_by_user_id
+     where u.telegram_id = $1 order by b.created_at desc limit 1`,
+    [telegramId],
+  );
+  return rows[0]?.status ?? null;
+}
