@@ -1,0 +1,43 @@
+import { Suspense } from "react";
+import { Forbidden } from "@/components/admin/auth/Forbidden";
+import { BookingSettingsForm } from "@/components/admin/settings/BookingSettingsForm";
+import { FloorSetup } from "@/components/admin/settings/FloorSetup";
+import { OpeningHoursForm } from "@/components/admin/settings/OpeningHoursForm";
+import { PageSkeleton } from "@/components/admin/shell/PageSkeleton";
+import { getAdminLocale, loadBranchAccess } from "@/lib/admin/access";
+import { adminTranslator } from "@/lib/admin/i18n";
+import { loadLayout } from "@/lib/admin/queries";
+import { resolveBookingSettings } from "@/lib/booking-settings";
+
+export const instant = false;
+
+/** `/admin/b/[branchSlug]/settings`: booking rules, opening hours, zones and tables. Manager and owner. */
+export default function SettingsPage(props: PageProps<"/admin/b/[branchSlug]/settings">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <Settings {...props} />
+    </Suspense>
+  );
+}
+
+async function Settings({ params }: PageProps<"/admin/b/[branchSlug]/settings">) {
+  const { branchSlug } = await params;
+  const access = await loadBranchAccess(branchSlug);
+  if (!access || !access.can.manage) return <Forbidden />;
+  const [layout, locale] = await Promise.all([loadLayout(access.branch.id), getAdminLocale()]);
+  const t = adminTranslator(locale);
+
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto">
+      <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-6 md:px-8">
+        <header>
+          <p className="text-sm font-semibold tracking-wide text-gold-deep uppercase">{access.branch.restaurantName}</p>
+          <h1 className="text-3xl font-bold">{t("settings.title", { branch: access.branch.name })}</h1>
+        </header>
+        <BookingSettingsForm branchId={access.branch.id} initial={resolveBookingSettings(access.branch.bookingSettings)} />
+        <OpeningHoursForm branchId={access.branch.id} initial={access.branch.hours} />
+        {access.can.editFloor && <FloorSetup branchId={access.branch.id} zones={layout.zones} tables={layout.tables} />}
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,256 @@
+import "server-only";
+import { addDays, addHours } from "date-fns";
+import { and, asc, desc, eq, gt, gte, ilike, inArray, lt, ne, or, type SQL } from "drizzle-orm";
+import { db } from "@/db/client";
+import { bookings, diningTables, guests, zones } from "@/db/schema";
+import { resolveBookingSettings } from "@/lib/booking-settings";
+import { toMinutes } from "@/lib/hours";
+import { localMidnight, weekdayOf } from "@/lib/time";
+import type { BranchAccess } from "./access";
+import type { AdminBookingStatus, FloorBooking, FloorRules, FloorTable, FloorZone } from "./types";
+
+/** Reads for the staff screens. Callers pass an access object from ./access. */
+
+const DAY_TAIL_HOURS = 6; // bookings that start after midnight still belong to the evening
+
+export interface DayRange {
+  start: Date;
+  end: Date;
+}
+
+export function dayRange(date: string): DayRange {
+  const start = localMidnight(date);
+  return { start, end: addHours(addDays(start, 1), DAY_TAIL_HOURS) };
+}
+
+/** Opening window of a local date as epoch ms, or null when closed / unknown. */
+export function openingWindow(access: BranchAccess, date: string): { start: number; end: number } | null {
+  const intervals = access.branch.hours[weekdayOf(date)] ?? [];
+  if (intervals.length === 0) return null;
+  const midnight = localMidnight(date).getTime();
+  let start = Infinity;
+  let end = -Infinity;
+  for (const { open, close } of intervals) {
+    const o = toMinutes(open);
+    let c = toMinutes(close);
+    if (c <= o) c += 24 * 60;
+    start = Math.min(start, midnight + o * 60_000);
+    end = Math.max(end, midnight + c * 60_000);
+  }
+  return { start, end };
+}
+
+export function floorRules(access: BranchAccess): FloorRules {
+  const s = resolveBookingSettings(access.branch.bookingSettings);
+  return {
+    bufferMinutes: s.bufferMinutes,
+    walkInMinMinutes: s.walkInMinMinutes,
+    clearingMinutes: s.clearingMinutes,
+    durationByParty: s.durationByParty,
+  };
+}
+
+export async function loadLayout(branchId: string): Promise<{ zones: FloorZone[]; tables: FloorTable[] }> {
+  const [zoneRows, tableRows] = await Promise.all([
+    db
+      .select({ id: zones.id, name: zones.name, sort: zones.sort })
+      .from(zones)
+      .where(eq(zones.branchId, branchId))
+      .orderBy(asc(zones.sort), asc(zones.name)),
+    db
+      .select({
+        id: diningTables.id,
+        label: diningTables.label,
+        zoneId: diningTables.zoneId,
+        seatsMin: diningTables.seatsMin,
+        seatsMax: diningTables.seatsMax,
+        shape: diningTables.shape,
+        x: diningTables.x,
+        y: diningTables.y,
+        w: diningTables.w,
+        h: diningTables.h,
+        isActive: diningTables.isActive,
+      })
+      .from(diningTables)
+      .where(eq(diningTables.branchId, branchId)),
+  ]);
+  const tables = tableRows.toSorted((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true }));
+  return { zones: zoneRows, tables };
+}
+
+const bookingColumns = {
+  id: bookings.id,
+  tableId: bookings.tableId,
+  partySize: bookings.partySize,
+  startsAt: bookings.startsAt,
+  endsAt: bookings.endsAt,
+  blockedUntil: bookings.blockedUntil,
+  status: bookings.status,
+  source: bookings.source,
+  guestId: bookings.guestId,
+  bookingName: bookings.guestName,
+  occasion: bookings.occasion,
+  note: bookings.note,
+  guestConfirmed: bookings.guestConfirmed,
+  seatedAt: bookings.seatedAt,
+  clearedAt: bookings.clearedAt,
+  guestName: guests.name,
+  phone: guests.phone,
+  tags: guests.tags,
+  guestNotes: guests.notes,
+  allergies: guests.allergies,
+  visits: guests.visits,
+  spend: guests.totalSpendUzs,
+};
+
+function bookingQuery(where: SQL | undefined, limit: number) {
+  return db
+    .select(bookingColumns)
+    .from(bookings)
+    .leftJoin(guests, eq(guests.id, bookings.guestId))
+    .where(where)
+    .orderBy(asc(bookings.startsAt))
+    .limit(limit);
+}
+
+type BookingRow = Awaited<ReturnType<typeof bookingQuery>>[number];
+
+function toFloorBooking(row: BookingRow, seeSpend: boolean): FloorBooking {
+  return {
+    id: row.id,
+    tableId: row.tableId,
+    partySize: row.partySize,
+    startsAt: row.startsAt.getTime(),
+    endsAt: row.endsAt.getTime(),
+    blockedUntil: row.blockedUntil.getTime(),
+    status: row.status,
+    source: row.source,
+    guestId: row.guestId,
+    name: row.bookingName ?? row.guestName,
+    phone: row.phone,
+    tags: row.tags ?? [],
+    guestNotes: row.guestNotes,
+    allergies: row.allergies,
+    visits: row.visits ?? 0,
+    spendUzs: seeSpend && row.guestId ? (row.spend ?? 0) : null,
+    occasion: row.occasion,
+    note: row.note,
+    guestConfirmed: row.guestConfirmed,
+    seatedAt: row.seatedAt?.getTime() ?? null,
+    clearedAt: row.clearedAt?.getTime() ?? null,
+  };
+}
+
+async function selectBookings(where: SQL | undefined, access: BranchAccess, limit = 500): Promise<FloorBooking[]> {
+  const rows = await bookingQuery(where, limit);
+  return rows.map((row) => toFloorBooking(row, access.can.seeSpend));
+}
+
+/**
+ * A day on the floor: bookings that overlap the local day (plus the
+ * after-midnight tail), and, for today, every party still seated or clearing.
+ * Expired web drafts are left out.
+ */
+export async function loadDayBookings(access: BranchAccess, date: string, isToday: boolean): Promise<FloorBooking[]> {
+  const { start, end } = dayRange(date);
+  const overlapsDay = and(lt(bookings.startsAt, end), gt(bookings.blockedUntil, start));
+  const stillHere = inArray(bookings.status, ["seated", "clearing"]);
+  return selectBookings(
+    and(
+      eq(bookings.branchId, access.branch.id),
+      ne(bookings.status, "expired"),
+      isToday ? or(overlapsDay, stillHere) : overlapsDay,
+    ),
+    access,
+  );
+}
+
+/** Open requests from now on, any day (they need an answer). */
+export async function loadOpenRequests(access: BranchAccess, now: Date): Promise<FloorBooking[]> {
+  return selectBookings(
+    and(eq(bookings.branchId, access.branch.id), eq(bookings.status, "requested"), gt(bookings.blockedUntil, now)),
+    access,
+    50,
+  );
+}
+
+export interface BookingFilters {
+  date: string;
+  status: AdminBookingStatus | "all";
+  q: string;
+}
+
+function escapeLike(value: string): string {
+  return value.replace(/[\\%_]/g, (c) => `\\${c}`);
+}
+
+export async function loadBookingsList(access: BranchAccess, filters: BookingFilters): Promise<FloorBooking[]> {
+  const { start, end } = dayRange(filters.date);
+  const conditions: (SQL | undefined)[] = [
+    eq(bookings.branchId, access.branch.id),
+    gte(bookings.startsAt, start),
+    lt(bookings.startsAt, end),
+    filters.status === "all" ? ne(bookings.status, "expired") : eq(bookings.status, filters.status),
+  ];
+  const q = filters.q.trim();
+  if (q) {
+    const pattern = `%${escapeLike(q)}%`;
+    conditions.push(or(ilike(bookings.guestName, pattern), ilike(guests.name, pattern), ilike(guests.phone, pattern)));
+  }
+  return selectBookings(and(...conditions), access);
+}
+
+export interface GuestRow {
+  id: string;
+  name: string;
+  phone: string | null;
+  tags: string[];
+  notes: string | null;
+  allergies: string | null;
+  visits: number;
+  lastVisitAt: number | null;
+  spendUzs: number | null;
+}
+
+export const GUEST_PAGE_SIZE = 100;
+
+/** CRM rows of the branch's restaurant (guests belong to the brand). */
+export async function searchGuests(access: BranchAccess, q: string): Promise<GuestRow[]> {
+  const term = q.trim();
+  const pattern = `%${escapeLike(term)}%`;
+  const digits = term.replace(/\D/g, "");
+  const rows = await db
+    .select({
+      id: guests.id,
+      name: guests.name,
+      phone: guests.phone,
+      tags: guests.tags,
+      notes: guests.notes,
+      allergies: guests.allergies,
+      visits: guests.visits,
+      lastVisitAt: guests.lastVisitAt,
+      spend: guests.totalSpendUzs,
+    })
+    .from(guests)
+    .where(
+      and(
+        eq(guests.restaurantId, access.branch.restaurantId),
+        term
+          ? or(ilike(guests.name, pattern), digits.length >= 3 ? ilike(guests.phone, `%${digits}%`) : undefined)
+          : undefined,
+      ),
+    )
+    .orderBy(desc(guests.lastVisitAt), asc(guests.name))
+    .limit(GUEST_PAGE_SIZE);
+  return rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    phone: row.phone,
+    tags: row.tags,
+    notes: row.notes,
+    allergies: row.allergies,
+    visits: row.visits,
+    lastVisitAt: row.lastVisitAt?.getTime() ?? null,
+    spendUzs: access.can.seeSpend ? row.spend : null,
+  }));
+}
