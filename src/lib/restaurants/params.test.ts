@@ -30,13 +30,13 @@ describe("slotQuerySchema", () => {
 
 describe("parseDiscoveryParams", () => {
   it("defaults to no filters and a party of 2", () => {
-    expect(parseDiscoveryParams({})).toEqual({ q: "", cuisine: null, price: null, date: null, party: 2, time: null });
+    expect(parseDiscoveryParams({})).toEqual({ q: "", cuisine: null, price: null, date: null, party: 2, time: null, near: false, partner: false });
   });
 
   it("reads valid values and the first of repeated params", () => {
     expect(
       parseDiscoveryParams({ q: "  plov ", cuisine: ["uzbek", "grill"], price: "3", date: "2026-12-24", party: "5", time: "19:00" }),
-    ).toEqual({ q: "plov", cuisine: "uzbek", price: 3, date: "2026-12-24", party: 5, time: "19:00" });
+    ).toEqual({ q: "plov", cuisine: "uzbek", price: 3, date: "2026-12-24", party: 5, time: "19:00", near: false, partner: false });
   });
 
   it("drops invalid values instead of failing", () => {
@@ -47,7 +47,14 @@ describe("parseDiscoveryParams", () => {
       date: null,
       party: 2,
       time: null,
+      near: false,
+      partner: false,
     });
+  });
+
+  it("reads the near-me and partners-only switches only when set to 1", () => {
+    expect(parseDiscoveryParams({ near: "1", partner: "1" })).toMatchObject({ near: true, partner: true });
+    expect(parseDiscoveryParams({ near: "yes", partner: "0" })).toMatchObject({ near: false, partner: false });
   });
 });
 
@@ -58,5 +65,9 @@ describe("discoveryQuery", () => {
       time: "20:00",
     });
     expect(discoveryQuery({ party: 4 })).toEqual({ party: "4" });
+  });
+
+  it("writes switches as 1 and drops them when off", () => {
+    expect(discoveryQuery({ near: true, partner: false })).toEqual({ near: "1" });
   });
 });

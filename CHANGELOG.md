@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Featured partners, near me, varied placeholders
+
+- **Partner badge and featured shelf:** direct partners (`booking_via = 'restaurant'`) get a "Партнёр / Hamkor" badge on their cards and a swipeable "Рекомендуем / Tavsiya etamiz" shelf on the home page (partners first, then places with real photos; `src/lib/restaurants/ranking.ts`, `FeaturedRail.tsx`). Concierge places say "Бронь по запросу, подтвердим по телефону". Partners and places with photos rank first in the list; new "Только партнёры" chip (`?partner=1`).
+- **Near me:** "Рядом со мной" chip asks the browser for a position, keeps it rounded to ~100 m in a 1-hour `jb_near` cookie (never in the URL), and sorts by distance with "350 м от вас" on cards (`src/lib/restaurants/geo.ts`, `NearMeButton.tsx`, `QuickFilters.tsx`).
+- **Varied placeholder art:** places without photos get a stable per-place dish, tile colour and shape (`restaurantArt(..., seed)`), so lists are no longer a wall of identical plov or black cloches.
+
 ## Unreleased — Dual-group Telegram routing & 1-click restaurant group connect
 
 - **Dual-group booking alerts with backup Confirm/Decline:** incoming booking requests, auto-confirm alerts, and guest cancellations now route to both the branch's own connected Telegram group (`branches.staff_chat_id`) and the central Joyband Ops group (`TELEGRAM_STAFF_CHAT_ID`) via `resolveStaffChatIds` (`src/lib/bookings/transition.ts`, `src/lib/bookings/finalize-draft.ts`). Backup copies in the central group include the restaurant phone and full Confirm/Decline buttons (`src/lib/telegram/bot/authorize.ts`), with atomic state-machine double-tap protection.

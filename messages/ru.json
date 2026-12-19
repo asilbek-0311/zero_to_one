@@ -70,7 +70,19 @@
       "label": "Ваша бронь",
       "openTicket": "Открыть бронь",
       "moreCount": "ещё {count}"
-    }
+    },
+    "featuredTitle": "Рекомендуем",
+    "featuredBody": "Со значком «Партнёр» ресторан подтверждает бронь сам и сразу",
+    "seeAllPartners": "Все партнёры",
+    "partner": "Партнёр",
+    "partnerHint": "Ресторан сам подтверждает бронь, сразу",
+    "byRequest": "Бронь по запросу, подтвердим по телефону",
+    "quickFilters": "Быстрые фильтры",
+    "nearMe": "Рядом со мной",
+    "locating": "Ищем, где вы…",
+    "locationDenied": "Разрешите геолокацию",
+    "partnersOnly": "Только партнёры",
+    "fromYou": "{distance} от вас"
   },
   "Restaurant": {
     "metaTitle": "{name} — бронирование столика в Ташкенте | Joyband",

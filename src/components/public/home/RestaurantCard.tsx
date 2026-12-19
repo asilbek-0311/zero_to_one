@@ -1,5 +1,5 @@
-import { Star } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { BadgeCheck, PhoneCall, Star } from "lucide-react";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { ArtTile } from "@/components/art/ArtTile";
 import { restaurantArt } from "@/components/art/cuisine-art";
 import { Link } from "@/i18n/navigation";
@@ -19,16 +19,46 @@ interface RestaurantCardProps {
   slots: readonly string[];
   /** Free slot count for the day (0 = none online). */
   freeCount: number;
+  /** Kilometres from the guest when "near me" is on. */
+  distanceKm?: number | null;
+  /** Keeps heading ids unique when a card shows twice (featured rail and list). */
+  headingPrefix?: string;
+}
+
+type NumberFormatter = Awaited<ReturnType<typeof getFormatter>>;
+
+/** "350 m" under a kilometre (to 50 m), "2.4 km" above, in the page's language. */
+function formatDistance(km: number, format: NumberFormatter): string {
+  if (km < 1) {
+    const meters = Math.max(50, Math.round((km * 1000) / 50) * 50);
+    return format.number(meters, { style: "unit", unit: "meter" });
+  }
+  return format.number(km, { style: "unit", unit: "kilometer", maximumFractionDigits: km < 10 ? 1 : 0 });
 }
 
 /**
  * One place: picture, name, and the nearest free times. The name is the main
  * link (it covers the card); a time goes straight to booking with it chosen.
  */
-export async function RestaurantCard({ card, branchIndex, locale, date, party, time: wanted, slots, freeCount }: RestaurantCardProps) {
-  const t = await getTranslations("Home");
-  const tx = await getTranslations("Taxonomy");
-  const tc = await getTranslations("Common");
+export async function RestaurantCard({
+  card,
+  branchIndex,
+  locale,
+  date,
+  party,
+  time: wanted,
+  slots,
+  freeCount,
+  distanceKm = null,
+  headingPrefix = "r",
+}: RestaurantCardProps) {
+  const [t, tx, tc, format] = await Promise.all([
+    getTranslations("Home"),
+    getTranslations("Taxonomy"),
+    getTranslations("Common"),
+    getFormatter(),
+  ]);
+  const isPartner = card.bookingVia === "restaurant" && !card.isDemo;
 
   const cuisines = card.cuisines.filter((c) => isKnown(CUISINES, c)).map((c) => tx(`cuisine.${c}`));
   const district = card.district
@@ -40,20 +70,35 @@ export async function RestaurantCard({ card, branchIndex, locale, date, party, t
   const price = clampPriceLevel(card.priceLevel);
   const perkEntry = Object.entries(card.perks).find(([occasion]) => isKnown(OCCASIONS, occasion));
   const baseQuery = { date, ...(party !== DEFAULT_PARTY ? { party: String(party) } : {}) };
-  const headingId = `r-${card.slug}`;
+  const headingId = `${headingPrefix}-${card.slug}`;
+  const distance = distanceKm === null ? null : formatDistance(distanceKm, format);
 
   return (
     <article aria-labelledby={headingId} className="group relative flex h-full flex-col rounded-lg bg-surface p-3">
       <ArtTile
-        art={restaurantArt(card.cuisines, branchIndex)}
+        art={restaurantArt(card.cuisines, branchIndex, card.slug)}
         photoUrl={card.coverUrl}
         sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
         className="aspect-[16/10] rounded-[22px]"
         objectClassName="w-[62%]"
         shapeClassName="-right-[6%] -bottom-[34%] h-[128%]"
       >
-        {card.isDemo && (
-          <span className="absolute top-3 left-3 rounded-full bg-surface px-3 py-1.5 text-[13px] leading-tight font-semibold text-ink">{tc("demo")}</span>
+        {(card.isDemo || isPartner) && (
+          <span className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+            {card.isDemo && (
+              <span className="rounded-full bg-surface px-3 py-1.5 text-[13px] leading-tight font-semibold text-ink">{tc("demo")}</span>
+            )}
+            {isPartner && (
+              <span
+                title={t("partnerHint")}
+                className="flex items-center gap-1.5 rounded-full bg-coal py-1.5 pr-3 pl-2 text-[13px] leading-tight font-semibold text-white"
+              >
+                <BadgeCheck aria-hidden size={16} strokeWidth={2.2} className="text-lime" />
+                {t("partner")}
+                <span className="sr-only">: {t("partnerHint")}</span>
+              </span>
+            )}
+          </span>
         )}
         {card.rating && (
           <span
@@ -75,6 +120,7 @@ export async function RestaurantCard({ card, branchIndex, locale, date, party, t
             {card.name}
           </Link>
         </h3>
+        {distance && <p className="text-sm font-semibold text-ink-2">{t("fromYou", { distance })}</p>}
         <p className="text-sm leading-relaxed text-muted">
           {meta}
           {price && (
@@ -86,6 +132,12 @@ export async function RestaurantCard({ card, branchIndex, locale, date, party, t
         {perkEntry && (
           <p className="text-sm leading-relaxed text-ink-2">
             <span className="font-semibold">{tx(`occasion.${perkEntry[0]}`)}:</span> {localizePerk(perkEntry[1], locale)}
+          </p>
+        )}
+        {card.bookingVia === "joyband" && (
+          <p className="mt-1 flex items-center gap-1.5 text-[13px] leading-snug text-muted">
+            <PhoneCall aria-hidden size={14} strokeWidth={2.2} className="shrink-0" />
+            {t("byRequest")}
           </p>
         )}
       </div>

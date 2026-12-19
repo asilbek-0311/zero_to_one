@@ -31,6 +31,33 @@ const CUISINE_ART: Record<string, ArtSpec> = {
   bakery: { object: "croissant", tone: "teal", shape: "circle" },
 };
 
+/**
+ * Other dishes that honestly belong to a cuisine. Most places in Tashkent are
+ * Uzbek, so a list of them should not be a wall of identical plov.
+ */
+const CUISINE_ALTERNATES: Partial<Record<string, readonly ObjectName[]>> = {
+  uzbek: ["plov", "shashlik", "teapot"],
+  "central-asian": ["teapot", "plov"],
+  caucasian: ["khinkali", "shashlik"],
+  european: ["pasta", "croissant"],
+};
+
+/** For places whose cuisine we do not know: neutral table things, never a specific dish. */
+const GENERIC_OBJECTS: readonly ObjectName[] = ["cloche", "plate", "teapot", "table"];
+
+const TONES: readonly ArtTone[] = ["teal", "lime", "sage", "wood"];
+const SHAPES: readonly ShapeName[] = ["circle", "star", "pentagon", "clover"];
+
+/** Small stable string hash (FNV-1a), so a place always gets the same look. */
+export function seedOf(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return hash >>> 0;
+}
+
 export const ALL_CUISINES_ART: ArtSpec = { object: "cloche", tone: "coal", shape: "clover" };
 
 export function cuisineArt(cuisine: string): ArtSpec {
@@ -43,10 +70,20 @@ export function cuisineArt(cuisine: string): ArtSpec {
  * neighbours in a list do not look identical. `branchIndex` is the branch's
  * place among its siblings sorted by name.
  */
-export function restaurantArt(cuisines: readonly string[], branchIndex = 0): ArtSpec {
+export function restaurantArt(cuisines: readonly string[], branchIndex = 0, seed?: string): ArtSpec {
   const known = cuisines.filter((c) => c in CUISINE_ART);
-  if (known.length === 0) return ALL_CUISINES_ART;
-  return cuisineArt(known[branchIndex % known.length]);
+  if (known.length === 0 && seed === undefined) return ALL_CUISINES_ART;
+  const cuisine = known.length > 0 ? known[branchIndex % known.length] : null;
+  const base = cuisine ? cuisineArt(cuisine) : ALL_CUISINES_ART;
+  if (seed === undefined) return base;
+  // A seed (the branch slug) varies the dish within the cuisine, the tile and the shape.
+  const n = seedOf(seed);
+  const dishes = cuisine ? (CUISINE_ALTERNATES[cuisine] ?? [base.object]) : GENERIC_OBJECTS;
+  return {
+    object: dishes[n % dishes.length],
+    tone: TONES[(n >>> 4) % TONES.length],
+    shape: SHAPES[(n >>> 8) % SHAPES.length],
+  };
 }
 
 /** Place of a branch among the restaurant's branches, by name. */

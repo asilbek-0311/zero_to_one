@@ -43,6 +43,10 @@ export interface DiscoveryFilters {
   date: string | null;
   party: number;
   time: string | null;
+  /** Sort by distance from the guest (needs the near-me cookie). */
+  near: boolean;
+  /** Only direct partners (`booking_via = 'restaurant'`). */
+  partner: boolean;
 }
 
 type RawParams = Record<string, string | string[] | undefined>;
@@ -66,6 +70,8 @@ export function parseDiscoveryParams(raw: RawParams): DiscoveryFilters {
     date: date.success ? date.data : null,
     party: party.success ? party.data : DEFAULT_PARTY,
     time: time.success ? time.data : null,
+    near: first(raw.near) === "1",
+    partner: first(raw.partner) === "1",
   };
 }
 
@@ -81,7 +87,8 @@ export function parseShown(raw: RawParams): number {
 /** Query string for discovery links, dropping empty values. */
 export function discoveryQuery(filters: Partial<DiscoveryFilters>): Record<string, string> {
   const entries = Object.entries(filters).filter(
-    ([key, value]) => value !== null && value !== undefined && value !== "" && !(key === "party" && value === DEFAULT_PARTY),
+    ([key, value]) =>
+      value !== null && value !== undefined && value !== "" && value !== false && !(key === "party" && value === DEFAULT_PARTY),
   );
-  return Object.fromEntries(entries.map(([key, value]) => [key, String(value)]));
+  return Object.fromEntries(entries.map(([key, value]) => [key, value === true ? "1" : String(value)]));
 }

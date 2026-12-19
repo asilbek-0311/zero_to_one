@@ -41,6 +41,8 @@ export interface BranchCard {
   rating: string | null;
   perks: Record<string, PerkValue>;
   coverUrl: string | null;
+  lat: number | null;
+  lng: number | null;
   hours: OpeningHours;
   bookingSettings: unknown;
   aboutUz: string | null;
@@ -64,8 +66,6 @@ export interface BranchDetail extends BranchCard {
   addressUz: string | null;
   addressRu: string | null;
   addressEn: string | null;
-  lat: number | null;
-  lng: number | null;
   phone: string | null;
   instagram: string | null;
   telegram: string | null;
@@ -101,6 +101,8 @@ const cardColumns = {
   rating: branches.rating,
   perks: branches.perks,
   coverUrl: branches.coverUrl,
+  lat: branches.lat,
+  lng: branches.lng,
   hours: branches.hours,
   bookingSettings: branches.bookingSettings,
   aboutUz: branches.aboutUz,
@@ -161,8 +163,6 @@ export async function getBranchBySlug(slug: string, includeDemo: boolean): Promi
       addressUz: branches.addressUz,
       addressRu: branches.addressRu,
       addressEn: branches.addressEn,
-      lat: branches.lat,
-      lng: branches.lng,
       phone: branches.phone,
       instagram: branches.instagram,
       telegram: branches.telegram,
