@@ -19,7 +19,7 @@ function LocaleLinks({ pathname, query }: LocaleLinksProps) {
   const current = useLocale();
   const t = useTranslations("Nav");
   return (
-    <nav aria-label={t("language")} className="flex items-center rounded-full border border-line bg-surface p-0.5">
+    <nav aria-label={t("language")} className="flex items-center rounded-full bg-surface p-1">
       {SWITCHABLE.map(({ locale, label }) => {
         const active = current === locale;
         return (
@@ -29,8 +29,8 @@ function LocaleLinks({ pathname, query }: LocaleLinksProps) {
             locale={locale}
             hrefLang={locale}
             aria-current={active ? "true" : undefined}
-            className={`flex h-9 min-w-11 items-center justify-center rounded-full px-3 text-[13px] font-semibold transition-colors duration-150 ${
-              active ? "bg-plum text-white" : "text-ink hover:bg-tile"
+            className={`flex h-11 min-w-12 items-center justify-center rounded-full px-3.5 text-sm font-semibold transition-colors duration-150 ${
+              active ? "bg-tile text-ink" : "text-muted hover:text-ink"
             }`}
           >
             <span lang={locale}>{label}</span>

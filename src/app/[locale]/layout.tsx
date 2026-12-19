@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { MobileTabBar } from "@/components/public/NavTabs";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader } from "@/components/public/SiteHeader";
 import { routing } from "@/i18n/routing";
@@ -35,7 +37,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <NextIntlClientProvider>
           <a
             href="#content"
-            className="sr-only z-50 rounded-md bg-plum px-4 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+            className="sr-only z-50 rounded-md bg-plum px-5 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
           >
             {t("skipToContent")}
           </a>
@@ -44,6 +46,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             {children}
           </div>
           <SiteFooter showDemoNote={showDemo()} />
+          <Suspense fallback={null}>
+            <MobileTabBar />
+          </Suspense>
         </NextIntlClientProvider>
       </body>
     </html>

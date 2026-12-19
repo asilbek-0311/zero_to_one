@@ -7,8 +7,8 @@
   },
   "Nav": {
     "home": "Bosh sahifa",
+    "restaurants": "Restoranlar",
     "myBookings": "Bronlarim",
-    "forRestaurants": "Restoranlar uchun",
     "skipToContent": "Asosiy qismga o'tish",
     "language": "Til",
     "main": "Asosiy menyu"
@@ -18,10 +18,11 @@
     "privacy": "Maxfiylik siyosati",
     "terms": "Foydalanish shartlari",
     "demoNote": "Hozircha saytda namunaviy (demo) restoranlar ko'rsatilgan.",
-    "legal": "Huquqiy ma'lumot"
+    "legal": "Huquqiy ma'lumot",
+    "copyright": "© Joyband, Toshkent"
   },
   "Home": {
-    "eyebrow": "Toshkent · bugun kechqurun",
+    "eyebrow": "Toshkent, bugun kechqurun",
     "headline": "Qayerda ovqatlanamiz?",
     "subline": "Restoranlarning bo'sh vaqtini ko'ring va stolni bir necha soniyada band qiling. Tasdiq Telegramga keladi.",
     "searchLabel": "Qidirish",
@@ -49,7 +50,7 @@
     "openRestaurant": "{name} sahifasini ochish",
     "slotAt": "{time} ga band qilish",
     "seoTitle": "Toshkentda stol band qilish",
-    "seoBody": "Joyband — Toshkentdagi restoranlarda stol band qilish xizmati. Oilaviy kechki ovqat, tug'ilgan kun yoki ish uchrashuvi uchun joy tanlang, bo'sh vaqtni ko'ring va restoran bron qilishni bir necha soniyada yakunlang."
+    "seoBody": "Joyband Toshkentdagi restoranlarda stol band qilishga yordam beradi. Oilaviy kechki ovqat, tug'ilgan kun yoki ish uchrashuvi uchun joy tanlang, bo'sh vaqtni ko'ring va restoran bron qilishni bir necha soniyada yakunlang."
   },
   "Restaurant": {
     "metaTitle": "{name} — Toshkentda stol band qilish | Joyband",
