@@ -59,7 +59,9 @@ describe("branch form round trip", () => {
     expect(parsed.staffChatId).toBe(-1001234567890);
     expect(parsed.lat).toBe(41.28);
     expect(parsed.lng).toBeNull();
-    expect(parsed.photos).toEqual(branch.photos);
+    // Media is written by the uploader, so the form leaves cover and photos untouched.
+    expect(parsed.photos).toBeUndefined();
+    expect(parsed.coverUrl).toBeUndefined();
     expect(parsed.perks).toEqual({ birthday: { uz: "Bepul desert", ru: "Десерт в подарок" } });
   });
 

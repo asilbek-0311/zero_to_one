@@ -6,6 +6,7 @@ import { Section } from "@/components/admin/settings/Section";
 import { PageSkeleton } from "@/components/admin/shell/PageSkeleton";
 import { Chip } from "@/components/admin/ui/Chip";
 import { BUTTON } from "@/components/admin/ui/styles";
+import { BranchMediaEditor } from "@/components/media/BranchMediaEditor";
 import { BookingRulesEditor } from "@/components/platform/branches/BookingRulesEditor";
 import { BranchEditor } from "@/components/platform/branches/BranchEditor";
 import { HoursEditor } from "@/components/platform/branches/HoursEditor";
@@ -97,6 +98,15 @@ async function BranchDetail({ params }: Props) {
 
         <Section id="listing" title={t("branch.listingTitle")} hint={t("branch.listingHint")}>
           <BranchEditor branch={branch} />
+        </Section>
+
+        <Section id="media" title={t("branch.mediaTitle")} hint={t("branch.mediaHint")}>
+          <BranchMediaEditor
+            branchId={branch.id}
+            branchName={branch.name}
+            canEditLogo
+            media={{ coverUrl: branch.coverUrl, menuUrl: branch.menuUrl, photos: branch.photos, logoUrl: restaurant.logoUrl }}
+          />
         </Section>
 
         <Section id="hours" title={t("branch.hoursTitle")} hint={t("branch.hoursHint")}>

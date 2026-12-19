@@ -47,7 +47,7 @@ export function RestaurantEditor({ restaurant }: { restaurant: PlatformRestauran
         {t("logoUrl")}
         <input
           className={INPUT}
-          type="url"
+          type="text"
           inputMode="url"
           placeholder="https://"
           value={draft.logoUrl ?? ""}

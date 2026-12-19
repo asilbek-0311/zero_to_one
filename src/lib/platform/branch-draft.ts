@@ -33,9 +33,7 @@ export interface BranchDraft {
   occasions: string[];
   priceLevel: string;
   avgBillUzs: string;
-  coverUrl: string;
   menuUrl: string;
-  photos: string;
   aboutUz: string;
   aboutRu: string;
   aboutEn: string;
@@ -53,7 +51,7 @@ export function perkToDraft(perk: PerkValue | undefined): PerkDraft {
   return { uz: perk.uz ?? "", ru: perk.ru ?? "", en: perk.en ?? "" };
 }
 
-const str = (v: string | number | null | undefined) => (v === null || v === undefined ? "" : String(v));
+export const str = (v: string | number | null | undefined) => (v === null || v === undefined ? "" : String(v));
 
 export function branchToDraft(b: PlatformBranch): BranchDraft {
   return {
@@ -75,9 +73,7 @@ export function branchToDraft(b: PlatformBranch): BranchDraft {
     occasions: b.occasions,
     priceLevel: str(b.priceLevel),
     avgBillUzs: str(b.avgBillUzs),
-    coverUrl: str(b.coverUrl),
     menuUrl: str(b.menuUrl),
-    photos: b.photos.join("\n"),
     aboutUz: str(b.aboutUz),
     aboutRu: str(b.aboutRu),
     aboutEn: str(b.aboutEn),
@@ -87,7 +83,7 @@ export function branchToDraft(b: PlatformBranch): BranchDraft {
 }
 
 /** "" -> null, otherwise a number (NaN stays NaN so validation rejects it). */
-function num(value: string): number | null {
+export function num(value: string): number | null {
   const trimmed = value.trim().replace(/\s/g, "").replace(",", ".");
   return trimmed === "" ? null : Number(trimmed);
 }
@@ -113,12 +109,8 @@ export function draftToInput(branchId: string, d: BranchDraft): z.input<typeof u
     occasions: d.occasions,
     priceLevel: num(d.priceLevel),
     avgBillUzs: num(d.avgBillUzs),
-    coverUrl: d.coverUrl,
+    // Cover and photos are edited by the media editor (uploads), not this form.
     menuUrl: d.menuUrl,
-    photos: d.photos
-      .split("\n")
-      .map((p) => p.trim())
-      .filter(Boolean),
     aboutUz: d.aboutUz,
     aboutRu: d.aboutRu,
     aboutEn: d.aboutEn,

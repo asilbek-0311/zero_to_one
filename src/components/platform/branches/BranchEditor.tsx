@@ -39,6 +39,12 @@ export function BranchEditor({ branch }: { branch: PlatformBranch }) {
   const { run, pending } = usePlatformAction();
   const [draft, setDraft] = useState<BranchDraft>(() => branchToDraft(branch));
   const [invalidFields, setInvalidFields] = useState<string[]>([]);
+  // The media editor saves a menu image straight away; take the new value so a later save does not undo it.
+  const [syncedMenu, setSyncedMenu] = useState(branch.menuUrl);
+  if (syncedMenu !== branch.menuUrl) {
+    setSyncedMenu(branch.menuUrl);
+    setDraft((d) => ({ ...d, menuUrl: branch.menuUrl ?? "" }));
+  }
   const set = <K extends keyof BranchDraft>(key: K, value: BranchDraft[K]) => setDraft((d) => ({ ...d, [key]: value }));
 
   const text = (key: TextKey, opts: { wide?: boolean; type?: string; placeholder?: string; inputMode?: "numeric" | "decimal" | "tel" | "url" } = {}) => (
@@ -142,9 +148,7 @@ export function BranchEditor({ branch }: { branch: PlatformBranch }) {
       </Group>
 
       <Group title={t("group.media")} hint={t("group.mediaHint")}>
-        {text("coverUrl", { type: "url", inputMode: "url", placeholder: "https://" })}
-        {text("menuUrl", { type: "url", inputMode: "url", placeholder: "https://" })}
-        {area("photos", true)}
+        {text("menuUrl", { inputMode: "url", placeholder: "https://", wide: true })}
       </Group>
 
       <Group title={t("group.about")}>
@@ -155,7 +159,16 @@ export function BranchEditor({ branch }: { branch: PlatformBranch }) {
 
       <Group title={t("group.perks")} hint={t("group.perksHint")}>
         <div className="md:col-span-2">
-          <PerksFields occasions={draft.occasions} perks={draft.perks} onChange={(v) => set("perks", v)} />
+          <PerksFields
+            occasions={draft.occasions}
+            perks={draft.perks}
+            onChange={(v) => set("perks", v)}
+            labels={{
+              none: t("perksNoOccasions"),
+              placeholder: t("perkPlaceholder"),
+              occasion: Object.fromEntries(OCCASIONS.map((o) => [o, tx(`occasion.${o}`)])),
+            }}
+          />
         </div>
       </Group>
 

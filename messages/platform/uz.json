@@ -170,8 +170,8 @@
         "locationHint": "Koordinatalar xaritadagi belgi uchun (ixtiyoriy).",
         "contacts": "Aloqa",
         "profile": "Oshxona va qulayliklar",
-        "media": "Rasmlar va menyu",
-        "mediaHint": "Faqat https havolalar. Rasmlar: har bir qatorga bitta havola.",
+        "media": "Menyu havolasi",
+        "mediaHint": "PDF yoki boshqa sahifaga https havola. Menyu rasmini «Rasmlar» boʻlimida yuklash mumkin.",
         "about": "Filial haqida",
         "perks": "Bayram sovgʻalari",
         "perksHint": "Tanlangan har bir bayram uchun mehmonga taklif (ixtiyoriy)."
@@ -195,15 +195,15 @@
         "occasions": "Bayramlar",
         "priceLevel": "Narx darajasi",
         "avgBillUzs": "Oʻrtacha chek (soʻm)",
-        "coverUrl": "Muqova rasmi",
         "menuUrl": "Menyu havolasi",
-        "photos": "Rasmlar",
         "aboutUz": "Tavsif (oʻzbekcha)",
         "aboutRu": "Tavsif (ruscha)",
         "aboutEn": "Tavsif (inglizcha)",
         "dressCode": "Kiyinish qoidasi",
         "perks": "Bayram sovgʻalari"
-      }
+      },
+      "mediaTitle": "Rasmlar",
+      "mediaHint": "Muqova, galereya, menyu rasmi va restoran logotipi. Yuklanganda darhol saqlanadi."
     },
     "floor": {
       "zonesTitle": "Zonalar",

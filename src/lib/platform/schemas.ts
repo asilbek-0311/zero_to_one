@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { bookingSettingsSchema } from "@/lib/booking-settings";
+import { isImageUrl, MAX_PHOTOS } from "@/lib/media/rules";
 import { openingHoursSchema } from "@/lib/hours";
 import { CUISINES, FEATURES, OCCASIONS } from "@/lib/restaurants/presentation";
 import { isValidSlug, SLUG_MAX } from "./slug";
@@ -34,7 +35,7 @@ const optionalUrl = z
   .max(500)
   .nullish()
   .transform((v) => (v ? v : null))
-  .refine((v) => v === null || /^https:\/\/\S+$/.test(v), { message: "url" });
+  .refine((v) => v === null || isImageUrl(v), { message: "url" });
 
 export const restaurantStatusSchema = z.enum(RESTAURANT_STATUSES);
 
@@ -105,9 +106,13 @@ export const updateBranchSchema = z.object({
   occasions: knownList(OCCASIONS),
   priceLevel: z.number().int().min(1).max(4).nullable(),
   avgBillUzs: z.number().int().min(0).max(100_000_000).nullable(),
-  coverUrl: optionalUrl,
+  /** Cover and photos are optional: the media editor writes them directly; absent keys stay as stored. */
+  coverUrl: optionalUrl.optional(),
   menuUrl: optionalUrl,
-  photos: z.array(z.string().trim().regex(/^https:\/\/\S+$/).max(500)).max(30),
+  photos: z
+    .array(z.string().trim().max(500).refine(isImageUrl))
+    .max(MAX_PHOTOS)
+    .optional(),
   aboutUz: optionalText(4000),
   aboutRu: optionalText(4000),
   aboutEn: optionalText(4000),
