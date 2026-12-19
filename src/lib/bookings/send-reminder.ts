@@ -21,6 +21,25 @@ export class NoGuestTelegramError extends Error {
   }
 }
 
+/** A reminder already went out recently; staff should not spam the guest. */
+export class ReminderRecentlySentError extends Error {
+  constructor(readonly sentAt: Date) {
+    super("A reminder was sent less than 10 minutes ago");
+    this.name = "ReminderRecentlySentError";
+  }
+}
+
+/** The booking's start time has passed. */
+export class BookingInPastError extends Error {
+  constructor() {
+    super("Cannot remind about a booking that has already started");
+    this.name = "BookingInPastError";
+  }
+}
+
+/** Minimum gap between two reminders for the same booking. */
+export const REMINDER_COOLDOWN_MS = 10 * 60 * 1000;
+
 export interface SendReminderInput {
   bookingId: string;
   actorUserId?: string;
@@ -38,6 +57,9 @@ export async function sendManualReminder(db: Database, input: SendReminderInput)
     const ctx = await loadBookingContext(tx, input.bookingId, { forUpdate: true });
     if (!ctx) throw new BookingNotFoundError(input.bookingId);
     if (ctx.booking.status !== "confirmed") throw new BookingNotRemindableError(ctx.booking.status);
+    if (ctx.booking.startsAt.getTime() <= now.getTime()) throw new BookingInPastError();
+    const sentAt = ctx.booking.reminderSentAt;
+    if (sentAt && now.getTime() - sentAt.getTime() < REMINDER_COOLDOWN_MS) throw new ReminderRecentlySentError(sentAt);
     if (!ctx.guestChatId) throw new NoGuestTelegramError();
 
     const { id } = await enqueueNotification(tx, {

@@ -67,6 +67,9 @@ const COPY = {
     cancelledByGuest: "Mehmon bronni bekor qildi",
     reminderTitle: "Eslatma: bron",
     reminderBody: "Rejangiz o'zgargan bo'lsa, iltimos, bronni bekor qiling.",
+    rescheduledTitle: "Bron vaqti o'zgartirildi",
+    rescheduledBody: "Restoran broningiz vaqtini o'zgartirdi. Yangi vaqt to'g'ri kelmasa, bronni bekor qiling.",
+    previousTime: "Oldingi vaqt",
     keep: "Kelaman",
     cancel: "Bekor qilish",
   },
@@ -91,6 +94,9 @@ const COPY = {
     cancelledByGuest: "Гость отменил бронь",
     reminderTitle: "Напоминание о брони",
     reminderBody: "Если планы изменились, пожалуйста, отмените бронь.",
+    rescheduledTitle: "Время брони изменено",
+    rescheduledBody: "Ресторан изменил время вашей брони. Если новое время не подходит, отмените бронь.",
+    previousTime: "Было",
     keep: "Приду",
     cancel: "Отменить",
   },
@@ -188,5 +194,20 @@ export function renderNotification(payload: NotificationPayload): RenderedMessag
           [copy.cancel, callbackData.guestCancel(payload.data.bookingId)],
         ),
       };
+    case "booking_rescheduled": {
+      const d = payload.data;
+      const previous = d.previousStartsAt ? formatWhen(d.previousStartsAt, locale) : undefined;
+      return {
+        parseMode: "HTML",
+        text: join([
+          `<b>${copy.rescheduledTitle}</b>`,
+          ...guestSummary(d, copy, locale),
+          ...line(copy.previousTime, previous),
+          "",
+          copy.rescheduledBody,
+        ]),
+        replyMarkup: inline([copy.keep, callbackData.guestKeep(d.bookingId)], [copy.cancel, callbackData.guestCancel(d.bookingId)]),
+      };
+    }
   }
 }

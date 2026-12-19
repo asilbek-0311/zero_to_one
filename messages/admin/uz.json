@@ -10,6 +10,8 @@
       "no_table": "Bu vaqtga mos boʻsh stol yoʻq.",
       "invalid_phone": "Telefon raqami notoʻgʻri.",
       "no_telegram": "Mehmonda Telegram ulanmagan (telefon orqali bron).",
+      "reminder_recently_sent": "Eslatma yaqinda yuborilgan. 10 daqiqadan keyin qayta urinib koʻring.",
+      "booking_in_past": "Bu bron vaqti oʻtib ketgan.",
       "table_has_bookings": "Bu stolda kelgusi bronlar bor. Uni oʻchirish oʻrniga faolsizlantiring.",
       "unknown": "Nimadir xato ketdi. Qayta urinib koʻring."
     },

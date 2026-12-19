@@ -101,6 +101,8 @@ export type ActionErrorCode =
   | "no_table"
   | "invalid_phone"
   | "no_telegram"
+  | "reminder_recently_sent"
+  | "booking_in_past"
   | "table_has_bookings"
   | "unknown";
 

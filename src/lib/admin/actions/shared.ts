@@ -5,7 +5,12 @@ import { ForbiddenError } from "@/lib/auth/permissions";
 import { NoTableAvailableError, TableDoesNotFitError, TableTakenError } from "@/lib/bookings/create";
 import { BookingNotMovableError } from "@/lib/bookings/move-table";
 import { BookingNotReschedulableError } from "@/lib/bookings/reschedule";
-import { BookingNotRemindableError, NoGuestTelegramError } from "@/lib/bookings/send-reminder";
+import {
+  BookingInPastError,
+  BookingNotRemindableError,
+  NoGuestTelegramError,
+  ReminderRecentlySentError,
+} from "@/lib/bookings/send-reminder";
 import { InvalidTransitionError } from "@/lib/bookings/state-machine";
 import { BookingNotFoundError } from "@/lib/bookings/transition";
 import type { ActionErrorCode, ActionResult } from "../types";
@@ -27,6 +32,8 @@ export function toErrorCode(error: unknown): ActionErrorCode {
   if (error instanceof NoTableAvailableError) return "no_table";
   if (error instanceof InvalidPhoneError) return "invalid_phone";
   if (error instanceof NoGuestTelegramError) return "no_telegram";
+  if (error instanceof ReminderRecentlySentError) return "reminder_recently_sent";
+  if (error instanceof BookingInPastError) return "booking_in_past";
   return "unknown";
 }
 

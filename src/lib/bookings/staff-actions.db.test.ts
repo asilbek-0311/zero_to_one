@@ -5,7 +5,14 @@ import { openTestDb } from "@/lib/auth/test-db";
 import { localDateTime } from "@/lib/time";
 import { createBooking, TableTakenError } from "./create";
 import { BookingNotReschedulableError, rescheduleBooking } from "./reschedule";
-import { BookingNotRemindableError, NoGuestTelegramError, sendManualReminder } from "./send-reminder";
+import {
+  BookingInPastError,
+  BookingNotRemindableError,
+  NoGuestTelegramError,
+  REMINDER_COOLDOWN_MS,
+  ReminderRecentlySentError,
+  sendManualReminder,
+} from "./send-reminder";
 
 const { pool, db } = openTestDb();
 
@@ -79,6 +86,29 @@ describe("rescheduleBooking", () => {
 
     const [ev] = await db.select().from(schema.bookingEvents).where(eq(schema.bookingEvents.type, "time_changed"));
     expect(ev).toMatchObject({ bookingId: b.id, actorUserId: staffUserId });
+
+    const [n] = await db.select().from(schema.notifications);
+    expect(n).toMatchObject({ channel: "telegram", recipient: "888001", status: "queued" });
+    expect(n.payload).toMatchObject({
+      kind: "booking_rescheduled",
+      locale: "uz",
+      data: { bookingId: b.id, startsAt: newStart.toISOString(), previousStartsAt: START.toISOString() },
+    });
+  });
+
+  it("queues no guest message when the guest has no Telegram", async () => {
+    const b = await createBooking(db, {
+      branchId,
+      tableId: tableA,
+      guestId: guestWithoutTelegram,
+      partySize: 2,
+      startsAt: START,
+      status: "confirmed",
+      source: "phone",
+      now: NOW,
+    });
+    await rescheduleBooking(db, { bookingId: b.id, startsAt: localDateTime("2027-04-10", "20:00") });
+    expect(await db.select().from(schema.notifications)).toHaveLength(0);
   });
 
   it("throws TableTakenError when the new time overlaps another booking on the same table", async () => {
@@ -174,5 +204,41 @@ describe("sendManualReminder", () => {
       now: NOW,
     });
     await expect(sendManualReminder(db, { bookingId: requested.id, now: NOW })).rejects.toThrow(BookingNotRemindableError);
+  });
+
+  it("refuses a second reminder within 10 minutes, allows one after", async () => {
+    const b = await createBooking(db, {
+      branchId,
+      tableId: tableA,
+      guestId: guestWithTelegram,
+      partySize: 2,
+      startsAt: START,
+      status: "confirmed",
+      source: "web",
+      now: NOW,
+    });
+    await sendManualReminder(db, { bookingId: b.id, now: NOW });
+    const soon = new Date(NOW.getTime() + 60_000);
+    await expect(sendManualReminder(db, { bookingId: b.id, now: soon })).rejects.toThrow(ReminderRecentlySentError);
+    expect(await db.select().from(schema.notifications)).toHaveLength(1);
+
+    const later = new Date(NOW.getTime() + REMINDER_COOLDOWN_MS + 1);
+    await sendManualReminder(db, { bookingId: b.id, now: later });
+    expect(await db.select().from(schema.notifications)).toHaveLength(2);
+  });
+
+  it("refuses reminders for bookings that already started", async () => {
+    const b = await createBooking(db, {
+      branchId,
+      tableId: tableA,
+      guestId: guestWithTelegram,
+      partySize: 2,
+      startsAt: START,
+      status: "confirmed",
+      source: "web",
+      now: NOW,
+    });
+    const afterStart = new Date(START.getTime() + 60_000);
+    await expect(sendManualReminder(db, { bookingId: b.id, now: afterStart })).rejects.toThrow(BookingInPastError);
   });
 });

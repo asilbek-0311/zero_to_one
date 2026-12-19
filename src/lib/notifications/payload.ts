@@ -11,6 +11,7 @@ export const NOTIFICATION_KINDS = [
   "booking_declined",
   "booking_cancelled",
   "booking_reminder",
+  "booking_rescheduled",
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
@@ -52,6 +53,11 @@ export const notificationPayloadSchema = z.discriminatedUnion("kind", [
     data: bookingSummarySchema.extend({ audience: z.enum(["guest", "staff"]).default("guest") }),
   }),
   z.object({ kind: z.literal("booking_reminder"), ...base, data: bookingSummarySchema }),
+  z.object({
+    kind: z.literal("booking_rescheduled"),
+    ...base,
+    data: bookingSummarySchema.extend({ previousStartsAt: z.iso.datetime({ offset: true }).optional() }),
+  }),
 ]);
 
 export type NotificationPayload = z.infer<typeof notificationPayloadSchema>;

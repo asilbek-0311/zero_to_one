@@ -91,6 +91,19 @@ describe("renderNotification", () => {
     expect(message.text).toContain("15 января, 19:00");
   });
 
+  it("renders a reschedule notice with the new and previous time plus Keep/Cancel", () => {
+    const data = { ...summary, previousStartsAt: "2027-01-15T12:00:00.000Z" };
+    const ru = render({ kind: "booking_rescheduled", locale: "ru", data });
+    const uz = render({ kind: "booking_rescheduled", locale: "uz", data });
+    expect(ru.text).toContain("Время брони изменено");
+    expect(ru.text).toContain("15 января, 19:00");
+    expect(ru.text).toContain("Было: 15 января, 17:00");
+    expect(uz.text).toContain("Bron vaqti o'zgartirildi");
+    expect(uz.text).toContain("Oldingi vaqt: 15-yanvar, 17:00");
+    const buttons = ru.replyMarkup?.inline_keyboard.flat() ?? [];
+    expect(buttons.map((b) => b.callback_data)).toEqual([`bk:k:${BOOKING_ID}`, `bk:x:${BOOKING_ID}`]);
+  });
+
   it.each(["booking_confirmed", "booking_declined", "booking_cancelled"] as const)(
     "renders %s in both locales without buttons",
     (kind) => {

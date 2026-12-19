@@ -2,8 +2,9 @@ import { eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "@/db/schema";
 import type { BookingStatus } from "@/db/schema/enums";
+import { enqueueNotification } from "@/lib/notifications/enqueue";
 import { TableTakenError } from "./create";
-import { BookingNotFoundError } from "./transition";
+import { BookingNotFoundError, bookingSummary, loadBookingContext } from "./transition";
 
 type Database = NodePgDatabase<typeof schema>;
 type Booking = typeof schema.bookings.$inferSelect;
@@ -58,16 +59,15 @@ function pgErrorCode(error: unknown): string | undefined {
 /**
  * Change a booking's start time on its current table, keeping visit length and
  * buffer. The database exclusion constraint blocks overlaps (SPEC-MVP F7).
+ * When the guest has Telegram, a `booking_rescheduled` message (with Keep /
+ * Cancel) is queued in the same transaction.
  */
 export async function rescheduleBooking(db: Database, input: RescheduleInput): Promise<Booking> {
   try {
     return await db.transaction(async (tx) => {
-      const [booking] = await tx
-        .select()
-        .from(schema.bookings)
-        .where(eq(schema.bookings.id, input.bookingId))
-        .for("update");
-      if (!booking) throw new BookingNotFoundError(input.bookingId);
+      const ctx = await loadBookingContext(tx, input.bookingId, { forUpdate: true });
+      if (!ctx) throw new BookingNotFoundError(input.bookingId);
+      const { booking } = ctx;
       if (!RESCHEDULABLE_STATUSES.includes(booking.status)) {
         throw new BookingNotReschedulableError(booking.status);
       }
@@ -95,6 +95,20 @@ export async function rescheduleBooking(db: Database, input: RescheduleInput): P
           toStartsAt: next.startsAt.toISOString(),
         },
       });
+
+      if (ctx.guestChatId) {
+        await enqueueNotification(tx, {
+          channel: "telegram",
+          chatId: ctx.guestChatId,
+          userId: ctx.guestUserId ?? undefined,
+          kind: "booking_rescheduled",
+          locale: ctx.guestLocale,
+          data: {
+            ...bookingSummary({ ...ctx, booking: updated }, ctx.guestLocale),
+            previousStartsAt: booking.startsAt.toISOString(),
+          },
+        });
+      }
       return updated;
     });
   } catch (error) {

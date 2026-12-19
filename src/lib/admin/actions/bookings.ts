@@ -14,6 +14,7 @@ import { sendManualReminder } from "@/lib/bookings/send-reminder";
 import { transitionBooking } from "@/lib/bookings/transition";
 import { localDateTime } from "@/lib/time";
 import { loadBranchAccessById, type BranchAccess } from "../access";
+import { phoneBookingSchema, rescheduleSchema } from "../booking-schemas";
 import type { ActionResult } from "../types";
 import { walkInDuration } from "../walk-in";
 import { fail, forbidden, invalid, revalidateBranch } from "./shared";
@@ -74,12 +75,6 @@ export async function moveBooking(input: z.input<typeof moveSchema>): Promise<Ac
   revalidateBranch(access.branch.slug);
   return { ok: true };
 }
-
-const rescheduleSchema = z.object({
-  bookingId: uuid,
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
-});
 
 /** Move a booking to a different date/time on the same table (no overlaps). */
 export async function rescheduleBookingAction(input: z.input<typeof rescheduleSchema>): Promise<ActionResult> {
@@ -206,18 +201,6 @@ async function nextBlockingStart(tableId: string, after: Date): Promise<Date | n
     .limit(1);
   return row?.startsAt ?? null;
 }
-
-const phoneBookingSchema = z.object({
-  branchId: uuid,
-  guestName: z.string().trim().min(1).max(120),
-  phone: z.string().trim().max(40).optional(),
-  partySize: z.number().int().min(1).max(100),
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
-  tableId: uuid.optional(),
-  note: z.string().trim().max(1000).optional(),
-  override: z.boolean().default(false),
-});
 
 /** A booking taken by phone (or in person) for any day: confirmed straight away. */
 export async function createPhoneBooking(input: z.input<typeof phoneBookingSchema>): Promise<ActionResult> {
