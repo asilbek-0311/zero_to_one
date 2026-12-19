@@ -71,6 +71,7 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [ ] City page (SPEC-MVP scope).
 - [ ] `.ics` "add to calendar" on the booking done screen and `/me`.
 - [ ] "Call to book" visible up front on the restaurant page for guests without Telegram.
+- [x] New UI for guest site, staff app and platform with own 3D objects (`docs/DESIGN.md`, `design/3d`, branch `frontend`). Supersedes the look of `prototype/`; flows are unchanged.
 - [x] E2E (Playwright, `pnpm e2e`, dedicated Neon `e2e` branch, fake Telegram): home, booking manual + auto-confirm, cancel in bot, staff accept, 404s. Runs in CI when `E2E_DATABASE_URL` secret is set.
 
 ## Phase 4 — Staff app (`/admin`)
