@@ -67,6 +67,7 @@ describe("parseCallbackData", () => {
     expect(parseCallbackData(`bk:d:${ID}`)).toMatchObject({ action: "decline" });
     expect(parseCallbackData(`bk:k:${ID}`)).toMatchObject({ action: "keep" });
     expect(parseCallbackData(`bk:x:${ID}`)).toMatchObject({ action: "cancel" });
+    expect(parseCallbackData(`bk:t:${ID}`)).toEqual({ ns: "bk", action: "cleaned", bookingId: ID });
   });
   it("round-trips the bot's own callback data within 64 bytes", () => {
     for (const data of [

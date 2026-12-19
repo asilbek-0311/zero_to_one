@@ -2,6 +2,7 @@ import { eq, sql } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "@/db/schema";
 import type { BookingStatus } from "@/db/schema/enums";
+import { bookAgainUrl } from "@/lib/notifications/book-again";
 import { enqueueNotification } from "@/lib/notifications/enqueue";
 import type { BookingSummary, MessageLocale } from "@/lib/notifications/payload";
 import { assertTransition } from "./state-machine";
@@ -63,6 +64,7 @@ export interface BookingContext {
   booking: BookingRow;
   restaurantId: string;
   restaurantName: string;
+  restaurantSlug: string;
   branchName: string;
   addressUz: string | null;
   addressRu: string | null;
@@ -94,6 +96,7 @@ export async function loadBookingContext(
       booking: bookings,
       restaurantId: restaurants.id,
       restaurantName: restaurants.name,
+      restaurantSlug: restaurants.slug,
       branchName: branches.name,
       addressUz: branches.addressUz,
       addressRu: branches.addressRu,
@@ -151,6 +154,12 @@ export function timestampsFor(booking: BookingRow, to: BookingStatus, actor: Tra
   }
 }
 
+/** How long after a visit ends the guest gets the thank-you. */
+export const THANK_YOU_DELAY_MINUTES = 30;
+
+/** Transition reason the 04:00 job uses; its completions get no thank-you (it would arrive at night). */
+const END_OF_DAY_REASON = "end_of_day";
+
 /**
  * Change a booking's status: lock the row, check the state machine, set the
  * matching timestamps, write an audit event and queue the guest or staff
@@ -159,6 +168,12 @@ export function timestampsFor(booking: BookingRow, to: BookingStatus, actor: Tra
  * Messages: confirmed / declined / cancelled by staff or system go to the
  * guest (when they have Telegram); cancelled by the guest goes to the staff
  * chat. Drafts (`pending`) that are cancelled or expire notify nobody.
+ *
+ * Staff chat: entering `clearing` queues "Table cleaned" (button `bk:t:<id>`)
+ * for a booking that has a table; always on, `bookingSettings` has no flag.
+ * Guest: becoming `completed` queues a thank-you 30 minutes later when the
+ * guest has Telegram (not for no_show or cancelled, and not for the
+ * end-of-day sweep).
  *
  * Throws BookingNotFoundError, or InvalidTransitionError (state-machine.ts).
  */
@@ -212,7 +227,9 @@ async function notifyTransition(tx: Tx, ctx: BookingContext, from: BookingStatus
     });
   };
 
-  if (to === "confirmed") await guestMessage("booking_confirmed");
+  if (to === "clearing") await notifyTableCleaning(tx, ctx);
+  else if (to === "completed") await notifyVisitThanks(tx, ctx, input);
+  else if (to === "confirmed") await guestMessage("booking_confirmed");
   else if (to === "declined") await guestMessage("booking_declined");
   else if (to === "cancelled" && input.actor.type !== "guest") await guestMessage("booking_cancelled");
   else if (to === "cancelled" && input.actor.type === "guest") {
@@ -226,4 +243,33 @@ async function notifyTransition(tx: Tx, ctx: BookingContext, from: BookingStatus
       data: { ...bookingSummary(ctx, STAFF_LOCALE), audience: "staff" },
     });
   }
+}
+
+async function notifyTableCleaning(tx: Tx, ctx: BookingContext): Promise<void> {
+  const chatId = resolveStaffChatId(ctx.branchStaffChatId);
+  if (!chatId || !ctx.tableLabel) return;
+  await enqueueNotification(tx, {
+    channel: "telegram",
+    chatId,
+    kind: "table_cleaning",
+    locale: STAFF_LOCALE,
+    data: bookingSummary(ctx, STAFF_LOCALE),
+  });
+}
+
+async function notifyVisitThanks(tx: Tx, ctx: BookingContext, input: TransitionInput): Promise<void> {
+  if (!ctx.guestChatId || input.reason === END_OF_DAY_REASON) return;
+  const completedAt = ctx.booking.completedAt ?? input.now ?? new Date();
+  await enqueueNotification(tx, {
+    channel: "telegram",
+    chatId: ctx.guestChatId,
+    userId: ctx.guestUserId ?? undefined,
+    locale: ctx.guestLocale,
+    kind: "visit_thanks",
+    data: {
+      ...bookingSummary(ctx, ctx.guestLocale),
+      bookAgainUrl: bookAgainUrl(process.env.NEXT_PUBLIC_SITE_URL, ctx.guestLocale, ctx.restaurantSlug),
+    },
+    notBefore: new Date(completedAt.getTime() + THANK_YOU_DELAY_MINUTES * 60_000),
+  });
 }

@@ -95,18 +95,19 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  * Callback data namespaces (all under Telegram's 64-byte limit):
  * - `bk:c|d:<bookingId>`  staff confirm / decline (templates.ts)
  * - `bk:k|x:<bookingId>`  guest keep / cancel from the reminder (templates.ts)
+ * - `bk:t:<bookingId>`    staff "table cleaned" (templates.ts)
  * - `lg:y:<token>`, `lg:n` web sign-in confirm / cancel
  * - `bf:y|n:<linkId>`     confirm / cancel a web draft (telegram_link_tokens.id)
  * - `iv:y|n:<inviteId>`   accept / decline a staff invite (staff_invites.id)
  */
 export type CallbackAction =
-  | { ns: "bk"; action: "confirm" | "decline" | "keep" | "cancel"; bookingId: string }
+  | { ns: "bk"; action: "confirm" | "decline" | "keep" | "cancel" | "cleaned"; bookingId: string }
   | { ns: "lg"; action: "confirm"; token: string }
   | { ns: "lg"; action: "cancel" }
   | { ns: "bf"; action: "confirm" | "cancel"; linkId: string }
   | { ns: "iv"; action: "accept" | "decline"; inviteId: string };
 
-const BK_ACTIONS = { c: "confirm", d: "decline", k: "keep", x: "cancel" } as const;
+const BK_ACTIONS = { c: "confirm", d: "decline", k: "keep", x: "cancel", t: "cleaned" } as const;
 
 export const botCallbackData = {
   loginConfirm: (token: string) => `lg:y:${token}`,

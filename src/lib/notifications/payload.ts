@@ -12,6 +12,8 @@ export const NOTIFICATION_KINDS = [
   "booking_cancelled",
   "booking_reminder",
   "booking_rescheduled",
+  "table_cleaning",
+  "visit_thanks",
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
@@ -57,6 +59,14 @@ export const notificationPayloadSchema = z.discriminatedUnion("kind", [
     kind: z.literal("booking_rescheduled"),
     ...base,
     data: bookingSummarySchema.extend({ previousStartsAt: z.iso.datetime({ offset: true }).optional() }),
+  }),
+  /** Staff chat: a booking entered `clearing`; the button marks the table clean. */
+  z.object({ kind: z.literal("table_cleaning"), ...base, data: bookingSummarySchema }),
+  /** Guest, after the visit. `bookAgainUrl` is the restaurant page; no button without it. */
+  z.object({
+    kind: z.literal("visit_thanks"),
+    ...base,
+    data: bookingSummarySchema.extend({ bookAgainUrl: z.url({ protocol: /^https?$/ }).max(500).optional() }),
   }),
 ]);
 

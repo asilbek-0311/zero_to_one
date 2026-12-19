@@ -95,7 +95,7 @@ describe("transitionBooking", () => {
     expect(n.payload).toMatchObject({ kind: "booking_cancelled", data: { audience: "guest" } });
   });
 
-  it("sets seated, cleared and completed timestamps without messages", async () => {
+  it("sets seated, cleared and completed timestamps", async () => {
     const booking = await requested({ status: "confirmed" });
     const t1 = new Date(START.getTime() + 60_000);
     const t2 = new Date(START.getTime() + 90 * 60_000);
@@ -107,8 +107,73 @@ describe("transitionBooking", () => {
     const done = await transitionBooking(db, { bookingId: booking.id, to: "completed", actor: { type: "system" }, now: t3 });
     expect(done.completedAt?.getTime()).toBe(t3.getTime());
     expect(done.clearedAt?.getTime()).toBe(t2.getTime());
-    expect(await notifications()).toHaveLength(0);
     expect((await events(booking.id)).map((e) => e.toStatus)).toEqual(["confirmed", "seated", "clearing", "completed"]);
+    // Only the staff cleaning prompt and the delayed thank-you are queued.
+    expect((await notifications()).map((n) => (n.payload as { kind: string }).kind).sort()).toEqual(["table_cleaning", "visit_thanks"]);
+  });
+
+  describe("table cleaning and thank-you messages", () => {
+    const originalSite = process.env.NEXT_PUBLIC_SITE_URL;
+    beforeEach(() => {
+      process.env.NEXT_PUBLIC_SITE_URL = "https://joyband.test";
+    });
+    afterAll(() => {
+      if (originalSite === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+      else process.env.NEXT_PUBLIC_SITE_URL = originalSite;
+    });
+
+    const seatedBooking = async () => {
+      const booking = await requested({ status: "confirmed" });
+      await transitionBooking(db, { bookingId: booking.id, to: "seated", actor: { type: "staff" }, now: START });
+      return booking;
+    };
+
+    it("queues the staff Table cleaned prompt when a booking enters clearing", async () => {
+      const booking = await seatedBooking();
+      await transitionBooking(db, { bookingId: booking.id, to: "clearing", actor: { type: "staff", userId }, now: START });
+      const [n] = await notifications();
+      expect(n.recipient).toBe(String(STAFF_CHAT));
+      expect(n.payload).toMatchObject({ kind: "table_cleaning", locale: "uz", data: { bookingId: booking.id, tableLabel: "7" } });
+    });
+
+    it("does not prompt staff when seated goes straight to completed", async () => {
+      const booking = await seatedBooking();
+      await transitionBooking(db, { bookingId: booking.id, to: "completed", actor: { type: "staff" }, now: START });
+      expect((await notifications()).map((n) => (n.payload as { kind: string }).kind)).toEqual(["visit_thanks"]);
+    });
+
+    it("queues a thank-you 30 minutes after completion with a link to the restaurant page", async () => {
+      const booking = await seatedBooking();
+      await transitionBooking(db, { bookingId: booking.id, to: "clearing", actor: { type: "staff" }, now: START });
+      await db.delete(schema.notifications);
+      const done = new Date(START.getTime() + 2 * 3600_000);
+      await transitionBooking(db, { bookingId: booking.id, to: "completed", actor: { type: "system" }, reason: "clearing_elapsed", now: done });
+      const [n] = await notifications();
+      expect(n.recipient).toBe(String(GUEST_TG));
+      expect(n.nextAttemptAt.getTime()).toBe(done.getTime() + 30 * 60_000);
+      expect(n.payload).toMatchObject({
+        kind: "visit_thanks",
+        locale: "ru",
+        data: { restaurantName: "Trans Kitchen", bookAgainUrl: "https://joyband.test/ru/r/trans-kitchen" },
+      });
+    });
+
+    it("sends no thank-you for the end-of-day sweep, walk-ins without Telegram, no_show or cancelled", async () => {
+      const sweep = await seatedBooking();
+      await transitionBooking(db, { bookingId: sweep.id, to: "completed", actor: { type: "system" }, reason: "end_of_day", now: START });
+      expect(await notifications()).toHaveLength(0);
+
+      const walkIn = await createBooking(db, { branchId, partySize: 2, startsAt: START, status: "seated", source: "walk_in", guestName: "Walk", now: START });
+      await transitionBooking(db, { bookingId: walkIn.id, to: "completed", actor: { type: "staff" }, now: START });
+      expect(await notifications()).toHaveLength(0);
+
+      const noShow = await requested({ status: "confirmed", startsAt: new Date(START.getTime() + 24 * 3600_000) });
+      await transitionBooking(db, { bookingId: noShow.id, to: "no_show", actor: { type: "system" }, now: START });
+      const cancelled = await requested({ status: "confirmed", startsAt: new Date(START.getTime() + 48 * 3600_000) });
+      await transitionBooking(db, { bookingId: cancelled.id, to: "cancelled", actor: { type: "guest" }, now: NOW });
+      const kinds = (await notifications()).map((n) => (n.payload as { kind: string }).kind);
+      expect(kinds).not.toContain("visit_thanks");
+    });
   });
 
   it("expiring a draft clears its hold and notifies nobody", async () => {

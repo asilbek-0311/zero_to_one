@@ -4,6 +4,7 @@ import {
   cancelTooLateText,
   draftSummaryText,
   staffOutcomeText,
+  tableCleanedOutcomeText,
   statusLabel,
   t,
   upcomingListText,
@@ -35,6 +36,11 @@ describe("bot texts", () => {
   it("escapes the original staff message and the actor", () => {
     const text = staffOutcomeText("uz", "Guest <x> & co", "confirmed", "<@evil>");
     expect(text).toBe("Guest &lt;x&gt; &amp; co\n\n<b>Tasdiqlandi</b> — &lt;@evil&gt;");
+  });
+
+  it("escapes the original table-cleaning message and the actor", () => {
+    expect(tableCleanedOutcomeText("uz", "Stol <T3>", "<@evil>")).toBe("Stol &lt;T3&gt;\n\n<b>Stol toza</b> — &lt;@evil&gt;");
+    expect(tableCleanedOutcomeText("ru", undefined, "Ali")).toBe("<b>Стол чист</b> — Ali");
   });
 
   it("escapes the site link and lists upcoming bookings", () => {

@@ -7,11 +7,11 @@ import { loadMemberships } from "@/lib/auth/users";
 import type { AuthContext } from "@/lib/auth/permissions";
 import { decideGuestCancel, decideStaffCallback } from "../authorize";
 import { answer, displayName, editHtml, senderLocale, userLocale, type BotDeps } from "../context";
-import { cancelTooLateText, staffAlreadyHandledText, staffOutcomeText, t } from "../texts";
+import { cancelTooLateText, staffAlreadyHandledText, staffOutcomeText, t, tableCleanedOutcomeText } from "../texts";
 import type { CallbackQuery } from "../update";
 import { escapeHtml } from "@/lib/notifications/templates";
 
-type BookingAction = { action: "confirm" | "decline" | "keep" | "cancel"; bookingId: string };
+type BookingAction = { action: "confirm" | "decline" | "keep" | "cancel" | "cleaned"; bookingId: string };
 
 /** Existing account for the presser. Staff and guests pressing buttons are never auto-created here. */
 async function findUser(deps: BotDeps, telegramId: number) {
@@ -63,6 +63,54 @@ async function handleStaff(deps: BotDeps, query: CallbackQuery, action: BookingA
   if (query.message) {
     const text = staffOutcomeText(locale, query.message.text, to, displayName(query.from));
     await editHtml(deps, query.message.chat.id, query.message.message_id, text);
+  }
+}
+
+/**
+ * Staff "Table cleaned" (`bk:t`): clearing -> completed. Same authorization as
+ * Accept/Decline. If the auto-complete job got there first, say so.
+ */
+async function handleTableCleaned(deps: BotDeps, query: CallbackQuery, action: BookingAction) {
+  const locale = senderLocale(query.from);
+  const ctx = await loadBookingContext(deps.db, action.bookingId);
+  if (!ctx) return answer(deps, query.id, t(locale, "notPending"), true);
+
+  const auth = await authContextFor(deps, query.from.id);
+  const decision = decideStaffCallback({
+    chatId: query.message?.chat.id,
+    staffChatId: resolveStaffChatId(ctx.branchStaffChatId),
+    auth,
+    branch: { id: ctx.booking.branchId, restaurantId: ctx.restaurantId },
+  });
+  if (!decision.allowed) return answer(deps, query.id, t(locale, "staffNotAllowed"), true);
+
+  const markDone = async (label: string) => {
+    if (!query.message) return;
+    await editHtml(deps, query.message.chat.id, query.message.message_id, `${escapeHtml(query.message.text ?? "")}\n\n<b>${escapeHtml(label)}</b>`);
+  };
+
+  try {
+    await transitionBooking(deps.db, {
+      bookingId: ctx.booking.id,
+      to: "completed",
+      actor: { type: "staff", userId: auth?.user.id },
+      reason: `telegram_table_cleaned_${decision.via}`,
+      now: deps.now(),
+    });
+  } catch (error) {
+    if (!(error instanceof InvalidTransitionError)) throw error;
+    if (error.from === "completed") {
+      const text = t(locale, "tableAlreadyDone");
+      await answer(deps, query.id, text);
+      return markDone(text);
+    }
+    // Not in clearing at all (e.g. the host moved the booking elsewhere): leave the message alone.
+    return answer(deps, query.id, t(locale, "tableNotCleaning"), true);
+  }
+
+  await answer(deps, query.id, t(locale, "tableCleanedDone"));
+  if (query.message) {
+    await editHtml(deps, query.message.chat.id, query.message.message_id, tableCleanedOutcomeText(locale, query.message.text, displayName(query.from)));
   }
 }
 
@@ -120,6 +168,7 @@ async function handleGuest(deps: BotDeps, query: CallbackQuery, action: BookingA
 }
 
 export function handleBookingCallback(deps: BotDeps, query: CallbackQuery, action: BookingAction) {
+  if (action.action === "cleaned") return handleTableCleaned(deps, query, action);
   return action.action === "confirm" || action.action === "decline"
     ? handleStaff(deps, query, action)
     : handleGuest(deps, query, action);

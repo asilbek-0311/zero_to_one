@@ -15,6 +15,7 @@ export const callbackData = {
   staffDecline: (bookingId: string) => `bk:d:${bookingId}`,
   guestKeep: (bookingId: string) => `bk:k:${bookingId}`,
   guestCancel: (bookingId: string) => `bk:x:${bookingId}`,
+  staffTableCleaned: (bookingId: string) => `bk:t:${bookingId}`,
 } as const;
 
 /** Escape text for Telegram `parse_mode: HTML`. */
@@ -72,6 +73,12 @@ const COPY = {
     previousTime: "Oldingi vaqt",
     keep: "Kelaman",
     cancel: "Bekor qilish",
+    cleaningTitle: "Stol tozalanmoqda",
+    cleaningBody: "Tozalangach, tugmani bosing.",
+    tableCleaned: "Stol toza",
+    thanksTitle: "Tashrifingiz uchun rahmat!",
+    thanksBody: "Umid qilamizki, sizga yoqdi. Yana kutib qolamiz!",
+    bookAgain: "Yana bron qilish",
   },
   ru: {
     requestTitle: "Новая заявка на бронь",
@@ -99,6 +106,12 @@ const COPY = {
     previousTime: "Было",
     keep: "Приду",
     cancel: "Отменить",
+    cleaningTitle: "Стол убирают",
+    cleaningBody: "Когда стол будет чистым, нажмите кнопку.",
+    tableCleaned: "Стол чист",
+    thanksTitle: "Спасибо, что были у нас!",
+    thanksBody: "Надеемся, вам понравилось. Будем рады видеть вас снова!",
+    bookAgain: "Забронировать снова",
   },
 } as const satisfies Record<MessageLocale, Record<string, string>>;
 
@@ -194,6 +207,30 @@ export function renderNotification(payload: NotificationPayload): RenderedMessag
           [copy.cancel, callbackData.guestCancel(payload.data.bookingId)],
         ),
       };
+    case "table_cleaning": {
+      const d = payload.data;
+      return {
+        parseMode: "HTML",
+        text: join([
+          `<b>${copy.cleaningTitle}</b>`,
+          venue(d),
+          ...line(copy.table, d.tableLabel),
+          "",
+          copy.cleaningBody,
+        ]),
+        replyMarkup: inline([copy.tableCleaned, callbackData.staffTableCleaned(d.bookingId)]),
+      };
+    }
+    case "visit_thanks": {
+      const d = payload.data;
+      return {
+        parseMode: "HTML",
+        text: join([`<b>${copy.thanksTitle}</b>`, venue(d), "", copy.thanksBody]),
+        ...(d.bookAgainUrl
+          ? { replyMarkup: { inline_keyboard: [[{ text: copy.bookAgain, url: d.bookAgainUrl }]] } }
+          : {}),
+      };
+    }
     case "booking_rescheduled": {
       const d = payload.data;
       const previous = d.previousStartsAt ? formatWhen(d.previousStartsAt, locale) : undefined;

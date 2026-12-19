@@ -56,6 +56,9 @@ const COPY = {
     staffBy: "kim tomonidan",
     staffNotAllowed: "Sizda bu bron uchun ruxsat yo'q.",
     staffAlready: "Bu bron allaqachon ko'rib chiqilgan",
+    tableCleanedDone: "Stol toza",
+    tableAlreadyDone: "Allaqachon bajarilgan",
+    tableNotCleaning: "Bu stol hozir tozalanmayapti",
     keepAck: "Rahmat! Sizni kutamiz.",
     cancelDone: "Bron bekor qilindi. Restoranga xabar berdik.",
     cancelTooLate: "Bekor qilish muddati o'tdi. Iltimos, restoranga qo'ng'iroq qiling",
@@ -124,6 +127,9 @@ const COPY = {
     staffBy: "кем",
     staffNotAllowed: "У вас нет доступа к этой брони.",
     staffAlready: "Эта бронь уже обработана",
+    tableCleanedDone: "Стол чист",
+    tableAlreadyDone: "Уже сделано",
+    tableNotCleaning: "Этот стол сейчас не убирают",
     keepAck: "Спасибо! Ждём вас.",
     cancelDone: "Бронь отменена. Мы сообщили ресторану.",
     cancelTooLate: "Отменить онлайн уже нельзя. Пожалуйста, позвоните в ресторан",
@@ -240,6 +246,12 @@ export function staffOutcomeText(
   const label = outcome === "confirmed" ? c.staffConfirmed : c.staffDeclined;
   const original = originalText ? `${escapeHtml(originalText)}\n\n` : "";
   return `${original}<b>${label}</b> — ${escapeHtml(actorName)}`;
+}
+
+/** Staff message after "Table cleaned": the original text plus who tapped. */
+export function tableCleanedOutcomeText(locale: MessageLocale, originalText: string | undefined, actorName: string): string {
+  const original = originalText ? `${escapeHtml(originalText)}\n\n` : "";
+  return `${original}<b>${COPY[locale].tableCleanedDone}</b> — ${escapeHtml(actorName)}`;
 }
 
 export function staffAlreadyHandledText(locale: MessageLocale, status: BookingStatus): string {

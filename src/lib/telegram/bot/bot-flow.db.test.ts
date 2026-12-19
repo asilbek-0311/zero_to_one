@@ -5,6 +5,7 @@ import { createLinkToken, getLinkTokenStatus } from "@/lib/auth/link-tokens";
 import { createStaffInvite, revokeStaffInvite } from "@/lib/auth/staff-invites";
 import { openTestDb } from "@/lib/auth/test-db";
 import { createBooking } from "@/lib/bookings/create";
+import { transitionBooking } from "@/lib/bookings/transition";
 import type { BotApi, ReplyMarkup, TelegramMessage } from "@/lib/telegram/bot-api";
 import { localDateTime } from "@/lib/time";
 import type { BotDeps } from "./context";
@@ -284,6 +285,58 @@ describe("staff Accept / Decline", () => {
     expect(await bookingStatus(booking.id)).toBe("declined");
     const [n] = await db.select().from(schema.notifications);
     expect(n.payload).toMatchObject({ kind: "booking_declined" });
+  });
+});
+
+describe("staff Table cleaned", () => {
+  async function clearingBooking(tableIndex: number) {
+    const booking = await createBooking(db, { branchId, partySize: 2, startsAt: START, status: "confirmed", source: "walk_in", guestName: "Walk", tableId: tableIds[tableIndex], now: NOW });
+    await transitionBooking(db, { bookingId: booking.id, to: "seated", actor: { type: "staff" }, now: START });
+    await transitionBooking(db, { bookingId: booking.id, to: "clearing", actor: { type: "staff" }, now: START });
+    return booking;
+  }
+  const lastEdit = () => log.filter((l) => l.method === "edit").at(-1);
+
+  it("completes the booking from the staff chat and shows who tapped", async () => {
+    const booking = await clearingBooking(0);
+    await handleUpdate(deps, press(811, `bk:t:${booking.id}`, STAFF_CHAT, "Stol tozalanmoqda <3>"));
+    expect(await bookingStatus(booking.id)).toBe("completed");
+    expect(lastEdit()?.chatId).toBe(STAFF_CHAT);
+    expect(lastEdit()?.text).toBe("Stol tozalanmoqda &lt;3&gt;\n\n<b>Стол чист</b> — User811");
+    expect(lastEdit()?.replyMarkup).toBeUndefined();
+    const [event] = (await db.select().from(schema.bookingEvents).where(eq(schema.bookingEvents.bookingId, booking.id))).slice(-1);
+    expect(event).toMatchObject({ toStatus: "completed", meta: { actor: "staff", reason: "telegram_table_cleaned_staff_chat" } });
+  });
+
+  it("says already done when auto-complete got there first, without failing", async () => {
+    const booking = await clearingBooking(1);
+    await transitionBooking(db, { bookingId: booking.id, to: "completed", actor: { type: "system" }, reason: "clearing_elapsed", now: START });
+    await handleUpdate(deps, press(812, `bk:t:${booking.id}`, STAFF_CHAT));
+    expect(log.find((l) => l.method === "answer")).toMatchObject({ text: t("ru", "tableAlreadyDone"), showAlert: false });
+    expect(lastEdit()?.text).toContain(t("ru", "tableAlreadyDone"));
+    expect(await bookingStatus(booking.id)).toBe("completed");
+  });
+
+  it("denies strangers outside the staff chat and leaves the booking clearing", async () => {
+    const booking = await clearingBooking(2);
+    await handleUpdate(deps, press(813, `bk:t:${booking.id}`, 813));
+    expect(await bookingStatus(booking.id)).toBe("clearing");
+    expect(log.at(-1)).toMatchObject({ method: "answer", text: t("ru", "staffNotAllowed"), showAlert: true });
+  });
+
+  it("lets a linked branch member tap it from a private chat", async () => {
+    const booking = await clearingBooking(3);
+    const [host] = await db.insert(schema.users).values({ name: "Host", telegramId: 814 }).returning();
+    await db.insert(schema.memberships).values({ userId: host.id, restaurantId, role: "host", status: "active" });
+    await handleUpdate(deps, press(814, `bk:t:${booking.id}`, 814));
+    expect(await bookingStatus(booking.id)).toBe("completed");
+  });
+
+  it("refuses a booking that is not clearing", async () => {
+    const booking = await createBooking(db, { branchId, partySize: 2, startsAt: START, status: "confirmed", source: "walk_in", guestName: "Walk", tableId: tableIds[0], now: NOW });
+    await handleUpdate(deps, press(815, `bk:t:${booking.id}`, STAFF_CHAT));
+    expect(await bookingStatus(booking.id)).toBe("confirmed");
+    expect(log.at(-1)).toMatchObject({ method: "answer", text: t("ru", "tableNotCleaning"), showAlert: true });
   });
 });
 

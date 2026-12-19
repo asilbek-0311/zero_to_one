@@ -115,6 +115,39 @@ describe("renderNotification", () => {
     },
   );
 
+  it("asks staff to mark the table clean, in both locales, with the table and one button", () => {
+    const uz = render({ kind: "table_cleaning", locale: "uz", data: { ...summary, tableLabel: "T<3>" } });
+    const ru = render({ kind: "table_cleaning", locale: "ru", data: summary });
+    expect(uz.text).toContain("Stol tozalanmoqda");
+    expect(uz.text).toContain("Stol: T&lt;3&gt;");
+    expect(ru.text).toContain("Стол убирают");
+    expect(ru.text).toContain("Plov &amp; &lt;Co&gt;");
+    for (const [message, label] of [
+      [uz, "Stol toza"],
+      [ru, "Стол чист"],
+    ] as const) {
+      const buttons = message.replyMarkup?.inline_keyboard.flat() ?? [];
+      expect(buttons).toEqual([{ text: label, callback_data: `bk:t:${BOOKING_ID}` }]);
+    }
+  });
+
+  it("thanks the guest with a Book again link button only when a URL is known", () => {
+    const url = "https://joyband.uz/ru/r/plov";
+    const ru = render({ kind: "visit_thanks", locale: "ru", data: { ...summary, bookAgainUrl: url } });
+    expect(ru.text).toContain("Спасибо, что были у нас!");
+    expect(ru.text).toContain("Plov &amp; &lt;Co&gt;");
+    expect(ru.replyMarkup?.inline_keyboard.flat()).toEqual([{ text: "Забронировать снова", url }]);
+
+    const uz = render({ kind: "visit_thanks", locale: "uz", data: summary });
+    expect(uz.text).toContain("Tashrifingiz uchun rahmat!");
+    expect(uz.replyMarkup).toBeUndefined();
+  });
+
+  it("rejects a non-http thank-you link", () => {
+    const parsed = notificationPayloadSchema.safeParse({ kind: "visit_thanks", data: { ...summary, bookAgainUrl: "javascript:alert(1)" } });
+    expect(parsed.success).toBe(false);
+  });
+
   it("tells staff when a guest cancels", () => {
     const message = render({ kind: "booking_cancelled", locale: "ru", data: { ...summary, audience: "staff" } });
     expect(message.text).toContain("Гость отменил бронь");
