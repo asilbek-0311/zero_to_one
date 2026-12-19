@@ -39,6 +39,7 @@ function booking(over: Partial<FloorBooking> = {}): FloorBooking {
     occasion: null,
     note: null,
     guestConfirmed: true,
+    hasTelegram: true,
     seatedAt: null,
     clearedAt: null,
     ...over,

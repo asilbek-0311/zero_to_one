@@ -69,6 +69,8 @@ export interface FloorBooking {
   occasion: string | null;
   note: string | null;
   guestConfirmed: boolean;
+  /** True when the guest has a linked Telegram chat (can receive reminders). */
+  hasTelegram: boolean;
   seatedAt: number | null;
   clearedAt: number | null;
 }
@@ -98,6 +100,7 @@ export type ActionErrorCode =
   | "table_does_not_fit"
   | "no_table"
   | "invalid_phone"
+  | "no_telegram"
   | "table_has_bookings"
   | "unknown";
 

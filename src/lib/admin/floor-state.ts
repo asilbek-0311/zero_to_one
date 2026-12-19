@@ -19,12 +19,14 @@ const LIVE_TOLERANCE_MS = MINUTE;
 
 export type TableState = "free" | "soon" | "booked" | "seated" | "clearing" | "late";
 
-export interface TableStatus {
+export type TableStateBooking = Pick<FloorBooking, "tableId" | "status" | "startsAt" | "endsAt" | "blockedUntil">;
+
+export interface TableStatus<T extends TableStateBooking = FloorBooking> {
   state: TableState;
   /** The booking that gives the table its state (current, late or next). */
-  booking: FloorBooking | null;
+  booking: T | null;
   /** Next upcoming booking after `at`, if any. */
-  next: FloorBooking | null;
+  next: T | null;
   /** Whole minutes late (state "late"). */
   lateMinutes: number;
   suggestNoShow: boolean;
@@ -56,7 +58,7 @@ export function isOverdue(booking: Pick<FloorBooking, "status" | "endsAt">, now:
   return booking.status === "seated" && now > booking.endsAt + OVERDUE_AFTER_MINUTES * MINUTE;
 }
 
-function emptyStatus(state: TableState, booking: FloorBooking | null, next: FloorBooking | null): TableStatus {
+function emptyStatus<T extends TableStateBooking>(state: TableState, booking: T | null, next: T | null): TableStatus<T> {
   return { state, booking, next, lateMinutes: 0, suggestNoShow: false, overdue: false };
 }
 
@@ -65,12 +67,12 @@ function emptyStatus(state: TableState, booking: FloorBooking | null, next: Floo
  * seated and clearing parties count whatever the clock says, and waiting
  * guests past their start are late. Any other `at` is a preview of the plan.
  */
-export function deriveTableStatus(
+export function deriveTableStatus<T extends TableStateBooking>(
   tableId: string,
-  bookings: readonly FloorBooking[],
+  bookings: readonly T[],
   at: number,
   now: number,
-): TableStatus {
+): TableStatus<T> {
   const mine = bookings.filter((b) => b.tableId === tableId && isBlocking(b));
   const live = Math.abs(at - now) <= LIVE_TOLERANCE_MS;
   const next =

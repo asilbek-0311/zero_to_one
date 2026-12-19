@@ -14,3 +14,12 @@ export function localTimeMs(date: string, time: string): number {
   const [h, min] = time.split(":").map(Number);
   return localMidnightMs(date) + (h * 60 + min) * 60_000;
 }
+
+/** "YYYY-MM-DD" in Tashkent time for an epoch instant. */
+export function localDateOf(ms: number): string {
+  const local = new TZDate(ms, ADMIN_TIMEZONE);
+  const y = local.getFullYear();
+  const m = String(local.getMonth() + 1).padStart(2, "0");
+  const d = String(local.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}

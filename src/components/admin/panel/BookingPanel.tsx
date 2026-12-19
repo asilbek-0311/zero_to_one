@@ -9,6 +9,7 @@ import { Chip } from "../ui/Chip";
 import { BUTTON, STATUS_TONE, cx } from "../ui/styles";
 import { MovePicker } from "./MovePicker";
 import { NoteEditor } from "./NoteEditor";
+import { ReschedulePicker } from "./ReschedulePicker";
 import { Fact, SlidePanel } from "./SlidePanel";
 
 export type StaffTarget = "confirmed" | "declined" | "seated" | "clearing" | "completed" | "cancelled" | "no_show";
@@ -28,6 +29,8 @@ interface Props {
   onStartMove: () => void;
   onCancelMove: () => void;
   onMoveTo: (tableId: string, override: boolean) => void;
+  onReschedule: (date: string, time: string, onDone: () => void) => void;
+  onSendReminder: () => void;
   onSaveNote: (note: string) => void;
 }
 
@@ -48,11 +51,13 @@ export function BookingPanel(props: Props) {
   const tf = useTranslations("Admin.floor");
   const format = useFormatter();
   const [armed, setArmed] = useState<string | null>(null);
+  const [rescheduling, setRescheduling] = useState(false);
 
   const late = live ? lateMinutes(b, now) : 0;
   const noShowHint = live && suggestsNoShow(b, now);
   const table = tableLabel ? tf("table", { label: tableLabel }) : t("noTable");
   const move: Action = { key: "move", label: t("moveTable"), run: props.onStartMove };
+  const changeTime: Action = { key: "time", label: t("changeTime"), run: () => setRescheduling(true) };
 
   let primary: Action | null = null;
   let secondary: Action[] = [];
@@ -62,6 +67,7 @@ export function BookingPanel(props: Props) {
       secondary = [
         { key: "seat", label: t("seatNow"), run: () => props.onStatus("seated") },
         move,
+        changeTime,
         { key: "decline", label: t("decline"), run: () => props.onStatus("declined"), danger: true, confirm: true },
       ];
       break;
@@ -69,6 +75,8 @@ export function BookingPanel(props: Props) {
       primary = { key: "seat", label: t("seatAt", { table }), run: () => props.onStatus("seated") };
       secondary = [
         move,
+        changeTime,
+        ...(b.hasTelegram ? [{ key: "remind", label: t("sendReminder"), run: props.onSendReminder }] : []),
         { key: "cancel", label: t("cancel"), run: () => props.onStatus("cancelled"), danger: true, confirm: true },
         {
           key: "noshow",
@@ -110,7 +118,7 @@ export function BookingPanel(props: Props) {
       sub={b.phone ? <a href={`tel:${b.phone}`} className="font-medium text-green-800 underline-offset-2 hover:underline">{formatPhone(b.phone)}</a> : undefined}
       onClose={props.onClose}
       footer={
-        moving ? null : (
+        moving || rescheduling ? null : (
           <>
             {primary && (
               <button type="button" disabled={busy} onClick={() => tap(primary)} className={cx(BUTTON.primary, "w-full")}>
@@ -143,6 +151,13 @@ export function BookingPanel(props: Props) {
     >
       {moving ? (
         <MovePicker booking={b} candidates={candidates} busy={busy} onPick={props.onMoveTo} onCancel={props.onCancelMove} />
+      ) : rescheduling ? (
+        <ReschedulePicker
+          booking={b}
+          busy={busy}
+          onSave={(date, time) => props.onReschedule(date, time, () => setRescheduling(false))}
+          onCancel={() => setRescheduling(false)}
+        />
       ) : (
         <>
           <div className="flex flex-wrap gap-1.5">

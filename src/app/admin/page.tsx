@@ -4,9 +4,12 @@ import { Suspense } from "react";
 import { Forbidden } from "@/components/admin/auth/Forbidden";
 import { LogoutButton } from "@/components/admin/shell/LogoutButton";
 import { PageSkeleton } from "@/components/admin/shell/PageSkeleton";
+import { Chip } from "@/components/admin/ui/Chip";
 import { getAdminLocale, getAuthContext, getCurrentUser, listAccessibleBranches } from "@/lib/admin/access";
 import { adminTranslator } from "@/lib/admin/i18n";
+import { loadBranchPickerStats } from "@/lib/admin/queries";
 import type { BranchSummary } from "@/lib/admin/types";
+import { toLocalDate } from "@/lib/time";
 
 export const instant = false;
 
@@ -26,7 +29,16 @@ async function BranchPicker() {
   if (branches.length === 0) return <Forbidden />;
   if (branches.length === 1) redirect(`/admin/b/${branches[0].slug}`);
 
-  const [user, locale] = await Promise.all([getCurrentUser(), getAdminLocale()]);
+  const now = new Date();
+  const [user, locale, statsByBranch] = await Promise.all([
+    getCurrentUser(),
+    getAdminLocale(),
+    loadBranchPickerStats(
+      branches.map((b) => b.id),
+      toLocalDate(now),
+      now,
+    ),
+  ]);
   const t = adminTranslator(locale);
   const groups = Map.groupBy(branches, (b: BranchSummary) => b.restaurantName);
 
@@ -47,22 +59,40 @@ async function BranchPicker() {
             <span className="text-sm font-medium text-muted">{t("picker.branches", { count: list.length })}</span>
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((b) => (
-              <li key={b.id}>
-                <Link
-                  href={`/admin/b/${b.slug}`}
-                  className="group flex min-h-28 flex-col justify-between gap-3 rounded-lg border border-hairline bg-surface p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-green-800/40 hover:shadow-[0_10px_30px_rgba(20,33,28,0.08)] active:translate-y-0"
-                >
-                  <span className="text-base font-semibold">{b.name}</span>
-                  <span className="flex items-center justify-between text-sm text-muted">
-                    {b.district ?? ""}
-                    <span className="font-semibold text-green-800 transition-transform duration-200 group-hover:translate-x-1">
-                      {t("picker.open")} →
+            {list.map((b) => {
+              const stats = statsByBranch.get(b.id);
+              return (
+                <li key={b.id}>
+                  <Link
+                    href={`/admin/b/${b.slug}`}
+                    className="group flex min-h-32 flex-col justify-between gap-3 rounded-lg border border-hairline bg-surface p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-green-800/40 hover:shadow-[0_10px_30px_rgba(20,33,28,0.08)] active:translate-y-0"
+                  >
+                    <div className="flex flex-col gap-2">
+                      <span className="text-base font-semibold">{b.name}</span>
+                      {stats && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {stats.requests > 0 && (
+                            <Chip tone="warning">{t("picker.requests", { count: stats.requests })}</Chip>
+                          )}
+                          {stats.seated > 0 && (
+                            <Chip tone="success">{t("picker.seated", { count: stats.seated })}</Chip>
+                          )}
+                          <Chip tone="quiet">
+                            {t("picker.freeTables", { free: stats.freeTables, total: stats.totalTables })}
+                          </Chip>
+                        </div>
+                      )}
+                    </div>
+                    <span className="flex items-center justify-between text-sm text-muted">
+                      {b.district ?? ""}
+                      <span className="font-semibold text-green-800 transition-transform duration-200 group-hover:translate-x-1">
+                        {t("picker.open")} →
+                      </span>
                     </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}

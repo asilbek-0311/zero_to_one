@@ -9,6 +9,8 @@ import { InvalidPhoneError } from "@/lib/auth/users";
 import { resolveBookingSettings } from "@/lib/booking-settings";
 import { createBooking } from "@/lib/bookings/create";
 import { moveBookingTable } from "@/lib/bookings/move-table";
+import { rescheduleBooking } from "@/lib/bookings/reschedule";
+import { sendManualReminder } from "@/lib/bookings/send-reminder";
 import { transitionBooking } from "@/lib/bookings/transition";
 import { localDateTime } from "@/lib/time";
 import { loadBranchAccessById, type BranchAccess } from "../access";
@@ -68,6 +70,51 @@ export async function moveBooking(input: z.input<typeof moveSchema>): Promise<Ac
     });
   } catch (error) {
     return fail(error, "moveBooking");
+  }
+  revalidateBranch(access.branch.slug);
+  return { ok: true };
+}
+
+const rescheduleSchema = z.object({
+  bookingId: uuid,
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+});
+
+/** Move a booking to a different date/time on the same table (no overlaps). */
+export async function rescheduleBookingAction(input: z.input<typeof rescheduleSchema>): Promise<ActionResult> {
+  const parsed = rescheduleSchema.safeParse(input);
+  if (!parsed.success) return invalid();
+  const access = await accessForBooking(parsed.data.bookingId);
+  if (!access) return forbidden();
+  try {
+    await rescheduleBooking(db, {
+      bookingId: parsed.data.bookingId,
+      startsAt: localDateTime(parsed.data.date, parsed.data.time),
+      actorUserId: access.userId,
+    });
+  } catch (error) {
+    return fail(error, "rescheduleBookingAction");
+  }
+  revalidateBranch(access.branch.slug);
+  return { ok: true };
+}
+
+const remindSchema = z.object({ bookingId: uuid });
+
+/** Queue a manual Telegram reminder for a confirmed booking (SPEC §6.3). */
+export async function sendBookingReminder(input: z.input<typeof remindSchema>): Promise<ActionResult> {
+  const parsed = remindSchema.safeParse(input);
+  if (!parsed.success) return invalid();
+  const access = await accessForBooking(parsed.data.bookingId);
+  if (!access) return forbidden();
+  try {
+    await sendManualReminder(db, {
+      bookingId: parsed.data.bookingId,
+      actorUserId: access.userId,
+    });
+  } catch (error) {
+    return fail(error, "sendBookingReminder");
   }
   revalidateBranch(access.branch.slug);
   return { ok: true };

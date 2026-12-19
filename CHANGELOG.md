@@ -10,7 +10,8 @@
 - Moved restaurant lookup and `notFound()` outside `<Suspense>` on `/[locale]/r/[slug]` and added a localized `not-found.tsx` so unknown slugs return HTTP 404.
 - Upgraded `branches.perks` and demo seeds to per-locale `{ uz, ru, en }` objects (keeping legacy `"uz / ru"` string fallback in `localizePerk`).
 - Added `--color-telegram`, `--color-telegram-hover`, and `--color-hairline-strong` tokens in `src/app/globals.css` and replaced hardcoded hex/border-opacity classes in `/admin`.
-- Tests: 303 unit, 73 database.
+- Staff floor & branch picker: Web Audio chime + toast on incoming online requests, "Change time" (`rescheduleBooking` with overlap protection) and "Send reminder" (`sendManualReminder`) actions in `BookingPanel`, and live stats (open requests, seated tables, free/total tables) on `/admin`.
+- Tests: 307 unit, 78 database.
 
 ## Unreleased — Step 3–5: demo data, auth, notifications, deploy
 

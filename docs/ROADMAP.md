@@ -72,8 +72,8 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] Actions: confirm/decline, seat, clearing, complete, cancel, no-show, move table, walk-in, phone booking, notes.
 - [x] Bookings list, guests, settings (booking rules, hours, zones/tables CRUD).
 - [ ] Owner test of the floor screen on a tablet; fix findings.
-- [ ] Floor map with x/y table positions (now a grid per zone).
-- [ ] Sound/toast on new request; "Change time" and "Send reminder" actions; live stats on branch picker.
+- [x] Floor map with x/y table positions (`src/components/admin/floor/FloorMap.tsx` renders 0–1000 grid coords; `TableForm.tsx` edits x/y/w/h).
+- [x] Sound/toast on new request (`alert-sound.ts` + `FloorScreen.tsx`); "Change time" (`reschedule.ts` + `ReschedulePicker.tsx`) and "Send reminder" (`send-reminder.ts`) actions; live stats on branch picker (`loadBranchPickerStats` in `/admin`).
 - [ ] Overview/reports screen (prototype).
 - [x] Tokens: Telegram blue (`--color-telegram`, `--color-telegram-hover`) and stronger border (`--color-hairline-strong`) in `src/app/globals.css`, used in admin UI.
 - [ ] Staff invites: owner adds a manager/host (Telegram deep link `invite_…` → membership).

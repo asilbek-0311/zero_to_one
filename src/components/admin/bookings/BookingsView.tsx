@@ -4,7 +4,14 @@ import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { changeBookingStatus, createPhoneBooking, moveBooking, updateBookingNote } from "@/lib/admin/actions/bookings";
+import {
+  changeBookingStatus,
+  createPhoneBooking,
+  moveBooking,
+  rescheduleBookingAction,
+  sendBookingReminder,
+  updateBookingNote,
+} from "@/lib/admin/actions/bookings";
 import { freeTablesFor, isBlocking, lateMinutes } from "@/lib/admin/floor-state";
 import { firstName, formatPhone, hhmm } from "@/lib/admin/format";
 import { shiftDate } from "@/lib/admin/params";
@@ -208,6 +215,17 @@ export function BookingsView({ branchId, filters, today, serverNow, rows, dayBoo
             run(() => moveBooking({ bookingId: booking.id, tableId, override }), {
               success: tb("done.moved", { name: firstName(booking.name) || tf("guest"), table: label(tableId) }),
               onDone: () => setMoving(false),
+            })
+          }
+          onReschedule={(nextDate, nextTime, onDone) =>
+            run(() => rescheduleBookingAction({ bookingId: booking.id, date: nextDate, time: nextTime }), {
+              success: tb("done.rescheduled", { name: firstName(booking.name) || tf("guest"), time: nextTime }),
+              onDone,
+            })
+          }
+          onSendReminder={() =>
+            run(() => sendBookingReminder({ bookingId: booking.id }), {
+              success: tb("done.reminded", { name: firstName(booking.name) || tf("guest") }),
             })
           }
           onSaveNote={(note) => run(() => updateBookingNote({ bookingId: booking.id, note }), { success: tb("done.note") })}

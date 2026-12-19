@@ -71,6 +71,7 @@ function bar(id: string, startsAt: number, minutes: number): FloorBooking {
     occasion: null,
     note: null,
     guestConfirmed: false,
+    hasTelegram: false,
     seatedAt: null,
     clearedAt: null,
   };

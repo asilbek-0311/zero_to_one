@@ -2,11 +2,12 @@ import "server-only";
 import { addDays, addHours } from "date-fns";
 import { and, asc, desc, eq, gt, gte, ilike, inArray, lt, ne, or, type SQL } from "drizzle-orm";
 import { db } from "@/db/client";
-import { bookings, diningTables, guests, zones } from "@/db/schema";
+import { bookings, diningTables, guests, users, zones } from "@/db/schema";
 import { resolveBookingSettings } from "@/lib/booking-settings";
 import { toMinutes } from "@/lib/hours";
 import { localMidnight, weekdayOf } from "@/lib/time";
 import type { BranchAccess } from "./access";
+import { summarizeBranchStats, type BranchLiveStats } from "./branch-stats";
 import type { AdminBookingStatus, FloorBooking, FloorRules, FloorTable, FloorZone } from "./types";
 
 /** Reads for the staff screens. Callers pass an access object from ./access. */
@@ -101,6 +102,8 @@ const bookingColumns = {
   allergies: guests.allergies,
   visits: guests.visits,
   spend: guests.totalSpendUzs,
+  guestTelegramId: guests.telegramId,
+  userTelegramId: users.telegramId,
 };
 
 function bookingQuery(where: SQL | undefined, limit: number) {
@@ -108,6 +111,7 @@ function bookingQuery(where: SQL | undefined, limit: number) {
     .select(bookingColumns)
     .from(bookings)
     .leftJoin(guests, eq(guests.id, bookings.guestId))
+    .leftJoin(users, eq(users.id, guests.userId))
     .where(where)
     .orderBy(asc(bookings.startsAt))
     .limit(limit);
@@ -136,6 +140,7 @@ function toFloorBooking(row: BookingRow, seeSpend: boolean): FloorBooking {
     occasion: row.occasion,
     note: row.note,
     guestConfirmed: row.guestConfirmed,
+    hasTelegram: row.userTelegramId !== null || row.guestTelegramId !== null,
     seatedAt: row.seatedAt?.getTime() ?? null,
     clearedAt: row.clearedAt?.getTime() ?? null,
   };
@@ -253,4 +258,67 @@ export async function searchGuests(access: BranchAccess, q: string): Promise<Gue
     lastVisitAt: row.lastVisitAt?.getTime() ?? null,
     spendUzs: access.can.seeSpend ? row.spend : null,
   }));
+}
+
+/**
+ * Live floor stats for every branch on the `/admin` picker, fetched in two
+ * batched queries (tables + today's active/open bookings).
+ */
+export async function loadBranchPickerStats(
+  branchIds: readonly string[],
+  today: string,
+  now: Date,
+): Promise<Map<string, BranchLiveStats>> {
+  const result = new Map<string, BranchLiveStats>();
+  if (branchIds.length === 0) return result;
+
+  const ids = [...branchIds];
+  const { start, end } = dayRange(today);
+  const overlapsToday = and(lt(bookings.startsAt, end), gt(bookings.blockedUntil, start));
+  const openRequest = and(eq(bookings.status, "requested"), gt(bookings.blockedUntil, now));
+  const stillHere = inArray(bookings.status, ["seated", "clearing"]);
+
+  const [tableRows, bookingRows] = await Promise.all([
+    db
+      .select({ id: diningTables.id, branchId: diningTables.branchId, isActive: diningTables.isActive })
+      .from(diningTables)
+      .where(inArray(diningTables.branchId, ids)),
+    db
+      .select({
+        id: bookings.id,
+        branchId: bookings.branchId,
+        tableId: bookings.tableId,
+        partySize: bookings.partySize,
+        startsAt: bookings.startsAt,
+        endsAt: bookings.endsAt,
+        blockedUntil: bookings.blockedUntil,
+        status: bookings.status,
+      })
+      .from(bookings)
+      .where(
+        and(
+          inArray(bookings.branchId, ids),
+          ne(bookings.status, "expired"),
+          or(overlapsToday, openRequest, stillHere),
+        ),
+      ),
+  ]);
+
+  const tablesByBranch = Map.groupBy(tableRows, (r) => r.branchId);
+  const bookingsByBranch = Map.groupBy(bookingRows, (r) => r.branchId);
+  const nowMs = now.getTime();
+  for (const branchId of ids) {
+    const branchTables = tablesByBranch.get(branchId) ?? [];
+    const branchBookings = (bookingsByBranch.get(branchId) ?? []).map((b) => ({
+      id: b.id,
+      tableId: b.tableId,
+      partySize: b.partySize,
+      startsAt: b.startsAt.getTime(),
+      endsAt: b.endsAt.getTime(),
+      blockedUntil: b.blockedUntil.getTime(),
+      status: b.status,
+    }));
+    result.set(branchId, summarizeBranchStats(branchTables, branchBookings, nowMs));
+  }
+  return result;
 }

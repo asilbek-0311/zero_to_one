@@ -2,10 +2,19 @@
 
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
-import { changeBookingStatus, createPhoneBooking, createWalkIn, moveBooking, updateBookingNote } from "@/lib/admin/actions/bookings";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  changeBookingStatus,
+  createPhoneBooking,
+  createWalkIn,
+  moveBooking,
+  rescheduleBookingAction,
+  sendBookingReminder,
+  updateBookingNote,
+} from "@/lib/admin/actions/bookings";
+import { playRequestChime } from "@/lib/admin/alert-sound";
 import { comingIn, deriveTableStatus, freeTablesFor, goingOut, isBlocking } from "@/lib/admin/floor-state";
-import { firstName } from "@/lib/admin/format";
+import { firstName, hhmm } from "@/lib/admin/format";
 import { localTimeMs } from "@/lib/admin/time-client";
 import type { TimeWindow } from "@/lib/admin/timeline";
 import type { FloorBooking, FloorRules, FloorTable, FloorZone } from "@/lib/admin/types";
@@ -14,6 +23,7 @@ import { BookingPanel, type StaffTarget } from "../panel/BookingPanel";
 import { NewBookingPanel } from "../panel/NewBookingPanel";
 import { WalkInPanel } from "../panel/WalkInPanel";
 import { BUTTON } from "../ui/styles";
+import { useToast } from "../ui/Toast";
 import { useActionRunner } from "../useActionRunner";
 import { ComingGoing, RequestsList } from "./FloorLists";
 import { FloorMap, type MapTable } from "./FloorMap";
@@ -47,8 +57,29 @@ export function FloorScreen(props: Props) {
   const pathname = usePathname();
   const search = useSearchParams();
   const { run, pending } = useActionRunner();
+  const toast = useToast();
   const now = useNow(props.serverNow);
   useAutoRefresh(20_000, pending);
+
+  // Chime + toast whenever a brand-new online request arrives on refresh (SPEC §6.3).
+  const seenRequests = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    const nextIds = new Set(requests.map((r) => r.id));
+    if (seenRequests.current === null) {
+      seenRequests.current = nextIds;
+      return;
+    }
+    const added = requests.filter((r) => !seenRequests.current!.has(r.id));
+    seenRequests.current = nextIds;
+    if (added.length === 0) return;
+    playRequestChime();
+    if (added.length === 1) {
+      const r = added[0];
+      toast.show(t("newRequestToast", { name: firstName(r.name) || t("guest"), count: r.partySize, time: hhmm(r.startsAt) }));
+    } else {
+      toast.show(t("newRequestsToast", { count: added.length }));
+    }
+  }, [requests, t, toast]);
 
   const isToday = date === today;
   const [atOverride, setAtOverride] = useState<number | null>(null);
@@ -240,6 +271,17 @@ export function FloorScreen(props: Props) {
           onStartMove={() => setMovingId(selectedBooking.id)}
           onCancelMove={() => setMovingId(null)}
           onMoveTo={(tableId, override) => moveTo(selectedBooking, tableId, override)}
+          onReschedule={(nextDate, nextTime, onDone) =>
+            run(() => rescheduleBookingAction({ bookingId: selectedBooking.id, date: nextDate, time: nextTime }), {
+              success: tb("done.rescheduled", { name: firstName(selectedBooking.name) || t("guest"), time: nextTime }),
+              onDone,
+            })
+          }
+          onSendReminder={() =>
+            run(() => sendBookingReminder({ bookingId: selectedBooking.id }), {
+              success: tb("done.reminded", { name: firstName(selectedBooking.name) || t("guest") }),
+            })
+          }
           onSaveNote={(note) =>
             run(() => updateBookingNote({ bookingId: selectedBooking.id, note }), { success: tb("done.note") })
           }

@@ -9,6 +9,7 @@
       "table_does_not_fit": "Стол не подходит под количество гостей или отключён.",
       "no_table": "На это время нет подходящего свободного стола.",
       "invalid_phone": "Неверный номер телефона.",
+      "no_telegram": "У гостя не привязан Telegram (бронь по телефону).",
       "table_has_bookings": "У стола есть будущие брони. Отключите его вместо удаления.",
       "unknown": "Что-то пошло не так. Попробуйте ещё раз."
     },
@@ -39,7 +40,10 @@
       "title": "Добро пожаловать, {name}",
       "subtitle": "Выберите филиал · {count, plural, one {# филиал} few {# филиала} other {# филиалов}}",
       "branches": "{count, plural, one {# филиал} few {# филиала} other {# филиалов}}",
-      "open": "Открыть"
+      "open": "Открыть",
+      "requests": "{count, plural, one {# заявка} few {# заявки} other {# заявок}}",
+      "seated": "{count, plural, one {# стол занят} few {# стола занято} other {# столов занято}}",
+      "freeTables": "{free}/{total} своб."
     },
     "nav": {
       "floor": "Зал",
@@ -84,6 +88,8 @@
       "allEvening": "весь вечер",
       "tableColumn": "Стол",
       "requests": "{count, plural, one {# новая заявка} few {# новые заявки} other {# новых заявок}}",
+      "newRequestToast": "Новая заявка: {name}, {count} гост., {time}",
+      "newRequestsToast": "{count, plural, one {Пришла # новая заявка} few {Пришли # новые заявки} other {Пришло # новых заявок}}",
       "partyMeta": "{count, plural, one {# гость} few {# гостя} other {# гостей}}",
       "source": {
         "web": "Сайт",
@@ -139,6 +145,10 @@
     "booking": {
       "noTable": "без стола",
       "moveTable": "Пересадить",
+      "changeTime": "Изменить время",
+      "sendReminder": "Напомнить",
+      "rescheduleHint": "Выберите новую дату и время. Стол должен быть свободен в это время.",
+      "saveTime": "Сохранить время",
       "confirmAt": "Подтвердить · {table}",
       "seatNow": "Пришли, посадить",
       "decline": "Отклонить",
@@ -177,6 +187,8 @@
         "cancelled": "{name}: бронь отменена.",
         "no_show": "{name} не пришли. Стол {table} свободен.",
         "moved": "{name}: пересадили за стол {table}.",
+        "rescheduled": "{name}: новое время — {time}.",
+        "reminded": "{name}: напоминание отправлено в Telegram.",
         "note": "Заметка сохранена.",
         "walkIn": "{count, plural, one {# гость} few {# гостя} other {# гостей}} за столом {table}.",
         "created": "Бронь для {name} сохранена: {time}."

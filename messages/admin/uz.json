@@ -9,6 +9,7 @@
       "table_does_not_fit": "Stol bu mehmonlar soniga mos emas yoki oʻchirilgan.",
       "no_table": "Bu vaqtga mos boʻsh stol yoʻq.",
       "invalid_phone": "Telefon raqami notoʻgʻri.",
+      "no_telegram": "Mehmonda Telegram ulanmagan (telefon orqali bron).",
       "table_has_bookings": "Bu stolda kelgusi bronlar bor. Uni oʻchirish oʻrniga faolsizlantiring.",
       "unknown": "Nimadir xato ketdi. Qayta urinib koʻring."
     },
@@ -39,7 +40,10 @@
       "title": "Xush kelibsiz, {name}",
       "subtitle": "Filialni tanlang · {count, plural, other {# ta filial}}",
       "branches": "{count, plural, other {# ta filial}}",
-      "open": "Ochish"
+      "open": "Ochish",
+      "requests": "{count, plural, other {# ta soʻrov}}",
+      "seated": "{count, plural, other {# ta stol band}}",
+      "freeTables": "{free}/{total} boʻsh"
     },
     "nav": {
       "floor": "Zal",
@@ -84,6 +88,8 @@
       "allEvening": "kech boʻyi",
       "tableColumn": "Stol",
       "requests": "{count, plural, other {# ta yangi soʻrov}}",
+      "newRequestToast": "Yangi soʻrov: {name}, {count} kishi, {time}",
+      "newRequestsToast": "{count, plural, other {# ta yangi bron soʻrovi keldi}}",
       "partyMeta": "{count, plural, other {# mehmon}}",
       "source": {
         "web": "Sayt",
@@ -139,6 +145,10 @@
     "booking": {
       "noTable": "stolsiz",
       "moveTable": "Stolni almashtirish",
+      "changeTime": "Vaqtni oʻzgartirish",
+      "sendReminder": "Eslatma yuborish",
+      "rescheduleHint": "Yangi sana va vaqtni tanlang. Stol shu vaqtga boʻsh boʻlishi kerak.",
+      "saveTime": "Vaqtni saqlash",
       "confirmAt": "Tasdiqlash · {table}",
       "seatNow": "Keldi, oʻtqazish",
       "decline": "Rad etish",
@@ -177,6 +187,8 @@
         "cancelled": "{name} bekor qilindi.",
         "no_show": "{name} kelmadi. {table}-stol boʻshadi.",
         "moved": "{name} {table}-stolga koʻchirildi.",
+        "rescheduled": "{name} uchun yangi vaqt: {time}.",
+        "reminded": "{name}ga Telegram orqali eslatma yuboriladi.",
         "note": "Izoh saqlandi.",
         "walkIn": "{count, plural, other {# mehmon}} {table}-stolga oʻtqazildi.",
         "created": "{name} uchun bron saqlandi: {time}."
