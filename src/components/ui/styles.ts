@@ -3,13 +3,15 @@
  * Orchid buttons appear once per screen, on the main step.
  */
 const base =
-  "inline-flex items-center justify-center gap-2.5 rounded-field font-bold whitespace-nowrap transition-[background-color,color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex items-center gap-2.5 rounded-field font-bold whitespace-nowrap transition-[background-color,color,transform] duration-150 active:scale-[0.98] [&_svg]:shrink-0 disabled:pointer-events-none disabled:opacity-60";
 
 export const BTN = {
-  primary: `${base} min-h-14 bg-plum px-6 text-base text-white hover:bg-plum-deep`,
-  accent: `${base} min-h-14 bg-orchid px-6 text-base text-ink hover:bg-orchid-hi`,
-  soft: `${base} min-h-12 bg-tile px-5 text-[15px] text-ink hover:bg-tile-strong`,
-  white: `${base} min-h-12 bg-surface px-5 text-[15px] text-ink hover:bg-tile`,
+  primary: `${base} justify-center min-h-14 bg-plum px-6 text-base text-white hover:bg-plum-deep`,
+  /** Full-width main step: words on the left, a round orchid badge on the right. */
+  wide: `${base} min-h-16 w-full justify-between bg-plum pr-2.5 pl-6 text-[17px] text-white hover:bg-plum-deep`,
+  accent: `${base} justify-center min-h-14 bg-orchid px-6 text-base text-ink hover:bg-orchid-hi`,
+  soft: `${base} justify-center min-h-12 bg-tile px-5 text-[15px] text-ink hover:bg-tile-strong`,
+  white: `${base} justify-center min-h-12 bg-surface px-5 text-[15px] text-ink hover:bg-tile`,
 } as const;
 
 /** Round-ended chip: filters, features, branches. */

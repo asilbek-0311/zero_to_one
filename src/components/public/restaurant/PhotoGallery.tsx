@@ -1,7 +1,9 @@
 "use client";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MediaImage } from "@/components/media/MediaImage";
+import { BTN } from "@/components/ui/styles";
 
 export interface GalleryLabels {
   title: string;
@@ -58,8 +60,8 @@ export function PhotoGallery({ photos, labels }: PhotoGalleryProps) {
   if (total === 0) return null;
 
   return (
-    <section aria-labelledby="gallery-title" className="flex flex-col gap-3">
-      <h2 id="gallery-title" className="tracking-tight text-3xl leading-none font-semibold text-ink">
+    <section aria-labelledby="gallery-title" className="flex flex-col gap-4">
+      <h2 id="gallery-title" className="type-h2">
         {labels.title}
       </h2>
       <ul className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
@@ -72,7 +74,7 @@ export function PhotoGallery({ photos, labels }: PhotoGalleryProps) {
               type="button"
               onClick={() => show(i)}
               aria-label={fill(labels.open, i + 1, total)}
-              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-tile focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet md:h-full"
+              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-lg bg-tile-strong md:h-full"
             >
               <MediaImage
                 src={url}
@@ -89,7 +91,7 @@ export function PhotoGallery({ photos, labels }: PhotoGalleryProps) {
       <dialog
         ref={dialogRef}
         aria-label={labels.dialog}
-        className="m-auto h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-ink/90"
+        className="m-auto h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-plum-deep/95"
         onClick={(e) => {
           if (e.target === e.currentTarget) dialogRef.current?.close();
         }}
@@ -108,19 +110,19 @@ export function PhotoGallery({ photos, labels }: PhotoGalleryProps) {
             </div>
             <div className="flex items-center gap-3 text-white">
               {total > 1 && (
-                <button type="button" onClick={() => step(-1)} aria-label={labels.prev} className="flex size-12 items-center justify-center rounded-full bg-canvas/15 text-xl hover:bg-canvas/25 focus-visible:outline-2 focus-visible:outline-white">
-                  ←
+                <button type="button" onClick={() => step(-1)} aria-label={labels.prev} className="flex size-13 items-center justify-center rounded-full bg-ink-2 hover:bg-plum focus-visible:outline-orchid">
+                  <ChevronLeft aria-hidden size={24} strokeWidth={2.2} />
                 </button>
               )}
               <span className="min-w-16 text-center text-sm tabular" aria-live="polite">
                 {fill(labels.counter, index + 1, total)}
               </span>
               {total > 1 && (
-                <button type="button" onClick={() => step(1)} aria-label={labels.next} className="flex size-12 items-center justify-center rounded-full bg-canvas/15 text-xl hover:bg-canvas/25 focus-visible:outline-2 focus-visible:outline-white">
-                  →
+                <button type="button" onClick={() => step(1)} aria-label={labels.next} className="flex size-13 items-center justify-center rounded-full bg-ink-2 hover:bg-plum focus-visible:outline-orchid">
+                  <ChevronRight aria-hidden size={24} strokeWidth={2.2} />
                 </button>
               )}
-              <button type="button" onClick={() => dialogRef.current?.close()} className="ml-2 flex h-12 items-center rounded-full bg-canvas px-5 text-sm font-semibold text-ink hover:bg-canvas/90 focus-visible:outline-2 focus-visible:outline-white" autoFocus>
+              <button type="button" onClick={() => dialogRef.current?.close()} className={`${BTN.white} ml-2 focus-visible:outline-orchid`} autoFocus>
                 {labels.close}
               </button>
             </div>
