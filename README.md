@@ -38,6 +38,14 @@ Phone, tablet or computer, in Uzbek and Russian.
   <img src="docs/images/dishes.webp" alt="3D dishes drawn for Joyband: plov, teapot, khinkali, shashlik, pasta, borscht, croissant and a covered dish." width="100%">
 </p>
 
+## Instagram
+
+Our videos and news: [@joyband.uz](https://www.instagram.com/joyband.uz/)
+
+<p align="center">
+  <a href="https://www.instagram.com/joyband.uz/"><img src="docs/images/instagram.jpg" alt="Joyband on Instagram: the profile page with our first videos." width="420"></a>
+</p>
+
 <p align="center">
   <sub>The screenshots show demo restaurants and guests. Built with Next.js, TypeScript, Postgres and Telegram.<br>Developers: <a href="docs/SETUP.md">setup</a>, <a href="docs/ROADMAP.md">roadmap</a>, <a href="docs/DESIGN.md">design rules</a>.</sub>
 </p>
