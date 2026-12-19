@@ -1,66 +1,121 @@
 @import "tailwindcss";
 
 /*
- * Joyband design tokens. Source: docs/prototype/ds/brono/tokens.json
- * (the agreed prototype), plus booking status colours from SPEC 8.
+ * Joyband design tokens. Rules and examples: docs/DESIGN.md.
+ *
+ * Colours are sampled from the agreed reference screen (plum, orchid, teal,
+ * blue on a lilac-white page). Balance: 60% canvas and white, 30% orchid and
+ * the tile colours, 10% plum.
+ *
+ *   orchid  the one main thing on the screen: "yours" or "happening now"
+ *   plum    actions and facts: buttons, the chosen option, seated tables
+ *   tile    everything waiting or secondary
+ *
+ * Text on orchid is always ink, never white (contrast).
  */
 @theme {
   /* Surfaces */
-  --color-ivory: #faf7f0;
+  --color-canvas: #f4eff3;
   --color-surface: #ffffff;
-  --color-cream: #f2ede2;
-  --color-sage: #e4ece6;
-  --color-hairline: #e3ddcf;
-  --color-hairline-strong: #cfc7b4;
+  --color-tile: #f2e7f1;
+  --color-tile-strong: #e8d7e7;
+  --color-line: #ebe0ea;
+  --color-line-strong: #d6c5d5;
 
   /* Text */
-  --color-ink: #14211c;
-  --color-muted: #5e6b64;
+  --color-ink: #2d2233;
+  --color-ink-2: #55405c;
+  --color-muted: #6f6175;
 
   /* Brand */
-  --color-green-950: #0c2b22;
-  --color-green-800: #14513e;
-  --color-green-600: #1e7358;
-  --color-green-100: #dce9e1;
-  --color-gold: #a98445;
-  --color-gold-deep: #7a5c2a;
-  --color-gold-soft: #f4ebd5;
-  --color-telegram: #229ed9;
-  --color-telegram-hover: #1b86b9;
+  --color-plum: #45364b;
+  --color-plum-deep: #33263a;
+  --color-orchid: #de80db;
+  --color-orchid-hi: #eba0e8;
+  --color-orchid-soft: #f7e0f6;
+  --color-orchid-note: #fbeefb;
+  --color-violet: #874a88;
 
-  /* Status (always paired with a word, never colour alone) */
-  --color-success: #2f6e55;
-  --color-success-soft: #e8f2ec;
-  --color-warning: #8a6a2e;
-  --color-warning-soft: #fbf3e0;
-  --color-alert: #8b2e2e;
-  --color-alert-soft: #f6e4e1;
-  --color-clearing: #2c5c8a;
-  --color-clearing-soft: #e6eef6;
+  /* Tile colours under 3D objects, and their flat background shapes */
+  --color-art-orchid: #de80db;
+  --color-art-orchid-2: #cf6bcd;
+  --color-art-blue: #5084c0;
+  --color-art-blue-2: #4577af;
+  --color-art-teal: #16af8e;
+  --color-art-teal-2: #0f9c7e;
+  --color-art-violet: #955996;
+  --color-art-violet-2: #844b85;
 
-  /* Type */
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-cormorant), Georgia, serif;
+  /*
+   * Status, always paired with a word. No red or green: seated = plum (a
+   * fact), arriving = orchid, clearing = blue, needs attention = hot pink.
+   */
+  --color-success: #45364b;
+  --color-success-soft: #e4d9e7;
+  --color-warning: #7d3f7e;
+  --color-warning-soft: #f7e0f6;
+  --color-alert: #ab1d78;
+  --color-alert-soft: #fde6f4;
+  --color-alert-dot: #ef54b8;
+  --color-clearing: #2f5d93;
+  --color-clearing-soft: #e1ebf7;
+
+  /* Type: one family everywhere. */
+  --font-sans: var(--font-onest), "Manrope", "Inter", system-ui, sans-serif;
 
   /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-field: 22px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+
+  /* Depth belongs to 3D objects and floating bars only, never to cards. */
+  --shadow-float: 0 18px 40px rgb(45 34 51 / 0.18);
+  --drop-shadow-object: 0 18px 22px rgb(45 34 51 / 0.22);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-rise: rise 420ms var(--ease-out-expo) both;
+
+  @keyframes rise {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
 }
 
 @layer base {
   html {
-    background: var(--color-ivory);
+    background: var(--color-canvas);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  summary,
+  label:has(input[type="radio"], input[type="checkbox"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-green-800);
+    outline: 3px solid var(--color-violet);
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-orchid);
+    color: var(--color-ink);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -68,6 +123,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -75,4 +131,44 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Type scale. Headings are heavy and tight, body stays plain. */
+@utility type-display {
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@utility type-h1 {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+@utility type-h2 {
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+}
+
+@utility type-h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+/* Horizontal strips (days, cuisines): scroll without a visible bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

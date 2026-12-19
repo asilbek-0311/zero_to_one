@@ -15,7 +15,7 @@ export function LocaleSwitch({ current }: { current: AdminLocale }) {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div role="group" aria-label={t("language")} className="flex rounded-md bg-cream p-0.5">
+    <div role="group" aria-label={t("language")} className="flex rounded-md bg-tile p-0.5">
       {ADMIN_LOCALES.map((locale) => (
         <button
           key={locale}

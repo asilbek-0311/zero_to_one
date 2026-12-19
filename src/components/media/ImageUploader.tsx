@@ -123,12 +123,12 @@ export function ImageUploader({ branchId, kind, label, multiple = false, disable
         onDrop={onDrop}
         className={cx(
           "flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed px-4 py-4 text-center transition-[border-color,background-color] duration-150",
-          "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-green-800",
-          dragging ? "border-green-800 bg-green-100" : "border-hairline-strong bg-surface hover:border-green-800 hover:bg-ivory",
+          "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet",
+          dragging ? "border-plum bg-orchid-soft" : "border-line-strong bg-surface hover:border-plum hover:bg-canvas",
           inactive && "cursor-not-allowed opacity-60",
         )}
       >
-        <span className="text-sm font-semibold text-green-800">{busy ? t("uploading") : label}</span>
+        <span className="text-sm font-semibold text-violet">{busy ? t("uploading") : label}</span>
         <span id={hintId} className="text-xs text-muted">
           {t("hint")}
         </span>
@@ -157,9 +157,9 @@ export function ImageUploader({ branchId, kind, label, multiple = false, disable
                 {job.error === null && <span className="text-muted tabular-nums">{Math.round(job.progress * 100)}%</span>}
               </span>
               {job.error === null ? (
-                <span className="h-1.5 overflow-hidden rounded-full bg-cream" aria-hidden>
+                <span className="h-1.5 overflow-hidden rounded-full bg-tile" aria-hidden>
                   <span
-                    className="block h-full origin-left rounded-full bg-green-800 transition-transform duration-200"
+                    className="block h-full origin-left rounded-full bg-plum transition-transform duration-200"
                     style={{ transform: `scaleX(${job.progress})` }}
                   />
                 </span>

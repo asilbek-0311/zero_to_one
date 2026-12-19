@@ -2,7 +2,7 @@
 export function AdminBootScreen() {
   return (
     <div className="flex min-h-dvh items-center justify-center" aria-busy="true">
-      <div className="admin-pulse flex size-12 items-center justify-center rounded-md bg-green-800 text-xl font-bold text-white">
+      <div className="admin-pulse flex size-12 items-center justify-center rounded-md bg-plum text-xl font-bold text-white">
         J
       </div>
     </div>

@@ -32,7 +32,7 @@ export function GuestPanel({ branchId, guest, onClose }: Props) {
     <SlidePanel
       kicker={t("kicker")}
       title={guest.name}
-      sub={guest.phone ? <a href={`tel:${guest.phone}`} className="font-medium text-green-800 hover:underline">{formatPhone(guest.phone)}</a> : undefined}
+      sub={guest.phone ? <a href={`tel:${guest.phone}`} className="font-medium text-violet hover:underline">{formatPhone(guest.phone)}</a> : undefined}
       onClose={onClose}
       footer={
         <button

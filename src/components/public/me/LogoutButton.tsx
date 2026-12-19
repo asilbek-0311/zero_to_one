@@ -19,7 +19,7 @@ export function LogoutButton() {
           router.refresh();
         })
       }
-      className="h-11 rounded-[12px] border border-hairline bg-surface px-4 text-sm font-semibold text-alert transition-colors hover:border-alert disabled:opacity-60"
+      className="h-11 rounded-[12px] border border-line bg-surface px-4 text-sm font-semibold text-alert transition-colors hover:border-alert disabled:opacity-60"
     >
       {t("logout")}
     </button>

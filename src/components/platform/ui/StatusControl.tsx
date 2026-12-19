@@ -26,7 +26,7 @@ export function StatusControl({ kind, id, status }: Props) {
   const action = kind === "restaurant" ? setRestaurantStatusAction : setBranchStatusAction;
 
   return (
-    <div role="radiogroup" aria-label={t("statusControl.label")} className="inline-flex rounded-md bg-cream p-1">
+    <div role="radiogroup" aria-label={t("statusControl.label")} className="inline-flex rounded-md bg-tile p-1">
       {RESTAURANT_STATUSES.map((s) => (
         <button
           key={s}

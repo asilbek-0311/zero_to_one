@@ -26,7 +26,7 @@ export function FloorMap({ items, selectedTableId, onPick }: FloorMapProps) {
   const t = useTranslations("Admin.floor");
   if (items.length === 0) {
     return (
-      <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-hairline bg-surface p-8 text-center text-sm text-muted">
+      <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-line bg-surface p-8 text-center text-sm text-muted">
         {t("noTables")}
       </div>
     );
@@ -41,7 +41,7 @@ export function FloorMap({ items, selectedTableId, onPick }: FloorMapProps) {
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
   return (
-    <div className="admin-floor-grid flex min-h-[320px] flex-1 items-center justify-center overflow-auto rounded-lg border border-hairline bg-surface p-4">
+    <div className="admin-floor-grid flex min-h-[320px] flex-1 items-center justify-center overflow-auto rounded-lg border border-line bg-surface p-4">
       <div
         className="relative w-full"
         style={{ aspectRatio: `${width} / ${height}`, maxWidth: `calc((100dvh - 260px) * ${width / height})` }}
@@ -61,7 +61,7 @@ export function FloorMap({ items, selectedTableId, onPick }: FloorMapProps) {
                 "absolute flex flex-col items-center justify-center gap-0.5 overflow-hidden border-2 px-1.5 text-center text-ink transition-[box-shadow,transform,opacity] duration-150 hover:z-10 hover:scale-[1.04] active:scale-[0.98]",
                 table.shape === "round" ? "rounded-full" : "rounded-md",
                 moveTarget === true
-                  ? "border-dashed border-green-800 bg-surface"
+                  ? "border-dashed border-plum bg-surface"
                   : moveTarget === false
                     ? cx(TABLE_STATE_CLASS[status.state], "opacity-35")
                     : TABLE_STATE_CLASS[status.state],

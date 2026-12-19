@@ -77,25 +77,25 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
 
   return (
     <main className="grid min-h-dvh md:grid-cols-[1fr_480px]">
-      <section className="relative hidden flex-col justify-center gap-6 overflow-hidden bg-green-950 px-16 text-ivory md:flex">
+      <section className="relative hidden flex-col justify-center gap-6 overflow-hidden bg-plum px-16 text-white md:flex">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 -bottom-24 size-[420px] rounded-full border-[56px] border-gold/15"
+          className="pointer-events-none absolute -right-24 -bottom-24 size-[420px] rounded-full border-[56px] border-orchid/15"
         />
         <div className="flex items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-md bg-gold text-xl font-bold text-green-950">
+          <span className="flex size-11 items-center justify-center rounded-md bg-orchid text-xl font-bold text-ink">
             J
           </span>
           <span className="text-lg font-semibold tracking-wide">Joyband</span>
         </div>
-        <h1 className="max-w-md font-display text-5xl leading-[1.05] font-semibold text-balance">{t("headline")}</h1>
-        <p className="max-w-md text-base leading-relaxed text-ivory/75">{t("subline")}</p>
+        <h1 className="max-w-md tracking-tight text-5xl leading-[1.05] font-semibold text-balance">{t("headline")}</h1>
+        <p className="max-w-md text-base leading-relaxed text-white/75">{t("subline")}</p>
       </section>
 
-      <section className="flex items-center justify-center border-hairline bg-surface p-8 md:border-l">
+      <section className="flex items-center justify-center border-line bg-surface p-8 md:border-l">
         <div className="flex w-full max-w-sm flex-col gap-5">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold tracking-wide text-gold-deep uppercase md:invisible">Joyband</span>
+            <span className="text-sm font-semibold tracking-wide text-violet uppercase md:invisible">Joyband</span>
             <LocaleSwitch current={locale} />
           </div>
           <div className="flex flex-col gap-2">
@@ -107,20 +107,20 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
             type="button"
             onClick={start}
             disabled={phase === "starting"}
-            className={cx(BUTTON.primary, "w-full bg-telegram hover:bg-telegram-hover")}
+            className={cx(BUTTON.primary, "w-full bg-plum hover:bg-plum-deep")}
           >
             <TelegramIcon />
             {phase === "starting" ? t("starting") : t("button")}
           </button>
 
           {phase === "waiting" && (
-            <div role="status" className="admin-fade-in flex flex-col gap-2 rounded-md bg-sage p-4 text-sm">
-              <p className="flex items-center gap-2 font-semibold text-green-800">
-                <span className="admin-pulse size-2 rounded-full bg-green-800" aria-hidden />
+            <div role="status" className="admin-fade-in flex flex-col gap-2 rounded-md bg-orchid-soft p-4 text-sm">
+              <p className="flex items-center gap-2 font-semibold text-violet">
+                <span className="admin-pulse size-2 rounded-full bg-plum" aria-hidden />
                 {t("waiting")}
               </p>
               {botUrl && (
-                <a href={botUrl} target="_blank" rel="noreferrer" className="font-semibold text-green-800 underline">
+                <a href={botUrl} target="_blank" rel="noreferrer" className="font-semibold text-violet underline">
                   {t("openAgain")}
                 </a>
               )}

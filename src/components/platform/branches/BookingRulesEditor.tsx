@@ -41,12 +41,12 @@ export function BookingRulesEditor({ branchId, initial }: { branchId: string; in
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
-      <label className="flex min-h-11 items-center gap-3 rounded-md border border-hairline bg-surface px-4 py-3 text-sm font-semibold">
+      <label className="flex min-h-11 items-center gap-3 rounded-md border border-line bg-surface px-4 py-3 text-sm font-semibold">
         <input
           type="checkbox"
           checked={values.autoConfirm}
           onChange={(e) => setValues({ ...values, autoConfirm: e.target.checked })}
-          className="size-5 accent-green-800"
+          className="size-5 accent-plum"
         />
         <span className="flex flex-col">
           {t("field.autoConfirm")}

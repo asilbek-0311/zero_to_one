@@ -194,7 +194,7 @@ export function FloorScreen(props: Props) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-      <aside className="flex max-h-[42vh] shrink-0 flex-col border-b border-hairline bg-surface md:max-h-none md:w-80 md:border-r md:border-b-0">
+      <aside className="flex max-h-[42vh] shrink-0 flex-col border-b border-line bg-surface md:max-h-none md:w-80 md:border-r md:border-b-0">
         <RequestsList
           requests={requests}
           tableLabel={tableLabel}
@@ -232,7 +232,7 @@ export function FloorScreen(props: Props) {
         />
         <ZoneBar tabs={zoneTabs} current={zone} onPick={setZone} />
         {moving && (
-          <div className="admin-fade-in flex items-center justify-between gap-3 rounded-md bg-sage py-2 pr-2 pl-4 text-sm font-semibold text-green-800">
+          <div className="admin-fade-in flex items-center justify-between gap-3 rounded-md bg-orchid-soft py-2 pr-2 pl-4 text-sm font-semibold text-violet">
             <span>{t("moveBanner", { name: firstName(moving.name) || t("guest"), count: moving.partySize })}</span>
             <button type="button" onClick={() => setMovingId(null)} className={BUTTON.outline}>
               {tb("cancelMove")}

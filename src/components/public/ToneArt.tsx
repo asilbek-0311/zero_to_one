@@ -22,7 +22,7 @@ export function ToneArt({ toneKey, name, className = "", initialClassName = "tex
     <div className={`relative isolate overflow-hidden ${toneFor(toneKey)} ${className}`} style={{ backgroundImage: GLOW }}>
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute right-[8%] -bottom-[0.18em] font-display leading-none font-semibold text-ivory/25 select-none ${initialClassName}`}
+        className={`pointer-events-none absolute right-[8%] -bottom-[0.18em] tracking-tight leading-none font-semibold text-white/25 select-none ${initialClassName}`}
       >
         {monogram(name)}
       </span>

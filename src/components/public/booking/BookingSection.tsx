@@ -79,15 +79,15 @@ export function BookingSectionSkeleton({ label }: { label: string }) {
       <p role="status" className="sr-only">
         {label}
       </p>
-      <div className="h-16 animate-pulse rounded-[16px] bg-cream motion-reduce:animate-none" />
+      <div className="h-16 animate-pulse rounded-[16px] bg-tile motion-reduce:animate-none" />
       <div className="flex gap-2">
         {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-[70px] w-[62px] animate-pulse rounded-[16px] bg-cream motion-reduce:animate-none" />
+          <div key={i} className="h-[70px] w-[62px] animate-pulse rounded-[16px] bg-tile motion-reduce:animate-none" />
         ))}
       </div>
       <div className="grid grid-cols-3 gap-2">
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="h-12 animate-pulse rounded-[14px] bg-cream motion-reduce:animate-none" />
+          <div key={i} className="h-12 animate-pulse rounded-[14px] bg-tile motion-reduce:animate-none" />
         ))}
       </div>
     </div>

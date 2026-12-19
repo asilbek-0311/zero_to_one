@@ -27,9 +27,9 @@ interface ProfileFormProps {
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="grid gap-4 border-t border-hairline pt-5 first:border-0 first:pt-0 md:grid-cols-2">
+    <fieldset className="grid gap-4 border-t border-line pt-5 first:border-0 first:pt-0 md:grid-cols-2">
       <legend className="contents">
-        <span className="text-sm font-bold tracking-wide text-gold-deep uppercase md:col-span-2">{title}</span>
+        <span className="text-sm font-bold tracking-wide text-violet uppercase md:col-span-2">{title}</span>
       </legend>
       {children}
     </fieldset>
@@ -135,7 +135,7 @@ export function ProfileForm({ branchId, profile, taxonomy }: ProfileFormProps) {
         </div>
       </Group>
 
-      <div className="sticky bottom-0 -mx-1 flex flex-wrap items-center gap-3 border-t border-hairline bg-ivory/95 px-1 py-3 backdrop-blur">
+      <div className="sticky bottom-0 -mx-1 flex flex-wrap items-center gap-3 border-t border-line bg-canvas/95 px-1 py-3 backdrop-blur">
         <button type="submit" disabled={pending} className={BUTTON.primary}>
           {t("save")}
         </button>

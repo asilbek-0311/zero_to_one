@@ -18,7 +18,7 @@ function MyBookingsSkeleton() {
       <p role="status" className="sr-only">
         {t("loading")}
       </p>
-      <div className="h-56 animate-pulse rounded-[28px] bg-cream motion-reduce:animate-none" />
+      <div className="h-56 animate-pulse rounded-[28px] bg-tile motion-reduce:animate-none" />
     </div>
   );
 }
@@ -30,7 +30,7 @@ export default function MePage({ params }: PageProps<"/[locale]/me">) {
 
   return (
     <main className="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 py-10 md:px-8 md:py-16">
-      <h1 className="font-display text-[clamp(3rem,2rem+4vw,5rem)] leading-[0.92] font-semibold text-green-950">{t("title")}</h1>
+      <h1 className="tracking-tight text-[clamp(3rem,2rem+4vw,5rem)] leading-[0.92] font-semibold text-ink">{t("title")}</h1>
       <Suspense fallback={<MyBookingsSkeleton />}>
         <MyBookings />
       </Suspense>

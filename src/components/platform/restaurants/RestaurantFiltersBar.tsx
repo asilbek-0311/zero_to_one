@@ -13,7 +13,7 @@ export function RestaurantFiltersBar({ filters, t }: { filters: RestaurantFilter
       method="get"
       action="/platform"
       role="search"
-      className="flex flex-wrap items-end gap-2 rounded-lg border border-hairline bg-cream/60 p-3"
+      className="flex flex-wrap items-end gap-2 rounded-lg border border-line bg-tile/60 p-3"
     >
       <label className="flex min-w-48 flex-1 flex-col gap-1 text-xs font-semibold text-muted">
         <span className="sr-only">{t("list.search")}</span>

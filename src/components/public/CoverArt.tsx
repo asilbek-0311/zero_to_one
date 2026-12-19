@@ -32,7 +32,7 @@ export function CoverArt({ coverUrl, toneKey, name, sizes, className = "", initi
     );
   }
   return (
-    <div className={`relative isolate overflow-hidden bg-green-950 ${className}`}>
+    <div className={`relative isolate overflow-hidden bg-plum ${className}`}>
       <MediaImage
         src={coverUrl}
         alt=""

@@ -36,7 +36,7 @@ export async function RestaurantRow({ card, index, locale, date, party, slots, f
   return (
     <article
       aria-labelledby={headingId}
-      className="group relative grid grid-cols-[96px_minmax(0,1fr)] gap-x-4 gap-y-3 rounded-[22px] border border-hairline bg-surface p-3 transition-[box-shadow,border-color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-green-800/30 hover:shadow-[0_22px_40px_-28px_rgb(12_43_34/0.55)] focus-within:border-green-800/40 sm:grid-cols-[168px_minmax(0,1fr)] md:grid-cols-[200px_minmax(0,1fr)_minmax(0,15rem)] md:items-center md:p-4"
+      className="group relative grid grid-cols-[96px_minmax(0,1fr)] gap-x-4 gap-y-3 rounded-[22px] border border-line bg-surface p-3 transition-[box-shadow,border-color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-plum/30 hover:shadow-[0_22px_40px_-28px_rgb(12_43_34/0.55)] focus-within:border-plum/40 sm:grid-cols-[168px_minmax(0,1fr)] md:grid-cols-[200px_minmax(0,1fr)_minmax(0,15rem)] md:items-center md:p-4"
     >
       <CoverArt
         coverUrl={card.coverUrl}
@@ -47,11 +47,11 @@ export async function RestaurantRow({ card, index, locale, date, party, slots, f
         initialClassName="text-[88px] sm:text-[120px]"
         className="row-span-2 aspect-square rounded-[16px] sm:aspect-[4/3] md:row-span-1"
       >
-        <span className="absolute top-2.5 left-3 font-display text-lg leading-none text-ivory/80 tabular sm:text-2xl">
+        <span className="absolute top-2.5 left-3 tracking-tight text-lg leading-none text-white/80 tabular sm:text-2xl">
           {String(index + 1).padStart(2, "0")}
         </span>
         {card.isDemo && (
-          <span className="absolute bottom-2.5 left-3 rounded-full bg-ivory/90 px-2 py-0.5 text-[10px] font-bold tracking-[0.08em] text-green-950 uppercase">
+          <span className="absolute bottom-2.5 left-3 rounded-full bg-canvas/90 px-2 py-0.5 text-[10px] font-bold tracking-[0.08em] text-ink uppercase">
             {tc("demo")}
           </span>
         )}
@@ -59,23 +59,23 @@ export async function RestaurantRow({ card, index, locale, date, party, slots, f
 
       <div className="flex min-w-0 flex-col gap-1.5 self-start md:self-center">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 id={headingId} className="font-display text-[26px] leading-[1.05] font-semibold text-green-950 sm:text-3xl">
+          <h3 id={headingId} className="tracking-tight text-[26px] leading-[1.05] font-semibold text-ink sm:text-3xl">
             <Link
               href={{ pathname: `/r/${card.slug}`, query: baseQuery }}
-              className="rounded-sm after:absolute after:inset-0 after:rounded-[22px] after:content-[''] hover:text-green-800"
+              className="rounded-sm after:absolute after:inset-0 after:rounded-[22px] after:content-[''] hover:text-violet"
             >
               {card.name}
             </Link>
           </h3>
           {card.rating && (
-            <span className="shrink-0 text-sm font-semibold text-gold-deep tabular" aria-label={`★ ${card.rating}`}>
+            <span className="shrink-0 text-sm font-semibold text-violet tabular" aria-label={`★ ${card.rating}`}>
               ★ {card.rating}
             </span>
           )}
         </div>
         <p className="text-[13px] text-muted">{meta.join(" · ")}</p>
         {perkEntry && (
-          <p className="text-[13px] leading-snug font-medium text-gold-deep">
+          <p className="text-[13px] leading-snug font-medium text-violet">
             <span className="font-semibold">{tx(`occasion.${perkEntry[0]}`)}</span> — {localizePerk(perkEntry[1], locale)}
           </p>
         )}
@@ -89,7 +89,7 @@ export async function RestaurantRow({ card, index, locale, date, party, slots, f
                 key={time}
                 href={{ pathname: `/r/${card.slug}`, query: { ...baseQuery, time } }}
                 aria-label={`${card.name}: ${t("slotAt", { time })}`}
-                className="flex h-11 min-w-[4.25rem] items-center justify-center rounded-[12px] border border-green-800 bg-surface px-3 text-sm font-bold text-green-800 tabular transition-colors duration-150 hover:bg-green-800 hover:text-white"
+                className="flex h-11 min-w-[4.25rem] items-center justify-center rounded-[12px] border border-plum bg-surface px-3 text-sm font-bold text-violet tabular transition-colors duration-150 hover:bg-plum hover:text-white"
               >
                 {time}
               </Link>
@@ -99,7 +99,7 @@ export async function RestaurantRow({ card, index, locale, date, party, slots, f
             )}
           </>
         ) : (
-          <span className="rounded-[12px] bg-cream px-3 py-2 text-xs font-medium text-muted">{t("noSlots")}</span>
+          <span className="rounded-[12px] bg-tile px-3 py-2 text-xs font-medium text-muted">{t("noSlots")}</span>
         )}
       </div>
     </article>

@@ -155,7 +155,7 @@ function TableChip(props: { active: boolean; warn?: boolean; label: string; sub:
       onClick={props.onClick}
       className={cx(
         "flex min-h-12 min-w-16 flex-col items-center justify-center rounded-md border px-3 transition-colors",
-        props.active ? "border-green-800 bg-green-800 text-white" : "border-hairline bg-surface hover:bg-ivory",
+        props.active ? "border-plum bg-plum text-white" : "border-line bg-surface hover:bg-canvas",
         props.warn && !props.active && "border-warning",
       )}
     >

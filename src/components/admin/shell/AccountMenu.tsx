@@ -40,7 +40,7 @@ export function AccountMenu({ name, role, branchName, locale }: Props) {
         aria-expanded={open}
         aria-label={t("menu")}
         onClick={() => setOpen((v) => !v)}
-        className="flex size-11 items-center justify-center rounded-full border border-hairline bg-cream text-base font-bold transition-colors hover:border-green-800/40"
+        className="flex size-11 items-center justify-center rounded-full border border-line bg-tile text-base font-bold transition-colors hover:border-plum/40"
       >
         {initial}
       </button>
@@ -48,7 +48,7 @@ export function AccountMenu({ name, role, branchName, locale }: Props) {
         <div
           role="dialog"
           aria-label={t("menu")}
-          className="admin-fade-in fixed top-14 right-3 z-40 flex w-72 flex-col gap-3 rounded-md border border-hairline bg-surface p-4 shadow-[0_12px_32px_rgba(20,33,28,0.16)]"
+          className="admin-fade-in fixed top-14 right-3 z-40 flex w-72 flex-col gap-3 rounded-md border border-line bg-surface p-4 shadow-[0_12px_32px_rgba(20,33,28,0.16)]"
         >
           <div>
             <p className="text-base font-bold">{name}</p>

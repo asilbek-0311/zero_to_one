@@ -35,7 +35,7 @@ export function PerksFields({ occasions, perks, onChange, labels }: Props) {
         const perk = perks[occasion] ?? EMPTY;
         const name = labels.occasion[occasion] ?? occasion;
         return (
-          <fieldset key={occasion} className="grid gap-2 rounded-md border border-hairline bg-surface p-3 md:grid-cols-[140px_1fr_1fr_1fr] md:items-center">
+          <fieldset key={occasion} className="grid gap-2 rounded-md border border-line bg-surface p-3 md:grid-cols-[140px_1fr_1fr_1fr] md:items-center">
             <legend className="sr-only">{name}</legend>
             <span aria-hidden className="text-sm font-semibold">
               {name}

@@ -115,7 +115,7 @@ export function BookingPanel(props: Props) {
     <SlidePanel
       kicker={t("kicker", { time: hhmm(b.startsAt), table })}
       title={b.name ?? tf("walkInGuest")}
-      sub={b.phone ? <a href={`tel:${b.phone}`} className="font-medium text-green-800 underline-offset-2 hover:underline">{formatPhone(b.phone)}</a> : undefined}
+      sub={b.phone ? <a href={`tel:${b.phone}`} className="font-medium text-violet underline-offset-2 hover:underline">{formatPhone(b.phone)}</a> : undefined}
       onClose={props.onClose}
       footer={
         moving || rescheduling ? null : (
@@ -179,7 +179,7 @@ export function BookingPanel(props: Props) {
             </p>
           )}
           {alerts.length > 0 && (
-            <div className="flex flex-col gap-1 rounded-md border border-gold/30 bg-warning-soft px-3 py-2.5 text-sm leading-relaxed">
+            <div className="flex flex-col gap-1 rounded-md border border-orchid/30 bg-warning-soft px-3 py-2.5 text-sm leading-relaxed">
               {alerts.map((line) => (
                 <p key={line}>{line}</p>
               ))}
@@ -206,7 +206,7 @@ export function BookingPanel(props: Props) {
             )}
           </dl>
 
-          {b.status === "pending" && <p className="rounded-md bg-cream px-3 py-2.5 text-sm text-muted">{t("pendingHint")}</p>}
+          {b.status === "pending" && <p className="rounded-md bg-tile px-3 py-2.5 text-sm text-muted">{t("pendingHint")}</p>}
 
           <NoteEditor initial={b.note ?? ""} busy={busy} onSave={props.onSaveNote} />
         </>

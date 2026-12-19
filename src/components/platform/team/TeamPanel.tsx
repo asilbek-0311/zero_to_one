@@ -56,7 +56,7 @@ export function TeamPanel({ restaurantId, team, botConfigured }: Props) {
         {team.invites.length === 0 ? (
           <p className="text-sm text-muted">{t("noPending")}</p>
         ) : (
-          <ul className="divide-y divide-hairline rounded-md border border-hairline bg-surface">
+          <ul className="divide-y divide-line rounded-md border border-line bg-surface">
             {team.invites.map((invite) => (
               <li key={invite.id} className="flex flex-wrap items-center gap-3 px-3 py-2">
                 <Chip tone="warning">{t(`roles.${invite.role}`)}</Chip>
@@ -85,9 +85,9 @@ export function TeamPanel({ restaurantId, team, botConfigured }: Props) {
         {team.members.length === 0 ? (
           <p className="rounded-md bg-warning-soft px-3 py-2 text-sm font-medium text-warning">{t("noMembers")}</p>
         ) : (
-          <div className="overflow-x-auto rounded-md border border-hairline bg-surface">
+          <div className="overflow-x-auto rounded-md border border-line bg-surface">
             <table className="w-full min-w-[520px] text-sm">
-              <thead className="border-b border-hairline bg-cream/50 text-left text-xs font-semibold tracking-wide text-muted uppercase">
+              <thead className="border-b border-line bg-tile/50 text-left text-xs font-semibold tracking-wide text-muted uppercase">
                 <tr>
                   <th scope="col" className="px-3 py-2">{t("colName")}</th>
                   <th scope="col" className="px-3 py-2">{t("colRole")}</th>
@@ -98,7 +98,7 @@ export function TeamPanel({ restaurantId, team, botConfigured }: Props) {
               </thead>
               <tbody>
                 {team.members.map((m) => (
-                  <tr key={m.id} className={cx("border-b border-hairline last:border-0", m.status === "disabled" && "text-muted")}>
+                  <tr key={m.id} className={cx("border-b border-line last:border-0", m.status === "disabled" && "text-muted")}>
                     <td className="px-3 py-2.5">
                       <span className="font-semibold">{m.name}</span>
                       {m.telegramUsername && <span className="ml-2 text-xs text-muted">@{m.telegramUsername}</span>}

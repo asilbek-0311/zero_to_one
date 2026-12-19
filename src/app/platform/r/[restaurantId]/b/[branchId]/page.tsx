@@ -69,8 +69,8 @@ async function BranchDetail({ params }: Props) {
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-8 md:px-8">
         <header className="flex flex-wrap items-end justify-between gap-5">
           <div className="flex flex-col gap-2">
-            <p className="text-sm font-semibold tracking-wide text-gold-deep uppercase">{t("branch.eyebrow")}</p>
-            <h1 className="font-display text-5xl leading-none font-semibold">{branch.name}</h1>
+            <p className="text-sm font-semibold tracking-wide text-violet uppercase">{t("branch.eyebrow")}</p>
+            <h1 className="tracking-tight text-5xl leading-none font-semibold">{branch.name}</h1>
             <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
               <span className="font-mono">/r/{branch.slug}</span>
               <Chip tone={live ? "success" : "quiet"}>{live ? t("branch.live") : t("branch.notLive")}</Chip>

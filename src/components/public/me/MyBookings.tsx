@@ -16,11 +16,11 @@ const STATUS_STYLE: Record<string, string> = {
   confirmed: "bg-success-soft text-success",
   seated: "bg-success-soft text-success",
   clearing: "bg-clearing-soft text-clearing",
-  completed: "bg-cream text-muted",
+  completed: "bg-tile text-muted",
   declined: "bg-alert-soft text-alert",
   cancelled: "bg-alert-soft text-alert",
   no_show: "bg-alert-soft text-alert",
-  expired: "bg-cream text-muted",
+  expired: "bg-tile text-muted",
 };
 
 async function BookingCard({ booking, now, upcoming }: { booking: MyBooking; now: Date; upcoming: boolean }) {
@@ -39,16 +39,16 @@ async function BookingCard({ booking, now, upcoming }: { booking: MyBooking; now
     .join(" · ");
 
   return (
-    <li className="overflow-hidden rounded-[22px] border border-hairline bg-surface">
+    <li className="overflow-hidden rounded-[22px] border border-line bg-surface">
       <ToneArt toneKey={booking.restaurantSlug} name={booking.branchName} initialClassName="text-[90px]" className="px-5 py-4">
         <div className="relative flex items-center justify-between gap-3">
           <Link
             href={`/r/${booking.branchSlug}`}
-            className="font-display text-2xl leading-tight font-semibold text-ivory underline-offset-4 hover:underline"
+            className="tracking-tight text-2xl leading-tight font-semibold text-white underline-offset-4 hover:underline"
           >
             {booking.branchName}
           </Link>
-          <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${STATUS_STYLE[booking.status] ?? "bg-cream text-muted"}`}>
+          <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${STATUS_STYLE[booking.status] ?? "bg-tile text-muted"}`}>
             {t(`status.${booking.status}`)}
           </span>
         </div>
@@ -67,7 +67,7 @@ async function BookingCard({ booking, now, upcoming }: { booking: MyBooking; now
             {booking.branchPhone && (
               <>
                 {" "}
-                <a href={`tel:${booking.branchPhone.replace(/[^\d+]/g, "")}`} className="font-semibold text-green-800 underline-offset-4 hover:underline">
+                <a href={`tel:${booking.branchPhone.replace(/[^\d+]/g, "")}`} className="font-semibold text-violet underline-offset-4 hover:underline">
                   {booking.branchPhone}
                 </a>
               </>
@@ -98,15 +98,15 @@ export async function MyBookings() {
       </div>
 
       <section aria-labelledby="upcoming-title" className="flex flex-col gap-4">
-        <h2 id="upcoming-title" className="font-display text-3xl leading-none font-semibold text-green-950">
+        <h2 id="upcoming-title" className="tracking-tight text-3xl leading-none font-semibold text-ink">
           {t("upcoming")}
         </h2>
         {upcoming.length === 0 ? (
-          <div className="flex flex-col items-start gap-4 rounded-[22px] border border-dashed border-hairline bg-cream/60 px-6 py-8">
+          <div className="flex flex-col items-start gap-4 rounded-[22px] border border-dashed border-line bg-tile/60 px-6 py-8">
             <p className="text-[15px] text-muted">{t("empty")}</p>
             <Link
               href="/"
-              className="flex h-11 items-center rounded-[12px] bg-green-800 px-5 text-sm font-semibold text-white transition-colors hover:bg-green-950"
+              className="flex h-11 items-center rounded-[12px] bg-plum px-5 text-sm font-semibold text-white transition-colors hover:bg-plum-deep"
             >
               {t("emptyCta")}
             </Link>
@@ -121,7 +121,7 @@ export async function MyBookings() {
       </section>
 
       <section aria-labelledby="past-title" className="flex flex-col gap-4">
-        <h2 id="past-title" className="font-display text-3xl leading-none font-semibold text-green-950">
+        <h2 id="past-title" className="tracking-tight text-3xl leading-none font-semibold text-ink">
           {t("past")}
         </h2>
         {past.length === 0 ? (

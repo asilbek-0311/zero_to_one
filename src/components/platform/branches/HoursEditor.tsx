@@ -44,7 +44,7 @@ export function HoursEditor({ branchId, initial }: { branchId: string; initial: 
             key={day}
             className={cx(
               "flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border px-3 py-1.5",
-              closed ? "border-dashed border-hairline bg-cream/50" : "border-hairline bg-surface",
+              closed ? "border-dashed border-line bg-tile/50" : "border-line bg-surface",
             )}
           >
             <span className="w-24 text-sm font-semibold">{t(`weekday.${day}`)}</span>
@@ -53,7 +53,7 @@ export function HoursEditor({ branchId, initial }: { branchId: string; initial: 
                 type="checkbox"
                 checked={!closed}
                 onChange={(e) => setDay(day, e.target.checked ? [DEFAULT_INTERVAL] : [])}
-                className="size-5 accent-green-800"
+                className="size-5 accent-plum"
               />
               {closed ? t("closed") : t("open")}
             </label>

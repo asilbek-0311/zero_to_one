@@ -28,7 +28,7 @@ export function RequestsList({ requests, tableLabel, today, busy, onAccept, onCh
   return (
     <section
       aria-label={t("requests", { count: requests.length })}
-      className="flex max-h-[45%] shrink-0 flex-col gap-2 overflow-y-auto border-b border-gold/25 bg-gold-soft/70 p-3"
+      className="flex max-h-[45%] shrink-0 flex-col gap-2 overflow-y-auto border-b border-orchid/25 bg-orchid-note/70 p-3"
     >
       <h2 className="flex items-center gap-2 text-xs font-bold tracking-wide text-warning uppercase">
         <span className="admin-pulse size-2 rounded-full bg-warning" aria-hidden />
@@ -38,7 +38,7 @@ export function RequestsList({ requests, tableLabel, today, busy, onAccept, onCh
         const day = isoDate(r.startsAt);
         const label = tableLabel(r.tableId);
         return (
-          <article key={r.id} className="admin-fade-in flex flex-col gap-2 rounded-md border border-gold/30 bg-surface p-3">
+          <article key={r.id} className="admin-fade-in flex flex-col gap-2 rounded-md border border-orchid/30 bg-surface p-3">
             <div className="flex items-baseline justify-between gap-2">
               <span className="truncate text-[15px] font-semibold">{r.name ?? t("guest")}</span>
               <span className="shrink-0 text-[15px] font-semibold tabular">
@@ -110,7 +110,7 @@ export function ComingGoing({ coming, going, now, live, selectedId, tableLabel, 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="p-3 pb-2">
-        <div role="tablist" className="flex rounded-md bg-cream p-0.5">
+        <div role="tablist" className="flex rounded-md bg-tile p-0.5">
           {(["in", "out"] as const).map((key) => (
             <button
               key={key}
@@ -202,7 +202,7 @@ function BookingRow({ booking: b, mode, now, live, selected, table, onPick }: Ro
       aria-pressed={selected}
       className={cx(
         "flex min-h-16 w-full items-center gap-2.5 rounded-md border px-3 py-2 text-left transition-colors",
-        selected ? "border-green-800 bg-sage" : "border-hairline bg-surface hover:border-hairline-strong hover:bg-ivory",
+        selected ? "border-plum bg-orchid-soft" : "border-line bg-surface hover:border-line-strong hover:bg-canvas",
       )}
     >
       <span className="flex w-14 shrink-0 flex-col">

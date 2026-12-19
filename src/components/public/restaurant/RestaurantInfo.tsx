@@ -17,7 +17,7 @@ interface InfoProps {
   locale: PublicLocale;
 }
 
-const h2 = "font-display text-3xl leading-none font-semibold text-green-950";
+const h2 = "tracking-tight text-3xl leading-none font-semibold text-ink";
 
 export async function RestaurantAbout({ branch, locale }: InfoProps) {
   const t = await getTranslations("Restaurant");
@@ -31,7 +31,7 @@ export async function RestaurantAbout({ branch, locale }: InfoProps) {
       {branch.features.length > 0 && (
         <ul aria-label={t("features")} className="flex flex-wrap gap-2">
           {branch.features.map((f) => (
-            <li key={f} className="rounded-full bg-cream px-3.5 py-1.5 text-[13px] font-semibold text-ink">
+            <li key={f} className="rounded-full bg-tile px-3.5 py-1.5 text-[13px] font-semibold text-ink">
               {tx.has(`feature.${f}`) ? tx(`feature.${f}`) : f}
             </li>
           ))}
@@ -49,8 +49,8 @@ export async function RestaurantAbout({ branch, locale }: InfoProps) {
       )}
 
       {perks.length > 0 && (
-        <section aria-labelledby="perks-title" className="relative overflow-hidden rounded-[20px] bg-gold-soft px-5 py-5">
-          <h2 id="perks-title" className="text-xs font-bold tracking-[0.12em] text-gold-deep uppercase">
+        <section aria-labelledby="perks-title" className="relative overflow-hidden rounded-[20px] bg-orchid-note px-5 py-5">
+          <h2 id="perks-title" className="text-xs font-bold tracking-[0.12em] text-violet uppercase">
             {t("perksTitle")}
           </h2>
           <ul className="mt-3 flex flex-col gap-2.5">
@@ -62,7 +62,7 @@ export async function RestaurantAbout({ branch, locale }: InfoProps) {
               </li>
             ))}
           </ul>
-          <span aria-hidden="true" className="absolute -top-6 -right-3 font-display text-[120px] leading-none text-gold/15">
+          <span aria-hidden="true" className="absolute -top-6 -right-3 tracking-tight text-[120px] leading-none text-orchid/15">
             ✦
           </span>
         </section>
@@ -87,7 +87,7 @@ export async function RestaurantFacts({ branch, locale }: InfoProps) {
             key: "phone",
             label: t("phone"),
             value: (
-              <a href={`tel:${branch.phone.replace(/[^\d+]/g, "")}`} className="text-green-800 underline-offset-4 hover:underline">
+              <a href={`tel:${branch.phone.replace(/[^\d+]/g, "")}`} className="text-violet underline-offset-4 hover:underline">
                 {branch.phone}
               </a>
             ),
@@ -109,7 +109,7 @@ export async function RestaurantFacts({ branch, locale }: InfoProps) {
                 href={`https://instagram.com/${encodeURIComponent(branch.instagram)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-green-800 underline-offset-4 hover:underline"
+                className="text-violet underline-offset-4 hover:underline"
               >
                 @{branch.instagram}
               </a>
@@ -125,9 +125,9 @@ export async function RestaurantFacts({ branch, locale }: InfoProps) {
         <h2 id="facts-title" className={h2}>
           {t("facts")}
         </h2>
-        <dl className="mt-4 rounded-[18px] border border-hairline bg-surface px-4">
+        <dl className="mt-4 rounded-[18px] border border-line bg-surface px-4">
           {facts.map((f) => (
-            <div key={f.key} className="flex justify-between gap-4 border-b border-cream py-3 text-sm last:border-0">
+            <div key={f.key} className="flex justify-between gap-4 border-b border-line py-3 text-sm last:border-0">
               <dt className="text-muted">{f.label}</dt>
               <dd className="text-right font-semibold">{f.value}</dd>
             </div>
@@ -139,7 +139,7 @@ export async function RestaurantFacts({ branch, locale }: InfoProps) {
               href={`https://yandex.uz/maps/?pt=${geo.lng},${geo.lat}&z=17&l=map`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 items-center rounded-[12px] border border-hairline bg-surface px-4 text-sm font-semibold transition-colors hover:border-green-800"
+              className="flex h-11 items-center rounded-[12px] border border-line bg-surface px-4 text-sm font-semibold transition-colors hover:border-plum"
             >
               {t("yandexMaps")}
             </a>
@@ -147,7 +147,7 @@ export async function RestaurantFacts({ branch, locale }: InfoProps) {
               href={`https://www.google.com/maps/search/?api=1&query=${geo.lat},${geo.lng}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 items-center rounded-[12px] border border-hairline bg-surface px-4 text-sm font-semibold transition-colors hover:border-green-800"
+              className="flex h-11 items-center rounded-[12px] border border-line bg-surface px-4 text-sm font-semibold transition-colors hover:border-plum"
             >
               {t("googleMaps")}
             </a>
@@ -159,12 +159,12 @@ export async function RestaurantFacts({ branch, locale }: InfoProps) {
         <h2 id="hours-title" className={h2}>
           {t("hours")}
         </h2>
-        <table className="mt-4 w-full overflow-hidden rounded-[18px] border border-hairline bg-surface text-sm">
+        <table className="mt-4 w-full overflow-hidden rounded-[18px] border border-line bg-surface text-sm">
           <tbody>
             {WEEKDAYS.map((day) => {
               const intervals = branch.hours[day] ?? [];
               return (
-                <tr key={day} className="border-b border-cream last:border-0">
+                <tr key={day} className="border-b border-line last:border-0">
                   <th scope="row" className="px-4 py-2.5 text-left font-normal text-muted">
                     {tw(day)}
                   </th>
@@ -196,7 +196,7 @@ export async function BranchPicker({ branch }: { branch: BranchDetail }) {
         <li>
           <span
             aria-current="page"
-            className="flex h-11 items-center gap-2 rounded-full bg-green-800 px-4 text-sm font-semibold text-white"
+            className="flex h-11 items-center gap-2 rounded-full bg-plum px-4 text-sm font-semibold text-white"
           >
             {branch.district ?? branch.name}
             <span className="sr-only">({t("currentBranch")})</span>
@@ -206,7 +206,7 @@ export async function BranchPicker({ branch }: { branch: BranchDetail }) {
           <li key={s.slug}>
             <Link
               href={`/r/${s.slug}`}
-              className="flex h-11 items-center rounded-full border border-hairline bg-surface px-4 text-sm font-semibold transition-colors hover:border-green-800 hover:text-green-800"
+              className="flex h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold transition-colors hover:border-plum hover:text-violet"
             >
               {s.district ?? s.name}
             </Link>

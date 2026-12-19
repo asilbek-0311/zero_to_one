@@ -7,7 +7,7 @@ import type { AdminBookingStatus } from "@/lib/admin/types";
  * word as well, never colour alone.
  */
 export const TABLE_STATE_CLASS: Record<TableState, string> = {
-  free: "bg-surface border-hairline-strong",
+  free: "bg-surface border-line-strong",
   soon: "bg-warning-soft border-warning/70",
   booked: "bg-warning-soft border-warning/70 border-dashed",
   seated: "bg-success-soft border-success",
@@ -16,7 +16,7 @@ export const TABLE_STATE_CLASS: Record<TableState, string> = {
 };
 
 export const TABLE_STATE_DOT: Record<TableState, string> = {
-  free: "bg-surface border-hairline-strong",
+  free: "bg-surface border-line-strong",
   soon: "bg-warning-soft border-warning",
   booked: "bg-warning-soft border-warning border-dashed",
   seated: "bg-success-soft border-success",
@@ -27,12 +27,12 @@ export const TABLE_STATE_DOT: Record<TableState, string> = {
 export type ChipTone = "neutral" | "success" | "warning" | "alert" | "clearing" | "quiet";
 
 export const CHIP_TONE_CLASS: Record<ChipTone, string> = {
-  neutral: "bg-cream text-ink",
+  neutral: "bg-tile text-ink",
   success: "bg-success-soft text-success",
   warning: "bg-warning-soft text-warning",
   alert: "bg-alert-soft text-alert",
   clearing: "bg-clearing-soft text-clearing",
-  quiet: "bg-cream text-muted",
+  quiet: "bg-tile text-muted",
 };
 
 export const STATUS_TONE: Record<AdminBookingStatus, ChipTone> = {
@@ -51,19 +51,19 @@ export const STATUS_TONE: Record<AdminBookingStatus, ChipTone> = {
 /** Shared button looks. Touch targets are at least 44px (SPEC 8). */
 export const BUTTON = {
   primary:
-    "inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-green-800 px-4 text-base font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-green-950 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-muted/50",
+    "inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-plum px-4 text-base font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-plum-deep active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-muted/50",
   secondary:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-hairline bg-surface px-3 text-sm font-semibold text-ink transition-[background-color,border-color,transform] duration-150 hover:border-hairline-strong hover:bg-ivory active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-ink transition-[background-color,border-color,transform] duration-150 hover:border-line-strong hover:bg-canvas active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
   outline:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-green-800 bg-surface px-4 text-sm font-semibold text-green-800 transition-[background-color,transform] duration-150 hover:bg-green-100 active:scale-[0.98]",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-plum bg-surface px-4 text-sm font-semibold text-violet transition-[background-color,transform] duration-150 hover:bg-orchid-soft active:scale-[0.98]",
   danger:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-hairline bg-surface px-3 text-sm font-semibold text-alert transition-[background-color,border-color,transform] duration-150 hover:border-alert/40 hover:bg-alert-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-alert transition-[background-color,border-color,transform] duration-150 hover:border-alert/40 hover:bg-alert-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
   ghost:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold text-muted transition-colors duration-150 hover:bg-cream hover:text-ink",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold text-muted transition-colors duration-150 hover:bg-tile hover:text-ink",
 } as const;
 
 export const INPUT =
-  "min-h-11 w-full rounded-md border border-hairline bg-surface px-3 text-base text-ink outline-none transition-colors placeholder:text-muted/70 hover:border-hairline-strong focus-visible:border-green-800";
+  "min-h-11 w-full rounded-md border border-line bg-surface px-3 text-base text-ink outline-none transition-colors placeholder:text-muted/70 hover:border-line-strong focus-visible:border-plum";
 
 export const LABEL = "flex flex-col gap-1.5 text-sm font-semibold text-ink";
 

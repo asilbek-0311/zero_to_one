@@ -49,7 +49,7 @@ export function BranchSwitcher({ current, branches }: Props) {
         aria-expanded={open}
         aria-label={t("switchBranch")}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 items-center gap-2 rounded-md border border-hairline px-3 transition-colors hover:border-hairline-strong hover:bg-ivory"
+        className="flex h-11 items-center gap-2 rounded-md border border-line px-3 transition-colors hover:border-line-strong hover:bg-canvas"
       >
         <span className="flex flex-col items-start">{label}</span>
         <span aria-hidden className={cx("text-xs text-muted transition-transform", open && "rotate-180")}>
@@ -59,7 +59,7 @@ export function BranchSwitcher({ current, branches }: Props) {
       {open && (
         <div
           role="menu"
-          className="admin-fade-in fixed top-14 left-14 z-40 flex w-80 max-w-[calc(100vw-24px)] flex-col gap-0.5 rounded-md border border-hairline bg-surface p-2 shadow-[0_12px_32px_rgba(20,33,28,0.16)]"
+          className="admin-fade-in fixed top-14 left-14 z-40 flex w-80 max-w-[calc(100vw-24px)] flex-col gap-0.5 rounded-md border border-line bg-surface p-2 shadow-[0_12px_32px_rgba(20,33,28,0.16)]"
         >
           {branches.map((b) => (
             <Link
@@ -69,8 +69,8 @@ export function BranchSwitcher({ current, branches }: Props) {
               onClick={() => setOpen(false)}
               aria-current={b.id === current.id ? "true" : undefined}
               className={cx(
-                "flex flex-col gap-0.5 rounded-sm px-3 py-2.5 transition-colors hover:bg-ivory",
-                b.id === current.id && "bg-sage",
+                "flex flex-col gap-0.5 rounded-sm px-3 py-2.5 transition-colors hover:bg-canvas",
+                b.id === current.id && "bg-orchid-soft",
               )}
             >
               <span className="text-sm font-semibold">{b.restaurantName}</span>
@@ -80,7 +80,7 @@ export function BranchSwitcher({ current, branches }: Props) {
               </span>
             </Link>
           ))}
-          <Link href="/admin" className="mt-1 rounded-sm px-3 py-2 text-xs font-semibold text-green-800 hover:bg-ivory">
+          <Link href="/admin" className="mt-1 rounded-sm px-3 py-2 text-xs font-semibold text-violet hover:bg-canvas">
             {t("allBranches")}
           </Link>
         </div>

@@ -50,14 +50,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             role={toast.tone === "error" ? "alert" : "status"}
             className={cx(
               "admin-toast-in pointer-events-auto flex max-w-xl items-center gap-4 rounded-md border bg-surface py-2.5 pr-2.5 pl-4 text-sm font-medium shadow-[0_8px_24px_rgba(20,33,28,0.14)]",
-              toast.tone === "error" ? "border-alert/40 text-alert" : "border-hairline text-ink",
+              toast.tone === "error" ? "border-alert/40 text-alert" : "border-line text-ink",
             )}
           >
             <span>{toast.text}</span>
             <button
               type="button"
               onClick={() => setToast(null)}
-              className="h-9 rounded-sm bg-cream px-3 text-xs font-semibold text-ink hover:bg-hairline"
+              className="h-9 rounded-sm bg-tile px-3 text-xs font-semibold text-ink hover:bg-line"
             >
               OK
             </button>

@@ -9,8 +9,8 @@ interface FilterChipsProps {
 
 const chip =
   "flex h-10 shrink-0 items-center rounded-full border px-4 text-[13px] font-semibold whitespace-nowrap transition-colors duration-150";
-const on = "border-green-800 bg-green-800 text-white";
-const off = "border-hairline bg-surface text-ink hover:border-green-800/60 hover:bg-green-100/50";
+const on = "border-plum bg-plum text-white";
+const off = "border-line bg-surface text-ink hover:border-plum/60 hover:bg-orchid-soft/50";
 
 /** Cuisine and price filters as links: shareable, back-button friendly. */
 export async function FilterChips({ filters, cuisines }: FilterChipsProps) {
@@ -49,7 +49,7 @@ export async function FilterChips({ filters, cuisines }: FilterChipsProps) {
 
       <nav aria-label={t("price")} className="flex items-center gap-3">
         <span className="text-[11px] font-semibold tracking-[0.08em] text-muted uppercase">{t("price")}</span>
-        <ul className="flex rounded-full border border-hairline bg-surface p-0.5">
+        <ul className="flex rounded-full border border-line bg-surface p-0.5">
           {PRICE_LEVELS.map((level) => {
             const active = filters.price === level;
             return (
@@ -61,7 +61,7 @@ export async function FilterChips({ filters, cuisines }: FilterChipsProps) {
                   aria-label={`${t("price")}: ${t("priceUpTo", { level: tx(`price.${level}`) })}`}
                   title={tx(`price.${level}`)}
                   className={`flex h-9 min-w-11 items-center justify-center rounded-full px-2 text-[13px] font-semibold tracking-wider transition-colors ${
-                    active ? "bg-gold-deep text-white" : "text-muted hover:bg-gold-soft hover:text-gold-deep"
+                    active ? "bg-plum text-white" : "text-muted hover:bg-orchid-note hover:text-violet"
                   }`}
                 >
                   {"$".repeat(level)}

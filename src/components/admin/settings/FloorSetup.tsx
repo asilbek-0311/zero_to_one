@@ -75,10 +75,10 @@ export function FloorSetup({ branchId, zones, tables }: Props) {
       </Section>
 
       <Section id="tables" title={t("tablesTitle")} hint={t("tablesHint")}>
-        <div className="overflow-x-auto rounded-lg border border-hairline bg-surface">
+        <div className="overflow-x-auto rounded-lg border border-line bg-surface">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead className="text-xs text-muted">
-              <tr className="border-b border-hairline">
+              <tr className="border-b border-line">
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t("table.label")}</th>
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t("table.zone")}</th>
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t("table.seats")}</th>
@@ -89,13 +89,13 @@ export function FloorSetup({ branchId, zones, tables }: Props) {
             <tbody>
               {tables.map((table) =>
                 editing === table.id ? (
-                  <tr key={table.id} className="border-b border-hairline bg-ivory">
+                  <tr key={table.id} className="border-b border-line bg-canvas">
                     <td colSpan={5} className="p-3">
                       <TableForm branchId={branchId} zones={zones} table={table} onDone={() => setEditing(null)} />
                     </td>
                   </tr>
                 ) : (
-                  <tr key={table.id} className={cx("border-b border-hairline/60 last:border-b-0", !table.isActive && "text-muted")}>
+                  <tr key={table.id} className={cx("border-b border-line/60 last:border-b-0", !table.isActive && "text-muted")}>
                     <td className="px-3 py-2 font-bold">
                       {table.label} {!table.isActive && <Chip tone="quiet">{t("inactive")}</Chip>}
                     </td>
@@ -131,7 +131,7 @@ export function FloorSetup({ branchId, zones, tables }: Props) {
           {tables.length === 0 && <p className="p-6 text-center text-sm text-muted">{t("noTables")}</p>}
         </div>
         {editing === "new" ? (
-          <div className="mt-3 rounded-lg border border-hairline bg-ivory p-3">
+          <div className="mt-3 rounded-lg border border-line bg-canvas p-3">
             <TableForm branchId={branchId} zones={zones} table={null} onDone={() => setEditing(null)} />
           </div>
         ) : (
@@ -159,7 +159,7 @@ function ZoneRow({ zone, busy, armed, onSave, onDelete }: ZoneRowProps) {
   const dirty = name.trim() !== zone.name || sort !== zone.sort;
 
   return (
-    <li className="flex flex-wrap items-center gap-2 rounded-md border border-hairline bg-surface p-2">
+    <li className="flex flex-wrap items-center gap-2 rounded-md border border-line bg-surface p-2">
       <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} aria-label={t("zoneName")} className={cx(INPUT, "max-w-xs flex-1")} />
       <input
         type="number"

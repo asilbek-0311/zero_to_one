@@ -33,11 +33,11 @@ export async function BranchTopBar({ params }: Props) {
   ];
 
   return (
-    <header className="flex h-16 shrink-0 items-center gap-2 overflow-x-auto border-b border-hairline bg-surface px-3 md:gap-3 md:px-4">
+    <header className="flex h-16 shrink-0 items-center gap-2 overflow-x-auto border-b border-line bg-surface px-3 md:gap-3 md:px-4">
       <Link
         href="/admin"
         aria-label="Joyband"
-        className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-green-800 text-lg font-bold text-white transition-colors hover:bg-green-950"
+        className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-plum text-lg font-bold text-white transition-colors hover:bg-plum-deep"
       >
         J
       </Link>
@@ -59,9 +59,9 @@ export async function BranchTopBar({ params }: Props) {
 
 export function TopBarSkeleton() {
   return (
-    <div className="flex h-16 shrink-0 items-center gap-3 border-b border-hairline bg-surface px-4" aria-busy="true">
-      <div className="size-9 rounded-sm bg-green-800" />
-      <div className="h-11 w-44 animate-pulse rounded-md bg-cream" />
+    <div className="flex h-16 shrink-0 items-center gap-3 border-b border-line bg-surface px-4" aria-busy="true">
+      <div className="size-9 rounded-sm bg-plum" />
+      <div className="h-11 w-44 animate-pulse rounded-md bg-tile" />
     </div>
   );
 }

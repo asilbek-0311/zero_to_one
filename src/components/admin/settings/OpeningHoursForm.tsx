@@ -38,7 +38,7 @@ export function OpeningHoursForm({ branchId, initial }: { branchId: string; init
           return (
             <div
               key={day}
-              className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-hairline bg-surface px-3 py-2"
+              className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-line bg-surface px-3 py-2"
             >
               <span className="w-24 text-sm font-semibold">{t(`weekday.${day}`)}</span>
               <label className="flex min-h-11 items-center gap-2 text-sm">
@@ -46,7 +46,7 @@ export function OpeningHoursForm({ branchId, initial }: { branchId: string; init
                   type="checkbox"
                   checked={!closed}
                   onChange={(e) => setDay(day, e.target.checked ? [DEFAULT_INTERVAL] : [])}
-                  className="size-5 accent-green-800"
+                  className="size-5 accent-plum"
                 />
                 {closed ? t("closed") : t("open")}
               </label>

@@ -27,8 +27,8 @@ export function isKnown<T extends string>(list: readonly T[], value: string): va
   return (list as readonly string[]).includes(value);
 }
 
-/** Brand tones from the prototype, as Tailwind token classes. */
-const TONES = ["bg-green-800", "bg-green-950", "bg-gold-deep", "bg-green-600", "bg-gold"] as const;
+/** Tile colours from the design tokens, as Tailwind classes. */
+const TONES = ["bg-art-orchid", "bg-art-blue", "bg-art-teal", "bg-art-violet", "bg-plum"] as const;
 export type Tone = (typeof TONES)[number];
 
 /** Stable colour for a restaurant, so its cards and hero always match. */

@@ -27,8 +27,8 @@ export function TagPicker({ label, options, value, onChange }: Props) {
             <label
               key={o.value}
               className={cx(
-                "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-green-800",
-                on ? "border-green-800 bg-green-800 text-white" : "border-hairline bg-surface text-ink hover:border-hairline-strong",
+                "inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-violet",
+                on ? "border-plum bg-plum text-white" : "border-line bg-surface text-ink hover:border-line-strong",
               )}
             >
               <input

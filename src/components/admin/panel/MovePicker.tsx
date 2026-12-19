@@ -27,7 +27,7 @@ export function MovePicker({ booking, candidates, busy, onPick, onCancel }: Prop
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="rounded-md bg-sage px-3 py-2.5 text-sm font-semibold text-green-800">
+      <p className="rounded-md bg-orchid-soft px-3 py-2.5 text-sm font-semibold text-violet">
         {t("moveHint", { count: booking.partySize })}
       </p>
       {shown.length === 0 ? (
@@ -41,8 +41,8 @@ export function MovePicker({ booking, candidates, busy, onPick, onCancel }: Prop
                 disabled={busy}
                 onClick={() => onPick(table.id, !fits)}
                 className={cx(
-                  "flex h-16 w-full flex-col items-center justify-center rounded-md border-2 border-dashed bg-surface transition-[background-color,transform] hover:bg-sage active:scale-[0.97]",
-                  fits ? "border-green-800" : "border-warning",
+                  "flex h-16 w-full flex-col items-center justify-center rounded-md border-2 border-dashed bg-surface transition-[background-color,transform] hover:bg-orchid-soft active:scale-[0.97]",
+                  fits ? "border-plum" : "border-warning",
                 )}
               >
                 <span className="text-base font-bold">{table.label}</span>
@@ -59,7 +59,7 @@ export function MovePicker({ booking, candidates, busy, onPick, onCancel }: Prop
           type="checkbox"
           checked={override}
           onChange={(e) => setOverride(e.target.checked)}
-          className="size-5 accent-green-800"
+          className="size-5 accent-plum"
         />
         {t("ignoreSeats")}
       </label>

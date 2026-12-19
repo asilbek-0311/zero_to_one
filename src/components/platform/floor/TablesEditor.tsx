@@ -15,17 +15,17 @@ interface Props {
 }
 
 const CELL_INPUT =
-  "min-h-9 w-full rounded-sm border border-transparent bg-transparent px-2 text-sm outline-none hover:border-hairline focus-visible:border-green-800 focus-visible:bg-surface";
+  "min-h-9 w-full rounded-sm border border-transparent bg-transparent px-2 text-sm outline-none hover:border-line focus-visible:border-plum focus-visible:bg-surface";
 
 /** Spreadsheet-like table list: edit a row in place, save the row. Positions are arranged in the staff floor editor. */
 export function TablesEditor({ branchId, zones, tables }: Props) {
   const t = useTranslations("Platform.floor");
-  if (tables.length === 0) return <p className="rounded-md bg-cream px-4 py-3 text-sm text-muted">{t("noTables")}</p>;
+  if (tables.length === 0) return <p className="rounded-md bg-tile px-4 py-3 text-sm text-muted">{t("noTables")}</p>;
 
   return (
-    <div className="overflow-x-auto rounded-md border border-hairline bg-surface">
+    <div className="overflow-x-auto rounded-md border border-line bg-surface">
       <table className="w-full min-w-[640px] text-sm">
-        <thead className="border-b border-hairline bg-cream/50 text-left text-xs font-semibold tracking-wide text-muted uppercase">
+        <thead className="border-b border-line bg-tile/50 text-left text-xs font-semibold tracking-wide text-muted uppercase">
           <tr>
             <th scope="col" className="px-2 py-2">{t("label")}</th>
             <th scope="col" className="px-2 py-2">{t("zone")}</th>
@@ -68,7 +68,7 @@ function TableRow({ branchId, zones, table }: { branchId: string; zones: FloorZo
     row.isActive !== table.isActive;
 
   return (
-    <tr className={cx("border-b border-hairline last:border-0", !row.isActive && "text-muted", dirty && "bg-gold-soft/50")}>
+    <tr className={cx("border-b border-line last:border-0", !row.isActive && "text-muted", dirty && "bg-orchid-note/50")}>
       <td className="px-1 py-1">
         <input className={cx(CELL_INPUT, "font-semibold")} value={row.label} maxLength={12} aria-label={t("label")} onChange={(e) => set("label", e.target.value)} />
       </td>
@@ -95,7 +95,7 @@ function TableRow({ branchId, zones, table }: { branchId: string; zones: FloorZo
         </select>
       </td>
       <td className="px-2 py-1">
-        <input type="checkbox" className="size-5 accent-green-800" checked={row.isActive} aria-label={t("active")} onChange={(e) => set("isActive", e.target.checked)} />
+        <input type="checkbox" className="size-5 accent-plum" checked={row.isActive} aria-label={t("active")} onChange={(e) => set("isActive", e.target.checked)} />
       </td>
       <td className="px-1 py-1 text-right whitespace-nowrap">
         {dirty && (

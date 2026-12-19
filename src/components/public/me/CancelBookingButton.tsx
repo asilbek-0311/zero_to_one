@@ -38,7 +38,7 @@ export function CancelBookingButton({ bookingId }: { bookingId: string }) {
             type="button"
             onClick={() => setAsking(false)}
             disabled={pending}
-            className={`${base} border border-hairline bg-surface hover:border-green-800`}
+            className={`${base} border border-line bg-surface hover:border-plum`}
           >
             {t("cancelNo")}
           </button>
@@ -47,7 +47,7 @@ export function CancelBookingButton({ bookingId }: { bookingId: string }) {
         <button
           type="button"
           onClick={() => setAsking(true)}
-          className={`${base} w-fit border border-hairline bg-surface text-ink hover:border-alert hover:text-alert`}
+          className={`${base} w-fit border border-line bg-surface text-ink hover:border-alert hover:text-alert`}
         >
           {t("cancel")}
         </button>

@@ -46,10 +46,10 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
   return (
     <Section id="team" title={t("title")} hint={t("hint")}>
       <div className="flex flex-col gap-5">
-        <div className="overflow-x-auto rounded-lg border border-hairline bg-surface">
+        <div className="overflow-x-auto rounded-lg border border-line bg-surface">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead className="text-xs text-muted">
-              <tr className="border-b border-hairline">
+              <tr className="border-b border-line">
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t("col.member")}</th>
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t("col.role")}</th>
                 <th scope="col" className="px-3 py-2.5 font-semibold">{t("col.scope")}</th>
@@ -62,7 +62,7 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
                 const editable = m.role !== "owner" && m.userId !== currentUserId;
                 const nextStatus = m.status === "disabled" ? "active" : "disabled";
                 return (
-                  <tr key={m.id} className={cx("border-b border-hairline/60 last:border-b-0", m.status === "disabled" && "text-muted")}>
+                  <tr key={m.id} className={cx("border-b border-line/60 last:border-b-0", m.status === "disabled" && "text-muted")}>
                     <td className="px-3 py-2.5">
                       <span className="font-semibold">{m.name}</span>
                       {m.telegramUsername && <span className="ml-2 text-xs text-muted">@{m.telegramUsername}</span>}
@@ -97,7 +97,7 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
         </div>
 
         <form
-          className="flex flex-col gap-3 rounded-lg border border-hairline bg-ivory p-4"
+          className="flex flex-col gap-3 rounded-lg border border-line bg-canvas p-4"
           onSubmit={(e) => {
             e.preventDefault();
             run(
@@ -143,8 +143,8 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
           </div>
 
           {inviteUrl && (
-            <div className="mt-1 flex flex-col gap-2 rounded-md border border-green-800/30 bg-sage p-3">
-              <p className="text-xs font-semibold text-green-800">{t("shareHint")}</p>
+            <div className="mt-1 flex flex-col gap-2 rounded-md border border-plum/30 bg-orchid-soft p-3">
+              <p className="text-xs font-semibold text-violet">{t("shareHint")}</p>
               <div className="flex flex-wrap gap-2">
                 <input
                   readOnly
@@ -168,7 +168,7 @@ export function TeamSection({ branchId, currentUserId, team }: Props) {
               {team.invites.map((inv) => (
                 <li
                   key={inv.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-hairline bg-surface px-3 py-2 text-sm"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 py-2 text-sm"
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <Chip tone="warning">{tr(inv.role)}</Chip>

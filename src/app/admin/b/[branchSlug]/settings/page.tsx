@@ -40,7 +40,7 @@ async function Settings({ params }: PageProps<"/admin/b/[branchSlug]/settings">)
     <div className="min-h-0 flex-1 overflow-y-auto">
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-6 md:px-8">
         <header>
-          <p className="text-sm font-semibold tracking-wide text-gold-deep uppercase">{access.branch.restaurantName}</p>
+          <p className="text-sm font-semibold tracking-wide text-violet uppercase">{access.branch.restaurantName}</p>
           <h1 className="text-3xl font-bold">{t("settings.title", { branch: access.branch.name })}</h1>
         </header>
         {profile && <ProfileSection access={access} data={profile} taxonomy={taxonomyLabels(locale)} t={t} />}

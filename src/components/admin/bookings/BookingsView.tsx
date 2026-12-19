@@ -85,7 +85,7 @@ export function BookingsView({ branchId, filters, today, serverNow, rows, dayBoo
               aria-current={d === filters.date ? "date" : undefined}
               className={cx(
                 "flex h-14 w-16 shrink-0 flex-col items-center justify-center rounded-md border transition-colors",
-                d === filters.date ? "border-green-800 bg-green-800 text-white" : "border-hairline bg-surface hover:bg-ivory",
+                d === filters.date ? "border-plum bg-plum text-white" : "border-line bg-surface hover:bg-canvas",
               )}
             >
               <span className="text-xs capitalize">{d === today ? tf("today") : format.dateTime(noon(d), { weekday: "short" })}</span>
@@ -138,10 +138,10 @@ export function BookingsView({ branchId, filters, today, serverNow, rows, dayBoo
         </span>
       </p>
 
-      <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-hairline bg-surface">
+      <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-line bg-surface">
         <table className="w-full min-w-[760px] border-collapse text-left text-sm">
           <thead className="sticky top-0 z-10 bg-surface text-xs font-semibold text-muted">
-            <tr className="border-b border-hairline">
+            <tr className="border-b border-line">
               {["time", "guest", "phone", "guests", "table", "source", "status"].map((h) => (
                 <th key={h} scope="col" className="px-4 py-3 font-semibold">
                   {t(`col.${h}`)}
@@ -157,8 +157,8 @@ export function BookingsView({ branchId, filters, today, serverNow, rows, dayBoo
                   key={b.id}
                   onClick={() => setSelected(b.id)}
                   className={cx(
-                    "cursor-pointer border-b border-hairline/60 transition-colors last:border-b-0 hover:bg-ivory",
-                    selected === b.id && "bg-sage",
+                    "cursor-pointer border-b border-line/60 transition-colors last:border-b-0 hover:bg-canvas",
+                    selected === b.id && "bg-orchid-soft",
                   )}
                 >
                   <td className="px-4 py-3 font-semibold tabular">{hhmm(b.startsAt)}</td>

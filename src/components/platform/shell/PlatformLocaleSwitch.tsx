@@ -31,7 +31,7 @@ export function PlatformLocaleSwitch({ current }: { current: AdminLocale }) {
           }
           className={cx(
             "h-8 rounded-sm px-2.5 text-xs font-semibold transition-colors",
-            locale === current ? "bg-ivory text-green-950" : "text-ivory/70 hover:text-ivory",
+            locale === current ? "bg-canvas text-ink" : "text-white/70 hover:text-white",
           )}
         >
           {LABEL[locale]}

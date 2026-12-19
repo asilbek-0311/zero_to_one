@@ -16,7 +16,7 @@ interface SearchFormProps {
 const TIMES = ["12:00", "13:00", "14:00", "18:00", "19:00", "20:00", "21:00", "22:00"];
 
 const field =
-  "h-12 w-full rounded-[14px] border border-hairline bg-surface px-3.5 text-[15px] text-ink transition-colors hover:border-green-600/50 focus-visible:border-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800/25";
+  "h-12 w-full rounded-[14px] border border-line bg-surface px-3.5 text-[15px] text-ink transition-colors hover:border-plum/50 focus-visible:border-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/25";
 const label = "text-[11px] font-semibold tracking-[0.08em] text-muted uppercase";
 
 /**
@@ -31,7 +31,7 @@ export async function SearchForm({ locale, filters, dates, maxParty = 12 }: Sear
       role="search"
       action={`/${locale}`}
       method="get"
-      className="grid gap-3 rounded-[22px] border border-hairline bg-surface p-3 shadow-[0_18px_50px_-24px_rgb(12_43_34/0.45)] md:grid-cols-[minmax(0,2.2fr)_repeat(3,minmax(0,1fr))_auto] md:items-end md:p-4"
+      className="grid gap-3 rounded-[22px] border border-line bg-surface p-3 shadow-[0_18px_50px_-24px_rgb(12_43_34/0.45)] md:grid-cols-[minmax(0,2.2fr)_repeat(3,minmax(0,1fr))_auto] md:items-end md:p-4"
     >
       <div className="flex flex-col gap-1.5">
         <label htmlFor="q" className={label}>
@@ -113,7 +113,7 @@ export async function SearchForm({ locale, filters, dates, maxParty = 12 }: Sear
 
       <button
         type="submit"
-        className="h-12 rounded-[14px] bg-green-800 px-6 text-[15px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-green-950 active:scale-[0.98]"
+        className="h-12 rounded-[14px] bg-plum px-6 text-[15px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-plum-deep active:scale-[0.98]"
       >
         {t("submit")}
       </button>

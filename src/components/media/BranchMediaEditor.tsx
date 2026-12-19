@@ -31,9 +31,9 @@ interface BranchMediaEditorProps {
 
 function Block({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 border-t border-hairline pt-5 first:border-0 first:pt-0">
+    <section className="flex flex-col gap-3 border-t border-line pt-5 first:border-0 first:pt-0">
       <div className="flex flex-col gap-0.5">
-        <h3 className="text-sm font-bold tracking-wide text-gold-deep uppercase">{title}</h3>
+        <h3 className="text-sm font-bold tracking-wide text-violet uppercase">{title}</h3>
         {hint && <p className="text-xs leading-relaxed text-muted">{hint}</p>}
       </div>
       {children}
@@ -76,7 +76,7 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
 
   const single = (kind: Exclude<ImageKind, "photo">, url: string | null, aspect: string, alt: string) => (
     <div className="grid gap-3 sm:grid-cols-[minmax(0,240px)_1fr] sm:items-start">
-      <div className={cx("relative overflow-hidden rounded-md border border-hairline bg-cream", aspect)}>
+      <div className={cx("relative overflow-hidden rounded-md border border-line bg-tile", aspect)}>
         {url ? (
           <MediaImage src={url} alt={alt} fill sizes="240px" className="object-cover" />
         ) : (
@@ -113,7 +113,7 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
           <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {media.photos.map((url, i) => (
               <li key={url} className="flex flex-col gap-1.5">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-hairline bg-cream">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-line bg-tile">
                   <MediaImage
                     src={url}
                     alt={t("photoAlt", { name: branchName, n: i + 1 })}
@@ -121,7 +121,7 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
                     sizes="(min-width: 1024px) 200px, 45vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-1.5 left-1.5 rounded-sm bg-ink/70 px-1.5 text-xs font-semibold text-ivory tabular-nums">
+                  <span className="absolute top-1.5 left-1.5 rounded-sm bg-ink/70 px-1.5 text-xs font-semibold text-white tabular-nums">
                     {i + 1}
                   </span>
                 </div>
@@ -170,7 +170,7 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
       <Block title={t("menu")} hint={t("menuHint")}>
         {media.menuUrl && !menuIsImage ? (
           <div className="flex flex-col gap-2">
-            <a href={media.menuUrl} target="_blank" rel="noreferrer" className="truncate text-sm font-semibold text-green-800 underline">
+            <a href={media.menuUrl} target="_blank" rel="noreferrer" className="truncate text-sm font-semibold text-violet underline">
               {media.menuUrl}
             </a>
             <ImageUploader branchId={branchId} kind="menu" label={t("replace")} disabled={pending} />

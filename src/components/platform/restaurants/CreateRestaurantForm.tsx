@@ -40,7 +40,7 @@ export function CreateRestaurantForm() {
     <form
       onSubmit={submit}
       aria-labelledby="create-restaurant"
-      className="flex flex-col gap-4 rounded-lg border border-hairline bg-surface p-5 shadow-[0_10px_30px_rgba(20,33,28,0.05)]"
+      className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5 shadow-[0_10px_30px_rgba(20,33,28,0.05)]"
     >
       <div className="flex flex-col gap-1">
         <h2 id="create-restaurant" className="text-lg font-bold">
@@ -72,7 +72,7 @@ export function CreateRestaurantForm() {
           type="checkbox"
           checked={isDemo}
           onChange={(e) => setIsDemo(e.target.checked)}
-          className="size-5 accent-green-800"
+          className="size-5 accent-plum"
         />
         {t("demo")}
       </label>

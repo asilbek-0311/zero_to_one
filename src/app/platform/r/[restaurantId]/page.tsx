@@ -55,11 +55,11 @@ async function RestaurantDetail({ params }: PageProps<"/platform/r/[restaurantId
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-8 md:px-8">
         <header className="flex flex-wrap items-end justify-between gap-5">
           <div className="flex flex-col gap-2">
-            <p className="flex items-center gap-2 text-sm font-semibold tracking-wide text-gold-deep uppercase">
+            <p className="flex items-center gap-2 text-sm font-semibold tracking-wide text-violet uppercase">
               {t("restaurant.eyebrow")}
               {restaurant.isDemo && <Chip tone="clearing">{t("list.demoBadge")}</Chip>}
             </p>
-            <h1 className="font-display text-5xl leading-none font-semibold">{restaurant.name}</h1>
+            <h1 className="tracking-tight text-5xl leading-none font-semibold">{restaurant.name}</h1>
             <p className="font-mono text-sm text-muted">{restaurant.slug}</p>
           </div>
           <div className="flex flex-col items-start gap-2 md:items-end">
@@ -75,23 +75,23 @@ async function RestaurantDetail({ params }: PageProps<"/platform/r/[restaurantId
         <Section id="branches" title={t("branches.title")} hint={t("branches.hint")}>
           <div className="flex flex-col gap-3">
             {branchRows.length === 0 ? (
-              <p className="rounded-md bg-cream px-4 py-3 text-sm text-muted">{t("branches.empty")}</p>
+              <p className="rounded-md bg-tile px-4 py-3 text-sm text-muted">{t("branches.empty")}</p>
             ) : (
-              <ul className="divide-y divide-hairline overflow-hidden rounded-md border border-hairline bg-surface">
+              <ul className="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface">
                 {branchRows.map((b) => (
                   <li key={b.id}>
                     <Link
                       href={`/platform/r/${restaurant.id}/b/${b.id}`}
-                      className="group flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:bg-ivory"
+                      className="group flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:bg-canvas"
                     >
                       <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="font-semibold group-hover:text-green-800">{b.name}</span>
+                        <span className="font-semibold group-hover:text-violet">{b.name}</span>
                         <span className="font-mono text-xs text-muted">/r/{b.slug}</span>
                       </span>
                       <span className="text-sm text-muted">{[b.district, b.city].filter(Boolean).join(", ")}</span>
                       {!b.hasStaffChat && <Chip tone="warning">{t("branches.noStaffChat")}</Chip>}
                       <StatusChip status={b.status} label={t(`status.${b.status}`)} />
-                      <span aria-hidden className="text-green-800 transition-transform duration-200 group-hover:translate-x-1">
+                      <span aria-hidden className="text-violet transition-transform duration-200 group-hover:translate-x-1">
                         →
                       </span>
                     </Link>

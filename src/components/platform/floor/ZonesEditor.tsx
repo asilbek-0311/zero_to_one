@@ -75,9 +75,9 @@ function ZoneRow({ zone, count, disabled, onSave, onDelete }: RowProps) {
   const [name, setName] = useState(zone.name);
   const dirty = name.trim() !== zone.name && name.trim() !== "";
   return (
-    <li className="flex items-center gap-2 rounded-md border border-hairline bg-surface px-2 py-1">
+    <li className="flex items-center gap-2 rounded-md border border-line bg-surface px-2 py-1">
       <input
-        className="min-h-10 min-w-0 flex-1 rounded-sm bg-transparent px-2 text-sm font-semibold outline-none focus-visible:bg-ivory"
+        className="min-h-10 min-w-0 flex-1 rounded-sm bg-transparent px-2 text-sm font-semibold outline-none focus-visible:bg-canvas"
         value={name}
         onChange={(e) => setName(e.target.value)}
         aria-label={t("zoneName")}

@@ -25,18 +25,18 @@ export function SlugField({ value, onChange, onReset, prefix }: Props) {
         <span className="flex items-center justify-between">
           {t("label")}
           {onReset && (
-            <button type="button" onClick={onReset} className="text-xs font-semibold text-green-800 hover:underline">
+            <button type="button" onClick={onReset} className="text-xs font-semibold text-violet hover:underline">
               {t("fromName")}
             </button>
           )}
         </span>
         <span
           className={cx(
-            "flex items-center overflow-hidden rounded-md border bg-surface focus-within:border-green-800",
-            valid ? "border-hairline" : "border-alert",
+            "flex items-center overflow-hidden rounded-md border bg-surface focus-within:border-plum",
+            valid ? "border-line" : "border-alert",
           )}
         >
-          {prefix && <span className="shrink-0 bg-cream px-2.5 py-2.5 font-mono text-xs text-muted">{prefix}</span>}
+          {prefix && <span className="shrink-0 bg-tile px-2.5 py-2.5 font-mono text-xs text-muted">{prefix}</span>}
           <input
             className={cx(INPUT, "min-w-0 rounded-none border-0 font-mono text-sm")}
             value={value}

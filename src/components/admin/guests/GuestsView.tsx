@@ -44,9 +44,9 @@ export function GuestsView({ branchId, q, guests, canSeeSpend, limited }: Props)
         </form>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-hairline bg-surface">
+      <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-line bg-surface">
         <div className="min-w-[760px]">
-          <div className={cx("sticky top-0 z-10 grid gap-3 border-b border-hairline bg-surface px-4 py-3 text-xs font-semibold text-muted", cols)}>
+          <div className={cx("sticky top-0 z-10 grid gap-3 border-b border-line bg-surface px-4 py-3 text-xs font-semibold text-muted", cols)}>
             <span>{t("col.guest")}</span>
             <span>{t("col.phone")}</span>
             <span>{t("col.visits")}</span>
@@ -62,9 +62,9 @@ export function GuestsView({ branchId, q, guests, canSeeSpend, limited }: Props)
                   onClick={() => setSelected(g.id)}
                   aria-pressed={selected === g.id}
                   className={cx(
-                    "grid min-h-13 w-full items-center gap-3 border-b border-hairline/60 px-4 py-2 text-left text-sm transition-colors hover:bg-ivory",
+                    "grid min-h-13 w-full items-center gap-3 border-b border-line/60 px-4 py-2 text-left text-sm transition-colors hover:bg-canvas",
                     cols,
-                    selected === g.id && "bg-sage",
+                    selected === g.id && "bg-orchid-soft",
                   )}
                 >
                   <span className="flex min-w-0 items-center gap-2 font-semibold">

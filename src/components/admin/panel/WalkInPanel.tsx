@@ -91,7 +91,7 @@ export function WalkInPanel({ tables, bookings, rules, now, table, busy, onSeat,
                     onClick={() => setPicked(c.id)}
                     className={cx(
                       "flex min-h-12 min-w-16 flex-col items-center justify-center rounded-md border px-3 transition-colors",
-                      picked === c.id ? "border-green-800 bg-green-800 text-white" : "border-hairline bg-surface hover:bg-ivory",
+                      picked === c.id ? "border-plum bg-plum text-white" : "border-line bg-surface hover:bg-canvas",
                       !ok && picked !== c.id && "border-warning",
                     )}
                   >
@@ -110,7 +110,7 @@ export function WalkInPanel({ tables, bookings, rules, now, table, busy, onSeat,
         </p>
       )}
       <label className="flex min-h-11 items-center gap-3 text-sm">
-        <input type="checkbox" checked={override} onChange={(e) => setOverride(e.target.checked)} className="size-5 accent-green-800" />
+        <input type="checkbox" checked={override} onChange={(e) => setOverride(e.target.checked)} className="size-5 accent-plum" />
         {t("ignoreSeats")}
       </label>
       <label className={LABEL}>

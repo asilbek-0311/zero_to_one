@@ -26,14 +26,14 @@ export function PartyPicker({ value, onChange, max = 40 }: Props) {
             onClick={() => onChange(n)}
             className={cx(
               "h-13 rounded-md border text-lg font-semibold transition-[background-color,border-color,transform] active:scale-[0.96]",
-              value === n ? "border-green-800 bg-green-800 text-white" : "border-hairline bg-surface hover:border-hairline-strong hover:bg-ivory",
+              value === n ? "border-plum bg-plum text-white" : "border-line bg-surface hover:border-line-strong hover:bg-canvas",
             )}
           >
             {n}
           </button>
         ))}
       </div>
-      <div className="flex items-center justify-between rounded-md bg-ivory px-3 py-1.5">
+      <div className="flex items-center justify-between rounded-md bg-canvas px-3 py-1.5">
         <span className="text-sm text-muted">{t("more")}</span>
         <span className="flex items-center gap-2">
           <button
@@ -41,7 +41,7 @@ export function PartyPicker({ value, onChange, max = 40 }: Props) {
             aria-label={t("fewer")}
             disabled={current <= 1}
             onClick={() => onChange(Math.max(1, current - 1))}
-            className="size-11 rounded-md border border-hairline bg-surface text-xl disabled:opacity-40"
+            className="size-11 rounded-md border border-line bg-surface text-xl disabled:opacity-40"
           >
             −
           </button>
@@ -51,7 +51,7 @@ export function PartyPicker({ value, onChange, max = 40 }: Props) {
             aria-label={t("moreOne")}
             disabled={current >= max}
             onClick={() => onChange(Math.min(max, current + 1))}
-            className="size-11 rounded-md border border-hairline bg-surface text-xl disabled:opacity-40"
+            className="size-11 rounded-md border border-line bg-surface text-xl disabled:opacity-40"
           >
             +
           </button>

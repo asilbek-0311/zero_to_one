@@ -34,10 +34,10 @@ export function InviteLinkCard({ invite, onClose }: { invite: CreatedInvite; onC
   }
 
   return (
-    <div role="status" className="admin-fade-in flex flex-col gap-3 rounded-md border border-green-800/30 bg-sage p-4">
+    <div role="status" className="admin-fade-in flex flex-col gap-3 rounded-md border border-plum/30 bg-orchid-soft p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <p className="text-sm font-bold text-green-800">{t("linkTitle")}</p>
+          <p className="text-sm font-bold text-violet">{t("linkTitle")}</p>
           <p className="text-xs text-muted">
             {t("expires", { date: formatDateTime(invite.expiresAt, locale, ADMIN_TIME_ZONE) })} · {t("linkOnce")}
           </p>
@@ -52,7 +52,7 @@ export function InviteLinkCard({ invite, onClose }: { invite: CreatedInvite; onC
           value={invite.url}
           onFocus={(e) => e.currentTarget.select()}
           aria-label={t("linkTitle")}
-          className="min-h-11 min-w-0 flex-1 rounded-md border border-hairline bg-surface px-3 font-mono text-sm"
+          className="min-h-11 min-w-0 flex-1 rounded-md border border-line bg-surface px-3 font-mono text-sm"
         />
         <button type="button" onClick={copy} className={BUTTON.outline}>
           {copied === "ok" ? t("copied") : copied === "failed" ? t("copyFailed") : t("copy")}

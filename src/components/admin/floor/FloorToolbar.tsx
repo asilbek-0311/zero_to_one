@@ -57,7 +57,7 @@ export function FloorToolbar({ base, date, today, window, at, live, view, onAt, 
         <label htmlFor="floor-time" className="sr-only">
           {t("time")}
         </label>
-        <output htmlFor="floor-time" className={cx("w-14 text-xl font-semibold tabular", !live && "text-green-800")}>
+        <output htmlFor="floor-time" className={cx("w-14 text-xl font-semibold tabular", !live && "text-violet")}>
           {hhmm(at)}
         </output>
         <input
@@ -68,7 +68,7 @@ export function FloorToolbar({ base, date, today, window, at, live, view, onAt, 
           step={STEP_MINUTES * 60_000}
           value={Math.min(Math.max(at, window.start), window.end)}
           onChange={(e) => onAt(Number(e.target.value))}
-          className="h-11 flex-1 cursor-pointer accent-green-800"
+          className="h-11 flex-1 cursor-pointer accent-plum"
         />
         {isToday && (
           <button
@@ -86,7 +86,7 @@ export function FloorToolbar({ base, date, today, window, at, live, view, onAt, 
         )}
       </div>
 
-      <div role="group" aria-label={t("view")} className="flex rounded-md bg-cream p-0.5">
+      <div role="group" aria-label={t("view")} className="flex rounded-md bg-tile p-0.5">
         {(["map", "timeline"] as const).map((v) => (
           <button
             key={v}

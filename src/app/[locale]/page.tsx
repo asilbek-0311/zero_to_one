@@ -27,16 +27,16 @@ export default function HomePage({ params, searchParams }: PageProps<"/[locale]"
 
   return (
     <main className="pb-8">
-      <section aria-labelledby="home-title" className="bg-green-950 text-ivory" style={{ backgroundImage: HERO_GLOW }}>
+      <section aria-labelledby="home-title" className="bg-plum text-white" style={{ backgroundImage: HERO_GLOW }}>
         <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 pt-12 pb-24 md:px-8 md:pt-20 md:pb-28">
-          <p className="text-xs font-semibold tracking-[0.18em] text-gold-soft/90 uppercase">{t("eyebrow")}</p>
+          <p className="text-xs font-semibold tracking-[0.18em] text-orchid-soft/90 uppercase">{t("eyebrow")}</p>
           <h1
             id="home-title"
-            className="max-w-3xl font-display text-[clamp(3.25rem,2rem+6vw,7rem)] leading-[0.9] font-semibold tracking-tight"
+            className="max-w-3xl tracking-tight text-[clamp(3.25rem,2rem+6vw,7rem)] leading-[0.9] font-semibold tracking-tight"
           >
             {t("headline")}
           </h1>
-          <p className="max-w-xl text-base leading-relaxed text-green-100/85 md:text-lg">{t("subline")}</p>
+          <p className="max-w-xl text-base leading-relaxed text-white/85 md:text-lg">{t("subline")}</p>
         </div>
       </section>
 
@@ -45,8 +45,8 @@ export default function HomePage({ params, searchParams }: PageProps<"/[locale]"
           <Discovery locale={locale as PublicLocale} searchParams={searchParams} />
         </Suspense>
 
-        <section aria-labelledby="seo-title" className="mt-20 grid gap-4 border-t border-hairline pt-10 md:grid-cols-[1fr_2fr]">
-          <h2 id="seo-title" className="font-display text-3xl leading-tight font-semibold text-green-950">
+        <section aria-labelledby="seo-title" className="mt-20 grid gap-4 border-t border-line pt-10 md:grid-cols-[1fr_2fr]">
+          <h2 id="seo-title" className="tracking-tight text-3xl leading-tight font-semibold text-ink">
             {t("seoTitle")}
           </h2>
           <p className="max-w-2xl text-[15px] leading-relaxed text-muted">{t("seoBody")}</p>

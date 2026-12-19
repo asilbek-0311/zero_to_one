@@ -23,7 +23,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
             aria-current={active ? "page" : undefined}
             className={cx(
               "flex h-11 items-center rounded-sm px-3 text-sm font-semibold transition-colors",
-              active ? "bg-cream text-ink" : "text-muted hover:bg-ivory hover:text-ink",
+              active ? "bg-tile text-ink" : "text-muted hover:bg-canvas hover:text-ink",
             )}
           >
             {item.label}

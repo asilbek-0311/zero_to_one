@@ -100,22 +100,22 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
           <div className="mx-auto flex min-h-[300px] max-w-[1200px] flex-col justify-between gap-10 px-5 pt-6 pb-8 md:min-h-[400px] md:px-8 md:pb-12">
             <Link
               href="/"
-              className="flex h-11 w-fit items-center gap-2 rounded-full bg-ivory/90 px-4 text-sm font-semibold text-ink transition-colors hover:bg-ivory"
+              className="flex h-11 w-fit items-center gap-2 rounded-full bg-canvas/90 px-4 text-sm font-semibold text-ink transition-colors hover:bg-canvas"
             >
               <span aria-hidden="true">←</span> {t("back")}
             </Link>
-            <div className="flex flex-col gap-3 text-ivory">
+            <div className="flex flex-col gap-3 text-white">
               {branch.isDemo && (
-                <span className="w-fit rounded-full border border-ivory/40 px-3 py-1 text-[11px] font-bold tracking-[0.1em] uppercase">
+                <span className="w-fit rounded-full border border-white/40 px-3 py-1 text-[11px] font-bold tracking-[0.1em] uppercase">
                   {t("demo")}
                 </span>
               )}
-              <h1 id="restaurant-title" className="max-w-3xl font-display text-[clamp(2.75rem,1.6rem+5vw,5.5rem)] leading-[0.92] font-semibold">
+              <h1 id="restaurant-title" className="max-w-3xl tracking-tight text-[clamp(2.75rem,1.6rem+5vw,5.5rem)] leading-[0.92] font-semibold">
                 {branch.name}
               </h1>
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-ivory/85">
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-white/85">
                 <span>{meta}</span>
-                {branch.rating && <span className="font-semibold text-gold-soft tabular">★ {branch.rating}</span>}
+                {branch.rating && <span className="font-semibold text-orchid-soft tabular">★ {branch.rating}</span>}
               </p>
             </div>
           </div>
@@ -123,7 +123,7 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
 
         <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-10 px-5 pt-8 md:px-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_400px]">
           <div className="flex flex-col gap-8 lg:col-start-1">
-            {branch.isDemo && <p className="rounded-[14px] bg-cream px-4 py-3 text-sm text-muted">{t("demoNote")}</p>}
+            {branch.isDemo && <p className="rounded-[14px] bg-tile px-4 py-3 text-sm text-muted">{t("demoNote")}</p>}
             <PhotoGallery
               photos={branch.photos}
               labels={{
@@ -144,9 +144,9 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
           <aside
             id="book"
             aria-labelledby="book-title"
-            className="scroll-mt-20 rounded-[24px] border border-hairline bg-surface p-5 shadow-[0_30px_60px_-40px_rgb(12_43_34/0.6)] lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
+            className="scroll-mt-20 rounded-[24px] border border-line bg-surface p-5 shadow-[0_30px_60px_-40px_rgb(12_43_34/0.6)] lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
           >
-            <h2 id="book-title" className="mb-5 font-display text-[34px] leading-none font-semibold text-green-950">
+            <h2 id="book-title" className="mb-5 tracking-tight text-[34px] leading-none font-semibold text-ink">
               {tb("title")}
             </h2>
             <Suspense fallback={<BookingSectionSkeleton label={tb("loadingSlots")} />}>
@@ -159,10 +159,10 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
           </div>
         </div>
 
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-hairline bg-ivory/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-canvas/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
           <a
             href="#book"
-            className="flex h-13 items-center justify-center rounded-[14px] bg-green-800 text-base font-semibold text-white transition-colors hover:bg-green-950"
+            className="flex h-13 items-center justify-center rounded-[14px] bg-plum text-base font-semibold text-white transition-colors hover:bg-plum-deep"
           >
             {t("bookCta")}
           </a>

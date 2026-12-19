@@ -22,7 +22,7 @@ interface DetailsFormProps {
 }
 
 const input =
-  "h-12 w-full rounded-[12px] border border-hairline bg-surface px-3.5 text-base transition-colors placeholder:text-muted/80 hover:border-green-600/50 focus-visible:border-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800/25";
+  "h-12 w-full rounded-[12px] border border-line bg-surface px-3.5 text-base transition-colors placeholder:text-muted/80 hover:border-plum/50 focus-visible:border-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/25";
 
 /** Step 2 of the web flow: name, occasion and note. No phone: Telegram verifies it. */
 export function DetailsForm({
@@ -51,12 +51,12 @@ export function DetailsForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5 border-t border-hairline pt-6" aria-labelledby="details-title">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5 border-t border-line pt-6" aria-labelledby="details-title">
       <div className="flex flex-col gap-0.5">
         <h3 id="details-title" className="text-[15px] font-semibold">
           {t("details")}
         </h3>
-        <span className="text-sm font-semibold text-green-800 tabular">{summary}</span>
+        <span className="text-sm font-semibold text-violet tabular">{summary}</span>
       </div>
 
       <div className="flex flex-col gap-1.5">
@@ -82,8 +82,8 @@ export function DetailsForm({
             return (
               <label
                 key={o.key || "none"}
-                className={`flex h-10 cursor-pointer items-center rounded-full border px-4 text-[13px] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-green-800 ${
-                  active ? "border-green-800 bg-green-800 text-white" : "border-hairline bg-surface hover:border-green-800/60"
+                className={`flex h-10 cursor-pointer items-center rounded-full border px-4 text-[13px] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet ${
+                  active ? "border-plum bg-plum text-white" : "border-line bg-surface hover:border-plum/60"
                 }`}
               >
                 <input
@@ -102,8 +102,8 @@ export function DetailsForm({
       </fieldset>
 
       {perk && (
-        <p className="rounded-[16px] bg-gold-soft px-4 py-3 text-[13px] leading-relaxed" aria-live="polite">
-          <span className="block font-semibold text-gold-deep">{t("perkIncluded")}</span>
+        <p className="rounded-[16px] bg-orchid-note px-4 py-3 text-[13px] leading-relaxed" aria-live="polite">
+          <span className="block font-semibold text-violet">{t("perkIncluded")}</span>
           {perk}
         </p>
       )}
@@ -137,7 +137,7 @@ export function DetailsForm({
       <button
         type="submit"
         disabled={submitting}
-        className="flex h-14 items-center justify-center rounded-[14px] bg-green-800 px-5 text-base font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-green-950 active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
+        className="flex h-14 items-center justify-center rounded-[14px] bg-plum px-5 text-base font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-plum-deep active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
       >
         {submitting ? t("submitting") : t("submit")}
       </button>

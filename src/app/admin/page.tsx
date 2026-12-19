@@ -46,7 +46,7 @@ async function BranchPicker() {
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 py-10 md:px-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <p className="text-sm font-semibold tracking-wide text-gold-deep uppercase">Joyband</p>
+          <p className="text-sm font-semibold tracking-wide text-violet uppercase">Joyband</p>
           <h1 className="text-3xl font-bold">{t("picker.title", { name: user?.name ?? "" })}</h1>
           <p className="text-sm text-muted">{t("picker.subtitle", { count: branches.length })}</p>
         </div>
@@ -65,7 +65,7 @@ async function BranchPicker() {
                 <li key={b.id}>
                   <Link
                     href={`/admin/b/${b.slug}`}
-                    className="group flex min-h-32 flex-col justify-between gap-3 rounded-lg border border-hairline bg-surface p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-green-800/40 hover:shadow-[0_10px_30px_rgba(20,33,28,0.08)] active:translate-y-0"
+                    className="group flex min-h-32 flex-col justify-between gap-3 rounded-lg border border-line bg-surface p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-plum/40 hover:shadow-[0_10px_30px_rgba(20,33,28,0.08)] active:translate-y-0"
                   >
                     <div className="flex flex-col gap-2">
                       <span className="text-base font-semibold">{b.name}</span>
@@ -85,7 +85,7 @@ async function BranchPicker() {
                     </div>
                     <span className="flex items-center justify-between text-sm text-muted">
                       {b.district ?? ""}
-                      <span className="font-semibold text-green-800 transition-transform duration-200 group-hover:translate-x-1">
+                      <span className="font-semibold text-violet transition-transform duration-200 group-hover:translate-x-1">
                         {t("picker.open")} →
                       </span>
                     </span>

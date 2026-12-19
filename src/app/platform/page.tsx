@@ -36,8 +36,8 @@ async function RestaurantsIndex({ searchParams }: PageProps<"/platform">) {
       <main className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-8 md:px-8 lg:grid-cols-[1fr_320px]">
         <div className="flex min-w-0 flex-col gap-5">
           <header className="flex flex-col gap-3">
-            <p className="text-sm font-semibold tracking-wide text-gold-deep uppercase">{t("list.eyebrow")}</p>
-            <h1 className="font-display text-4xl leading-none font-semibold">{t("list.title")}</h1>
+            <p className="text-sm font-semibold tracking-wide text-violet uppercase">{t("list.eyebrow")}</p>
+            <h1 className="tracking-tight text-4xl leading-none font-semibold">{t("list.title")}</h1>
             <dl className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-sm">
               <div className="flex items-baseline gap-2">
                 <dt className="text-muted">{t("list.total")}</dt>

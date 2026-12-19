@@ -46,7 +46,7 @@ export function TableBatchForm({ branchId, zones, nextNumber }: Props) {
           onDone: () => set("from", parsed.data.from + parsed.data.count),
         });
       }}
-      className="flex flex-col gap-3 rounded-md border border-dashed border-hairline-strong bg-ivory/60 p-4"
+      className="flex flex-col gap-3 rounded-md border border-dashed border-line-strong bg-canvas/60 p-4"
     >
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-7">
         <label className={cx(LABEL, "sm:col-span-3 lg:col-span-2")}>
@@ -82,7 +82,7 @@ export function TableBatchForm({ branchId, zones, nextNumber }: Props) {
         </label>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <div role="radiogroup" aria-label={t("shape")} className="inline-flex rounded-md bg-cream p-1">
+        <div role="radiogroup" aria-label={t("shape")} className="inline-flex rounded-md bg-tile p-1">
           {(["rect", "round"] as const).map((s) => (
             <button
               key={s}

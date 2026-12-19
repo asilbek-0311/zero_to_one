@@ -38,7 +38,7 @@ export function CreateBranchForm({ restaurantId, restaurantName }: { restaurantI
   };
 
   return (
-    <form onSubmit={submit} className="grid gap-3 rounded-md border border-dashed border-hairline-strong bg-ivory/60 p-4 md:grid-cols-[1fr_1fr_160px_auto] md:items-start">
+    <form onSubmit={submit} className="grid gap-3 rounded-md border border-dashed border-line-strong bg-canvas/60 p-4 md:grid-cols-[1fr_1fr_160px_auto] md:items-start">
       <label className={LABEL}>
         {t("name")}
         <input

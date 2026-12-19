@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { AdminBootScreen } from "@/components/admin/shell/AdminBootScreen";
 import { PlatformRoot } from "@/components/platform/shell/PlatformRoot";
-import { cormorant, inter } from "../fonts";
+import { onest } from "../fonts";
 import "../globals.css";
 import "../admin/admin.css";
 
@@ -14,18 +14,18 @@ import "../admin/admin.css";
  */
 
 export const metadata: Metadata = {
-  title: "Joyband · Platform",
+  title: "Joyband Platform",
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c2b22",
+  themeColor: "#45364b",
 };
 
 export default function PlatformLayout({ children }: LayoutProps<"/platform">) {
   return (
-    <html lang="uz" className={`${inter.variable} ${cormorant.variable}`}>
-      <body className="min-h-dvh bg-ivory font-sans text-ink antialiased">
+    <html lang="uz" className={onest.variable}>
+      <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
         <Suspense fallback={<AdminBootScreen />}>
           <PlatformRoot>{children}</PlatformRoot>
         </Suspense>
