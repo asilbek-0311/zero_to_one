@@ -6,7 +6,8 @@
       "logout": "Chiqish",
       "language": "Til",
       "navRestaurants": "Restoranlar",
-      "navBookings": "Bronlar"
+      "navBookings": "Bronlar",
+      "navStats": "Statistika"
     },
     "forbidden": {
       "title": "Bu boʻlim faqat platforma administratorlari uchun",
@@ -370,6 +371,51 @@
         "no_show": "Kelmadi",
         "expired": "Muddati oʻtgan"
       }
+    },
+    "stats": {
+      "link": "Statistika",
+      "title": "Joyband raqamlarda",
+      "live": "Oʻzi yangilanadi",
+      "asOf": "{date}, {time}",
+      "journey": "Mehmon yoʻli",
+      "visitors": "saytga kirdi",
+      "opened": "restoranni ochdi",
+      "bookings": "bron yubordi",
+      "confirmed": "bron tasdiqlandi",
+      "came": "restoranga keldi",
+      "onlineNow": "hozir saytda",
+      "pages": "sahifa ochildi",
+      "guests": "raqami tekshirilgan mehmon",
+      "seats": "kishi tasdiqlangan bronlarda",
+      "answer": "odatdagi javob vaqti",
+      "answerNone": "hali javob berilmagan",
+      "minutes": "{n} daq",
+      "lessThanMinute": "bir daqiqadan kam",
+      "hours": "{n} soat",
+      "visitorsByDay": "Kunlar boʻyicha tashriflar",
+      "bookingsByDay": "Kunlar boʻyicha bronlar",
+      "barLabel": "{date}: {n}",
+      "sourcesTitle": "Qayerdan kelishdi",
+      "colSource": "Manba",
+      "colVisitors": "Kirdi",
+      "colBookings": "Bron",
+      "direct": "Toʻgʻridan-toʻgʻri",
+      "sourcesEmpty": "Birinchi tashrif shu yerda koʻrinadi.",
+      "recentTitle": "Soʻnggi bronlar",
+      "colNumber": "Raqam",
+      "colWhen": "Qachon",
+      "colPlace": "Restoran",
+      "colParty": "Mehmon",
+      "colStatus": "Holat",
+      "recentEmpty": "Hozircha mehmonlardan bron yoʻq",
+      "recentEmptyHint": "Birinchi bron shu yerda oʻzi paydo boʻladi, sahifani yangilash shart emas.",
+      "howTitle": "Qanday hisoblaymiz",
+      "how1": "Bron faqat mehmon oʻzi qilib, telefon raqamini Telegramda tasdiqlagan boʻlsa hisoblanadi.",
+      "how2": "Joyband jamoasi, restoran xodimlari va demo restoranlar hisobga olinmaydi. Bu davrda chiqarib tashlandi: jamoaning {team} ta broni va demodagi {demo} ta bron.",
+      "how3": "Bir kishi kuniga bir marta, sahifada kamida 3 soniya boʻlsa hisoblanadi. Robotlar hisoblanmaydi.",
+      "how3Since": "Tashriflar {date}dan hisoblanadi.",
+      "how4": "Raqamlar toʻgʻridan-toʻgʻri maʼlumotlar bazasidan olinadi. Ularni bu sahifada oʻzgartirib boʻlmaydi.",
+      "catalog": "Saytda Toshkentning {n} ta restorani"
     }
   }
 }

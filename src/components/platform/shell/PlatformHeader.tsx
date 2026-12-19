@@ -16,7 +16,7 @@ interface Props {
   locale: AdminLocale;
   userName: string;
   crumbs?: Crumb[];
-  activeNav?: "restaurants" | "bookings";
+  activeNav?: "restaurants" | "bookings" | "stats";
   pendingBookings?: number;
 }
 
@@ -59,6 +59,15 @@ export async function PlatformHeader({ locale, userName, crumbs = [], activeNav 
                 {pending}
               </span>
             )}
+          </Link>
+          <Link
+            href="/platform/stats"
+            aria-current={activeNav === "stats" ? "page" : undefined}
+            className={`inline-flex min-h-9 items-center rounded-full px-3.5 text-sm font-semibold transition-colors focus-visible:outline-lime ${
+              activeNav === "stats" ? "bg-surface text-ink" : "text-white/80 hover:text-white"
+            }`}
+          >
+            {t("shell.navStats")}
           </Link>
         </nav>
 
