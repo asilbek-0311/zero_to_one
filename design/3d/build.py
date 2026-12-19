@@ -36,11 +36,16 @@ SET = {
     "croissant": dict(elev=34, azim=-10),
 }
 
+# Objects that move in parts: file name -> (group in objects.py, keep only it?).
+# Every layer is cropped like the whole object, so they stack exactly.
+LAYERS = {"phone": {"phone-screen": ("bubble", False), "phone-bubble": ("bubble", True)}}
 
-def export(png, out, size):
+
+def export(png, out, size, like=None):
     from PIL import Image
     im = Image.open(png).convert("RGBA")
-    im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox())
+    whole = Image.open(like or png).convert("RGBA")
+    im = im.crop(whole.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox())
     im.thumbnail((size, size), Image.LANCZOS)
     im.save(out, "WEBP", quality=88, method=6, alpha_quality=95)
 
@@ -63,9 +68,12 @@ def main():
         kit.reset()
         getattr(objects, name.replace("-", "_"))()
         png = tmp / f"{name}.png"
-        kit.render(png, size=420 if draft else 1300, samples=40 if draft else 220, **SET[name])
+        layers = {tmp / f"{part}.png": spec for part, spec in LAYERS.get(name, {}).items()}
+        kit.render(png, size=420 if draft else 1300, samples=40 if draft else 220, layers=layers, **SET[name])
         if not draft:
             export(png, out / f"{name}.webp", 900)
+            for part in layers:
+                export(part, out / f"{part.stem}.webp", 900, like=png)
         print("rendered", name, flush=True)
 
 

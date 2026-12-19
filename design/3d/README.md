@@ -16,6 +16,9 @@ uv run --no-project --python 3.11 --with bpy --with pillow python design/3d/buil
 uv run --no-project --python 3.11 --with bpy --with pillow python design/3d/build.py --draft plov
 ```
 
+Some objects move on the page. `LAYERS` in `build.py` renders their parts with
+the same camera and light, so they stack exactly (`phone-screen`, `phone-bubble`).
+
 Rules: never stretch, recolour or crop a render; scale it proportionally and
 put it on a tile from the palette. To add an object, write a function in
 `objects.py`, add its camera to `SET` in `build.py`, then register the file in

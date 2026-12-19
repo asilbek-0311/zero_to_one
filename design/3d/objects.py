@@ -390,6 +390,7 @@ def phone():
     plate_shape(rounded_rect(0.5, 0.07, 0.034), 0.05, mat("lime"), edge=0.02, loc=(0, -1.12, 0.28), parent=g)
     # Chat bubble with a tick, popping out of the screen.
     b = group(loc=(0.36, -0.28, 0.52), rot=(0, -6, -5), parent=g)
+    b.name = "bubble"  # rendered on its own too, see LAYERS in build.py
     plate_shape(rounded_rect(1.62, 0.98, 0.36), 0.32, mat("lime", rough=0.24, coat=0.8), edge=0.13, parent=b)
     tail = [(-0.62, -0.28), (-0.2, -0.4), (-0.74, -0.74)]
     plate_shape(tail, 0.24, mat("lime", rough=0.24, coat=0.8), edge=0.08, parent=b)
