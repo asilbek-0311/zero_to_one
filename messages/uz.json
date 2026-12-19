@@ -70,7 +70,22 @@
       "label": "Sizning broningiz",
       "openTicket": "Bronni ochish",
       "moreCount": "+{count} ta bron"
-    }
+    },
+    "featuredTitle": "Tavsiya etamiz",
+    "featuredBody": "«Hamkor» belgisi bor restoran bronni o'zi darhol tasdiqlaydi",
+    "seeAllPartners": "Barcha hamkorlar",
+    "partner": "Hamkor",
+    "partnerHint": "Restoran bronni o'zi darhol tasdiqlaydi",
+    "byRequest": "So'rov bo'yicha bron, telefon orqali tasdiqlaymiz",
+    "quickFilters": "Tezkor filtrlar",
+    "nearMe": "Yaqin atrofda",
+    "locating": "Joylashuvingiz aniqlanmoqda…",
+    "locationDenied": "Geolokatsiyaga ruxsat bering",
+    "partnersOnly": "Faqat hamkorlar",
+    "fromYou": "sizdan {distance}",
+    "instantConfirm": "Darhol tasdiqlanadi",
+    "byRequestShort": "So'rov bo'yicha",
+    "moods": "Kayfiyat"
   },
   "Restaurant": {
     "metaTitle": "{name} — Toshkentda stol band qilish | Joyband",

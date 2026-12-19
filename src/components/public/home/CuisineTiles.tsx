@@ -1,9 +1,11 @@
-import { Check } from "lucide-react";
+import { BriefcaseBusiness, Heart, MoonStar, Music, PartyPopper, Sun, UsersRound, Wind, type LucideIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ArtTile } from "@/components/art/ArtTile";
 import { ALL_CUISINES_ART, cuisineArt, type ArtSpec } from "@/components/art/cuisine-art";
 import { Link } from "@/i18n/navigation";
+import { moodLabelKey, type Mood, type MoodCount } from "@/lib/restaurants/moods";
 import { discoveryQuery, PRICE_LEVELS, type DiscoveryFilters } from "@/lib/restaurants/params";
+import { PILL } from "../../ui/styles";
 
 interface CuisineTilesProps {
   filters: DiscoveryFilters;
@@ -12,7 +14,13 @@ interface CuisineTilesProps {
   basePath?: string;
 }
 
-/** Cuisine filter as picture tiles. Plain links: shareable and back-button friendly. */
+const ROW = "no-scrollbar -mx-5 scroll-px-5 snap-x overflow-x-auto px-5 py-1 md:-mx-8 md:scroll-px-8 md:px-8";
+const chipTone = (active: boolean) => (active ? PILL.on : PILL.off);
+
+/**
+ * Cuisine filter as one swipeable row of chips, each with a small round dish.
+ * Plain links: shareable and back-button friendly.
+ */
 export async function CuisineTiles({ filters, cuisines, basePath = "/" }: CuisineTilesProps) {
   const t = await getTranslations("Home");
   const tx = await getTranslations("Taxonomy");
@@ -23,36 +31,75 @@ export async function CuisineTiles({ filters, cuisines, basePath = "/" }: Cuisin
   ];
 
   return (
-    <nav aria-label={t("cuisine")} className="no-scrollbar -mx-5 scroll-px-5 snap-x overflow-x-auto px-5 py-2 md:-mx-8 md:scroll-px-8 md:px-8">
-      <ul className="flex w-max gap-3">
+    <nav aria-label={t("cuisine")} className={ROW}>
+      <ul className="flex w-max gap-2">
         {tiles.map(({ key, label, art, active, cuisine }) => (
           <li key={key} className="snap-start">
             <Link
               href={{ pathname: basePath, query: discoveryQuery({ ...filters, cuisine: active ? null : cuisine }) }}
               scroll={false}
               aria-current={active ? "true" : undefined}
-              className={`group relative block rounded-lg ${active ? "shadow-[0_0_0_3px_var(--color-canvas),0_0_0_6px_var(--color-coal)]" : ""}`}
+              className={`group ${PILL.base} ${chipTone(active)} h-12 gap-2.5 pr-4.5 pl-1.5 active:scale-[0.97]`}
             >
               <ArtTile
                 art={art}
-                sizes="180px"
+                sizes="40px"
                 small
-                className="h-36 w-44 rounded-lg md:h-40 md:w-48"
-                objectClassName="mt-9 w-[74%]"
-                shapeClassName="-right-[14%] -bottom-[26%] h-[112%]"
-              >
-                <span className="absolute top-3 left-3 rounded-full bg-surface px-3 py-1.5 text-[13px] leading-tight font-semibold text-ink">
-                  {label}
-                </span>
-                {active && (
-                  <span className="absolute right-3 bottom-3 flex size-7 items-center justify-center rounded-full bg-coal text-white">
-                    <Check aria-hidden size={16} strokeWidth={3} />
-                  </span>
-                )}
-              </ArtTile>
+                className="size-9 shrink-0 rounded-full"
+                objectClassName="w-[96%]"
+                shapeClassName="-right-[20%] -bottom-[30%] h-[110%]"
+              />
+              {label}
             </Link>
           </li>
         ))}
+      </ul>
+    </nav>
+  );
+}
+
+const MOOD_ICON: Record<Mood, LucideIcon> = {
+  "date-night": Heart,
+  family: UsersRound,
+  friends: PartyPopper,
+  business: BriefcaseBusiness,
+  "live-music": Music,
+  terrace: Sun,
+  hookah: Wind,
+  "open-late": MoonStar,
+};
+
+interface MoodChipsProps {
+  filters: DiscoveryFilters;
+  moods: readonly MoodCount[];
+  basePath?: string;
+}
+
+/** Moods with enough real places behind them, as one swipeable row. */
+export async function MoodChips({ filters, moods, basePath = "/" }: MoodChipsProps) {
+  const t = await getTranslations("Home");
+  const tx = await getTranslations("Taxonomy");
+  return (
+    <nav aria-label={t("moods")} className={ROW}>
+      <ul className="flex w-max gap-2">
+        {moods.map(({ mood, count }) => {
+          const active = filters.mood === mood;
+          const Icon = MOOD_ICON[mood];
+          return (
+            <li key={mood} className="snap-start">
+              <Link
+                href={{ pathname: basePath, query: discoveryQuery({ ...filters, mood: active ? null : mood }) }}
+                scroll={false}
+                aria-current={active ? "true" : undefined}
+                className={`${PILL.base} ${chipTone(active)} active:scale-[0.97]`}
+              >
+                <Icon aria-hidden size={18} strokeWidth={2.2} />
+                {tx(moodLabelKey(mood) as never)}
+                <span className={`text-xs font-medium tabular ${active ? "text-white/70" : "text-muted"}`}>{count}</span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

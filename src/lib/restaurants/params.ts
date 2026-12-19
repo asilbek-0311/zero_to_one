@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MOODS, type Mood } from "./moods";
 
 /**
  * Validation for public URL and form inputs: slot lookups and discovery
@@ -43,6 +44,12 @@ export interface DiscoveryFilters {
   date: string | null;
   party: number;
   time: string | null;
+  /** Sort by distance from the guest (needs the near-me cookie). */
+  near: boolean;
+  /** Only direct partners (`booking_via = 'restaurant'`). */
+  partner: boolean;
+  /** One-tap reason to go out, see ./moods.ts. */
+  mood: Mood | null;
 }
 
 type RawParams = Record<string, string | string[] | undefined>;
@@ -59,6 +66,7 @@ export function parseDiscoveryParams(raw: RawParams): DiscoveryFilters {
   const date = isoDateSchema.safeParse(first(raw.date));
   const party = partySchema.safeParse(first(raw.party));
   const time = timeSchema.safeParse(first(raw.time));
+  const mood = z.enum(MOODS).safeParse(first(raw.mood));
   return {
     q,
     cuisine: cuisine.success ? cuisine.data : null,
@@ -66,6 +74,9 @@ export function parseDiscoveryParams(raw: RawParams): DiscoveryFilters {
     date: date.success ? date.data : null,
     party: party.success ? party.data : DEFAULT_PARTY,
     time: time.success ? time.data : null,
+    near: first(raw.near) === "1",
+    partner: first(raw.partner) === "1",
+    mood: mood.success ? mood.data : null,
   };
 }
 
@@ -81,7 +92,8 @@ export function parseShown(raw: RawParams): number {
 /** Query string for discovery links, dropping empty values. */
 export function discoveryQuery(filters: Partial<DiscoveryFilters>): Record<string, string> {
   const entries = Object.entries(filters).filter(
-    ([key, value]) => value !== null && value !== undefined && value !== "" && !(key === "party" && value === DEFAULT_PARTY),
+    ([key, value]) =>
+      value !== null && value !== undefined && value !== "" && value !== false && !(key === "party" && value === DEFAULT_PARTY),
   );
-  return Object.fromEntries(entries.map(([key, value]) => [key, String(value)]));
+  return Object.fromEntries(entries.map(([key, value]) => [key, value === true ? "1" : String(value)]));
 }

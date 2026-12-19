@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — Featured partners, near me, varied placeholders
+
+- **Partner badge and featured shelf:** direct partners (`booking_via = 'restaurant'`) get a "Партнёр / Hamkor" badge on their cards and a swipeable "Рекомендуем / Tavsiya etamiz" shelf on the home page (partners first, then places with real photos; `src/lib/restaurants/ranking.ts`, `FeaturedRail.tsx`). Concierge places say "Бронь по запросу, подтвердим по телефону". Partners and places with photos rank first in the list; new "Только партнёры" chip (`?partner=1`).
+- **Near me:** "Рядом со мной" chip asks the browser for a position, keeps it rounded to ~100 m in a 1-hour `jb_near` cookie (never in the URL), and sorts by distance with "350 м от вас" on cards (`src/lib/restaurants/geo.ts`, `NearMeButton.tsx`, `QuickFilters.tsx`).
+- **Two columns on phones and a bigger featured card:** the list shows two compact cards per row on phones (picture, name, one line of facts, the nearest free time; three times and the perk line from `sm` up). Featured cards are large photo cards with the name on the photo and "Подтверждение сразу" for partners; only places with a real photo are featured (`FeaturedCard.tsx`, `card-parts.tsx`).
+- **Compact categories and mood chips:** cuisine tiles became one swipeable row of chips with a small round dish (~48 px instead of 160 px). A second row shows moods (date night, family, friends, business, live music, terrace, hookah, open late) only when at least 3 real places have them, with counts (`?mood=`; `src/lib/restaurants/moods.ts`). With today's data only "Допоздна" (49 places with real hours past midnight) appears; the rest come as restaurants set occasions and features.
+- **Mood tagging in `/platform/moods`:** platform admins tag places in bulk (search, "untagged" filter, 40 per page, one tap per mood, saved at once with an optimistic chip). Each mood card shows how many places have it and how many more it needs before its chip appears on the home page. Saves are one atomic `UPDATE` per tap (`src/lib/platform/mood-tags.ts`, DB-tested for concurrent taps); turning an occasion off drops its perk.
+- **DB tests wait their turn:** `pnpm test:db` takes a Postgres advisory lock on the shared Neon "test" branch (`vitest.db.setup.ts`), so a local run and CI (or two teammates) no longer wipe each other's rows mid-run; a second run prints a notice and waits.
+- **Varied placeholder art:** places without photos get a stable per-place dish, tile colour and shape (`restaurantArt(..., seed)`), so lists are no longer a wall of identical plov or black cloches.
+
 ## Unreleased — Live statistics
 
 - `/platform/stats`, with a button on `/platform`: the path of a guest (visited, opened a restaurant, sent a booking, confirmed, came), people on the site now, answer time, bookings and visitors per day, sources and the latest bookings. It refreshes itself every five seconds and shows no guest names or phones.

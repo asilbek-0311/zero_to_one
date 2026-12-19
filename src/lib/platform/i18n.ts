@@ -29,3 +29,9 @@ export function platformTranslator(locale: AdminLocale) {
 }
 
 export type PlatformTranslator = ReturnType<typeof platformTranslator>;
+
+/** Server-side translator for the public "Taxonomy" labels (cuisines, districts, features, occasions). */
+export function platformTaxonomyTranslator(locale: AdminLocale) {
+  const messages = { Taxonomy: locale === "ru" ? publicRu.Taxonomy : publicUz.Taxonomy };
+  return createTranslator({ locale, messages, namespace: "Taxonomy" });
+}

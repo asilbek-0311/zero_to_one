@@ -1,4 +1,4 @@
-import { ChartColumn, Phone } from "lucide-react";
+import { ChartColumn, Phone, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/admin/shell/PageSkeleton";
@@ -42,6 +42,10 @@ async function RestaurantsIndex({ searchParams }: PageProps<"/platform">) {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h1 className="type-h1">{t("list.title")}</h1>
               <div className="flex flex-wrap gap-2">
+                <Link href="/platform/moods" className={BUTTON.white}>
+                  <Sparkles aria-hidden size={17} strokeWidth={2.2} />
+                  {t("moods.link")}
+                </Link>
                 <Link href="/platform/interest" className={BUTTON.white}>
                   <Phone aria-hidden size={17} strokeWidth={2.2} />
                   {t("interest.link")}
