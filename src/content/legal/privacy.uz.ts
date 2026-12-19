@@ -47,6 +47,10 @@ export const privacyUz: LegalDoc = {
         },
         {
           type: "p",
+          text: "Katalogdagi ayrim restoranlarni faqat telefon orqali band qilish mumkin. Ularda «Raqamni ko'rsatish», «Nusxalash» yoki «Qo'ng'iroq qilish»ni bosganingizda biz bosishlarni anonim sanaymiz: ism, telefon raqami va IP-manzilsiz. Bu ma'lumotdan aniq bir odamni bilib bo'lmaydi.",
+        },
+        {
+          type: "p",
           text: "Biz bank kartasi ma'lumotlarini, parollarni yoki pasport ma'lumotlarini so'ramaymiz.",
         },
       ],

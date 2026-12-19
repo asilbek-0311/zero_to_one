@@ -3,7 +3,8 @@ import { connection } from "next/server";
 import { db } from "@/db/client";
 import { Link } from "@/i18n/navigation";
 import { clampDate, upcomingDates } from "@/lib/restaurants/dates";
-import { parseDiscoveryParams, type DiscoveryFilters } from "@/lib/restaurants/params";
+import { searchListings } from "@/lib/listings/data";
+import { parseDiscoveryParams, parseShown, type DiscoveryFilters } from "@/lib/restaurants/params";
 import {
   CUISINES,
   FEATURES,
@@ -17,6 +18,7 @@ import { localMidnight, TIMEZONE, toLocalDate } from "@/lib/time";
 import { branchIndexOf } from "../../art/cuisine-art";
 import { Object3D } from "../../art/Object3D";
 import { BTN } from "../../ui/styles";
+import { Listings } from "../listings/Listings";
 import { CuisineTiles, PriceFilter } from "./CuisineTiles";
 import { RestaurantCard } from "./RestaurantCard";
 import { SearchForm, type DateOption } from "./SearchForm";
@@ -55,14 +57,16 @@ interface DiscoveryProps {
  * <Suspense>; the branch list itself comes from the cache.
  */
 export async function Discovery({ locale, searchParams, city, basePath = "/" }: DiscoveryProps) {
-  const filters = parseDiscoveryParams(await searchParams);
+  const raw = await searchParams;
+  const filters = parseDiscoveryParams(raw);
   await connection();
   const now = new Date();
   const today = toLocalDate(now);
   const date = clampDate(filters.date, today, DISCOVERY_DAYS - 1);
 
-  const [t, tx, tb, format, published] = await Promise.all([
+  const [t, tl, tx, tb, format, published] = await Promise.all([
     getTranslations("Home"),
+    getTranslations("Listings"),
     getTranslations("Taxonomy"),
     getTranslations("Booking"),
     getFormatter(),
@@ -94,7 +98,13 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
     // Places with free tables first (SPEC 5.2); stable within each group.
     .toSorted((a, b) => Number(b.times.length > 0) - Number(a.times.length > 0));
 
-  const cuisinesPresent = CUISINES.filter((c) => all.some((card) => card.cuisines.includes(c)));
+  // Real places we only have a phone for. All of them are in Tashkent, and none has a known price.
+  const listingLabels = (l: { district: string; cuisines: string[] }) => [tx(`district.${l.district}` as never), ...l.cuisines.map((c) => tx(`cuisine.${c}` as never))];
+  const listed = !city || city === "tashkent";
+  const listings = listed && !filters.price ? searchListings(filters, listingLabels) : [];
+  const listedCuisines = new Set(listed ? searchListings({ q: "", cuisine: null }, listingLabels).flatMap((l) => l.cuisines) : []);
+
+  const cuisinesPresent = CUISINES.filter((c) => listedCuisines.has(c) || all.some((card) => card.cuisines.includes(c)));
   const hasFilters = Boolean(filters.q || filters.cuisine || filters.price);
 
   return (
@@ -123,7 +133,9 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
           <PriceFilter filters={filters} basePath={basePath} />
         </div>
 
-        {rows.length === 0 ? (
+        {rows.length === 0 && listings.length > 0 ? (
+          <p className="rounded-lg bg-surface px-6 py-5 text-base leading-relaxed text-muted">{tl("onlineNone")}</p>
+        ) : rows.length === 0 ? (
           <div className="flex flex-col items-center gap-5 rounded-xl bg-surface px-6 py-12 text-center">
             <Object3D name="plate" sizes="260px" className="w-60" />
             <p className="max-w-sm text-base leading-relaxed text-muted">{all.length === 0 ? t("emptyCatalog") : t("noResults")}</p>
@@ -152,6 +164,8 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
           </ol>
         )}
       </section>
+
+      {listings.length > 0 && <Listings listings={listings} shown={parseShown(raw)} filters={filters} basePath={basePath} />}
     </>
   );
 }
