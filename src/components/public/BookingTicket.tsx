@@ -67,7 +67,7 @@ function RelativeCountdown({ startsAtIso, onLime }: { startsAtIso: string; onLim
 
   return (
     <span
-      className={`inline-flex min-h-9 items-center rounded-full px-3.5 text-sm font-semibold tabular ${
+      className={`inline-flex min-h-8 items-center rounded-full px-3 text-xs font-semibold whitespace-nowrap tabular sm:min-h-9 sm:px-3.5 sm:text-sm ${
         onLime ? "bg-surface text-ink" : "bg-surface text-ink-2"
       }`}
     >
@@ -107,6 +107,7 @@ export function BookingTicket({
   const approved = status === "confirmed" || status === "seated";
   const number = bookingNumber(bookingId);
   const maps = directionsLinks({ lat, lng, address, restaurantName });
+  const topBg = approved ? "bg-lime" : "bg-tile";
   const notchBg = surface === "card" ? "bg-surface" : "bg-canvas";
   const stubBg = surface === "card" ? "bg-tile" : "bg-surface";
   const factBg = surface === "card" ? "bg-surface" : "bg-tile";
@@ -116,72 +117,72 @@ export function BookingTicket({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="overflow-hidden rounded-xl">
+      <div className="overflow-hidden rounded-lg sm:rounded-xl">
         {/* Top pass */}
-        <div
-          className={`relative isolate overflow-hidden px-5 pt-5 pb-6 transition-colors duration-300 md:px-7 md:pt-7 md:pb-8 ${
-            approved ? "bg-lime text-ink" : "bg-tile text-ink"
-          }`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className={`px-5 pt-5 pb-5 text-ink transition-colors duration-300 md:px-7 md:pt-7 md:pb-6 ${topBg}`}>
+          <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-sm font-semibold ${
+              className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold whitespace-nowrap sm:min-h-9 sm:gap-2 sm:px-3.5 sm:text-sm ${
                 approved ? "bg-coal text-white" : "bg-surface text-ink"
               }`}
             >
               {approved ? (
-                <Check aria-hidden size={16} strokeWidth={2.8} className="text-lime" />
+                <Check aria-hidden size={15} strokeWidth={2.8} className="shrink-0 text-lime" />
               ) : (
-                <span aria-hidden="true" className="size-2.5 shrink-0 animate-pulse rounded-full bg-alert-dot" />
+                <span aria-hidden="true" className="size-2 shrink-0 animate-pulse rounded-full bg-alert-dot sm:size-2.5" />
               )}
               {badgeLabel}
             </span>
             <RelativeCountdown startsAtIso={startsAtIso} onLime={approved} />
           </div>
 
-          <div className="mt-5 pr-20 sm:pr-28">
-            <p className="text-5xl leading-none font-extrabold tracking-[-0.04em] tabular sm:text-6xl">{time}</p>
-            {headline && <h3 className="type-h2 mt-3">{headline}</h3>}
-            <p className={`${headline ? "mt-1.5 text-base font-bold" : "type-h2 mt-3"}`}>
-              {branchSlug ? (
-                <Link href={`/r/${branchSlug}`} className="rounded-sm underline-offset-4 hover:underline">
-                  {restaurantName}
-                </Link>
-              ) : (
-                restaurantName
-              )}
-            </p>
-            <p className="mt-1 text-[15px] font-medium text-ink-2 first-letter:uppercase">{dateLabel}</p>
-          </div>
+          <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 sm:mt-5 sm:gap-4">
+            <div className="min-w-0">
+              <p className="text-[2.75rem] leading-none font-extrabold tracking-[-0.04em] tabular sm:text-6xl">{time}</p>
+              {headline && <h3 className="type-h2 mt-2.5">{headline}</h3>}
+              <p className={`${headline ? "mt-1.5 text-base font-bold" : "type-h2 mt-2.5"} break-words`}>
+                {branchSlug ? (
+                  <Link href={`/r/${branchSlug}`} className="rounded-sm underline-offset-4 hover:underline">
+                    {restaurantName}
+                  </Link>
+                ) : (
+                  restaurantName
+                )}
+              </p>
+              <p className="mt-1 text-[15px] leading-snug font-medium text-ink-2 first-letter:uppercase">{dateLabel}</p>
+            </div>
 
-          <Object3D
-            name={approved ? "table" : "bell"}
-            small
-            sizes="160px"
-            className={`absolute right-3 bottom-3 -z-10 ${approved ? "w-24 sm:w-32" : "w-20 sm:w-26"}`}
-          />
+            <Object3D
+              name={approved ? "table" : "bell"}
+              small
+              sizes="140px"
+              className={`shrink-0 ${approved ? "w-20 sm:w-28" : "w-16 sm:w-24"}`}
+            />
+          </div>
         </div>
 
-        {/* Tactile ticket notch divider (solid line, no dashes per DESIGN.md) */}
-        <div className={`relative flex h-5 items-center ${stubBg}`} aria-hidden="true">
-          <span className={`-ml-2.5 size-5 shrink-0 rounded-full ${notchBg}`} />
-          <span className="h-px flex-1 bg-line" />
-          <span className={`-mr-2.5 size-5 shrink-0 rounded-full ${notchBg}`} />
+        {/* Tactile ticket notch divider aligned directly on the top/stub seam */}
+        <div className="relative h-5" aria-hidden="true">
+          <div className={`h-2.5 transition-colors duration-300 ${topBg}`} />
+          <div className={`h-2.5 ${stubBg}`} />
+          <span className="absolute inset-x-3 top-1/2 h-px -translate-y-1/2 bg-line" />
+          <span className={`absolute top-1/2 -left-2.5 size-5 -translate-y-1/2 rounded-full ${notchBg}`} />
+          <span className={`absolute top-1/2 -right-2.5 size-5 -translate-y-1/2 rounded-full ${notchBg}`} />
         </div>
 
         {/* Bottom stub */}
         <div className={`flex flex-col gap-5 px-5 pt-2 pb-5 md:px-7 md:pb-7 ${stubBg}`}>
           <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-            <div className={`rounded-md px-3.5 py-3 ${factBg}`}>
+            <div className={`min-w-0 rounded-md px-3.5 py-3 ${factBg}`}>
               <dt className="text-xs font-medium text-muted">{t("guestsLabel")}</dt>
-              <dd className="mt-0.5 text-base font-bold">{guestsLabel}</dd>
+              <dd className="mt-0.5 truncate text-base font-bold">{guestsLabel}</dd>
             </div>
-            <div className={`rounded-md px-3.5 py-3 ${factBg}`}>
+            <div className={`min-w-0 rounded-md px-3.5 py-3 ${factBg}`}>
               <dt className="text-xs font-medium text-muted">{t("numberLabel")}</dt>
               <dd className="mt-0.5 text-base font-bold tabular">№ {number}</dd>
             </div>
             {guestName && (
-              <div className={`col-span-2 rounded-md px-3.5 py-3 sm:col-span-1 ${factBg}`}>
+              <div className={`col-span-2 min-w-0 rounded-md px-3.5 py-3 sm:col-span-1 ${factBg}`}>
                 <dt className="text-xs font-medium text-muted">{t("guestLabel")}</dt>
                 <dd className="mt-0.5 truncate text-base font-bold">{guestName}</dd>
               </div>
@@ -258,7 +259,7 @@ export function BookingTicket({
           onClick={() => setHostView(false)}
         >
           <div
-            className="w-full max-w-md animate-rise overflow-hidden rounded-xl bg-lime p-7 text-ink"
+            className="w-full max-w-md animate-rise overflow-hidden rounded-xl bg-lime p-6 text-ink sm:p-7"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3">
@@ -276,23 +277,23 @@ export function BookingTicket({
               </button>
             </div>
 
-            <p className="mt-6 text-7xl leading-none font-extrabold tracking-[-0.04em] tabular">{time}</p>
-            <p className="type-h1 mt-4">{restaurantName}</p>
+            <p className="mt-6 text-6xl leading-none font-extrabold tracking-[-0.04em] tabular sm:text-7xl">{time}</p>
+            <p className="type-h1 mt-4 break-words">{restaurantName}</p>
             <p className="mt-2 text-lg font-semibold text-ink-2 first-letter:uppercase">{dateLabel}</p>
 
             <dl className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-lg bg-surface px-4 py-3.5">
+              <div className="min-w-0 rounded-lg bg-surface px-4 py-3.5">
                 <dt className="text-xs font-medium text-muted">{t("guestsLabel")}</dt>
-                <dd className="mt-1 text-xl font-extrabold">{guestsLabel}</dd>
+                <dd className="mt-1 truncate text-xl font-extrabold">{guestsLabel}</dd>
               </div>
-              <div className="rounded-lg bg-surface px-4 py-3.5">
+              <div className="min-w-0 rounded-lg bg-surface px-4 py-3.5">
                 <dt className="text-xs font-medium text-muted">{t("numberLabel")}</dt>
                 <dd className="mt-1 text-xl font-extrabold tabular">№ {number}</dd>
               </div>
               {guestName && (
-                <div className="col-span-2 rounded-lg bg-surface px-4 py-3.5">
+                <div className="col-span-2 min-w-0 rounded-lg bg-surface px-4 py-3.5">
                   <dt className="text-xs font-medium text-muted">{t("guestLabel")}</dt>
-                  <dd className="mt-1 text-xl font-extrabold">{guestName}</dd>
+                  <dd className="mt-1 truncate text-xl font-extrabold">{guestName}</dd>
                 </div>
               )}
             </dl>

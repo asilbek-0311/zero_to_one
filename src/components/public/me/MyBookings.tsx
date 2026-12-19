@@ -64,7 +64,7 @@ async function BookingCard({ booking, now, main = false, upcoming = false }: Car
           actions={
             <>
               {(showCalendar || cancel === "ok") && (
-                <div className="flex flex-wrap items-start gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-start">
                   {showCalendar && (
                     <AddToCalendarLink
                       event={{
@@ -77,7 +77,7 @@ async function BookingCard({ booking, now, main = false, upcoming = false }: Car
                       }}
                       filename={`joyband-${booking.branchSlug}.ics`}
                       label={t("addToCalendar")}
-                      className={BTN.soft}
+                      className={`${BTN.soft} w-full sm:w-auto`}
                     />
                   )}
                   {cancel === "ok" && <CancelBookingButton bookingId={booking.id} />}

@@ -42,15 +42,15 @@ export async function ActiveBookingBanner() {
     <section aria-label={t("label")} className="mx-auto mb-4 max-w-[1240px] px-3 md:mb-6 md:px-8">
       <Link
         href="/me"
-        className={`group flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 transition-transform duration-150 active:scale-[0.99] sm:px-7 sm:py-5 ${
+        className={`group flex flex-col gap-3.5 rounded-lg p-4 transition-transform duration-150 active:scale-[0.99] sm:rounded-xl sm:px-6 sm:py-5 md:flex-row md:items-center md:justify-between md:gap-6 ${
           approved ? "bg-lime text-ink" : "bg-surface text-ink"
         }`}
       >
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2">
-          <div className="flex items-center gap-3">
-            <span className="text-3xl leading-none font-extrabold tracking-[-0.04em] tabular sm:text-4xl">{time}</span>
+        {/* Status + reservation number row on mobile; inline with content on md+ */}
+        <div className="flex min-w-0 flex-1 flex-col gap-3 md:flex-row md:items-center md:gap-5">
+          <div className="flex items-center justify-between gap-2 md:contents">
             <span
-              className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold sm:text-sm ${
+              className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold whitespace-nowrap sm:text-sm ${
                 approved ? "bg-coal text-white" : "bg-tile text-ink"
               }`}
             >
@@ -61,32 +61,52 @@ export async function ActiveBookingBanner() {
               )}
               {badgeLabel}
             </span>
+
+            <div className="flex items-center gap-1.5 md:hidden">
+              {extraCount > 0 && (
+                <span
+                  className={`inline-flex min-h-8 items-center rounded-full px-2.5 text-xs font-semibold whitespace-nowrap ${
+                    approved ? "bg-surface text-ink" : "bg-tile text-ink-2"
+                  }`}
+                >
+                  {t("moreCount", { count: extraCount })}
+                </span>
+              )}
+              <span
+                className={`inline-flex min-h-8 items-center rounded-full px-2.5 text-xs font-bold whitespace-nowrap tabular ${
+                  approved ? "bg-surface text-ink" : "bg-tile text-ink-2"
+                }`}
+              >
+                № {bookingNumber(next.id)}
+              </span>
+            </div>
           </div>
 
-          <div className="min-w-0">
-            <p className="truncate text-base leading-tight font-bold sm:text-lg">{next.branchName}</p>
-            <p className="mt-0.5 text-sm font-medium text-ink-2">
-              <span className="first-letter:uppercase">{day}</span>, {tc("guests", { count: next.partySize })},{" "}
-              <span className="tabular">№ {bookingNumber(next.id)}</span>
-            </p>
+          <div className="flex min-w-0 items-center gap-3.5 md:gap-5">
+            <span className="shrink-0 text-3xl leading-none font-extrabold tracking-[-0.04em] tabular sm:text-4xl">
+              {time}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-base leading-snug font-bold sm:text-lg">{next.branchName}</p>
+              <p className="mt-0.5 truncate text-sm font-medium text-ink-2">
+                <span className="first-letter:uppercase">{day}</span>, {tc("guests", { count: next.partySize })}
+                <span className="hidden md:inline tabular">, № {bookingNumber(next.id)}</span>
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {extraCount > 0 && (
             <span
-              className={`inline-flex min-h-9 items-center rounded-full px-3 text-sm font-semibold ${
+              className={`hidden min-h-10 items-center rounded-full px-3.5 text-sm font-semibold whitespace-nowrap md:inline-flex ${
                 approved ? "bg-surface text-ink" : "bg-tile text-ink-2"
               }`}
             >
               {t("moreCount", { count: extraCount })}
             </span>
           )}
-          <span
-            className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${
-              approved ? "bg-coal text-white group-hover:bg-coal-deep" : "bg-coal text-white group-hover:bg-coal-deep"
-            }`}
-          >
+          <span className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-coal px-5 text-sm font-semibold whitespace-nowrap text-white transition-colors group-hover:bg-coal-deep md:w-auto">
             {t("openTicket")}
             <ArrowRight aria-hidden size={16} strokeWidth={2.4} />
           </span>
