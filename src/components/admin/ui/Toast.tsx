@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { ActionErrorCode } from "@/lib/admin/types";
-import { cx } from "./styles";
+import { ToastBar } from "./ToastBar";
 
 interface ToastMessage {
   id: number;
@@ -43,26 +43,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext value={api}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
-        {toast && (
-          <div
-            key={toast.id}
-            role={toast.tone === "error" ? "alert" : "status"}
-            className={cx(
-              "admin-toast-in pointer-events-auto flex max-w-xl items-center gap-4 rounded-md border bg-surface py-2.5 pr-2.5 pl-4 text-sm font-medium shadow-[0_8px_24px_rgba(20,33,28,0.14)]",
-              toast.tone === "error" ? "border-alert/40 text-alert" : "border-line text-ink",
-            )}
-          >
-            <span>{toast.text}</span>
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              className="h-9 rounded-sm bg-tile px-3 text-xs font-semibold text-ink hover:bg-line"
-            >
-              OK
-            </button>
-          </div>
-        )}
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] md:bottom-6 flex justify-center px-4">
+        {toast && <ToastBar key={toast.id} text={toast.text} tone={toast.tone} onClose={() => setToast(null)} />}
       </div>
     </ToastContext>
   );

@@ -25,7 +25,7 @@
 
 @keyframes admin-rise-in {
   from {
-    transform: translateY(8px);
+    transform: translateY(24px);
     opacity: 0;
   }
   to {
@@ -45,7 +45,7 @@
 }
 
 .admin-panel-in {
-  animation: admin-panel-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: admin-panel-in 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .admin-fade-in {
@@ -53,15 +53,45 @@
 }
 
 .admin-toast-in {
-  animation: admin-rise-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: admin-rise-in 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .admin-pulse {
   animation: admin-pulse-ring 1.6s ease-in-out infinite;
 }
 
-/* Faint dot grid behind the floor plan, so empty space reads as "room". */
-.admin-floor-grid {
-  background-image: radial-gradient(circle, rgb(20 33 28 / 0.07) 1px, transparent 1.2px);
-  background-size: 22px 22px;
+/* The time slider: plum track, big orchid knob that is easy to hit on a tablet. */
+.admin-range {
+  appearance: none;
+  background: transparent;
+}
+
+.admin-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-tile-strong);
+}
+
+.admin-range::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-tile-strong);
+}
+
+.admin-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border: 5px solid var(--color-plum);
+  border-radius: 999px;
+  background: var(--color-orchid);
+}
+
+.admin-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 5px solid var(--color-plum);
+  border-radius: 999px;
+  background: var(--color-orchid);
 }
