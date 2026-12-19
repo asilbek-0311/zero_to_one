@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense, use } from "react";
 import { Discovery, DiscoverySkeleton } from "@/components/public/home/Discovery";
 import { Hero } from "@/components/public/home/Hero";
+import { HowItWorks } from "@/components/public/home/HowItWorks";
 import type { PublicLocale } from "@/lib/restaurants/presentation";
 import { pageSeo } from "@/lib/restaurants/seo";
 
@@ -31,6 +32,8 @@ export default function HomePage({ params, searchParams }: PageProps<"/[locale]"
         <Suspense fallback={<DiscoverySkeleton label={t("loading")} />}>
           <Discovery locale={locale as PublicLocale} searchParams={searchParams} />
         </Suspense>
+
+        <HowItWorks />
 
         <section aria-labelledby="seo-title" className="mt-20 grid gap-4 md:mt-28 md:grid-cols-[1fr_1.6fr] md:gap-10">
           <h2 id="seo-title" className="type-h2">
