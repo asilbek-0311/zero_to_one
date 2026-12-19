@@ -5,7 +5,7 @@
  * URL ever appears in an error message, a log line or an error `cause`.
  */
 
-const API_BASE = "https://api.telegram.org";
+const DEFAULT_API_BASE = "https://api.telegram.org";
 const REQUEST_TIMEOUT_MS = 10_000;
 
 export type ChatId = number | string;
@@ -158,11 +158,13 @@ export function createBotApi(config: BotApiConfig = {}): BotApi {
   const token = resolveToken(config.token);
   const fetchImpl = config.fetch ?? fetch;
   const timeoutMs = config.timeoutMs ?? REQUEST_TIMEOUT_MS;
+  // TELEGRAM_API_BASE points the E2E suite at a local fake; unset in production.
+  const apiBase = (process.env.TELEGRAM_API_BASE || DEFAULT_API_BASE).replace(/\/+$/, "");
 
   async function call<T>(method: string, params: Record<string, unknown>): Promise<T> {
     let response: Response;
     try {
-      response = await fetchImpl(`${API_BASE}/bot${token}/${method}`, {
+      response = await fetchImpl(`${apiBase}/bot${token}/${method}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(compact(params)),

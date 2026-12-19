@@ -50,3 +50,35 @@ jobs:
           DATABASE_URL_UNPOOLED: ${{ secrets.TEST_DATABASE_URL }}
       - run: pnpm test:db
         if: env.TEST_DATABASE_URL != ''
+
+  e2e:
+    # Playwright guest flow against the Neon "e2e" branch, with a fake Telegram
+    # Bot API. Add the E2E_DATABASE_URL repository secret to enable.
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      E2E_DATABASE_URL: ${{ secrets.E2E_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.E2E_DATABASE_URL != ''
+      - uses: pnpm/action-setup@v4
+        if: env.E2E_DATABASE_URL != ''
+      - uses: actions/setup-node@v4
+        if: env.E2E_DATABASE_URL != ''
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        if: env.E2E_DATABASE_URL != ''
+      - run: pnpm exec playwright install --with-deps chromium
+        if: env.E2E_DATABASE_URL != ''
+      - run: pnpm e2e
+        if: env.E2E_DATABASE_URL != ''
+      - uses: actions/upload-artifact@v4
+        if: failure() && env.E2E_DATABASE_URL != ''
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

@@ -36,16 +36,26 @@ pnpm dev
 | `pnpm dev` / `pnpm build` | Run / build |
 | `pnpm lint` · `pnpm typecheck` | Checks (CI runs both) |
 | `pnpm test` | Unit tests |
+| `pnpm e2e:install` · `pnpm e2e` | Playwright E2E for the guest booking flow ([E2E tests](#e2e-tests)) |
 | `pnpm test:db` | DB tests against `TEST_DATABASE_URL` (Neon `test` branch; wipes it; refuses to run against the main DB) |
 | `pnpm db:generate` | New migration from schema changes (`src/db/schema/`) |
 | `pnpm db:migrate` | Apply migrations |
 | `pnpm db:seed` | Reload demo data |
 
+## E2E tests
+
+Playwright drives the guest flow (browse, pick a slot, confirm in Telegram, staff accept) in Chromium (desktop and a 375x812 mobile project) against a production build of the app.
+
+- **Database:** `E2E_DATABASE_URL` (Neon branch `e2e`, in `.env`). The suite refuses to run if it is unset or equals `DATABASE_URL`, `DATABASE_URL_UNPOOLED` or `TEST_DATABASE_URL`. Each run migrates the branch and reloads the demo seed.
+- **Telegram:** the bot never leaves the machine. `TELEGRAM_API_BASE` points the Bot API client at a local fake (`e2e/fake-telegram.ts`) that records what the bot sends; the tests play Telegram by POSTing updates to `/api/telegram/webhook` with the secret header.
+- **Run:** `pnpm e2e:install` once (downloads Chromium), then `pnpm e2e` (add `--project=chromium`, a file, or `--ui`). It builds and starts the app on free ports, so the first run takes a couple of minutes. Reports and traces land in `playwright-report/` and `test-results/` (git-ignored).
+- **CI:** the `e2e` job runs when the `E2E_DATABASE_URL` repository secret is set.
+
 ## Deploy
 
 Push or merge to `main` → Vercel builds and deploys production (`vercel-build` runs migrations first). Production: https://joyband.vercel.app (moving to https://joyband.uz).
 
-Environment variables live in Vercel (Production) and in `.env` locally; the list is in `.env.example`. GitHub Actions secrets: `APP_URL`, `CRON_SECRET`, `TEST_DATABASE_URL`.
+Environment variables live in Vercel (Production) and in `.env` locally; the list is in `.env.example`. GitHub Actions secrets: `APP_URL`, `CRON_SECRET`, `TEST_DATABASE_URL`, `E2E_DATABASE_URL`.
 
 ## Rules
 
