@@ -3,8 +3,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Chip } from "@/components/admin/ui/Chip";
-import { BUTTON, cx, type ChipTone } from "@/components/admin/ui/styles";
-import { ADMIN_TIME_ZONE, resolveAdminLocale } from "@/lib/admin/locales";
+import { BUTTON, NOTE, cx, type ChipTone } from "@/components/admin/ui/styles";
+import { resolveAdminLocale } from "@/lib/admin/locales";
 import type { TeamData } from "@/lib/admin/queries";
 import { inviteOwnerAction, revokeInviteAction, setMembershipStatusAction } from "@/lib/platform/actions/team";
 import type { CreatedInvite, MemberStatus } from "@/lib/platform/types";
@@ -50,25 +50,25 @@ export function TeamPanel({ restaurantId, team, botConfigured }: Props) {
       </div>
 
       <section aria-labelledby="pending-invites" className="flex flex-col gap-2">
-        <h3 id="pending-invites" className="text-sm font-bold tracking-wide text-muted uppercase">
-          {t("pendingTitle")} <span className="tabular-nums">· {team.invites.length}</span>
+        <h3 id="pending-invites" className="type-h3">
+          {t("pendingTitle")} <span className="text-muted tabular-nums">{team.invites.length}</span>
         </h3>
         {team.invites.length === 0 ? (
           <p className="text-sm text-muted">{t("noPending")}</p>
         ) : (
-          <ul className="divide-y divide-line rounded-md border border-line bg-surface">
+          <ul className="flex flex-col gap-2">
             {team.invites.map((invite) => (
-              <li key={invite.id} className="flex flex-wrap items-center gap-3 px-3 py-2">
+              <li key={invite.id} className="flex flex-wrap items-center gap-3 rounded-md bg-tile py-2 pr-2 pl-4">
                 <Chip tone="warning">{t(`roles.${invite.role}`)}</Chip>
-                <span className="text-sm">{scope(invite.branchIds)}</span>
-                <span className="ml-auto text-xs text-muted tabular-nums">
-                  {t("expires", { date: formatDateTime(invite.expiresAt, locale, ADMIN_TIME_ZONE) })}
+                <span className="text-[15px]">{scope(invite.branchIds)}</span>
+                <span className="ml-auto text-sm text-muted tabular-nums">
+                  {t("expires", { date: formatDateTime(invite.expiresAt, locale) })}
                 </span>
                 <button
                   type="button"
                   disabled={pending}
                   onClick={() => run(() => revokeInviteAction({ restaurantId, inviteId: invite.id }), { success: t("revoked") })}
-                  className={cx(BUTTON.danger, "min-h-9")}
+                  className={cx(BUTTON.danger, "min-h-11")}
                 >
                   {t("revoke")}
                 </button>
@@ -79,21 +79,21 @@ export function TeamPanel({ restaurantId, team, botConfigured }: Props) {
       </section>
 
       <section aria-labelledby="members" className="flex flex-col gap-2">
-        <h3 id="members" className="text-sm font-bold tracking-wide text-muted uppercase">
-          {t("membersTitle")} <span className="tabular-nums">· {team.members.length}</span>
+        <h3 id="members" className="type-h3">
+          {t("membersTitle")} <span className="text-muted tabular-nums">{team.members.length}</span>
         </h3>
         {team.members.length === 0 ? (
-          <p className="rounded-md bg-warning-soft px-3 py-2 text-sm font-medium text-warning">{t("noMembers")}</p>
+          <p className={NOTE.strong}>{t("noMembers")}</p>
         ) : (
-          <div className="overflow-x-auto rounded-md border border-line bg-surface">
-            <table className="w-full min-w-[520px] text-sm">
-              <thead className="border-b border-line bg-tile/50 text-left text-xs font-semibold tracking-wide text-muted uppercase">
+          <div className="relative overflow-x-auto">
+            <table className="w-full min-w-[520px] text-[15px]">
+              <thead className="border-b border-line text-left text-[13px] text-muted">
                 <tr>
-                  <th scope="col" className="px-3 py-2">{t("colName")}</th>
-                  <th scope="col" className="px-3 py-2">{t("colRole")}</th>
-                  <th scope="col" className="px-3 py-2">{t("colBranches")}</th>
-                  <th scope="col" className="px-3 py-2">{t("colStatus")}</th>
-                  <th scope="col" className="px-3 py-2"><span className="sr-only">{t("colActions")}</span></th>
+                  <th scope="col" className="px-3 py-2.5 font-medium">{t("colName")}</th>
+                  <th scope="col" className="px-3 py-2.5 font-medium">{t("colRole")}</th>
+                  <th scope="col" className="px-3 py-2.5 font-medium">{t("colBranches")}</th>
+                  <th scope="col" className="px-3 py-2.5 font-medium">{t("colStatus")}</th>
+                  <th scope="col" className="px-3 py-2.5 font-medium"><span className="sr-only">{t("colActions")}</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -101,7 +101,7 @@ export function TeamPanel({ restaurantId, team, botConfigured }: Props) {
                   <tr key={m.id} className={cx("border-b border-line last:border-0", m.status === "disabled" && "text-muted")}>
                     <td className="px-3 py-2.5">
                       <span className="font-semibold">{m.name}</span>
-                      {m.telegramUsername && <span className="ml-2 text-xs text-muted">@{m.telegramUsername}</span>}
+                      {m.telegramUsername && <span className="ml-2 text-sm text-muted">@{m.telegramUsername}</span>}
                     </td>
                     <td className="px-3 py-2.5">{t(`roles.${m.role}`)}</td>
                     <td className="px-3 py-2.5">{m.role === "owner" ? t("allBranches") : scope(m.branchIds)}</td>
@@ -123,7 +123,7 @@ export function TeamPanel({ restaurantId, team, botConfigured }: Props) {
                             { success: t("updated") },
                           )
                         }
-                        className={cx(m.status === "disabled" ? BUTTON.secondary : BUTTON.danger, "min-h-9")}
+                        className={cx(m.status === "disabled" ? BUTTON.secondary : BUTTON.danger, "min-h-11")}
                       >
                         {m.status === "disabled" ? t("enable") : t("disable")}
                       </button>

@@ -1,4 +1,6 @@
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { LogoMark } from "@/components/ui/Logo";
 import type { AdminLocale } from "@/lib/admin/locales";
 import { platformTranslator } from "@/lib/platform/i18n";
 import { PlatformLocaleSwitch } from "./PlatformLocaleSwitch";
@@ -15,28 +17,27 @@ interface Props {
   crumbs?: Crumb[];
 }
 
-/** Dark operator bar: sets /platform apart from the ivory staff app at a glance. */
+/** Dark operator bar: sets /platform apart from the light staff app at a glance. */
 export function PlatformHeader({ locale, userName, crumbs = [] }: Props) {
   const t = platformTranslator(locale);
   return (
-    <header className="sticky top-0 z-30 border-b border-black/10 bg-plum text-white">
-      <div className="mx-auto flex min-h-14 w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-5 py-2 md:px-8">
-        <Link href="/platform" className="flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-orchid">
-          <span className="flex size-8 items-center justify-center rounded-sm bg-orchid text-sm font-bold text-ink">J</span>
-          <span className="text-sm font-semibold tracking-wide">
-            Joyband <span className="font-normal text-white/60">/ {t("shell.section")}</span>
+    <header className="sticky top-0 z-30 bg-plum text-white">
+      <div className="mx-auto flex min-h-18 w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 md:px-8">
+        <Link href="/platform" className="flex items-center gap-3 rounded-md focus-visible:outline-orchid">
+          <LogoMark inverted className="size-11 text-xl" />
+          <span className="leading-tight">
+            <span className="block text-lg font-extrabold tracking-[-0.03em]">Joyband</span>
+            <span className="block text-sm text-white/75">{t("shell.section")}</span>
           </span>
         </Link>
         {crumbs.length > 0 && (
-          <nav aria-label={t("shell.breadcrumbs")} className="min-w-0">
-            <ol className="flex min-w-0 items-center gap-2 text-sm text-white/70">
+          <nav aria-label={t("shell.breadcrumbs")} className="order-last w-full min-w-0 md:order-none md:ml-4 md:w-auto">
+            <ol className="flex min-w-0 items-center gap-1.5 text-[15px] text-white/75">
               {crumbs.map((c, i) => (
-                <li key={`${c.label}-${i}`} className="flex min-w-0 items-center gap-2">
-                  <span aria-hidden className="text-white/30">
-                    /
-                  </span>
+                <li key={`${c.label}-${i}`} className="flex min-w-0 items-center gap-1.5">
+                  {i > 0 && <ChevronRight aria-hidden size={16} strokeWidth={2.4} className="shrink-0 text-white/50" />}
                   {c.href ? (
-                    <Link href={c.href} className="truncate hover:text-white">
+                    <Link href={c.href} className="truncate rounded-sm underline-offset-4 hover:text-white hover:underline focus-visible:outline-orchid">
                       {c.label}
                     </Link>
                   ) : (
@@ -49,10 +50,10 @@ export function PlatformHeader({ locale, userName, crumbs = [] }: Props) {
             </ol>
           </nav>
         )}
-        <div className="ml-auto flex items-center gap-3">
-          <span className="hidden text-sm text-white/70 sm:inline">{userName}</span>
+        <div className="ml-auto flex items-center gap-2">
+          <span className="hidden px-2 text-sm text-white/75 lg:inline">{userName}</span>
           <PlatformLocaleSwitch current={locale} />
-          <PlatformLogout className="min-h-9 border-white/15 bg-transparent text-white hover:border-alert/60 hover:bg-alert/20" />
+          <PlatformLogout className="bg-ink-2! text-white! hover:bg-plum-deep!" />
         </div>
       </div>
     </header>

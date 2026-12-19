@@ -15,7 +15,7 @@ export function PlatformLocaleSwitch({ current }: { current: AdminLocale }) {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div role="group" aria-label={t("language")} className="flex rounded-md bg-white/10 p-0.5">
+    <div role="group" aria-label={t("language")} className="flex rounded-full bg-ink-2 p-1">
       {ADMIN_LOCALES.map((locale) => (
         <button
           key={locale}
@@ -30,8 +30,8 @@ export function PlatformLocaleSwitch({ current }: { current: AdminLocale }) {
             })
           }
           className={cx(
-            "h-8 rounded-sm px-2.5 text-xs font-semibold transition-colors",
-            locale === current ? "bg-canvas text-ink" : "text-white/70 hover:text-white",
+            "h-9 min-w-11 rounded-full px-3 text-sm font-semibold transition-colors focus-visible:outline-orchid",
+            locale === current ? "bg-orchid text-ink" : "text-white/85 hover:text-white",
           )}
         >
           {LABEL[locale]}

@@ -203,11 +203,11 @@
       "spendValue": "{amount} soʻm",
       "occasion": {
         "anniversary": "Yubiley",
-        "birthday": "Tug'ilgan kun",
+        "birthday": "Tugʻilgan kun",
         "date-night": "Uchrashuv",
         "family": "Oila bilan",
         "business": "Ish uchrashuvi",
-        "friends": "Do'stlar bilan"
+        "friends": "Doʻstlar bilan"
       }
     },
     "walkIn": {

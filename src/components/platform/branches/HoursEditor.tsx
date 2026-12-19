@@ -1,8 +1,9 @@
 "use client";
 
+import { Plus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { BUTTON, INPUT, cx } from "@/components/admin/ui/styles";
+import { BUTTON, INPUT_ON_PAGE, NOTE, cx } from "@/components/admin/ui/styles";
 import { saveBranchHoursAction } from "@/lib/platform/actions/branches";
 import { openingHoursSchema, WEEKDAYS, type OpeningHours, type OpeningInterval, type Weekday } from "@/lib/hours";
 import { usePlatformAction } from "../ui/PlatformToast";
@@ -35,7 +36,7 @@ export function HoursEditor({ branchId, initial }: { branchId: string; initial: 
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-1.5">
+    <form onSubmit={submit} className="flex flex-col gap-2">
       {WEEKDAYS.map((day) => {
         const intervals = hours[day] ?? [];
         const closed = intervals.length === 0;
@@ -43,11 +44,11 @@ export function HoursEditor({ branchId, initial }: { branchId: string; initial: 
           <div
             key={day}
             className={cx(
-              "flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border px-3 py-1.5",
-              closed ? "border-dashed border-line bg-tile/50" : "border-line bg-surface",
+              "flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md bg-tile px-4 py-2.5",
+              closed && "opacity-70",
             )}
           >
-            <span className="w-24 text-sm font-semibold">{t(`weekday.${day}`)}</span>
+            <span className="w-26 text-[15px] font-semibold">{t(`weekday.${day}`)}</span>
             <label className="flex min-h-11 items-center gap-2 text-sm">
               <input
                 type="checkbox"
@@ -64,7 +65,7 @@ export function HoursEditor({ branchId, initial }: { branchId: string; initial: 
                   aria-label={t("opens")}
                   value={iv.open}
                   onChange={(e) => update(day, i, { open: e.target.value })}
-                  className={cx(INPUT, "w-28 tabular-nums")}
+                  className={cx(INPUT_ON_PAGE, "w-30! tabular-nums")}
                 />
                 <span aria-hidden>–</span>
                 <input
@@ -72,7 +73,7 @@ export function HoursEditor({ branchId, initial }: { branchId: string; initial: 
                   aria-label={t("closes")}
                   value={iv.close}
                   onChange={(e) => update(day, i, { close: e.target.value })}
-                  className={cx(INPUT, "w-28 tabular-nums")}
+                  className={cx(INPUT_ON_PAGE, "w-30! tabular-nums")}
                 />
                 {i > 0 && (
                   <button
@@ -81,7 +82,7 @@ export function HoursEditor({ branchId, initial }: { branchId: string; initial: 
                     onClick={() => setDay(day, intervals.filter((_, j) => j !== i))}
                     className={cx(BUTTON.ghost, "w-11 px-0")}
                   >
-                    ×
+                    <X aria-hidden size={18} strokeWidth={2.4} />
                   </button>
                 )}
               </span>
@@ -91,12 +92,12 @@ export function HoursEditor({ branchId, initial }: { branchId: string; initial: 
                 <button
                   type="button"
                   onClick={() => setDay(day, [...intervals, { open: "18:00", close: "23:00" }])}
-                  className={BUTTON.ghost}
+                  className={cx(BUTTON.ghost, "hover:bg-surface")}
                 >
-                  + {t("addInterval")}
+                  <Plus aria-hidden size={17} strokeWidth={2.6} /> {t("addInterval")}
                 </button>
               )}
-              <button type="button" onClick={() => copyToAll(day)} className={BUTTON.ghost}>
+              <button type="button" onClick={() => copyToAll(day)} className={cx(BUTTON.ghost, "hover:bg-surface")}>
                 {t("copyToAll")}
               </button>
             </span>
@@ -104,7 +105,7 @@ export function HoursEditor({ branchId, initial }: { branchId: string; initial: 
         );
       })}
       {error && (
-        <p role="alert" className="rounded-md bg-alert-soft px-3 py-2 text-sm font-medium text-alert">
+        <p role="alert" className={NOTE.alert}>
           {t("invalid")}
         </p>
       )}

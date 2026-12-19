@@ -10,15 +10,15 @@ export const STATUS_TONE: Record<RestaurantStatus, ChipTone> = {
 
 const DOT: Record<RestaurantStatus, string> = {
   draft: "bg-muted/60",
-  published: "bg-success",
+  published: "bg-orchid",
   hidden: "bg-warning",
 };
 
 /** Status with a dot and a word (never colour alone). */
 export function StatusChip({ status, label }: { status: RestaurantStatus; label: string }) {
   return (
-    <Chip tone={STATUS_TONE[status]} className="gap-1.5">
-      <span aria-hidden className={`size-1.5 rounded-full ${DOT[status]}`} />
+    <Chip tone={STATUS_TONE[status]} className="gap-2">
+      <span aria-hidden className={`size-2 rounded-full ${DOT[status]}`} />
       {label}
     </Chip>
   );

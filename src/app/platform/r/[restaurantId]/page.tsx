@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -52,19 +53,19 @@ async function RestaurantDetail({ params }: PageProps<"/platform/r/[restaurantId
         userName={admin.name}
         crumbs={[{ label: t("list.title"), href: "/platform" }, { label: restaurant.name }]}
       />
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-8 md:px-8">
-        <header className="flex flex-wrap items-end justify-between gap-5">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 md:px-8">
+        <header className="mb-4 flex flex-wrap items-end justify-between gap-5">
           <div className="flex flex-col gap-2">
-            <p className="flex items-center gap-2 text-sm font-semibold tracking-wide text-violet uppercase">
+            <p className="flex items-center gap-2 text-[15px] text-muted">
               {t("restaurant.eyebrow")}
               {restaurant.isDemo && <Chip tone="clearing">{t("list.demoBadge")}</Chip>}
             </p>
-            <h1 className="tracking-tight text-5xl leading-none font-semibold">{restaurant.name}</h1>
-            <p className="font-mono text-sm text-muted">{restaurant.slug}</p>
+            <h1 className="type-h1">{restaurant.name}</h1>
+            <p className="text-[15px] text-muted">{restaurant.slug}</p>
           </div>
           <div className="flex flex-col items-start gap-2 md:items-end">
             <StatusControl kind="restaurant" id={restaurant.id} status={restaurant.status} />
-            <p className="max-w-sm text-xs leading-relaxed text-muted md:text-right">
+            <p className="max-w-sm text-sm leading-relaxed text-muted md:text-right">
               {restaurant.status === "published" && publishedBranches === 0
                 ? t("restaurant.publishedNoBranches")
                 : t("restaurant.statusHint")}
@@ -75,25 +76,23 @@ async function RestaurantDetail({ params }: PageProps<"/platform/r/[restaurantId
         <Section id="branches" title={t("branches.title")} hint={t("branches.hint")}>
           <div className="flex flex-col gap-3">
             {branchRows.length === 0 ? (
-              <p className="rounded-md bg-tile px-4 py-3 text-sm text-muted">{t("branches.empty")}</p>
+              <p className="rounded-md bg-tile px-4 py-3 text-[15px] text-ink-2">{t("branches.empty")}</p>
             ) : (
-              <ul className="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface">
+              <ul className="flex flex-col gap-2">
                 {branchRows.map((b) => (
                   <li key={b.id}>
                     <Link
                       href={`/platform/r/${restaurant.id}/b/${b.id}`}
-                      className="group flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:bg-canvas"
+                      className="group flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md bg-tile px-5 py-4 transition-colors hover:bg-tile-strong"
                     >
-                      <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="font-semibold group-hover:text-violet">{b.name}</span>
-                        <span className="font-mono text-xs text-muted">/r/{b.slug}</span>
+                      <span className="flex min-w-0 flex-1 basis-60 flex-col">
+                        <span className="text-base font-bold">{b.name}</span>
+                        <span className="text-sm text-muted">/r/{b.slug}</span>
                       </span>
-                      <span className="text-sm text-muted">{[b.district, b.city].filter(Boolean).join(", ")}</span>
+                      <span className="text-sm text-ink-2">{[b.district, b.city].filter(Boolean).join(", ")}</span>
                       {!b.hasStaffChat && <Chip tone="warning">{t("branches.noStaffChat")}</Chip>}
                       <StatusChip status={b.status} label={t(`status.${b.status}`)} />
-                      <span aria-hidden className="text-violet transition-transform duration-200 group-hover:translate-x-1">
-                        →
-                      </span>
+                      <ArrowRight aria-hidden size={20} strokeWidth={2.4} className="transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
                   </li>
                 ))}
