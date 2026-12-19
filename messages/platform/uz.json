@@ -370,7 +370,11 @@
         "cancelled": "Bekor qilingan",
         "no_show": "Kelmadi",
         "expired": "Muddati oʻtgan"
-      }
+      },
+      "came": "Mehmon keldi",
+      "noShow": "Kelmadi",
+      "cameSuccess": "Belgilandi: mehmon keldi",
+      "noShowSuccess": "Belgilandi: mehmon kelmadi"
     },
     "stats": {
       "link": "Statistika",
@@ -410,7 +414,7 @@
       "recentEmpty": "Hozircha mehmonlardan bron yoʻq",
       "recentEmptyHint": "Birinchi bron shu yerda oʻzi paydo boʻladi, sahifani yangilash shart emas.",
       "howTitle": "Qanday hisoblaymiz",
-      "how1": "Bron faqat mehmon oʻzi qilib, telefon raqamini Telegramda tasdiqlagan boʻlsa hisoblanadi.",
+      "how1": "Bron faqat mehmon oʻzi qilib, telefon raqamini Telegramda tasdiqlagan boʻlsa hisoblanadi. Mehmon kelganini restoran yoki restoranga qoʻngʻiroq qilgan jamoamiz belgilaydi.",
       "how2": "Joyband jamoasi, restoran xodimlari va demo restoranlar hisobga olinmaydi. Bu davrda chiqarib tashlandi: jamoaning {team} ta broni va demodagi {demo} ta bron.",
       "how3": "Bir kishi kuniga bir marta, sahifada kamida 3 soniya boʻlsa hisoblanadi. Robotlar hisoblanmaydi.",
       "how3Since": "Tashriflar {date}dan hisoblanadi.",

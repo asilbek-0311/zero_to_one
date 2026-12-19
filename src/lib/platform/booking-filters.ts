@@ -41,6 +41,13 @@ export interface PlatformBookingRow {
 }
 
 /** Derive where the latest confirm/decline/cancel decision came from. */
+/** The team may say who came from half an hour before the booked time, not earlier. */
+const ARRIVAL_EARLY_MS = 30 * 60_000;
+
+export function canMarkArrival(booking: { status: BookingStatus; startsAt: string | Date }, now: number): boolean {
+  return booking.status === "confirmed" && new Date(booking.startsAt).getTime() - ARRIVAL_EARLY_MS <= now;
+}
+
 export function classifyHandledVia(
   event: { type: string; toStatus: string | null; meta: Record<string, unknown> | null } | null | undefined,
 ): BookingHandledVia {

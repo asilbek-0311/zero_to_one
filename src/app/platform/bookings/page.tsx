@@ -47,6 +47,7 @@ async function BookingsInbox({ searchParams }: PageProps<"/platform/bookings">) 
           branches={branches}
           filters={filters}
           opsChatConfigured={opsChatConfigured}
+          now={now.getTime()}
         />
       </main>
     </>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  canMarkArrival,
   classifyHandledVia,
   parsePlatformBookingFilters,
   sortPlatformBookings,
@@ -82,5 +83,22 @@ describe("classifyHandledVia", () => {
     expect(classifyHandledVia({ type: "status_changed", toStatus: "cancelled", meta: { actor: "guest", reason: "guest_cancelled_in_telegram" } })).toBe("guest");
     expect(classifyHandledVia({ type: "finalized", toStatus: "confirmed", meta: { actor: "guest", via: "telegram" } })).toBe("auto");
     expect(classifyHandledVia(null)).toBeNull();
+  });
+});
+
+describe("canMarkArrival", () => {
+  const start = "2026-12-20T14:00:00.000Z";
+  const at = (minutes: number) => new Date(start).getTime() + minutes * 60_000;
+
+  it("opens half an hour before the booked time and stays open", () => {
+    expect(canMarkArrival({ status: "confirmed", startsAt: start }, at(-31))).toBe(false);
+    expect(canMarkArrival({ status: "confirmed", startsAt: start }, at(-30))).toBe(true);
+    expect(canMarkArrival({ status: "confirmed", startsAt: new Date(start) }, at(60 * 24))).toBe(true);
+  });
+
+  it("is only for confirmed bookings", () => {
+    for (const status of ["requested", "declined", "cancelled", "seated", "no_show"] as const) {
+      expect(canMarkArrival({ status, startsAt: start }, at(5))).toBe(false);
+    }
   });
 });

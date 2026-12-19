@@ -1,10 +1,11 @@
 "use client";
 
-import { CalendarCheck, Check, ExternalLink, Phone, RotateCw, Search, X } from "lucide-react";
+import { CalendarCheck, Check, ExternalLink, Phone, RotateCw, Search, UserCheck, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
+import { useNow } from "@/components/admin/hooks";
 import { Chip } from "@/components/admin/ui/Chip";
 import type { ChipTone } from "@/components/admin/ui/styles";
 import { ToastBar } from "@/components/admin/ui/ToastBar";
@@ -14,6 +15,7 @@ import type { AdminLocale } from "@/lib/admin/locales";
 import type { BookingStatus } from "@/db/schema/enums";
 import { bookingNumber } from "@/lib/bookings/ticket-code";
 import { platformTransitionBookingAction } from "@/lib/platform/actions/bookings";
+import { canMarkArrival } from "@/lib/platform/booking-filters";
 import type {
   PlatformBookingFilters,
   PlatformBookingFilterStatus,
@@ -29,6 +31,8 @@ interface Props {
   branches: PlatformBranchOption[];
   filters: PlatformBookingFilters;
   opsChatConfigured: boolean;
+  /** Server clock at render, ms. */
+  now: number;
 }
 
 const STATUS_TONE: Record<BookingStatus, ChipTone> = {
@@ -44,10 +48,20 @@ const STATUS_TONE: Record<BookingStatus, ChipTone> = {
   expired: "quiet",
 };
 
+/** What the team sees after each action. */
+const DONE = {
+  confirmed: "confirmSuccess",
+  declined: "declineSuccess",
+  cancelled: "cancelSuccess",
+  seated: "cameSuccess",
+  no_show: "noShowSuccess",
+} as const;
+
 const AUTO_REFRESH_MS = 20_000;
 const TOAST_MS = 5_000;
 
-export function PlatformBookingsView({ locale, rows, stats, branches, filters, opsChatConfigured }: Props) {
+export function PlatformBookingsView({ locale, rows, stats, branches, filters, opsChatConfigured, now: renderedAt }: Props) {
+  const now = useNow(renderedAt);
   const t = useTranslations("Platform.bookings");
   const tx = useTranslations("Taxonomy");
   const te = useTranslations("Platform.errors");
@@ -81,14 +95,12 @@ export function PlatformBookingsView({ locale, rows, stats, branches, filters, o
     return qs ? `/platform/bookings?${qs}` : "/platform/bookings";
   }
 
-  async function act(bookingId: string, to: "confirmed" | "declined" | "cancelled") {
+  async function act(bookingId: string, to: keyof typeof DONE) {
     setBusyId(bookingId);
     try {
       const res = await platformTransitionBookingAction({ bookingId, to });
       if (res.ok) {
-        const text =
-          to === "confirmed" ? t("confirmSuccess") : to === "declined" ? t("declineSuccess") : t("cancelSuccess");
-        setToast({ id: Date.now(), tone: "info", text });
+        setToast({ id: Date.now(), tone: "info", text: t(DONE[to]) });
       } else if (res.error === "already_handled") {
         setToast({ id: Date.now(), tone: "error", text: t("alreadyHandled") });
       } else {
@@ -324,6 +336,17 @@ export function PlatformBookingsView({ locale, rows, stats, branches, filters, o
                         >
                           <X aria-hidden size={18} strokeWidth={2.4} />
                           {t("decline")}
+                        </button>
+                      </>
+                    )}
+                    {canMarkArrival(row, now) && (
+                      <>
+                        <button type="button" disabled={busy} onClick={() => void act(row.id, "seated")} className={`${BTN.primary} min-h-12 px-5`}>
+                          <UserCheck aria-hidden size={18} strokeWidth={2.4} />
+                          {t("came")}
+                        </button>
+                        <button type="button" disabled={busy} onClick={() => void act(row.id, "no_show")} className={`${BTN.soft} min-h-12 px-4`}>
+                          {t("noShow")}
                         </button>
                       </>
                     )}
