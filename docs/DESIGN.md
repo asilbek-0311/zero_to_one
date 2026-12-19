@@ -4,28 +4,28 @@ How every screen should look. The tokens live in `src/app/globals.css`.
 
 ## The style in five lines
 
-1. Light, soft and friendly: lilac-white page, white cards, big simple text.
-2. Balance 60 / 30 / 10: white and lilac, then orchid and the tile colours, then plum.
-3. Orchid means "the main thing" or "yours, happening now". One large orchid block per screen.
-4. Plum means an action or a fact: buttons, the chosen day, a seated table.
+1. Light, calm and appetising: sage-white page, white cards, big simple text.
+2. Balance 60 / 30 / 10: white and sage, then lime and the tile colours, then black.
+3. Lime means "the main thing" or "yours, happening now". One large lime block per screen.
+4. Coal (black) means an action or a fact: buttons, the chosen day, a seated table.
 5. One thought per block. A number instead of a paragraph, an object instead of a description.
 
 ## Colour
 
 | Token | Hex | Use |
 |---|---|---|
-| `canvas` | `#f4eff3` | page background |
+| `canvas` | `#eef0e7` | page background |
 | `surface` | `#ffffff` | cards |
-| `tile` | `#f2e7f1` | chips, time slots, anything waiting |
-| `line` | `#ebe0ea` | thin separators |
-| `ink` / `ink-2` / `muted` | `#2d2233` / `#42304b` / `#6f6175` | text |
-| `plum` | `#45364b` | buttons, chosen state |
-| `orchid` | `#de80db` | the one main block, active state |
-| `violet` | `#874a88` | links and small accents on white |
-| `art-*` | orchid, blue, teal, violet | tiles under 3D objects only |
+| `tile` | `#f3f4ee` | chips, time slots, anything waiting |
+| `line` | `#e6e8de` | thin separators |
+| `ink` / `ink-2` / `muted` | `#111210` / `#34382e` / `#62665a` | text |
+| `coal` | `#111210` | buttons, chosen state |
+| `lime` | `#e7fe54` | the one main block, active state |
+| `olive` | `#4c5a1c` | links and small accents on white |
+| `art-*` | lime, wood, teal, sage | tiles under 3D objects only |
 
-- Never white text on orchid: only `ink` or `ink-2`.
-- No red or green for good and bad. Status is always a word plus a calm colour; problems use hot pink (`alert`).
+- Never white text on lime, and never lime text on a light background.
+- Status is always a word plus a calm colour; problems use orange (`alert`). No plain red or green for good and bad.
 - No gradients.
 
 ## Type
@@ -39,6 +39,12 @@ or use a second line. Keep 20% spare width, Uzbek is longer than Russian.
 - Radius: 40 large panel, 28 card, 22 button and field, full for pills and days.
 - Cards have no shadow. Only 3D objects and floating bars do.
 - No glass, no blur, no dashed outlines, no coloured stripe on one side of a card.
+
+## Logo
+
+- Files: `design/logo` (SVG and a 1024 px square for Telegram and Instagram). In code: `Logo`, `LogoMark`, `Wordmark` from `src/components/ui/Logo.tsx`.
+- "Joy band" means "this place is taken": the J is a sofa seen from above hugging a round table, the clover is four seats, the filled "o" is the same table.
+- On black use the inverted version (lime clover, black J). Never stretch it, recolour it or add effects. Not smaller than 20 px high; below that use the square icon.
 
 ## Pictures
 
