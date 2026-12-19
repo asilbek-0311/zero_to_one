@@ -17,6 +17,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx --env-file=.env src/db/seed/index.ts",
+    "listings:build": "tsx scripts/build-listings.ts",
     "telegram:setup": "tsx --env-file=.env scripts/telegram-setup.ts",
     "dev:admin-session": "tsx --env-file=.env scripts/dev-admin-session.ts",
     "vercel-build": "drizzle-kit migrate && next build"
