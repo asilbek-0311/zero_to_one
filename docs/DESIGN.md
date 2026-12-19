@@ -42,7 +42,7 @@ or use a second line. Keep 20% spare width, Uzbek is longer than Russian.
 
 ## Logo
 
-- Files: `design/logo` (SVG and a 1024 px square for Telegram and Instagram). In code: `Logo`, `LogoMark`, `Wordmark` from `src/components/ui/Logo.tsx`.
+- Files: `design/logo` (SVG, plus square 1:1 PNGs for Telegram and Instagram: `joyband-icon-1x1.png`, `joyband-logo-1x1.png`). In code: `Logo`, `LogoMark`, `Wordmark` from `src/components/ui/Logo.tsx`.
 - "Joy band" means "this place is taken": the J is a sofa seen from above hugging a round table, the clover is four seats, the filled "o" is the same table.
 - On black use the inverted version (lime clover, black J). Never stretch it, recolour it or add effects. Not smaller than 20 px high; below that use the square icon.
 
