@@ -1,8 +1,10 @@
 "use client";
 
+import { LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
+import { BTN } from "@/components/ui/styles";
 
 export function LogoutButton() {
   const t = useTranslations("Me");
@@ -19,8 +21,9 @@ export function LogoutButton() {
           router.refresh();
         })
       }
-      className="h-11 rounded-[12px] border border-hairline bg-surface px-4 text-sm font-semibold text-alert transition-colors hover:border-alert disabled:opacity-60"
+      className={BTN.white}
     >
+      <LogOut aria-hidden size={18} strokeWidth={2.3} />
       {t("logout")}
     </button>
   );

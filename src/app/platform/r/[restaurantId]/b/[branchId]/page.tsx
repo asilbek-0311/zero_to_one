@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -5,7 +6,7 @@ import { z } from "zod";
 import { Section } from "@/components/admin/settings/Section";
 import { PageSkeleton } from "@/components/admin/shell/PageSkeleton";
 import { Chip } from "@/components/admin/ui/Chip";
-import { BUTTON } from "@/components/admin/ui/styles";
+import { BUTTON, NOTE } from "@/components/admin/ui/styles";
 import { BranchMediaEditor } from "@/components/media/BranchMediaEditor";
 import { BookingRulesEditor } from "@/components/platform/branches/BookingRulesEditor";
 import { BranchEditor } from "@/components/platform/branches/BranchEditor";
@@ -67,13 +68,13 @@ async function BranchDetail({ params }: Props) {
           { label: branch.name },
         ]}
       />
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-8 md:px-8">
-        <header className="flex flex-wrap items-end justify-between gap-5">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 md:px-8">
+        <header className="mb-4 flex flex-wrap items-end justify-between gap-5">
           <div className="flex flex-col gap-2">
-            <p className="text-sm font-semibold tracking-wide text-gold-deep uppercase">{t("branch.eyebrow")}</p>
-            <h1 className="font-display text-5xl leading-none font-semibold">{branch.name}</h1>
-            <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
-              <span className="font-mono">/r/{branch.slug}</span>
+            <p className="text-[15px] text-muted">{t("branch.eyebrow")}</p>
+            <h1 className="type-h1">{branch.name}</h1>
+            <p className="flex flex-wrap items-center gap-2 text-[15px] text-muted">
+              <span>/r/{branch.slug}</span>
               <Chip tone={live ? "success" : "quiet"}>{live ? t("branch.live") : t("branch.notLive")}</Chip>
               <Chip tone="neutral">{t("branch.tablesSummary", { tables: activeTables.length, seats })}</Chip>
               {branch.staffChatId === null && <Chip tone="warning">{t("branches.noStaffChat")}</Chip>}
@@ -84,7 +85,7 @@ async function BranchDetail({ params }: Props) {
             <div className="flex flex-wrap gap-2">
               {live && (
                 <Link href={`/r/${branch.slug}`} target="_blank" className={BUTTON.ghost}>
-                  {t("branch.viewPublic")} ↗
+                  {t("branch.viewPublic")} <ArrowUpRight aria-hidden size={18} strokeWidth={2.4} />
                 </Link>
               )}
             </div>
@@ -92,7 +93,7 @@ async function BranchDetail({ params }: Props) {
         </header>
 
         {!live && (
-          <p className="rounded-md border border-warning/30 bg-warning-soft px-4 py-3 text-sm text-warning">
+          <p className={NOTE.strong}>
             {restaurant.status !== "published" ? t("branch.restaurantNotPublished") : t("branch.branchNotPublished")}
           </p>
         )}

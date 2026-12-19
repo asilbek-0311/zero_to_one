@@ -27,26 +27,15 @@ export function isKnown<T extends string>(list: readonly T[], value: string): va
   return (list as readonly string[]).includes(value);
 }
 
-/** Brand tones from the prototype, as Tailwind token classes. */
-const TONES = ["bg-green-800", "bg-green-950", "bg-gold-deep", "bg-green-600", "bg-gold"] as const;
-export type Tone = (typeof TONES)[number];
-
-/** Stable colour for a restaurant, so its cards and hero always match. */
-export function toneFor(key: string): Tone {
-  let hash = 7;
-  for (const char of key) hash = (hash * 31 + char.charCodeAt(0)) % 9973;
-  return TONES[hash % TONES.length];
-}
-
-/** First letter for the monogram on cards and heroes. */
-export function monogram(name: string): string {
-  return name.trim().charAt(0).toUpperCase() || "J";
-}
-
 /** Price level clamped to 1–4, or null when unknown. */
 export function clampPriceLevel(level: number | null | undefined): 1 | 2 | 3 | 4 | null {
   if (!level) return null;
   return Math.min(4, Math.max(1, Math.round(level))) as 1 | 2 | 3 | 4;
+}
+
+/** "4,5": Uzbek and Russian write a decimal comma. */
+export function formatRating(rating: string): string {
+  return rating.replace(".", ",");
 }
 
 /** "250 000" — UZS with spaces between thousands (SPEC 2). */

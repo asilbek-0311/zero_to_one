@@ -155,7 +155,7 @@
       "eyebrow": "Filial",
       "live": "Saytda",
       "notLive": "Saytda emas",
-      "tablesSummary": "{tables, plural, other {# ta stol}} · {seats, plural, other {# oʻrin}}",
+      "tablesSummary": "{tables, plural, other {# ta stol}}, {seats, plural, other {# oʻrin}}",
       "viewPublic": "Sahifani ochish",
       "restaurantNotPublished": "Restoran eʼlon qilinmagan: filial saytda koʻrinmaydi.",
       "branchNotPublished": "Filial eʼlon qilinmagan: tayyor boʻlgach yuqoridagi tugma bilan eʼlon qiling.",

@@ -33,20 +33,19 @@ async function RestaurantsIndex({ searchParams }: PageProps<"/platform">) {
   return (
     <>
       <PlatformHeader locale={locale} userName={admin.name} />
-      <main className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-8 md:px-8 lg:grid-cols-[1fr_320px]">
+      <main className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 md:px-8 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex min-w-0 flex-col gap-5">
           <header className="flex flex-col gap-3">
-            <p className="text-sm font-semibold tracking-wide text-gold-deep uppercase">{t("list.eyebrow")}</p>
-            <h1 className="font-display text-4xl leading-none font-semibold">{t("list.title")}</h1>
-            <dl className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-sm">
+            <h1 className="type-h1">{t("list.title")}</h1>
+            <dl className="flex flex-wrap gap-x-7 gap-y-2 text-[15px]">
               <div className="flex items-baseline gap-2">
                 <dt className="text-muted">{t("list.total")}</dt>
-                <dd className="text-xl font-bold tabular-nums">{total}</dd>
+                <dd className="order-first text-2xl font-extrabold tracking-[-0.03em] tabular-nums">{total}</dd>
               </div>
               {RESTAURANT_STATUSES.map((s) => (
                 <div key={s} className="flex items-baseline gap-2">
                   <dt className="text-muted">{t(`status.${s}`)}</dt>
-                  <dd className="text-xl font-bold tabular-nums">{totals[s]}</dd>
+                  <dd className="order-first text-2xl font-extrabold tracking-[-0.03em] tabular-nums">{totals[s]}</dd>
                 </div>
               ))}
             </dl>
@@ -54,7 +53,7 @@ async function RestaurantsIndex({ searchParams }: PageProps<"/platform">) {
           <RestaurantFiltersBar filters={filters} t={t} />
           <RestaurantTable rows={rows} t={t} locale={locale} filtered={filtered} />
         </div>
-        <aside className="lg:sticky lg:top-20 lg:self-start">
+        <aside className="lg:sticky lg:top-24 lg:self-start">
           <CreateRestaurantForm />
         </aside>
       </main>

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { BUTTON, INPUT, LABEL, cx } from "@/components/admin/ui/styles";
+import { BUTTON, INPUT, LABEL, NOTE, cx } from "@/components/admin/ui/styles";
 import { createRestaurantAction } from "@/lib/platform/actions/restaurants";
 import { createRestaurantSchema } from "@/lib/platform/schemas";
 import { slugify } from "@/lib/platform/slug";
@@ -40,13 +40,13 @@ export function CreateRestaurantForm() {
     <form
       onSubmit={submit}
       aria-labelledby="create-restaurant"
-      className="flex flex-col gap-4 rounded-lg border border-hairline bg-surface p-5 shadow-[0_10px_30px_rgba(20,33,28,0.05)]"
+      className="flex flex-col gap-5 rounded-xl bg-surface p-6"
     >
       <div className="flex flex-col gap-1">
-        <h2 id="create-restaurant" className="text-lg font-bold">
+        <h2 id="create-restaurant" className="type-h2">
           {t("title")}
         </h2>
-        <p className="text-sm leading-relaxed text-muted">{t("hint")}</p>
+        <p className="text-[15px] leading-relaxed text-muted">{t("hint")}</p>
       </div>
       <label className={LABEL}>
         {t("name")}
@@ -72,12 +72,12 @@ export function CreateRestaurantForm() {
           type="checkbox"
           checked={isDemo}
           onChange={(e) => setIsDemo(e.target.checked)}
-          className="size-5 accent-green-800"
+          className="size-5 accent-coal"
         />
         {t("demo")}
       </label>
       {invalid && (
-        <p role="alert" className="rounded-md bg-alert-soft px-3 py-2 text-sm font-medium text-alert">
+        <p role="alert" className={NOTE.alert}>
           {t("invalid")}
         </p>
       )}

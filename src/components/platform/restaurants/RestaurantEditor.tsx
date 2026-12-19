@@ -73,10 +73,10 @@ export function RestaurantEditor({ restaurant }: { restaurant: PlatformRestauran
           type="checkbox"
           checked={draft.isDemo}
           onChange={(e) => set("isDemo", e.target.checked)}
-          className="size-5 accent-green-800"
+          className="size-5 accent-coal"
         />
         {t("isDemo")}
-        <span className="font-normal text-muted">— {t("isDemoHint")}</span>
+        <span className="font-normal text-muted">({t("isDemoHint")})</span>
       </label>
       <div className="flex items-center gap-3 md:col-span-2">
         <button type="submit" disabled={pending} className={BUTTON.primary}>

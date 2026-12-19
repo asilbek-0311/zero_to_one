@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useId } from "react";
-import { INPUT, LABEL, cx } from "@/components/admin/ui/styles";
+import { INPUT, INVALID, LABEL, cx } from "@/components/admin/ui/styles";
 import { isValidSlug, SLUG_MAX } from "@/lib/platform/slug";
 
 interface Props {
@@ -11,10 +11,12 @@ interface Props {
   /** Shown when the slug was edited by hand: go back to following the name. */
   onReset?: () => void;
   prefix?: string;
+  /** White field, for forms that sit on a pale block. */
+  white?: boolean;
 }
 
 /** Slug input with live validation and the public URL it will produce. */
-export function SlugField({ value, onChange, onReset, prefix }: Props) {
+export function SlugField({ value, onChange, onReset, prefix, white = false }: Props) {
   const t = useTranslations("Platform.slug");
   const hintId = useId();
   const valid = value === "" || isValidSlug(value);
@@ -25,20 +27,21 @@ export function SlugField({ value, onChange, onReset, prefix }: Props) {
         <span className="flex items-center justify-between">
           {t("label")}
           {onReset && (
-            <button type="button" onClick={onReset} className="text-xs font-semibold text-green-800 hover:underline">
+            <button type="button" onClick={onReset} className="text-sm font-semibold text-olive hover:underline">
               {t("fromName")}
             </button>
           )}
         </span>
         <span
           className={cx(
-            "flex items-center overflow-hidden rounded-md border bg-surface focus-within:border-green-800",
-            valid ? "border-hairline" : "border-alert",
+            "flex items-center overflow-hidden rounded-md focus-within:shadow-[inset_0_0_0_2px_var(--color-coal)]",
+            white ? "bg-surface" : "bg-tile",
+            !valid && INVALID,
           )}
         >
-          {prefix && <span className="shrink-0 bg-cream px-2.5 py-2.5 font-mono text-xs text-muted">{prefix}</span>}
+          {prefix && <span className="shrink-0 py-2.5 pl-4 text-[15px] text-muted">{prefix}</span>}
           <input
-            className={cx(INPUT, "min-w-0 rounded-none border-0 font-mono text-sm")}
+            className={cx(INPUT, cx("min-w-0 rounded-none bg-transparent! shadow-none!", prefix && "pl-1!"))}
             value={value}
             onChange={(e) => onChange(e.target.value.toLowerCase())}
             maxLength={SLUG_MAX}
@@ -50,7 +53,7 @@ export function SlugField({ value, onChange, onReset, prefix }: Props) {
           />
         </span>
       </label>
-      <p id={hintId} className={cx("text-xs", valid ? "text-muted" : "font-medium text-alert")}>
+      <p id={hintId} className={cx("text-sm", valid ? "text-muted" : "font-medium text-alert")}>
         {valid ? t("hint") : t("invalid")}
       </p>
     </div>

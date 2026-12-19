@@ -1,10 +1,13 @@
 "use client";
 
+import { Clock3 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Object3D } from "@/components/art/Object3D";
 import type { TableStatus } from "@/lib/admin/floor-state";
 import { firstName, hhmm } from "@/lib/admin/format";
 import type { FloorTable } from "@/lib/admin/types";
 import { TABLE_STATE_CLASS, cx } from "../ui/styles";
+import { Chairs } from "./Chairs";
 
 export interface MapTable {
   table: FloorTable;
@@ -19,14 +22,15 @@ interface FloorMapProps {
   onPick: (item: MapTable) => void;
 }
 
-const PAD = 30;
+const PAD = 34;
 
 /** The floor plan: tables placed on the 0–1000 grid, scaled to fit the zone. */
 export function FloorMap({ items, selectedTableId, onPick }: FloorMapProps) {
   const t = useTranslations("Admin.floor");
   if (items.length === 0) {
     return (
-      <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-hairline bg-surface p-8 text-center text-sm text-muted">
+      <div className="flex flex-1 flex-col items-center justify-center gap-5 rounded-lg bg-surface p-8 text-center text-base text-muted">
+        <Object3D name="armchair" sizes="160px" className="w-36" />
         {t("noTables")}
       </div>
     );
@@ -41,15 +45,17 @@ export function FloorMap({ items, selectedTableId, onPick }: FloorMapProps) {
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
   return (
-    <div className="admin-floor-grid flex min-h-[320px] flex-1 items-center justify-center overflow-auto rounded-lg border border-hairline bg-surface p-4">
+    // m-auto on the plan (not items-center here): centring a plan taller than the box would cut off its first row.
+    <div className="flex min-h-[340px] flex-1 overflow-auto rounded-lg bg-surface p-4 md:p-6">
       <div
-        className="relative w-full"
+        className="relative m-auto w-full min-w-[760px] shrink-0 md:min-w-0 md:shrink"
         style={{ aspectRatio: `${width} / ${height}`, maxWidth: `calc((100dvh - 260px) * ${width / height})` }}
       >
         {items.map((item) => {
           const { table, status, moveTarget } = item;
           const selected = selectedTableId === table.id;
           const lines = tableLines(item, t);
+          const round = table.shape === "round";
           return (
             <button
               key={table.id}
@@ -58,16 +64,10 @@ export function FloorMap({ items, selectedTableId, onPick }: FloorMapProps) {
               aria-label={`${t("table", { label: table.label })}, ${t("seats", { min: table.seatsMin, max: table.seatsMax })}, ${lines.who}, ${lines.sub}`}
               aria-pressed={selected}
               className={cx(
-                "absolute flex flex-col items-center justify-center gap-0.5 overflow-hidden border-2 px-1.5 text-center text-ink transition-[box-shadow,transform,opacity] duration-150 hover:z-10 hover:scale-[1.04] active:scale-[0.98]",
-                table.shape === "round" ? "rounded-full" : "rounded-md",
-                moveTarget === true
-                  ? "border-dashed border-green-800 bg-surface"
-                  : moveTarget === false
-                    ? cx(TABLE_STATE_CLASS[status.state], "opacity-35")
-                    : TABLE_STATE_CLASS[status.state],
-                !table.isActive && "opacity-40",
-                selected && "z-10 shadow-[0_0_0_4px_rgba(20,81,62,0.25)]",
-                status.overdue && "ring-2 ring-alert ring-offset-2",
+                "group absolute text-center transition-[transform,opacity] duration-150 hover:z-10 hover:scale-[1.04] active:scale-[0.98]",
+                round ? "rounded-full" : "rounded-md",
+                (moveTarget === false || !table.isActive) && "opacity-35",
+                selected && "z-10",
               )}
               style={{
                 left: pct(table.x - minX, width),
@@ -76,9 +76,24 @@ export function FloorMap({ items, selectedTableId, onPick }: FloorMapProps) {
                 height: pct(table.h, height),
               }}
             >
-              <span className="text-sm leading-none font-bold">{table.label}</span>
-              <span className="max-w-full truncate text-xs leading-tight font-semibold">{lines.who}</span>
-              <span className="max-w-full truncate text-[11px] leading-tight text-muted">{lines.sub}</span>
+              <Chairs table={table} state={moveTarget === true ? "soon" : status.state} />
+              <span
+                className={cx(
+                  "absolute inset-0 flex flex-col items-center justify-center overflow-hidden border-2",
+                  round ? "rounded-full px-0.5" : "gap-0.5 rounded-md px-1.5",
+                  moveTarget === true ? "border-lime bg-lime text-ink" : TABLE_STATE_CLASS[status.state],
+                  selected && "shadow-[0_0_0_3px_var(--color-surface),0_0_0_7px_var(--color-lime)]",
+                )}
+              >
+                <span className="text-base leading-none font-extrabold">{table.label}</span>
+                <span className="max-w-full truncate text-[13px] leading-tight font-semibold">{lines.who}</span>
+                <span className={cx("max-w-full truncate leading-tight opacity-80", round ? "text-[11px] tracking-tight" : "text-xs")}>{lines.sub}</span>
+              </span>
+              {status.overdue && (
+                <span aria-hidden="true" className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-alert-dot text-ink">
+                  <Clock3 size={15} strokeWidth={2.6} />
+                </span>
+              )}
             </button>
           );
         })}

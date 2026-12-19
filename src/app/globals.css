@@ -1,66 +1,133 @@
 @import "tailwindcss";
 
 /*
- * Joyband design tokens. Source: docs/prototype/ds/brono/tokens.json
- * (the agreed prototype), plus booking status colours from SPEC 8.
+ * Joyband design tokens. Rules and examples: docs/DESIGN.md.
+ *
+ * Colours are sampled from the agreed reference screen (black, lime, sage,
+ * wood and muted teal, like a dining room). Balance: 60% sage-white and white,
+ * 30% lime and the tile colours, 10% black.
+ *
+ *   lime  the one main thing on the screen: "yours" or "happening now"
+ *   coal  actions and facts: buttons, the chosen option, seated tables
+ *   tile  everything waiting or secondary
+ *
+ * Text on lime is always ink, never white (contrast). Lime is never a text
+ * colour on a light background: use olive.
  */
 @theme {
   /* Surfaces */
-  --color-ivory: #faf7f0;
+  --color-canvas: #eef0e7;
   --color-surface: #ffffff;
-  --color-cream: #f2ede2;
-  --color-sage: #e4ece6;
-  --color-hairline: #e3ddcf;
-  --color-hairline-strong: #cfc7b4;
+  --color-tile: #f3f4ee;
+  --color-tile-strong: #e2e4d6;
+  --color-line: #e6e8de;
+  --color-line-strong: #cbcfbe;
 
   /* Text */
-  --color-ink: #14211c;
-  --color-muted: #5e6b64;
+  --color-ink: #111210;
+  --color-ink-2: #34382e;
+  --color-muted: #62665a;
 
   /* Brand */
-  --color-green-950: #0c2b22;
-  --color-green-800: #14513e;
-  --color-green-600: #1e7358;
-  --color-green-100: #dce9e1;
-  --color-gold: #a98445;
-  --color-gold-deep: #7a5c2a;
-  --color-gold-soft: #f4ebd5;
-  --color-telegram: #229ed9;
-  --color-telegram-hover: #1b86b9;
+  --color-coal: #111210;
+  --color-coal-deep: #2a2c27;
+  --color-coal-hi: #2f322b;
+  --color-lime: #e7fe54;
+  --color-lime-hi: #f0ff86;
+  --color-lime-soft: #f1fcb0;
+  --color-lime-note: #f9fddf;
+  --color-olive: #4c5a1c;
 
-  /* Status (always paired with a word, never colour alone) */
-  --color-success: #2f6e55;
-  --color-success-soft: #e8f2ec;
-  --color-warning: #8a6a2e;
-  --color-warning-soft: #fbf3e0;
-  --color-alert: #8b2e2e;
-  --color-alert-soft: #f6e4e1;
-  --color-clearing: #2c5c8a;
-  --color-clearing-soft: #e6eef6;
+  /* Tile colours under 3D objects, and their flat background shapes */
+  --color-art-lime: #e7fe54;
+  --color-art-lime-2: #d8f03a;
+  --color-art-wood: #d1a47d;
+  --color-art-wood-2: #c4946a;
+  --color-art-teal: #53766f;
+  --color-art-teal-2: #486860;
+  --color-art-sage: #c9d2b4;
+  --color-art-sage-2: #bac4a2;
 
-  /* Type */
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-cormorant), Georgia, serif;
+  /*
+   * Status, always paired with a word. Seated = coal (a fact), arriving =
+   * lime, clearing = teal, needs attention = orange. No plain red or green.
+   */
+  --color-success: #111210;
+  --color-success-soft: #e2e4d6;
+  --color-warning: #4c5a1c;
+  --color-warning-soft: #f1fcb0;
+  --color-alert: #a8480a;
+  --color-alert-soft: #ffeeda;
+  --color-alert-dot: #ffa600;
+  --color-clearing: #35574f;
+  --color-clearing-soft: #dfeae6;
+
+  /* Type: one family everywhere. */
+  --font-sans: var(--font-onest), "Manrope", "Inter", system-ui, sans-serif;
 
   /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-field: 22px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+
+  /* Depth belongs to 3D objects and floating bars only, never to cards. */
+  --shadow-float: 0 18px 40px rgb(17 18 16 / 0.18);
+  --drop-shadow-object: 0 16px 18px rgb(17 18 16 / 0.2);
+  --drop-shadow-object-sm: 0 7px 7px rgb(17 18 16 / 0.22);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-rise: rise 420ms var(--ease-out-expo) both;
+
+  @keyframes rise {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
 }
 
 @layer base {
   html {
-    background: var(--color-ivory);
+    background: var(--color-canvas);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  summary,
+  label:has(input[type="radio"], input[type="checkbox"]) {
+    cursor: pointer;
+  }
+
+  /* One chevron for every dropdown, drawn by us instead of the system. */
+  select {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2362665a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center;
+    background-repeat: no-repeat;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-green-800);
+    outline: 3px solid var(--color-olive);
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -68,6 +135,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -75,4 +143,44 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Type scale. Headings are heavy and tight, body stays plain. */
+@utility type-display {
+  font-size: clamp(2.5rem, 1.6rem + 4.6vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@utility type-h1 {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+@utility type-h2 {
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+}
+
+@utility type-h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+/* Horizontal strips (days, cuisines): scroll without a visible bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

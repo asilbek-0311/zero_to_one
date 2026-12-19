@@ -1,8 +1,13 @@
 "use client";
 
+import { Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Object3D } from "@/components/art/Object3D";
+import { BTN } from "@/components/ui/styles";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import { Link } from "@/i18n/navigation";
 import { AddToCalendarLink } from "../AddToCalendarLink";
+import { StepBar } from "./StepBar";
 import type { DraftInfo } from "./types";
 import { formatMmSs, useCountdown, useDraftStatus } from "./useDraftStatus";
 
@@ -15,29 +20,6 @@ interface ConfirmPanelProps {
   onRestart: () => void;
 }
 
-const primary =
-  "flex h-14 w-full items-center justify-center gap-2.5 rounded-[14px] bg-green-800 px-5 text-base font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-green-950 active:scale-[0.98]";
-const secondary =
-  "flex h-12 w-full items-center justify-center rounded-[14px] border border-hairline bg-surface px-5 text-[15px] font-semibold text-ink transition-colors hover:border-green-800/60";
-
-function TelegramIcon() {
-  return (
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.1l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.3Z" />
-    </svg>
-  );
-}
-
-function CheckBadge() {
-  return (
-    <span className="flex size-14 items-center justify-center rounded-full border border-gold bg-gold-soft">
-      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-green-800">
-        <path d="M5 12.5l4.5 4.5L19 7.5" />
-      </svg>
-    </span>
-  );
-}
-
 /** "Confirm in Telegram" and its outcomes (SPEC-MVP 2, steps 3–6). */
 export function ConfirmPanel({ draft, slug, restaurantName, address, phone, onRestart }: ConfirmPanelProps) {
   const t = useTranslations("Booking");
@@ -47,23 +29,20 @@ export function ConfirmPanel({ draft, slug, restaurantName, address, phone, onRe
 
   if (phase === "requested" || phase === "confirmed") {
     const confirmed = phase === "confirmed";
-    const description = [tc("guests", { count: draft.partySize }), phone].filter(Boolean).join(" · ");
     return (
-      <div className="flex flex-col gap-5" role="status">
-        <CheckBadge />
-        <div>
-          <h3 className="font-display text-4xl leading-none font-semibold text-green-950">
-            {confirmed ? t("done.confirmedTitle") : t("done.requestedTitle")}
-          </h3>
-          <p className="mt-2 text-[15px] font-semibold text-green-800">
-            {restaurantName} · {draft.summary}
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            {confirmed ? t("done.confirmedBody") : t("done.requestedBody")}
+      <div className="flex animate-rise flex-col gap-6" role="status">
+        <div className="flex flex-col items-center rounded-lg bg-lime px-5 pt-6 pb-6 text-center">
+          <Object3D name={confirmed ? "table" : "bell"} sizes="240px" className={confirmed ? "w-56" : "w-40"} />
+          <h3 className="type-h2 mt-5">{confirmed ? t("done.confirmedTitle") : t("done.requestedTitle")}</h3>
+          <p className="mt-2 text-[15px] leading-snug font-semibold text-ink-2">
+            {restaurantName}
+            <br />
+            {draft.summary}
           </p>
         </div>
+        <p className="text-base leading-relaxed text-muted">{confirmed ? t("done.confirmedBody") : t("done.requestedBody")}</p>
         <div className="flex flex-col gap-2.5">
-          <Link href="/me" className={primary}>
+          <Link href="/me" className={`${BTN.primary} w-full`}>
             {t("done.myBookings")}
           </Link>
           <AddToCalendarLink
@@ -71,13 +50,13 @@ export function ConfirmPanel({ draft, slug, restaurantName, address, phone, onRe
               uid: draft.bookingId,
               summary: t("calendarTitle", { name: restaurantName }),
               location: address,
-              description,
+              description: [tc("guests", { count: draft.partySize }), phone].filter(Boolean).join(", "),
               startsAt: draft.startsAt,
               endsAt: draft.endsAt,
             }}
             filename={`joyband-${slug}.ics`}
             label={t("done.addToCalendar")}
-            className={`${secondary} gap-2`}
+            className={`${BTN.soft} w-full`}
           />
         </div>
       </div>
@@ -87,12 +66,15 @@ export function ConfirmPanel({ draft, slug, restaurantName, address, phone, onRe
   if (phase === "expired" || phase === "failed") {
     const expired = phase === "expired";
     return (
-      <div className="flex flex-col gap-4" role="alert">
-        <h3 className="font-display text-3xl leading-none font-semibold text-alert">
-          {expired ? t("expired.title") : t("failed.title")}
-        </h3>
-        <p className="text-sm leading-relaxed text-muted">{expired ? t("expired.body") : t("failed.body")}</p>
-        <button type="button" onClick={onRestart} className={primary}>
+      <div className="flex animate-rise flex-col gap-5" role="alert">
+        <div className="flex justify-center rounded-lg bg-tile py-7">
+          <Object3D name="plate" sizes="220px" className="w-52" />
+        </div>
+        <div>
+          <h3 className="type-h2">{expired ? t("expired.title") : t("failed.title")}</h3>
+          <p className="mt-2 text-base leading-relaxed text-muted">{expired ? t("expired.body") : t("failed.body")}</p>
+        </div>
+        <button type="button" onClick={onRestart} className={`${BTN.primary} w-full`}>
           {t("expired.again")}
         </button>
       </div>
@@ -100,41 +82,47 @@ export function ConfirmPanel({ draft, slug, restaurantName, address, phone, onRe
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="rounded-[18px] bg-green-950 p-4 text-ivory">
-        <p className="font-display text-2xl leading-none font-semibold">{restaurantName}</p>
-        <p className="mt-2 text-sm text-gold-soft">{draft.summary}</p>
+    <div className="flex animate-rise flex-col gap-6">
+      <StepBar step={3} />
+      <div className="relative isolate min-h-47 overflow-hidden rounded-lg bg-lime p-5 pr-34">
+        <p className="text-xl leading-tight font-extrabold tracking-[-0.02em]">{restaurantName}</p>
+        <p className="mt-2 text-[15px] leading-snug font-semibold text-ink-2">{draft.summary}</p>
+        <Object3D name="phone" small sizes="130px" className="absolute top-4 right-4 -z-10 w-26" />
       </div>
       <div>
-        <h3 className="font-display text-3xl leading-none font-semibold text-green-950">{t("confirm.title")}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{t("confirm.body")}</p>
+        <h3 className="type-h2">{t("confirm.title")}</h3>
+        <p className="mt-2 text-base leading-relaxed text-muted">{t("confirm.body")}</p>
       </div>
-      <a href={draft.botUrl} target="_blank" rel="noopener noreferrer" className={primary}>
-        <TelegramIcon />
-        {t("confirm.open")}
-      </a>
-      <div className="flex items-center justify-between gap-3 rounded-[14px] bg-gold-soft px-4 py-3 text-sm">
-        <span className="flex items-center gap-2 text-gold-deep" role="status" aria-live="polite">
-          <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-gold-deep motion-reduce:animate-none" />
-          {t("confirm.waiting")}
-        </span>
-        <span className="font-semibold text-gold-deep tabular" aria-label={t("confirm.countdown", { time: formatMmSs(seconds) })}>
-          {formatMmSs(seconds)}
-        </span>
+      <div className="flex flex-col gap-2.5">
+        <a href={draft.botUrl} target="_blank" rel="noopener noreferrer" className={BTN.wide}>
+          {t("confirm.open")}
+          <span className="flex size-11 items-center justify-center rounded-full bg-lime text-ink">
+            <TelegramIcon />
+          </span>
+        </a>
+        <div className="flex items-center justify-between gap-3 rounded-field bg-tile px-5 py-4 text-[15px]">
+          <span className="flex items-center gap-2.5 text-ink-2" role="status" aria-live="polite">
+            <span aria-hidden="true" className="size-2.5 shrink-0 animate-pulse rounded-full bg-alert-dot" />
+            {t("confirm.waiting")}
+          </span>
+          <span className="text-lg font-extrabold tabular" aria-label={t("confirm.countdown", { time: formatMmSs(seconds) })}>
+            {formatMmSs(seconds)}
+          </span>
+        </div>
       </div>
-      <div className="border-t border-hairline pt-4 text-sm">
-        <p className="font-semibold text-ink">{t("confirm.noTelegram")}</p>
+      <div className="flex flex-col gap-2 border-t border-line pt-5">
+        <p className="text-[15px] font-semibold">{t("confirm.noTelegram")}</p>
         {phone ? (
-          <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="mt-1 inline-flex min-h-11 items-center font-semibold text-green-800 underline-offset-4 hover:underline">
-            {t("confirm.call", { phone })}
+          <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={`${BTN.soft} w-full`}>
+            <Phone aria-hidden size={18} strokeWidth={2.4} /> {t("confirm.call", { phone })}
           </a>
         ) : (
-          <p className="mt-1 text-muted">{t("confirm.callNoPhone")}</p>
+          <p className="text-[15px] text-muted">{t("confirm.callNoPhone")}</p>
         )}
+        <button type="button" onClick={onRestart} className={`${BTN.soft} w-full`}>
+          {t("change")}
+        </button>
       </div>
-      <button type="button" onClick={onRestart} className={secondary}>
-        {t("change")}
-      </button>
     </div>
   );
 }

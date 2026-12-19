@@ -14,7 +14,7 @@ import {
   type ProfileTextField,
 } from "@/lib/admin/profile";
 import type { TaxonomyLabels } from "@/lib/admin/taxonomy-labels";
-import { BUTTON, INPUT, LABEL, cx } from "../../ui/styles";
+import { BUTTON, INPUT, INVALID, LABEL, cx } from "../../ui/styles";
 import { useActionRunner } from "../../useActionRunner";
 
 const TEXTAREA = cx(INPUT, "min-h-28 py-2 text-sm leading-relaxed");
@@ -27,9 +27,9 @@ interface ProfileFormProps {
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="grid gap-4 border-t border-hairline pt-5 first:border-0 first:pt-0 md:grid-cols-2">
+    <fieldset className="grid gap-4 border-t border-line pt-5 first:border-0 first:pt-0 md:grid-cols-2">
       <legend className="contents">
-        <span className="text-sm font-bold tracking-wide text-gold-deep uppercase md:col-span-2">{title}</span>
+        <span className="type-h3 md:col-span-2">{title}</span>
       </legend>
       {children}
     </fieldset>
@@ -49,7 +49,7 @@ export function ProfileForm({ branchId, profile, taxonomy }: ProfileFormProps) {
     <label className={cx(LABEL, opts.wide && "md:col-span-2")}>
       {t(`field.${key}`)}
       <input
-        className={cx(INPUT, bad(key) && "border-alert")}
+        className={cx(INPUT, bad(key) && INVALID)}
         type={opts.type ?? "text"}
         inputMode={opts.inputMode}
         placeholder={opts.placeholder}
@@ -63,7 +63,7 @@ export function ProfileForm({ branchId, profile, taxonomy }: ProfileFormProps) {
   const area = (key: ProfileTextField, wide = false) => (
     <label className={cx(LABEL, wide && "md:col-span-2")}>
       {t(`field.${key}`)}
-      <textarea className={cx(TEXTAREA, bad(key) && "border-alert")} value={draft[key]} maxLength={4000} onChange={(e) => set(key, e.target.value)} />
+      <textarea className={cx(TEXTAREA, bad(key) && INVALID)} value={draft[key]} maxLength={4000} onChange={(e) => set(key, e.target.value)} />
     </label>
   );
 
@@ -104,11 +104,11 @@ export function ProfileForm({ branchId, profile, taxonomy }: ProfileFormProps) {
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={LABEL}>
             {t("field.priceLevel")}
-            <select className={cx(INPUT, bad("priceLevel") && "border-alert")} value={draft.priceLevel} onChange={(e) => set("priceLevel", e.target.value)}>
+            <select className={cx(INPUT, bad("priceLevel") && INVALID)} value={draft.priceLevel} onChange={(e) => set("priceLevel", e.target.value)}>
               <option value="">—</option>
               {taxonomy.prices.map((p) => (
                 <option key={p.value} value={p.value}>
-                  {"$".repeat(Number(p.value))} · {p.label}
+                  {"$".repeat(Number(p.value))} {p.label}
                 </option>
               ))}
             </select>
@@ -135,7 +135,7 @@ export function ProfileForm({ branchId, profile, taxonomy }: ProfileFormProps) {
         </div>
       </Group>
 
-      <div className="sticky bottom-0 -mx-1 flex flex-wrap items-center gap-3 border-t border-hairline bg-ivory/95 px-1 py-3 backdrop-blur">
+      <div className="sticky bottom-0 flex flex-wrap items-center gap-3 border-t border-line bg-surface py-4">
         <button type="submit" disabled={pending} className={BUTTON.primary}>
           {t("save")}
         </button>

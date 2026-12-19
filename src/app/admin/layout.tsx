@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { AdminRoot } from "@/components/admin/shell/AdminRoot";
 import { AdminBootScreen } from "@/components/admin/shell/AdminBootScreen";
-import { cormorant, inter } from "../fonts";
+import { onest } from "../fonts";
 import "../globals.css";
 import "./admin.css";
 
@@ -14,18 +14,18 @@ import "./admin.css";
  */
 
 export const metadata: Metadata = {
-  title: "Joyband · Staff",
+  title: "Joyband Staff",
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf7f0",
+  themeColor: "#eef0e7",
 };
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="uz" className={`${inter.variable} ${cormorant.variable}`}>
-      <body className="min-h-dvh bg-ivory font-sans text-ink antialiased">
+    <html lang="uz" className={onest.variable}>
+      <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
         <Suspense fallback={<AdminBootScreen />}>
           <AdminRoot>{children}</AdminRoot>
         </Suspense>

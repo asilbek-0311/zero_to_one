@@ -1,5 +1,6 @@
 "use client";
 
+import { Minus, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cx } from "../ui/styles";
 
@@ -25,35 +26,35 @@ export function PartyPicker({ value, onChange, max = 40 }: Props) {
             aria-pressed={value === n}
             onClick={() => onChange(n)}
             className={cx(
-              "h-13 rounded-md border text-lg font-semibold transition-[background-color,border-color,transform] active:scale-[0.96]",
-              value === n ? "border-green-800 bg-green-800 text-white" : "border-hairline bg-surface hover:border-hairline-strong hover:bg-ivory",
+              "h-14 rounded-md text-xl font-extrabold transition-[background-color,color,transform] active:scale-[0.96]",
+              value === n ? "bg-coal text-white" : "bg-tile hover:bg-tile-strong",
             )}
           >
             {n}
           </button>
         ))}
       </div>
-      <div className="flex items-center justify-between rounded-md bg-ivory px-3 py-1.5">
-        <span className="text-sm text-muted">{t("more")}</span>
+      <div className="flex items-center justify-between rounded-md bg-tile py-1.5 pr-1.5 pl-4">
+        <span className="text-[15px] text-ink-2">{t("more")}</span>
         <span className="flex items-center gap-2">
           <button
             type="button"
             aria-label={t("fewer")}
             disabled={current <= 1}
             onClick={() => onChange(Math.max(1, current - 1))}
-            className="size-11 rounded-md border border-hairline bg-surface text-xl disabled:opacity-40"
+            className="flex size-11 items-center justify-center rounded-[14px] bg-surface hover:bg-tile-strong disabled:opacity-40"
           >
-            −
+            <Minus aria-hidden size={18} strokeWidth={2.6} />
           </button>
-          <span className="w-8 text-center text-lg font-bold tabular">{current || "–"}</span>
+          <span className="w-8 text-center text-xl font-extrabold tabular">{current || "–"}</span>
           <button
             type="button"
             aria-label={t("moreOne")}
             disabled={current >= max}
             onClick={() => onChange(Math.min(max, current + 1))}
-            className="size-11 rounded-md border border-hairline bg-surface text-xl disabled:opacity-40"
+            className="flex size-11 items-center justify-center rounded-[14px] bg-surface hover:bg-tile-strong disabled:opacity-40"
           >
-            +
+            <Plus aria-hidden size={18} strokeWidth={2.6} />
           </button>
         </span>
       </div>

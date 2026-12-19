@@ -2,6 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
+import { Object3D } from "@/components/art/Object3D";
+import { Notice } from "@/components/ui/Notice";
+import { BTN, FIELD, PILL } from "@/components/ui/styles";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 
 export interface DetailsValues {
   name: string;
@@ -11,28 +15,32 @@ export interface DetailsValues {
 }
 
 interface DetailsFormProps {
-  summary: string;
+  time: string;
+  date: string;
+  guests: string;
   occasions: { key: string; label: string }[];
   perks: Record<string, string>;
   holdMinutes: number;
   cancelCutoffHours: number;
   submitting: boolean;
   error: string | null;
+  /** Back to choosing the day and time. */
+  onBack: () => void;
   onSubmit: (values: DetailsValues) => void;
 }
 
-const input =
-  "h-12 w-full rounded-[12px] border border-hairline bg-surface px-3.5 text-base transition-colors placeholder:text-muted/80 hover:border-green-600/50 focus-visible:border-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-800/25";
-
 /** Step 2 of the web flow: name, occasion and note. No phone: Telegram verifies it. */
 export function DetailsForm({
-  summary,
+  time,
+  date,
+  guests,
   occasions,
   perks,
   holdMinutes,
   cancelCutoffHours,
   submitting,
   error,
+  onBack,
   onSubmit,
 }: DetailsFormProps) {
   const t = useTranslations("Booking");
@@ -51,49 +59,44 @@ export function DetailsForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5 border-t border-hairline pt-6" aria-labelledby="details-title">
-      <div className="flex flex-col gap-0.5">
-        <h3 id="details-title" className="text-[15px] font-semibold">
-          {t("details")}
-        </h3>
-        <span className="text-sm font-semibold text-green-800 tabular">{summary}</span>
+    <form onSubmit={handleSubmit} className="flex animate-rise flex-col gap-6" aria-labelledby="details-title">
+      <div className="relative isolate flex min-h-44 flex-col items-start justify-between gap-4 overflow-hidden rounded-lg bg-lime p-5">
+        <div>
+          <p className="text-[2.75rem] leading-none font-extrabold tracking-[-0.035em] tabular">{time}</p>
+          <p className="mt-2 text-[15px] leading-snug font-semibold text-ink-2">
+            {date}
+            <br />
+            {guests}
+          </p>
+        </div>
+        <button type="button" onClick={onBack} className={`${PILL.base} ${PILL.off}`}>
+          {t("change")}
+        </button>
+        <Object3D name="table" small sizes="180px" className="absolute right-3 bottom-4 -z-10 w-40" />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="bk-name" className="text-sm font-semibold">
+      <h3 id="details-title" className="type-h3 -mb-2">
+        {t("details")}
+      </h3>
+
+      <div className="flex flex-col gap-2">
+        <label htmlFor="bk-name" className="text-[15px] font-semibold">
           {t("name")}
         </label>
-        <input
-          id="bk-name"
-          name="name"
-          required
-          maxLength={80}
-          autoComplete="given-name"
-          placeholder={t("namePlaceholder")}
-          className={input}
-        />
+        <input id="bk-name" name="name" required maxLength={80} autoComplete="given-name" placeholder={t("namePlaceholder")} className={FIELD} />
       </div>
 
       <fieldset>
-        <legend className="mb-2 text-sm font-semibold">{t("occasion")}</legend>
+        <legend className="mb-2.5 text-[15px] font-semibold">{t("occasion")}</legend>
         <div className="flex flex-wrap gap-2">
           {[{ key: "", label: t("noOccasion") }, ...occasions].map((o) => {
             const active = occasion === o.key;
             return (
               <label
                 key={o.key || "none"}
-                className={`flex h-10 cursor-pointer items-center rounded-full border px-4 text-[13px] font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-green-800 ${
-                  active ? "border-green-800 bg-green-800 text-white" : "border-hairline bg-surface hover:border-green-800/60"
-                }`}
+                className={`${PILL.base} has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-olive ${active ? PILL.on : PILL.offOnCard}`}
               >
-                <input
-                  type="radio"
-                  name="occasion"
-                  value={o.key}
-                  checked={active}
-                  onChange={() => setOccasion(o.key)}
-                  className="sr-only"
-                />
+                <input type="radio" name="occasion" value={o.key} checked={active} onChange={() => setOccasion(o.key)} className="sr-only" />
                 {o.label}
               </label>
             );
@@ -102,24 +105,20 @@ export function DetailsForm({
       </fieldset>
 
       {perk && (
-        <p className="rounded-[16px] bg-gold-soft px-4 py-3 text-[13px] leading-relaxed" aria-live="polite">
-          <span className="block font-semibold text-gold-deep">{t("perkIncluded")}</span>
-          {perk}
-        </p>
+        <div className="flex animate-rise items-center gap-4 rounded-lg bg-lime-note p-4" aria-live="polite">
+          <Object3D name="cake" small sizes="72px" className="w-16 shrink-0" />
+          <p className="text-[15px] leading-snug">
+            <span className="block text-sm text-muted">{t("perkIncluded")}</span>
+            <span className="font-semibold">{perk}</span>
+          </p>
+        </div>
       )}
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="bk-note" className="text-sm font-semibold">
+      <div className="flex flex-col gap-2">
+        <label htmlFor="bk-note" className="text-[15px] font-semibold">
           {t("note")}
         </label>
-        <textarea
-          id="bk-note"
-          name="note"
-          rows={2}
-          maxLength={300}
-          placeholder={t("notePlaceholder")}
-          className={`${input} h-auto min-h-12 resize-y py-3`}
-        />
+        <textarea id="bk-note" name="note" rows={2} maxLength={300} placeholder={t("notePlaceholder")} className={`${FIELD} min-h-20 resize-y py-4`} />
       </div>
 
       {/* Honeypot: off-screen for people, tempting for bots (SPEC-MVP 2). */}
@@ -128,22 +127,19 @@ export function DetailsForm({
         <input id="bk-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
-      {error && (
-        <p role="alert" className="rounded-[14px] bg-alert-soft px-4 py-3 text-sm text-alert">
-          {error}
-        </p>
-      )}
+      {error && <Notice role="alert">{error}</Notice>}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="flex h-14 items-center justify-center rounded-[14px] bg-green-800 px-5 text-base font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-green-950 active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
-      >
-        {submitting ? t("submitting") : t("submit")}
-      </button>
-      <p className="text-xs leading-relaxed text-muted">
-        {t("holdNote", { minutes: holdMinutes })} {t("cancelNote", { hours: cancelCutoffHours })}
-      </p>
+      <div className="flex flex-col gap-4">
+        <button type="submit" disabled={submitting} className={BTN.wide}>
+          {submitting ? t("submitting") : t("submit")}
+          <span className="flex size-11 items-center justify-center rounded-full bg-lime text-ink">
+            <TelegramIcon />
+          </span>
+        </button>
+        <p className="text-sm leading-relaxed text-muted">
+          {t("holdNote", { minutes: holdMinutes })} {t("cancelNote", { hours: cancelCutoffHours })}
+        </p>
+      </div>
     </form>
   );
 }

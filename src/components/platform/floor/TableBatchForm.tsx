@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { BUTTON, INPUT, LABEL, cx } from "@/components/admin/ui/styles";
+import { BUTTON, INPUT_ON_PAGE, LABEL, cx } from "@/components/admin/ui/styles";
 import type { FloorZone } from "@/lib/admin/types";
 import { createTablesBatchAction } from "@/lib/platform/actions/floor";
 import { tableBatchSchema } from "@/lib/platform/schemas";
@@ -16,7 +16,7 @@ interface Props {
   nextNumber: number;
 }
 
-const NUM = cx(INPUT, "tabular-nums");
+const NUM = cx(INPUT_ON_PAGE, "tabular-nums");
 
 /** "Add 8 tables T1–T8 for 2–4 guests in the hall" in one go. */
 export function TableBatchForm({ branchId, zones, nextNumber }: Props) {
@@ -46,12 +46,12 @@ export function TableBatchForm({ branchId, zones, nextNumber }: Props) {
           onDone: () => set("from", parsed.data.from + parsed.data.count),
         });
       }}
-      className="flex flex-col gap-3 rounded-md border border-dashed border-hairline-strong bg-ivory/60 p-4"
+      className="flex flex-col gap-4 rounded-lg bg-tile p-5"
     >
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-7">
         <label className={cx(LABEL, "sm:col-span-3 lg:col-span-2")}>
           {t("zone")}
-          <select className={INPUT} value={form.zoneId} onChange={(e) => set("zoneId", e.target.value)}>
+          <select className={INPUT_ON_PAGE} value={form.zoneId} onChange={(e) => set("zoneId", e.target.value)}>
             <option value="">{t("noZone")}</option>
             {zones.map((z) => (
               <option key={z.id} value={z.id}>
@@ -62,7 +62,7 @@ export function TableBatchForm({ branchId, zones, nextNumber }: Props) {
         </label>
         <label className={LABEL}>
           {t("prefix")}
-          <input className={INPUT} value={form.prefix} maxLength={6} onChange={(e) => set("prefix", e.target.value)} />
+          <input className={INPUT_ON_PAGE} value={form.prefix} maxLength={6} onChange={(e) => set("prefix", e.target.value)} />
         </label>
         <label className={LABEL}>
           {t("from")}
@@ -82,7 +82,7 @@ export function TableBatchForm({ branchId, zones, nextNumber }: Props) {
         </label>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <div role="radiogroup" aria-label={t("shape")} className="inline-flex rounded-md bg-cream p-1">
+        <div role="radiogroup" aria-label={t("shape")} className="inline-flex rounded-full bg-surface p-1">
           {(["rect", "round"] as const).map((s) => (
             <button
               key={s}
@@ -91,8 +91,8 @@ export function TableBatchForm({ branchId, zones, nextNumber }: Props) {
               aria-checked={form.shape === s}
               onClick={() => set("shape", s)}
               className={cx(
-                "min-h-9 rounded-sm px-3 text-sm font-semibold",
-                form.shape === s ? "bg-surface text-ink shadow-[0_1px_3px_rgba(20,33,28,0.12)]" : "text-muted",
+                "min-h-10 rounded-full px-4 text-sm font-semibold",
+                form.shape === s ? "bg-coal text-white" : "text-ink-2",
               )}
             >
               {t(`shapes.${s}`)}

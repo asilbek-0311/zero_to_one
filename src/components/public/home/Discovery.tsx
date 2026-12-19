@@ -14,8 +14,11 @@ import {
 import { listPublishedBranches, listTablesForBranches, showDemo, type BranchCard } from "@/lib/restaurants/queries";
 import { branchSlots, loadBlocks, pickNearSlots } from "@/lib/restaurants/slots-loader";
 import { localMidnight, TIMEZONE, toLocalDate } from "@/lib/time";
-import { FilterChips } from "./FilterChips";
-import { RestaurantRow } from "./RestaurantRow";
+import { branchIndexOf } from "../../art/cuisine-art";
+import { Object3D } from "../../art/Object3D";
+import { BTN } from "../../ui/styles";
+import { CuisineTiles, PriceFilter } from "./CuisineTiles";
+import { RestaurantCard } from "./RestaurantCard";
 import { SearchForm, type DateOption } from "./SearchForm";
 
 /** Days offered in the home date picker. */
@@ -34,6 +37,9 @@ function applyFilters(cards: readonly BranchCard[], filters: DiscoveryFilters, t
     return matchesQuery([card.name, card.restaurantName, card.district, card.city, ...card.cuisines, ...labels], filters.q);
   });
 }
+
+const siblingNames = (all: readonly BranchCard[], card: BranchCard) =>
+  all.filter((other) => other.restaurantSlug === card.restaurantSlug && other.id !== card.id).map((other) => other.name);
 
 interface DiscoveryProps {
   locale: PublicLocale;
@@ -93,44 +99,51 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
 
   return (
     <>
-      <div className="relative z-10 -mt-14 md:-mt-12">
+      <div className="relative z-10 -mt-14">
         <SearchForm locale={locale} filters={{ ...filters, date }} dates={dates} basePath={basePath} />
       </div>
 
-      <section aria-labelledby="results-title" className="mt-10 flex flex-col gap-6">
-        <FilterChips filters={filters} cuisines={cuisinesPresent} basePath={basePath} />
+      <section aria-labelledby="cuisine-title" className="mt-12 flex flex-col gap-5 md:mt-16">
+        <h2 id="cuisine-title" className="type-h2">
+          {t("cuisineTitle")}
+        </h2>
+        <CuisineTiles filters={filters} cuisines={cuisinesPresent} basePath={basePath} />
+      </section>
 
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b border-hairline pb-3">
-          <h2 id="results-title" className="font-display text-4xl leading-none font-semibold text-green-950">
-            {t("resultsTitle")}
-          </h2>
-          <p className="text-[13px] text-muted" aria-live="polite">
-            {t("resultsCount", { count: rows.length })} · {t("freeOn", { date: dateLabel })}
-          </p>
+      <section aria-labelledby="results-title" className="mt-12 flex flex-col gap-5 md:mt-16 md:gap-7">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+          <div className="flex flex-col gap-1.5">
+            <h2 id="results-title" className="type-h1">
+              {t("resultsTitle")}
+            </h2>
+            <p className="text-[15px] text-muted" aria-live="polite">
+              {t("resultsSummary", { count: rows.length, date: dateLabel })}
+            </p>
+          </div>
+          <PriceFilter filters={filters} basePath={basePath} />
         </div>
 
         {rows.length === 0 ? (
-          <div className="flex flex-col items-start gap-4 rounded-[22px] border border-dashed border-hairline bg-cream/60 px-6 py-10">
-            <p className="text-[15px] text-muted">{all.length === 0 ? t("emptyCatalog") : t("noResults")}</p>
+          <div className="flex flex-col items-center gap-5 rounded-xl bg-surface px-6 py-12 text-center">
+            <Object3D name="plate" sizes="260px" className="w-60" />
+            <p className="max-w-sm text-base leading-relaxed text-muted">{all.length === 0 ? t("emptyCatalog") : t("noResults")}</p>
             {hasFilters && (
-              <Link
-                href={basePath}
-                className="flex h-11 items-center rounded-[12px] border border-green-800 px-4 text-sm font-semibold text-green-800 transition-colors hover:bg-green-800 hover:text-white"
-              >
+              <Link href={basePath} className={BTN.primary}>
                 {t("clearFilters")}
               </Link>
             )}
           </div>
         ) : (
-          <ol className="flex flex-col gap-4">
-            {rows.map(({ card, times }, index) => (
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {rows.map(({ card, times }) => (
               <li key={card.id}>
-                <RestaurantRow
+                <RestaurantCard
                   card={card}
-                  index={index}
+                  branchIndex={branchIndexOf(card.name, siblingNames(all, card))}
                   locale={locale}
                   date={date}
                   party={filters.party}
+                  time={filters.time}
                   slots={pickNearSlots(times, filters.time)}
                   freeCount={times.length}
                 />
@@ -146,15 +159,18 @@ export async function Discovery({ locale, searchParams, city, basePath = "/" }: 
 export function DiscoverySkeleton({ label }: { label: string }) {
   return (
     <div aria-busy="true">
-      <div className="relative z-10 -mt-14 md:-mt-12">
-        <div className="h-[236px] rounded-[22px] border border-hairline bg-surface shadow-[0_18px_50px_-24px_rgb(12_43_34/0.45)] md:h-[84px]" />
-      </div>
+      <div className="relative z-10 -mt-14 h-[370px] rounded-lg bg-surface shadow-float sm:h-[236px] lg:h-[92px]" />
       <p className="sr-only" role="status">
         {label}
       </p>
-      <div className="mt-10 flex flex-col gap-4">
+      <div className="mt-16 flex gap-3 overflow-hidden">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <div key={i} className="h-36 w-44 shrink-0 animate-pulse rounded-lg bg-tile-strong md:h-40 md:w-48" />
+        ))}
+      </div>
+      <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-[168px] animate-pulse rounded-[22px] border border-hairline bg-surface/70 md:h-[184px]" />
+          <div key={i} className="h-[400px] animate-pulse rounded-lg bg-surface" />
         ))}
       </div>
     </div>

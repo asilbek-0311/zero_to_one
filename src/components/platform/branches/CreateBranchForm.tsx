@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { BUTTON, INPUT, LABEL } from "@/components/admin/ui/styles";
+import { BUTTON, INPUT_ON_PAGE, LABEL } from "@/components/admin/ui/styles";
 import { createBranchAction } from "@/lib/platform/actions/branches";
 import { createBranchSchema } from "@/lib/platform/schemas";
 import { slugify } from "@/lib/platform/slug";
@@ -38,11 +38,11 @@ export function CreateBranchForm({ restaurantId, restaurantName }: { restaurantI
   };
 
   return (
-    <form onSubmit={submit} className="grid gap-3 rounded-md border border-dashed border-hairline-strong bg-ivory/60 p-4 md:grid-cols-[1fr_1fr_160px_auto] md:items-start">
+    <form onSubmit={submit} className="grid gap-3 rounded-lg bg-tile p-5 md:grid-cols-[1fr_1fr_160px_auto] md:items-start">
       <label className={LABEL}>
         {t("name")}
         <input
-          className={INPUT}
+          className={INPUT_ON_PAGE}
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t("namePlaceholder")}
@@ -51,6 +51,7 @@ export function CreateBranchForm({ restaurantId, restaurantName }: { restaurantI
         />
       </label>
       <SlugField
+          white
         value={effectiveSlug}
         prefix="/r/"
         onChange={(v) => {
@@ -61,7 +62,7 @@ export function CreateBranchForm({ restaurantId, restaurantName }: { restaurantI
       />
       <label className={LABEL}>
         {t("city")}
-        <input className={INPUT} value={city} onChange={(e) => setCity(e.target.value)} maxLength={80} required />
+        <input className={INPUT_ON_PAGE} value={city} onChange={(e) => setCity(e.target.value)} maxLength={80} required />
       </label>
       <div className="flex flex-col gap-1.5">
         <span aria-hidden className="hidden text-sm md:block">&nbsp;</span>

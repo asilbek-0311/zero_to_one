@@ -1,36 +1,22 @@
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
+import { Logo } from "../ui/Logo";
 import { LocaleSwitcher, LocaleSwitcherFallback } from "./LocaleSwitcher";
+import { HeaderTabs, HeaderTabsView } from "./NavTabs";
 
 export function SiteHeader() {
   const t = useTranslations("Nav");
   return (
-    <header className="sticky top-0 z-30 border-b border-hairline/70 bg-ivory/90 backdrop-blur supports-[backdrop-filter]:bg-ivory/75">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-5 md:px-8">
-        <Link
-          href="/"
-          className="group flex items-center gap-2.5 rounded-md"
-          aria-label={`Joyband — ${t("home")}`}
-        >
-          <span
-            aria-hidden="true"
-            className="flex size-9 items-center justify-center rounded-[12px] border border-gold bg-green-950 font-display text-xl leading-none text-gold-soft transition-transform duration-300 ease-out-expo group-hover:-rotate-6"
-          >
-            J
-          </span>
-          <span className="font-display text-[26px] leading-none font-semibold tracking-tight text-green-950">Joyband</span>
+    <header className="bg-canvas md:sticky md:top-0 md:z-30">
+      <div className="mx-auto grid h-18 max-w-[1240px] grid-cols-[auto_1fr_auto] items-center gap-4 px-5 md:h-22 md:grid-cols-[1fr_auto_1fr] md:px-8">
+        <Link href="/" className="w-fit rounded-sm" aria-label={`Joyband, ${t("home")}`}>
+          <Logo />
         </Link>
-
-        <div className="flex items-center gap-2 sm:gap-3">
-          <nav aria-label={t("main")}>
-            <Link
-              href="/me"
-              className="flex h-10 items-center rounded-full px-3 text-sm font-semibold whitespace-nowrap text-green-800 transition-colors hover:bg-green-100"
-            >
-              {t("myBookings")}
-            </Link>
-          </nav>
+        <Suspense fallback={<HeaderTabsView pathname={null} />}>
+          <HeaderTabs />
+        </Suspense>
+        <div className="col-start-3 justify-self-end">
           <Suspense fallback={<LocaleSwitcherFallback />}>
             <LocaleSwitcher />
           </Suspense>

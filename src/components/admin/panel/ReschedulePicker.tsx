@@ -32,7 +32,7 @@ export function ReschedulePicker({ booking, busy, onSave, onCancel }: Props) {
         if (valid && dirty) onSave(date, time);
       }}
     >
-      <p className="text-sm text-muted">{t("rescheduleHint")}</p>
+      <p className="text-[15px] leading-relaxed text-muted">{t("rescheduleHint")}</p>
       <div className="grid grid-cols-2 gap-3">
         <label className={LABEL}>
           {t("date")}
@@ -47,7 +47,7 @@ export function ReschedulePicker({ booking, busy, onSave, onCancel }: Props) {
         <button type="submit" disabled={busy || !valid || !dirty} className={cx(BUTTON.primary, "flex-1")}>
           {t("saveTime")}
         </button>
-        <button type="button" onClick={onCancel} className={BUTTON.secondary}>
+        <button type="button" onClick={onCancel} className={cx(BUTTON.secondary, "min-h-13")}>
           {t("cancelMove")}
         </button>
       </div>

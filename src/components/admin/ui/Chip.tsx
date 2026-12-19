@@ -11,7 +11,7 @@ export function Chip({ tone = "neutral", children, className }: ChipProps) {
   return (
     <span
       className={cx(
-        "inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-xs font-semibold whitespace-nowrap",
+        "inline-flex h-7 shrink-0 items-center rounded-full px-3 text-[13px] font-semibold whitespace-nowrap",
         CHIP_TONE_CLASS[tone],
         className,
       )}

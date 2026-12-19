@@ -19,7 +19,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Joyband project rules
 
 - Read `docs/ROADMAP.md` first. Take the next unchecked item, mark it `(wip)`, and tick it (with a one-line note) in the same PR that finishes it. Add a `CHANGELOG.md` line.
-- Specs: `docs/SPEC-MVP.md` wins over `docs/SPEC.md`. Designs: `docs/prototype/`.
+- Specs: `docs/SPEC-MVP.md` wins over `docs/SPEC.md`. UI rules: `docs/DESIGN.md` (wins over the look of `docs/prototype/`, which still describes the flows).
 - Before done: `pnpm lint`, `pnpm typecheck`, `pnpm test` (and `pnpm test:db` when DB code changed) must pass.
 - Never commit or print secrets (`.env`). Never log personal data.
 - Booking status changes only via `src/lib/bookings/transition.ts`; permissions via `src/lib/auth/permissions.ts` with the branch loaded from the DB.

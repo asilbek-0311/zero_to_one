@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -32,34 +33,32 @@ export function BranchSwitcher({ current, branches }: Props) {
 
   const label = (
     <>
-      <span className="max-w-48 truncate text-sm font-semibold">{current.restaurantName}</span>
-      <span className="max-w-48 truncate text-[11px] text-muted">{current.name}</span>
+      <span className="max-w-full truncate text-sm leading-tight font-bold">{current.restaurantName}</span>
+      <span className="max-w-full truncate text-xs leading-tight text-muted">{current.name}</span>
     </>
   );
 
   if (!many) {
-    return <div className="flex h-11 shrink-0 flex-col justify-center px-2">{label}</div>;
+    return <div className="flex h-12 min-w-0 flex-col justify-center px-1">{label}</div>;
   }
 
   return (
-    <div ref={ref} className="relative shrink-0">
+    <div ref={ref} className="relative min-w-0">
       <button
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t("switchBranch")}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 items-center gap-2 rounded-md border border-hairline px-3 transition-colors hover:border-hairline-strong hover:bg-ivory"
+        className="flex h-12 max-w-full items-center gap-2 rounded-md bg-surface pr-3 pl-4 transition-colors hover:bg-tile-strong"
       >
-        <span className="flex flex-col items-start">{label}</span>
-        <span aria-hidden className={cx("text-xs text-muted transition-transform", open && "rotate-180")}>
-          ▾
-        </span>
+        <span className="flex min-w-0 flex-col items-start md:max-w-44">{label}</span>
+        <ChevronDown aria-hidden size={18} strokeWidth={2.4} className={cx("shrink-0 text-muted transition-transform", open && "rotate-180")} />
       </button>
       {open && (
         <div
           role="menu"
-          className="admin-fade-in fixed top-14 left-14 z-40 flex w-80 max-w-[calc(100vw-24px)] flex-col gap-0.5 rounded-md border border-hairline bg-surface p-2 shadow-[0_12px_32px_rgba(20,33,28,0.16)]"
+          className="admin-fade-in fixed top-20 left-3 z-40 flex w-84 max-w-[calc(100vw-24px)] flex-col gap-1 rounded-lg bg-surface p-2 shadow-float md:left-18"
         >
           {branches.map((b) => (
             <Link
@@ -69,18 +68,15 @@ export function BranchSwitcher({ current, branches }: Props) {
               onClick={() => setOpen(false)}
               aria-current={b.id === current.id ? "true" : undefined}
               className={cx(
-                "flex flex-col gap-0.5 rounded-sm px-3 py-2.5 transition-colors hover:bg-ivory",
-                b.id === current.id && "bg-sage",
+                "flex flex-col gap-0.5 rounded-md px-4 py-3 transition-colors",
+                b.id === current.id ? "bg-lime-soft" : "hover:bg-tile",
               )}
             >
-              <span className="text-sm font-semibold">{b.restaurantName}</span>
-              <span className="text-xs text-muted">
-                {b.name}
-                {b.district ? ` · ${b.district}` : ""}
-              </span>
+              <span className="text-[15px] font-semibold">{b.restaurantName}</span>
+              <span className="text-sm text-muted">{b.name}</span>
             </Link>
           ))}
-          <Link href="/admin" className="mt-1 rounded-sm px-3 py-2 text-xs font-semibold text-green-800 hover:bg-ivory">
+          <Link href="/admin" className="rounded-md px-4 py-3 text-sm font-semibold text-olive hover:bg-tile">
             {t("allBranches")}
           </Link>
         </div>

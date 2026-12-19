@@ -41,7 +41,7 @@
     },
     "picker": {
       "title": "Добро пожаловать, {name}",
-      "subtitle": "Выберите филиал · {count, plural, one {# филиал} few {# филиала} other {# филиалов}}",
+      "subtitle": "Выберите филиал, всего {count}",
       "branches": "{count, plural, one {# филиал} few {# филиала} other {# филиалов}}",
       "open": "Открыть",
       "requests": "{count, plural, one {# заявка} few {# заявки} other {# заявок}}",
@@ -101,13 +101,13 @@
         "walk_in": "Без брони",
         "instagram": "Instagram"
       },
-      "acceptAt": "Принять · стол {table}",
+      "acceptAt": "Принять, стол {table}",
       "accept": "Принять",
       "change": "Изменить",
       "declineConfirm": "Отклонить",
       "decline": "Отклонить",
-      "comingIn": "Придут · {count}",
-      "goingOut": "Уйдут · {count}",
+      "comingIn": "Придут: {count}",
+      "goingOut": "Уйдут: {count}",
       "nobody": "Пока никого.",
       "inMinutes": "через {minutes} мин",
       "leaving": "Уходят",
@@ -143,6 +143,10 @@
         "cancelled": "Отменена",
         "no_show": "Не пришли",
         "expired": "Истекла"
+      },
+      "phone": {
+        "list": "Гости",
+        "room": "Зал"
       }
     },
     "booking": {
@@ -152,10 +156,10 @@
       "sendReminder": "Напомнить",
       "rescheduleHint": "Выберите новую дату и время. Стол должен быть свободен в это время.",
       "saveTime": "Сохранить время",
-      "confirmAt": "Подтвердить · {table}",
+      "confirmAt": "Подтвердить: {table}",
       "seatNow": "Пришли, посадить",
       "decline": "Отклонить",
-      "seatAt": "Посадить · {table}",
+      "seatAt": "Посадить: {table}",
       "cancel": "Отменить",
       "noShow": "Не пришли",
       "guestsLeft": "Гости ушли, освободить стол",
@@ -164,7 +168,7 @@
       "tapToConfirm": "Нажмите ещё раз",
       "allergyLine": "Аллергия: {text}",
       "occasionLine": "Повод: {text}",
-      "kicker": "{time} · {table}",
+      "kicker": "{time}, {table}",
       "noShowHint": "Гость опаздывает на {minutes} мин. Позвоните или отметьте «Не пришли».",
       "guests": "Гостей",
       "time": "Время",
@@ -195,6 +199,15 @@
         "note": "Заметка сохранена.",
         "walkIn": "{count, plural, one {# гость} few {# гостя} other {# гостей}} за столом {table}.",
         "created": "Бронь для {name} сохранена: {time}."
+      },
+      "spendValue": "{amount} сум",
+      "occasion": {
+        "anniversary": "Годовщина",
+        "birthday": "День рождения",
+        "date-night": "Свидание",
+        "family": "С семьёй",
+        "business": "Деловая встреча",
+        "friends": "С друзьями"
       }
     },
     "walkIn": {
@@ -202,8 +215,8 @@
       "more": "Больше",
       "fewer": "Меньше",
       "moreOne": "На одного больше",
-      "kickerTable": "СВОБОДНЫЙ СТОЛ",
-      "kicker": "ГОСТИ БЕЗ БРОНИ",
+      "kickerTable": "Свободный стол",
+      "kicker": "Гости без брони",
       "title": "Посадить гостей",
       "seatAt": "Посадить за стол {table}",
       "pickTable": "Выберите стол",
@@ -220,9 +233,9 @@
       "length": "Визит: {minutes} мин, до {time}."
     },
     "newBooking": {
-      "kicker": "БРОНЬ ПО ТЕЛЕФОНУ",
+      "kicker": "Бронь по телефону",
       "title": "Новая бронь",
-      "save": "Сохранить бронь · {time}",
+      "save": "Сохранить бронь на {time}",
       "typeName": "Введите имя гостя",
       "name": "Имя гостя",
       "phone": "Телефон",
@@ -269,12 +282,12 @@
         "notes": "Заметки"
       },
       "regular": "Постоянный",
-      "allergyShort": "Аллергия ·",
+      "allergyShort": "Аллергия.",
       "noMatch": "Никого не нашли.",
       "empty": "Гостей пока нет. Они появятся после первой брони.",
       "spendHidden": "Траты скрыты для вашей роли.",
       "limited": "Показаны первые 100 гостей. Уточните поиск.",
-      "kicker": "ГОСТЬ",
+      "kicker": "Гость",
       "saved": "Данные гостя сохранены.",
       "save": "Сохранить",
       "allergies": "Аллергии",

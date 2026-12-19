@@ -3,6 +3,11 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Object3D } from "@/components/art/Object3D";
+import { Shape } from "@/components/art/shapes";
+import { Logo } from "@/components/ui/Logo";
+import { Notice } from "@/components/ui/Notice";
+import { TelegramIcon } from "@/components/ui/TelegramIcon";
 import type { AdminLocale } from "@/lib/admin/locales";
 import { pollOutcome, RATE_LIMITED_STATUS } from "@/lib/auth/login-poll";
 import { LocaleSwitch } from "../shell/LocaleSwitch";
@@ -76,82 +81,53 @@ export function SignInScreen({ locale }: { locale: AdminLocale }) {
   }
 
   return (
-    <main className="grid min-h-dvh md:grid-cols-[1fr_480px]">
-      <section className="relative hidden flex-col justify-center gap-6 overflow-hidden bg-green-950 px-16 text-ivory md:flex">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-24 -bottom-24 size-[420px] rounded-full border-[56px] border-gold/15"
-        />
-        <div className="flex items-center gap-3">
-          <span className="flex size-11 items-center justify-center rounded-md bg-gold text-xl font-bold text-green-950">
-            J
-          </span>
-          <span className="text-lg font-semibold tracking-wide">Joyband</span>
-        </div>
-        <h1 className="max-w-md font-display text-5xl leading-[1.05] font-semibold text-balance">{t("headline")}</h1>
-        <p className="max-w-md text-base leading-relaxed text-ivory/75">{t("subline")}</p>
-      </section>
+    <main className="flex min-h-dvh items-center justify-center p-3 md:p-6">
+      <div className="grid w-full max-w-6xl gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:min-h-[40rem]">
+        <section className="relative isolate flex flex-col justify-between gap-8 overflow-hidden rounded-xl bg-coal p-7 text-white md:p-12">
+          <Shape name="clover" className="absolute -right-24 -bottom-28 -z-10 h-[26rem] text-coal-hi md:h-[38rem]" />
+          <Logo inverted />
+          <Object3D name="table" eager sizes="(min-width: 1024px) 520px, 80vw" className="mx-auto w-full max-w-64 md:max-w-lg" />
+          <div className="hidden flex-col gap-3 sm:flex">
+            <h1 className="type-h1 max-w-lg">{t("headline")}</h1>
+            <p className="max-w-md text-[17px] leading-relaxed text-white/80">{t("subline")}</p>
+          </div>
+        </section>
 
-      <section className="flex items-center justify-center border-hairline bg-surface p-8 md:border-l">
-        <div className="flex w-full max-w-sm flex-col gap-5">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold tracking-wide text-gold-deep uppercase md:invisible">Joyband</span>
+        <section className="flex flex-col gap-8 rounded-xl bg-surface p-7 md:p-10">
+          <div className="self-start md:self-end">
             <LocaleSwitch current={locale} />
           </div>
-          <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-bold">{t("title")}</h2>
-            <p className="text-sm leading-relaxed text-muted">{t("hint")}</p>
-          </div>
-
-          <button
-            type="button"
-            onClick={start}
-            disabled={phase === "starting"}
-            className={cx(BUTTON.primary, "w-full bg-telegram hover:bg-telegram-hover")}
-          >
-            <TelegramIcon />
-            {phase === "starting" ? t("starting") : t("button")}
-          </button>
-
-          {phase === "waiting" && (
-            <div role="status" className="admin-fade-in flex flex-col gap-2 rounded-md bg-sage p-4 text-sm">
-              <p className="flex items-center gap-2 font-semibold text-green-800">
-                <span className="admin-pulse size-2 rounded-full bg-green-800" aria-hidden />
-                {t("waiting")}
-              </p>
-              {botUrl && (
-                <a href={botUrl} target="_blank" rel="noreferrer" className="font-semibold text-green-800 underline">
-                  {t("openAgain")}
-                </a>
-              )}
+          <div className="flex flex-1 flex-col justify-center gap-5">
+            <div className="flex flex-col gap-2">
+              <h2 className="type-h1">{t("title")}</h2>
+              <p className="text-base leading-relaxed text-muted">{t("hint")}</p>
             </div>
-          )}
-          {phase === "expired" && (
-            <p role="alert" className="rounded-md bg-warning-soft p-4 text-sm font-medium text-warning">
-              {t("expired")}
-            </p>
-          )}
-          {phase === "rate_limited" && (
-            <p role="alert" className="rounded-md bg-warning-soft p-4 text-sm font-medium text-warning">
-              {t("rateLimited")}
-            </p>
-          )}
-          {phase === "error" && (
-            <p role="alert" className="rounded-md bg-alert-soft p-4 text-sm font-medium text-alert">
-              {t("error")}
-            </p>
-          )}
-          <p className="text-xs leading-relaxed text-muted">{t("staffOnly")}</p>
-        </div>
-      </section>
-    </main>
-  );
-}
 
-function TelegramIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.4 1.6Z" />
-    </svg>
+            <button type="button" onClick={start} disabled={phase === "starting"} className={cx(BUTTON.accent, "min-h-16 w-full text-[17px]")}>
+              <TelegramIcon />
+              {phase === "starting" ? t("starting") : t("button")}
+            </button>
+
+            {phase === "waiting" && (
+              <div role="status" className="admin-fade-in flex flex-col items-start gap-3 rounded-md bg-tile p-5 text-[15px]">
+                <p className="flex items-center gap-3 font-semibold">
+                  <span className="admin-pulse size-2.5 rounded-full bg-alert-dot" aria-hidden />
+                  {t("waiting")}
+                </p>
+                {botUrl && (
+                  <a href={botUrl} target="_blank" rel="noreferrer" className="rounded-sm font-semibold text-olive underline underline-offset-4">
+                    {t("openAgain")}
+                  </a>
+                )}
+              </div>
+            )}
+            {(phase === "expired" || phase === "rate_limited" || phase === "error") && (
+              <Notice role="alert">{t(phase === "expired" ? "expired" : phase === "rate_limited" ? "rateLimited" : "error")}</Notice>
+            )}
+          </div>
+          <p className="text-sm leading-relaxed text-muted">{t("staffOnly")}</p>
+        </section>
+      </div>
+    </main>
   );
 }

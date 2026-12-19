@@ -14,9 +14,9 @@ interface Props {
 }
 
 const ACTIVE: Record<RestaurantStatus, string> = {
-  draft: "bg-surface text-ink shadow-[0_1px_3px_rgba(20,33,28,0.14)]",
-  published: "bg-success text-white shadow-[0_1px_3px_rgba(20,33,28,0.2)]",
-  hidden: "bg-warning text-white shadow-[0_1px_3px_rgba(20,33,28,0.2)]",
+  draft: "bg-tile-strong text-ink",
+  published: "bg-lime text-ink",
+  hidden: "bg-coal text-white",
 };
 
 /** Segmented draft / published / hidden switch. One tap changes the public listing. */
@@ -26,7 +26,7 @@ export function StatusControl({ kind, id, status }: Props) {
   const action = kind === "restaurant" ? setRestaurantStatusAction : setBranchStatusAction;
 
   return (
-    <div role="radiogroup" aria-label={t("statusControl.label")} className="inline-flex rounded-md bg-cream p-1">
+    <div role="radiogroup" aria-label={t("statusControl.label")} className="inline-flex rounded-full bg-surface p-1">
       {RESTAURANT_STATUSES.map((s) => (
         <button
           key={s}
@@ -36,7 +36,7 @@ export function StatusControl({ kind, id, status }: Props) {
           disabled={pending}
           onClick={() => s !== status && run(() => action({ id, status: s }), { success: t(`statusControl.done.${s}`) })}
           className={cx(
-            "min-h-10 rounded-sm px-3.5 text-sm font-semibold transition-[background-color,color,box-shadow] duration-150 disabled:cursor-wait",
+            "min-h-11 rounded-full px-4.5 text-sm font-semibold transition-[background-color,color] duration-150 disabled:cursor-wait",
             s === status ? ACTIVE[s] : "text-muted hover:text-ink",
           )}
         >

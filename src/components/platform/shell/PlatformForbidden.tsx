@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Object3D } from "@/components/art/Object3D";
 import { BUTTON } from "@/components/admin/ui/styles";
 import type { AdminLocale } from "@/lib/admin/locales";
 import { platformTranslator } from "@/lib/platform/i18n";
@@ -8,12 +9,12 @@ import { PlatformLogout } from "./PlatformLogout";
 export function PlatformForbidden({ locale }: { locale: AdminLocale }) {
   const t = platformTranslator(locale);
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-ivory p-6">
-      <div className="flex max-w-md flex-col items-start gap-4 rounded-lg border border-hairline bg-surface p-8 shadow-[0_10px_30px_rgba(20,33,28,0.06)]">
-        <span className="font-display text-6xl leading-none font-semibold text-gold">403</span>
-        <h1 className="text-2xl font-bold">{t("forbidden.title")}</h1>
-        <p className="text-sm leading-relaxed text-muted">{t("forbidden.body")}</p>
-        <div className="flex flex-wrap gap-2">
+    <main className="flex min-h-dvh items-center justify-center bg-canvas p-6">
+      <div className="flex max-w-lg flex-col items-center gap-4 rounded-xl bg-surface p-8 text-center sm:p-12">
+        <Object3D name="armchair" eager sizes="180px" className="mb-2 w-40" />
+        <h1 className="type-h2">{t("forbidden.title")}</h1>
+        <p className="text-base leading-relaxed text-muted">{t("forbidden.body")}</p>
+        <div className="mt-2 flex flex-wrap justify-center gap-2">
           <Link href="/admin" className={BUTTON.outline}>
             {t("forbidden.toAdmin")}
           </Link>

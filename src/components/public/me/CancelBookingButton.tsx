@@ -3,9 +3,11 @@
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { cancelMyBookingAction } from "@/app/[locale]/me/actions";
+import { Notice } from "@/components/ui/Notice";
+import { BTN } from "@/components/ui/styles";
 
 /** Two-step cancel: ask, then confirm. Errors are shown inline. */
-export function CancelBookingButton({ bookingId }: { bookingId: string }) {
+export function CancelBookingButton({ bookingId, onLime = false }: { bookingId: string; onLime?: boolean }) {
   const t = useTranslations("Me");
   const [asking, setAsking] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,39 +26,28 @@ export function CancelBookingButton({ bookingId }: { bookingId: string }) {
     });
   }
 
-  const base = "h-11 rounded-[12px] px-4 text-sm font-semibold transition-colors";
+  const quiet = onLime ? BTN.white : BTN.soft;
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col items-start gap-3">
       {asking ? (
-        <div role="group" aria-label={t("cancelConfirm")} className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold text-alert">{t("cancelConfirm")}</span>
-          <button type="button" onClick={confirm} disabled={pending} className={`${base} bg-alert text-white hover:bg-alert/90 disabled:opacity-70`}>
-            {pending ? t("cancelling") : t("cancelYes")}
-          </button>
-          <button
-            type="button"
-            onClick={() => setAsking(false)}
-            disabled={pending}
-            className={`${base} border border-hairline bg-surface hover:border-green-800`}
-          >
-            {t("cancelNo")}
-          </button>
+        <div role="group" aria-label={t("cancelConfirm")} className="flex flex-col gap-3">
+          <span className="text-base font-bold">{t("cancelConfirm")}</span>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={confirm} disabled={pending} className={`${BTN.primary} min-h-12`}>
+              {pending ? t("cancelling") : t("cancelYes")}
+            </button>
+            <button type="button" onClick={() => setAsking(false)} disabled={pending} className={quiet}>
+              {t("cancelNo")}
+            </button>
+          </div>
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={() => setAsking(true)}
-          className={`${base} w-fit border border-hairline bg-surface text-ink hover:border-alert hover:text-alert`}
-        >
+        <button type="button" onClick={() => setAsking(true)} className={quiet}>
           {t("cancel")}
         </button>
       )}
-      {error && (
-        <p role="alert" className="text-sm text-alert">
-          {error}
-        </p>
-      )}
+      {error && <Notice role="alert">{error}</Notice>}
     </div>
   );
 }

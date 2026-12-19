@@ -1,14 +1,18 @@
+import { ArrowLeft, MapPin, Star, UtensilsCrossed } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BookingSection, BookingSectionSkeleton } from "@/components/public/booking/BookingSection";
 import { BranchPicker, RestaurantAbout, RestaurantFacts } from "@/components/public/restaurant/RestaurantInfo";
-import { CoverArt } from "@/components/public/CoverArt";
+import { BookCta } from "@/components/public/restaurant/BookCta";
+import { ArtTile } from "@/components/art/ArtTile";
+import { branchIndexOf, restaurantArt } from "@/components/art/cuisine-art";
+import { BTN } from "@/components/ui/styles";
 import { PhotoGallery } from "@/components/public/restaurant/PhotoGallery";
 import { Link } from "@/i18n/navigation";
 import { restaurantJsonLd } from "@/lib/restaurants/json-ld";
-import { CUISINES, isKnown, pickLocalized, type PublicLocale } from "@/lib/restaurants/presentation";
+import { CUISINES, formatRating, isKnown, pickLocalized, type PublicLocale } from "@/lib/restaurants/presentation";
 import { getBranchBySlug, listPublishedBranches, showDemo } from "@/lib/restaurants/queries";
 import { jsonLdString, localizedPath, pageSeo, siteUrl } from "@/lib/restaurants/seo";
 import { absoluteImageUrl } from "@/lib/media/rules";
@@ -64,7 +68,6 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
     getTranslations("Booking"),
   ]);
   const cuisines = branch.cuisines.filter((c) => isKnown(CUISINES, c)).map((c) => tx(`cuisine.${c}`));
-  const meta = [cuisines.join(", "), branch.district].filter(Boolean).join(" · ");
   const jsonLd = restaurantJsonLd({
     name: branch.name,
     url: `${siteUrl()}${localizedPath(locale, `/r/${slug}`)}`,
@@ -83,47 +86,65 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
   });
 
   return (
-    <main className="pb-24 lg:pb-0">
+    <main className="mx-auto max-w-[1240px] px-5 pb-20 md:px-8 lg:pb-0">
       <article aria-labelledby="restaurant-title">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
 
-        <CoverArt
-          coverUrl={branch.coverUrl}
-          toneKey={branch.restaurantSlug}
-          name={branch.restaurantName}
-          sizes="100vw"
-          preload
-          scrim
-          initialClassName="text-[200px] md:text-[340px]"
-          className="min-h-[300px] md:min-h-[400px]"
-        >
-          <div className="mx-auto flex min-h-[300px] max-w-[1200px] flex-col justify-between gap-10 px-5 pt-6 pb-8 md:min-h-[400px] md:px-8 md:pb-12">
-            <Link
-              href="/"
-              className="flex h-11 w-fit items-center gap-2 rounded-full bg-ivory/90 px-4 text-sm font-semibold text-ink transition-colors hover:bg-ivory"
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-8 lg:grid-cols-[minmax(0,1fr)_416px] lg:gap-y-12">
+          <header className="lg:col-start-1">
+            <ArtTile
+              art={restaurantArt(branch.cuisines, branchIndexOf(branch.name, branch.siblings.map((s) => s.name)))}
+              photoUrl={branch.coverUrl}
+              sizes="(min-width: 1024px) 760px, 94vw"
+              eager
+              className="-mx-2 aspect-[4/3] rounded-xl sm:mx-0 sm:aspect-[16/9]"
+              objectClassName="w-[72%] sm:w-[54%]"
+              shapeClassName="-right-[10%] -bottom-[34%] h-[130%]"
             >
-              <span aria-hidden="true">←</span> {t("back")}
-            </Link>
-            <div className="flex flex-col gap-3 text-ivory">
-              {branch.isDemo && (
-                <span className="w-fit rounded-full border border-ivory/40 px-3 py-1 text-[11px] font-bold tracking-[0.1em] uppercase">
-                  {t("demo")}
-                </span>
-              )}
-              <h1 id="restaurant-title" className="max-w-3xl font-display text-[clamp(2.75rem,1.6rem+5vw,5.5rem)] leading-[0.92] font-semibold">
+              <Link href="/" className={`${BTN.white} absolute top-4 left-4 pl-4 md:top-6 md:left-6`}>
+                <ArrowLeft aria-hidden size={19} strokeWidth={2.4} /> {t("back")}
+              </Link>
+            </ArtTile>
+
+            <div className="mt-6 flex flex-col gap-3 md:mt-8">
+              <h1 id="restaurant-title" className="type-h1">
                 {branch.name}
               </h1>
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-ivory/85">
-                <span>{meta}</span>
-                {branch.rating && <span className="font-semibold text-gold-soft tabular">★ {branch.rating}</span>}
-              </p>
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium text-ink-2 md:text-base">
+                {branch.rating && (
+                  <li className="flex items-center gap-1.5 font-bold text-ink tabular" aria-label={`${t("rating")}: ${formatRating(branch.rating)}`}>
+                    <Star aria-hidden size={18} className="fill-alert-dot text-alert-dot" /> {formatRating(branch.rating)}
+                  </li>
+                )}
+                {cuisines.length > 0 && (
+                  <li className="flex items-center gap-1.5">
+                    <UtensilsCrossed aria-hidden size={18} strokeWidth={2.1} /> {cuisines.join(", ")}
+                  </li>
+                )}
+                {branch.district && (
+                  <li className="flex items-center gap-1.5">
+                    <MapPin aria-hidden size={18} strokeWidth={2.1} /> {branch.district}
+                  </li>
+                )}
+              </ul>
+              {branch.isDemo && <p className="mt-1 w-fit rounded-sm bg-surface px-4 py-2.5 text-sm text-muted">{t("demoNote")}</p>}
             </div>
-          </div>
-        </CoverArt>
+          </header>
 
-        <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-10 px-5 pt-8 md:px-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_400px]">
-          <div className="flex flex-col gap-8 lg:col-start-1">
-            {branch.isDemo && <p className="rounded-[14px] bg-cream px-4 py-3 text-sm text-muted">{t("demoNote")}</p>}
+          <aside
+            id="book"
+            aria-labelledby="book-title"
+            className="scroll-mt-5 rounded-xl bg-surface p-5 sm:p-7 lg:sticky lg:top-22 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto"
+          >
+            <h2 id="book-title" tabIndex={-1} className="type-h2 mb-5 outline-none">
+              {tb("title")}
+            </h2>
+            <Suspense fallback={<BookingSectionSkeleton label={tb("loadingSlots")} />}>
+              <BookingSection branch={branch} locale={loc} searchParams={searchParams} />
+            </Suspense>
+          </aside>
+
+          <div className="flex flex-col gap-10 md:gap-12 lg:col-start-1">
             <PhotoGallery
               photos={branch.photos}
               labels={{
@@ -139,34 +160,11 @@ export default async function RestaurantPage({ params, searchParams }: Props) {
             />
             <BranchPicker branch={branch} />
             <RestaurantAbout branch={branch} locale={loc} />
-          </div>
-
-          <aside
-            id="book"
-            aria-labelledby="book-title"
-            className="scroll-mt-20 rounded-[24px] border border-hairline bg-surface p-5 shadow-[0_30px_60px_-40px_rgb(12_43_34/0.6)] lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
-          >
-            <h2 id="book-title" className="mb-5 font-display text-[34px] leading-none font-semibold text-green-950">
-              {tb("title")}
-            </h2>
-            <Suspense fallback={<BookingSectionSkeleton label={tb("loadingSlots")} />}>
-              <BookingSection branch={branch} locale={loc} searchParams={searchParams} />
-            </Suspense>
-          </aside>
-
-          <div className="lg:col-start-1">
             <RestaurantFacts branch={branch} locale={loc} />
           </div>
         </div>
 
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-hairline bg-ivory/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
-          <a
-            href="#book"
-            className="flex h-13 items-center justify-center rounded-[14px] bg-green-800 text-base font-semibold text-white transition-colors hover:bg-green-950"
-          >
-            {t("bookCta")}
-          </a>
-        </div>
+        <BookCta label={t("bookCta")} />
       </article>
     </main>
   );

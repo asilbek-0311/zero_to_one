@@ -1,9 +1,10 @@
 "use client";
 
+import { ArrowLeft, ArrowRight, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type ReactNode } from "react";
-import { BUTTON, cx } from "@/components/admin/ui/styles";
+import { BUTTON, NOTE, cx } from "@/components/admin/ui/styles";
 import { removeImage, reorderPhotos } from "@/lib/media/actions";
 import { MAX_PHOTOS, mediaKeyFromUrl, type ImageKind, type MediaResult } from "@/lib/media/rules";
 import { ImageUploader, type UploadErrorCode } from "./ImageUploader";
@@ -31,10 +32,10 @@ interface BranchMediaEditorProps {
 
 function Block({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 border-t border-hairline pt-5 first:border-0 first:pt-0">
+    <section className="flex flex-col gap-3 border-t border-line pt-5 first:border-0 first:pt-0">
       <div className="flex flex-col gap-0.5">
-        <h3 className="text-sm font-bold tracking-wide text-gold-deep uppercase">{title}</h3>
-        {hint && <p className="text-xs leading-relaxed text-muted">{hint}</p>}
+        <h3 className="type-h3">{title}</h3>
+        {hint && <p className="text-sm leading-relaxed text-muted">{hint}</p>}
       </div>
       {children}
     </section>
@@ -76,11 +77,11 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
 
   const single = (kind: Exclude<ImageKind, "photo">, url: string | null, aspect: string, alt: string) => (
     <div className="grid gap-3 sm:grid-cols-[minmax(0,240px)_1fr] sm:items-start">
-      <div className={cx("relative overflow-hidden rounded-md border border-hairline bg-cream", aspect)}>
+      <div className={cx("relative overflow-hidden rounded-md bg-tile", aspect)}>
         {url ? (
           <MediaImage src={url} alt={alt} fill sizes="240px" className="object-cover" />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center text-xs text-muted">{t("empty")}</span>
+          <span className="absolute inset-0 flex items-center justify-center text-sm text-muted">{t("empty")}</span>
         )}
       </div>
       <div className="flex flex-col gap-2">
@@ -99,7 +100,7 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
   return (
     <div className="flex flex-col gap-6">
       {error && (
-        <p role="alert" className="rounded-md border border-alert/30 bg-alert-soft px-3 py-2 text-sm font-medium text-alert">
+        <p role="alert" className={NOTE.alert}>
           {t(`error.${error}`)}
         </p>
       )}
@@ -113,7 +114,7 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
           <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {media.photos.map((url, i) => (
               <li key={url} className="flex flex-col gap-1.5">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-hairline bg-cream">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-tile">
                   <MediaImage
                     src={url}
                     alt={t("photoAlt", { name: branchName, n: i + 1 })}
@@ -121,37 +122,37 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
                     sizes="(min-width: 1024px) 200px, 45vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-1.5 left-1.5 rounded-sm bg-ink/70 px-1.5 text-xs font-semibold text-ivory tabular-nums">
+                  <span className="absolute top-2 left-2 flex size-7 items-center justify-center rounded-full bg-coal text-[13px] font-bold text-white tabular-nums">
                     {i + 1}
                   </span>
                 </div>
                 <div className="flex gap-1">
                   <button
                     type="button"
-                    className={cx(BUTTON.secondary, "min-h-9 flex-1 px-2")}
+                    className={cx(BUTTON.secondary, "min-h-11 flex-1 px-2")}
                     disabled={pending || i === 0}
                     onClick={() => reorder(i, i - 1)}
                     aria-label={t("moveEarlier", { n: i + 1 })}
                   >
-                    ←
+                    <ArrowLeft aria-hidden size={18} strokeWidth={2.4} />
                   </button>
                   <button
                     type="button"
-                    className={cx(BUTTON.secondary, "min-h-9 flex-1 px-2")}
+                    className={cx(BUTTON.secondary, "min-h-11 flex-1 px-2")}
                     disabled={pending || i === media.photos.length - 1}
                     onClick={() => reorder(i, i + 1)}
                     aria-label={t("moveLater", { n: i + 1 })}
                   >
-                    →
+                    <ArrowRight aria-hidden size={18} strokeWidth={2.4} />
                   </button>
                   <button
                     type="button"
-                    className={cx(BUTTON.danger, "min-h-9 px-2")}
+                    className={cx(BUTTON.danger, "min-h-11 px-2")}
                     disabled={pending}
                     onClick={() => remove("photo", url)}
                     aria-label={t("removePhoto", { n: i + 1 })}
                   >
-                    ✕
+                    <Trash2 aria-hidden size={18} strokeWidth={2.2} />
                   </button>
                 </div>
               </li>
@@ -170,7 +171,7 @@ export function BranchMediaEditor({ branchId, branchName, media, canEditLogo }: 
       <Block title={t("menu")} hint={t("menuHint")}>
         {media.menuUrl && !menuIsImage ? (
           <div className="flex flex-col gap-2">
-            <a href={media.menuUrl} target="_blank" rel="noreferrer" className="truncate text-sm font-semibold text-green-800 underline">
+            <a href={media.menuUrl} target="_blank" rel="noreferrer" className="truncate text-sm font-semibold text-olive underline">
               {media.menuUrl}
             </a>
             <ImageUploader branchId={branchId} kind="menu" label={t("replace")} disabled={pending} />

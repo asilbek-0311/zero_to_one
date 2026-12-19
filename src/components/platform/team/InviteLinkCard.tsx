@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { BUTTON, cx } from "@/components/admin/ui/styles";
-import { ADMIN_TIME_ZONE, resolveAdminLocale } from "@/lib/admin/locales";
+import { resolveAdminLocale } from "@/lib/admin/locales";
 import type { CreatedInvite } from "@/lib/platform/types";
 import { formatDateTime } from "../ui/format";
 
@@ -34,15 +34,15 @@ export function InviteLinkCard({ invite, onClose }: { invite: CreatedInvite; onC
   }
 
   return (
-    <div role="status" className="admin-fade-in flex flex-col gap-3 rounded-md border border-green-800/30 bg-sage p-4">
+    <div role="status" className="admin-fade-in flex flex-col gap-3 rounded-lg bg-lime p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <p className="text-sm font-bold text-green-800">{t("linkTitle")}</p>
-          <p className="text-xs text-muted">
-            {t("expires", { date: formatDateTime(invite.expiresAt, locale, ADMIN_TIME_ZONE) })} · {t("linkOnce")}
+          <p className="type-h3">{t("linkTitle")}</p>
+          <p className="text-sm text-ink-2">
+            {t("expires", { date: formatDateTime(invite.expiresAt, locale) })}, {t("linkOnce")}
           </p>
         </div>
-        <button type="button" onClick={onClose} className={cx(BUTTON.ghost, "min-h-9")}>
+        <button type="button" onClick={onClose} className={cx(BUTTON.white)}>
           {t("close")}
         </button>
       </div>
@@ -52,12 +52,12 @@ export function InviteLinkCard({ invite, onClose }: { invite: CreatedInvite; onC
           value={invite.url}
           onFocus={(e) => e.currentTarget.select()}
           aria-label={t("linkTitle")}
-          className="min-h-11 min-w-0 flex-1 rounded-md border border-hairline bg-surface px-3 font-mono text-sm"
+          className="min-h-12 min-w-0 flex-1 basis-56 rounded-md bg-surface px-4 text-sm"
         />
-        <button type="button" onClick={copy} className={BUTTON.outline}>
+        <button type="button" onClick={copy} className={cx(BUTTON.primary, "min-h-12 text-sm!")}>
           {copied === "ok" ? t("copied") : copied === "failed" ? t("copyFailed") : t("copy")}
         </button>
-        <a href={invite.url} target="_blank" rel="noreferrer" className={BUTTON.secondary}>
+        <a href={invite.url} target="_blank" rel="noreferrer" className={cx(BUTTON.white, "min-h-12")}>
           {t("openTelegram")}
         </a>
       </div>

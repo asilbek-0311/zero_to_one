@@ -155,7 +155,7 @@
       "eyebrow": "Филиал",
       "live": "На сайте",
       "notLive": "Не на сайте",
-      "tablesSummary": "{tables, plural, one {# стол} few {# стола} other {# столов}} · {seats, plural, one {# место} few {# места} other {# мест}}",
+      "tablesSummary": "{tables, plural, one {# стол} few {# стола} other {# столов}}, {seats, plural, one {# место} few {# места} other {# мест}}",
       "viewPublic": "Открыть страницу",
       "restaurantNotPublished": "Ресторан не опубликован: филиал не виден на сайте.",
       "branchNotPublished": "Филиал не опубликован: когда всё готово, опубликуйте его кнопкой вверху.",

@@ -1,3 +1,5 @@
+import { CalendarPlus } from "lucide-react";
+import { BTN } from "@/components/ui/styles";
 import { buildBookingIcs, icsDataUrl, type BookingIcsInput } from "@/lib/bookings/ics";
 
 interface AddToCalendarLinkProps {
@@ -14,15 +16,9 @@ export function AddToCalendarLink({ event, filename, label, className }: AddToCa
     <a
       href={href}
       download={filename}
-      className={
-        className ??
-        "inline-flex h-11 items-center justify-center gap-2 rounded-[12px] border border-hairline bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-green-800/60 hover:text-green-800"
-      }
+      className={className ?? BTN.soft}
     >
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="4" width="18" height="18" rx="2" />
-        <path d="M16 2v4M8 2v4M3 10h18" />
-      </svg>
+      <CalendarPlus aria-hidden size={18} strokeWidth={2.3} />
       {label}
     </a>
   );

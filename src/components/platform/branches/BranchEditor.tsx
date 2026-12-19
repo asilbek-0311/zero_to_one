@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
-import { BUTTON, INPUT, LABEL, cx } from "@/components/admin/ui/styles";
+import { BUTTON, INPUT, INVALID, LABEL, cx } from "@/components/admin/ui/styles";
 import { updateBranchAction } from "@/lib/platform/actions/branches";
 import { branchToDraft, draftToInput, type BranchDraft } from "@/lib/platform/branch-draft";
 import type { PlatformBranch } from "@/lib/platform/queries";
@@ -20,11 +20,11 @@ type TextKey = { [K in keyof BranchDraft]: BranchDraft[K] extends string ? K : n
 
 function Group({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <fieldset className="grid gap-4 border-t border-hairline pt-5 first:border-0 first:pt-0 md:grid-cols-2">
+    <fieldset className="grid gap-4 border-t border-line pt-5 first:border-0 first:pt-0 md:grid-cols-2">
       <legend className="contents">
         <span className="flex flex-col gap-0.5 md:col-span-2">
-          <span className="text-sm font-bold tracking-wide text-gold-deep uppercase">{title}</span>
-          {hint && <span className="text-xs leading-relaxed font-normal text-muted">{hint}</span>}
+          <span className="type-h3">{title}</span>
+          {hint && <span className="text-sm leading-relaxed font-normal text-muted">{hint}</span>}
         </span>
       </legend>
       {children}
@@ -51,7 +51,7 @@ export function BranchEditor({ branch }: { branch: PlatformBranch }) {
     <label className={cx(LABEL, opts.wide && "md:col-span-2")}>
       {t(`field.${key}`)}
       <input
-        className={cx(INPUT, invalidFields.includes(key) && "border-alert")}
+        className={cx(INPUT, invalidFields.includes(key) && INVALID)}
         type={opts.type ?? "text"}
         inputMode={opts.inputMode}
         placeholder={opts.placeholder}
@@ -66,7 +66,7 @@ export function BranchEditor({ branch }: { branch: PlatformBranch }) {
     <label className={cx(LABEL, wide && "md:col-span-2")}>
       {t(`field.${key}`)}
       <textarea
-        className={cx(TEXTAREA, invalidFields.includes(key) && "border-alert")}
+        className={cx(TEXTAREA, invalidFields.includes(key) && INVALID)}
         value={draft[key]}
         onChange={(e) => set(key, e.target.value)}
         maxLength={4000}
@@ -106,7 +106,7 @@ export function BranchEditor({ branch }: { branch: PlatformBranch }) {
       <Group title={t("group.contacts")}>
         {text("phone", { type: "tel", inputMode: "tel", placeholder: "+998 90 123 45 67" })}
         {text("staffChatId", { inputMode: "numeric", placeholder: "-1001234567890" })}
-        <p className="-mt-2 text-xs leading-relaxed text-muted md:col-start-2">{t("staffChatHint")}</p>
+        <p className="-mt-2 text-sm leading-relaxed text-muted md:col-start-2">{t("staffChatHint")}</p>
         {text("instagram", { placeholder: "joyband.uz" })}
         {text("telegram", { placeholder: "@joyband" })}
       </Group>
@@ -137,7 +137,7 @@ export function BranchEditor({ branch }: { branch: PlatformBranch }) {
               <option value="">—</option>
               {PRICE_LEVELS.map((p) => (
                 <option key={p} value={p}>
-                  {"$".repeat(Number(p))} · {tx(`price.${p}`)}
+                  {"$".repeat(Number(p))} {tx(`price.${p}`)}
                 </option>
               ))}
             </select>
@@ -172,7 +172,7 @@ export function BranchEditor({ branch }: { branch: PlatformBranch }) {
         </div>
       </Group>
 
-      <div className="sticky bottom-0 -mx-1 flex flex-wrap items-center gap-3 border-t border-hairline bg-ivory/95 px-1 py-3 backdrop-blur">
+      <div className="sticky bottom-0 flex flex-wrap items-center gap-3 border-t border-line bg-surface py-4">
         <button type="submit" disabled={pending} className={BUTTON.primary}>
           {t("save")}
         </button>

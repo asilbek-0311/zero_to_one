@@ -1,15 +1,8 @@
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Onest } from "next/font/google";
 
-// Latin for Uzbek/English, Cyrillic for Russian.
-export const inter = Inter({
+/** One family for the whole product: Latin for Uzbek, Cyrillic for Russian. */
+export const onest = Onest({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-export const cormorant = Cormorant_Garamond({
-  subsets: ["latin", "cyrillic"],
-  weight: ["600"],
-  variable: "--font-cormorant",
+  variable: "--font-onest",
   display: "swap",
 });

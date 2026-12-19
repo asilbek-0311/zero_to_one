@@ -54,7 +54,7 @@ export function ZonesEditor({ branchId, zones, tables }: Props) {
           aria-label={t("zoneName")}
           maxLength={60}
         />
-        <button type="submit" disabled={pending || !newZone.trim()} className={BUTTON.secondary}>
+        <button type="submit" disabled={pending || !newZone.trim()} className={cx(BUTTON.outline, "min-h-12")}>
           + {t("addZone")}
         </button>
       </form>
@@ -75,21 +75,21 @@ function ZoneRow({ zone, count, disabled, onSave, onDelete }: RowProps) {
   const [name, setName] = useState(zone.name);
   const dirty = name.trim() !== zone.name && name.trim() !== "";
   return (
-    <li className="flex items-center gap-2 rounded-md border border-hairline bg-surface px-2 py-1">
+    <li className="flex items-center gap-2 rounded-md bg-tile p-2">
       <input
-        className="min-h-10 min-w-0 flex-1 rounded-sm bg-transparent px-2 text-sm font-semibold outline-none focus-visible:bg-ivory"
+        className="min-h-11 min-w-0 flex-1 rounded-sm bg-surface px-4 text-[15px] font-semibold"
         value={name}
         onChange={(e) => setName(e.target.value)}
         aria-label={t("zoneName")}
         maxLength={60}
       />
-      <span className="text-xs text-muted tabular-nums">{t("tablesCount", { count })}</span>
+      <span className="shrink-0 px-1 text-sm text-muted tabular-nums">{t("tablesCount", { count })}</span>
       {dirty && (
-        <button type="button" disabled={disabled} onClick={() => onSave(name.trim())} className={cx(BUTTON.outline, "min-h-9")}>
+        <button type="button" disabled={disabled} onClick={() => onSave(name.trim())} className={cx(BUTTON.outline, "min-h-11")}>
           {t("save")}
         </button>
       )}
-      <button type="button" disabled={disabled} onClick={onDelete} className={cx(BUTTON.danger, "min-h-9")}>
+      <button type="button" disabled={disabled} onClick={onDelete} className={cx(BUTTON.danger, "min-h-11")}>
         {t("delete")}
       </button>
     </li>

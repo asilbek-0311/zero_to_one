@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { setMyLocale } from "@/lib/admin/actions/preferences";
 import { ADMIN_LOCALES, type AdminLocale } from "@/lib/admin/locales";
-import { cx } from "../ui/styles";
+import { SEGMENT, cx } from "../ui/styles";
 
 const LABEL: Record<AdminLocale, string> = { uz: "Oʻzbekcha", ru: "Русский" };
 
@@ -15,7 +15,7 @@ export function LocaleSwitch({ current }: { current: AdminLocale }) {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div role="group" aria-label={t("language")} className="flex rounded-md bg-cream p-0.5">
+    <div role="group" aria-label={t("language")} className={SEGMENT.track}>
       {ADMIN_LOCALES.map((locale) => (
         <button
           key={locale}
@@ -29,10 +29,7 @@ export function LocaleSwitch({ current }: { current: AdminLocale }) {
               if (res.ok) router.refresh();
             })
           }
-          className={cx(
-            "h-9 rounded-sm px-3 text-xs font-semibold transition-colors",
-            locale === current ? "bg-surface text-ink shadow-[0_1px_3px_rgba(20,33,28,0.12)]" : "text-muted hover:text-ink",
-          )}
+          className={cx(SEGMENT.item, "flex-1 px-3", locale === current ? SEGMENT.on : SEGMENT.off)}
         >
           {LABEL[locale]}
         </button>

@@ -6,7 +6,7 @@ import { freeTablesFor, nextStartOnTable } from "@/lib/admin/floor-state";
 import { hhmm } from "@/lib/admin/format";
 import type { FloorBooking, FloorRules, FloorTable } from "@/lib/admin/types";
 import { walkInDuration, walkInFits } from "@/lib/admin/walk-in";
-import { BUTTON, INPUT, LABEL, cx } from "../ui/styles";
+import { BUTTON, INPUT, LABEL, NOTE, cx } from "../ui/styles";
 import { PartyPicker } from "./PartyPicker";
 import { SlidePanel } from "./SlidePanel";
 
@@ -65,7 +65,7 @@ export function WalkInPanel({ tables, bookings, rules, now, table, busy, onSeat,
       }
     >
       {table && (
-        <p className={cx("rounded-md px-3 py-2.5 text-[15px] font-semibold", timeOk ? "bg-success-soft text-success" : "bg-alert-soft text-alert")}>
+        <p className={timeOk ? NOTE.strong : NOTE.alert}>
           {next ? (timeOk ? t("freeUntil", { time: hhmm(next) }) : t("bookedSoon", { time: hhmm(next) })) : t("freeAllEvening")}
         </p>
       )}
@@ -78,7 +78,7 @@ export function WalkInPanel({ tables, bookings, rules, now, table, busy, onSeat,
         <div className="flex flex-col gap-2">
           <span className="text-sm font-semibold">{t("freeNow")}</span>
           {candidates.filter((c) => c.fits || override).length === 0 ? (
-            <p className="rounded-md bg-alert-soft px-3 py-2.5 text-sm font-semibold text-alert">{t("noTable", { count: party })}</p>
+            <p className={NOTE.alert}>{t("noTable", { count: party })}</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {candidates
@@ -90,13 +90,12 @@ export function WalkInPanel({ tables, bookings, rules, now, table, busy, onSeat,
                     aria-pressed={picked === c.id}
                     onClick={() => setPicked(c.id)}
                     className={cx(
-                      "flex min-h-12 min-w-16 flex-col items-center justify-center rounded-md border px-3 transition-colors",
-                      picked === c.id ? "border-green-800 bg-green-800 text-white" : "border-hairline bg-surface hover:bg-ivory",
-                      !ok && picked !== c.id && "border-warning",
+                      "flex min-h-14 min-w-17 flex-col items-center justify-center rounded-md px-3.5 transition-colors",
+                      picked === c.id ? "bg-coal text-white" : ok ? "bg-tile hover:bg-tile-strong" : "bg-alert-soft hover:bg-tile-strong",
                     )}
                   >
-                    <span className="text-sm font-bold">{c.label}</span>
-                    <span className="text-[11px] opacity-75">{tf("seatsShort", { max: c.seatsMax })}</span>
+                    <span className="text-[15px] leading-tight font-extrabold">{c.label}</span>
+                    <span className="text-xs opacity-80">{tf("seatsShort", { max: c.seatsMax })}</span>
                   </button>
                 ))}
             </div>
@@ -105,12 +104,12 @@ export function WalkInPanel({ tables, bookings, rules, now, table, busy, onSeat,
       )}
 
       {party && target && !fits && (
-        <p className="rounded-md bg-warning-soft px-3 py-2.5 text-sm text-warning">
+        <p className={NOTE.alert}>
           {t("doesNotFit", { min: target.seatsMin, max: target.seatsMax })}
         </p>
       )}
-      <label className="flex min-h-11 items-center gap-3 text-sm">
-        <input type="checkbox" checked={override} onChange={(e) => setOverride(e.target.checked)} className="size-5 accent-green-800" />
+      <label className="flex min-h-11 items-center gap-3 text-[15px]">
+        <input type="checkbox" checked={override} onChange={(e) => setOverride(e.target.checked)} className="size-5 accent-coal" />
         {t("ignoreSeats")}
       </label>
       <label className={LABEL}>

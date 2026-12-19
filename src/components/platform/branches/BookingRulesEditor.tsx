@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { BUTTON, INPUT, LABEL, cx } from "@/components/admin/ui/styles";
+import { BUTTON, INPUT, LABEL, NOTE, cx } from "@/components/admin/ui/styles";
 import { saveBranchBookingSettingsAction } from "@/lib/platform/actions/branches";
 import { bookingSettingsSchema, type BookingSettings } from "@/lib/booking-settings";
 import { usePlatformAction } from "../ui/PlatformToast";
@@ -41,23 +41,23 @@ export function BookingRulesEditor({ branchId, initial }: { branchId: string; in
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
-      <label className="flex min-h-11 items-center gap-3 rounded-md border border-hairline bg-surface px-4 py-3 text-sm font-semibold">
+      <label className="flex min-h-11 items-center gap-3 rounded-md bg-tile px-4 py-3.5 text-[15px] font-semibold">
         <input
           type="checkbox"
           checked={values.autoConfirm}
           onChange={(e) => setValues({ ...values, autoConfirm: e.target.checked })}
-          className="size-5 accent-green-800"
+          className="size-5 accent-coal"
         />
         <span className="flex flex-col">
           {t("field.autoConfirm")}
-          <span className="text-xs font-normal text-muted">{t("field.autoConfirmHint")}</span>
+          <span className="text-sm font-normal text-muted">{t("field.autoConfirmHint")}</span>
         </span>
       </label>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-semibold">{t("durationTitle")}</legend>
+        <legend className="type-h3 mb-3">{t("durationTitle")}</legend>
         <div className="grid gap-3 sm:grid-cols-3">
-          {Object.entries(values.durationByParty).map(([key, minutes]) => (
+          {Object.entries(values.durationByParty).toSorted(([a], [b]) => parseInt(a, 10) - parseInt(b, 10)).map(([key, minutes]) => (
             <label key={key} className={LABEL}>
               {t("durationFor", { party: key })}
               <input
@@ -91,7 +91,7 @@ export function BookingRulesEditor({ branchId, initial }: { branchId: string; in
         ))}
       </div>
       {error && (
-        <p role="alert" className="rounded-md bg-alert-soft px-3 py-2 text-sm font-medium text-alert">
+        <p role="alert" className={NOTE.alert}>
           {t("invalid")}
         </p>
       )}
