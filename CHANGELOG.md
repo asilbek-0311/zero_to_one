@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Public statistics
+
+- `/stats`: the live numbers of `/platform/stats` without sign-in, for partners and juries (`?lang=ru` for Russian, `?period=today|week|month`). Cached for 15 seconds and shared by all viewers, refreshes every 30 seconds, and leaves out booking numbers and booking ids (guests show the number at the door). Not indexed by search engines. Both pages render `StatsView`.
+
 ## Unreleased — Featured partners, near me, varied placeholders
 
 - **Partner badge and featured shelf:** direct partners (`booking_via = 'restaurant'`) get a "Партнёр / Hamkor" badge on their cards and a swipeable "Рекомендуем / Tavsiya etamiz" shelf on the home page (partners first, then places with real photos; `src/lib/restaurants/ranking.ts`, `FeaturedRail.tsx`). Concierge places say "Бронь по запросу, подтвердим по телефону". Partners and places with photos rank first in the list; new "Только партнёры" chip (`?partner=1`).
