@@ -3,7 +3,7 @@ import { eq, sql } from "drizzle-orm";
 import { Pool } from "pg";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import * as schema from "@/db/schema";
-import { applyMoodTag } from "./mood-tags";
+import { addBranchTags, applyMoodTag } from "./mood-tags";
 
 const url = process.env.TEST_DATABASE_URL;
 if (!url) throw new Error("TEST_DATABASE_URL is not set");
@@ -76,5 +76,34 @@ describe("applyMoodTag", () => {
 
   it("returns null for an unknown branch", async () => {
     expect(await applyMoodTag(db, "00000000-0000-4000-8000-000000000000", "hookah", true)).toBeNull();
+  });
+});
+
+describe("addBranchTags", () => {
+  it("appends only missing values, keeping existing ones and their order", async () => {
+    const tags = { features: ["terrace", "wifi", "halal"], occasions: ["family", "birthday"] };
+    expect(await addBranchTags(db, branchId, tags)).toBe("mood-cafe-centre");
+    const row = await read();
+    expect(row.features).toEqual(["wifi", "terrace", "halal"]);
+    expect(row.occasions).toEqual(["birthday", "date-night", "family"]);
+    expect(row.perks).toEqual({ "date-night": "Candles", birthday: "Cake" });
+  });
+
+  it("changes nothing when run again", async () => {
+    const tags = { features: ["terrace"], occasions: ["family"] };
+    await addBranchTags(db, branchId, tags);
+    await addBranchTags(db, branchId, tags);
+    const row = await read();
+    expect(row.features).toEqual(["wifi", "terrace"]);
+    expect(row.occasions).toEqual(["birthday", "date-night", "family"]);
+  });
+
+  it("accepts empty lists", async () => {
+    await addBranchTags(db, branchId, { features: [], occasions: [] });
+    expect((await read()).features).toEqual(["wifi"]);
+  });
+
+  it("returns null for an unknown branch", async () => {
+    expect(await addBranchTags(db, "00000000-0000-4000-8000-000000000000", { features: ["wifi"], occasions: [] })).toBeNull();
   });
 });

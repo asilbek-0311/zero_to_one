@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Mood tags from open data
+
+- `pnpm listings:enrich` (dry run; `--apply` writes): adds terrace, wifi and halal from the open-data listing details and birthday + family for banquet halls to promoted places (`src/lib/listings/enrich.ts`). Only appends missing tags in one UPDATE per place (`addBranchTags`), so team tags from `/platform/moods` stay; safe to repeat. Places that allow smoking are printed as hookah leads to call, not tagged.
+
 ## Unreleased — Public statistics
 
 - `/stats`: the live numbers of `/platform/stats` without sign-in, for partners and juries (`?lang=ru` for Russian, `?period=today|week|month`). Cached for 15 seconds and shared by all viewers, refreshes every 30 seconds, and leaves out booking numbers and booking ids (guests show the number at the door). Not indexed by search engines. Both pages render `StatsView`.
