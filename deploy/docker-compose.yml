@@ -1,0 +1,44 @@
+# Production, in /opt/joyband on the Hetzner server (docs/SETUP.md, "Deploy").
+# The server is shared: the cofficted project's Caddy owns ports 80/443 and
+# reaches this app as joyband-app:3000 over its `web` network.
+name: joyband
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+
+services:
+  joyband-app:
+    image: joyband-app:${IMAGE_TAG:?set by deploy.sh}
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    env_file: app.env
+    networks: [default, proxy]
+    mem_limit: 700m
+    # Long enough for after() callbacks (Telegram messages) to finish.
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+      start_interval: 1s
+    logging: *logging
+
+  # Calls /api/cron/*; the schedule is in cron/root (UTC).
+  cron:
+    image: alpine:3.22
+    restart: unless-stopped
+    init: true
+    env_file: cron.env
+    volumes: ["./cron:/etc/crontabs:ro"]
+    command: ["crond", "-f", "-l", "8"]
+    mem_limit: 32m
+    logging: *logging
+
+networks:
+  proxy:
+    external: true
+    name: cofficted_web

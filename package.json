@@ -23,8 +23,7 @@
     "listings:enrich": "tsx --env-file=.env scripts/enrich-listings.ts",
     "telegram:setup": "tsx --env-file=.env scripts/telegram-setup.ts",
     "iiko:setup": "tsx --env-file=.env scripts/iiko-setup.ts",
-    "dev:admin-session": "tsx --env-file=.env scripts/dev-admin-session.ts",
-    "vercel-build": "drizzle-kit migrate && next build"
+    "dev:admin-session": "tsx --env-file=.env scripts/dev-admin-session.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1194.0",

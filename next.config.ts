@@ -12,6 +12,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Set by the Dockerfile only; `next start` (e2e) does not support standalone output.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   // Dev only: let phones on the same Wi-Fi (private LAN addresses) load dev assets.
   allowedDevOrigins: ["10.*.*.*", "192.168.*.*", "172.*.*.*"],
   cacheComponents: true,
