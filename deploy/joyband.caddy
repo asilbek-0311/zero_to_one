@@ -1,0 +1,11 @@
+joyband.uz {
+	encode zstd gzip
+	reverse_proxy joyband-app:3000 {
+		# Hold requests while the container is being replaced.
+		lb_try_duration 15s
+	}
+}
+
+www.joyband.uz {
+	redir https://joyband.uz{uri} 308
+}

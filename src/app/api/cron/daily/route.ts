@@ -6,8 +6,8 @@ import { markNoShows } from "@/lib/jobs/no-shows";
 import { runSteps, stepsResponse } from "@/lib/jobs/run-steps";
 
 /**
- * Daily job at 04:00 Asia/Tashkent (23:00 UTC), run by Vercel Cron
- * (vercel.json). Vercel sends `Authorization: Bearer $CRON_SECRET`.
+ * Daily job at 04:00 Asia/Tashkent (23:00 UTC), run by the cron container
+ * (deploy/cron/root), which sends `Authorization: Bearer $CRON_SECRET`.
  */
 export const maxDuration = 60;
 

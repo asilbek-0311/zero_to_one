@@ -9,8 +9,8 @@ import { createTelegramSender } from "@/lib/notifications/telegram-sender";
 import { createBotApi } from "@/lib/telegram/bot-api";
 
 /**
- * Frequent jobs, called every 5 minutes by GitHub Actions
- * (.github/workflows/cron.yml) with `Authorization: Bearer $CRON_SECRET`.
+ * Frequent jobs, called every 5 minutes by the cron container
+ * (deploy/cron/root) with `Authorization: Bearer $CRON_SECRET`.
  * Node.js runtime (the default; Cache Components forbids a `runtime` export).
  */
 export const maxDuration = 60;

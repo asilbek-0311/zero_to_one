@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Production moves from Vercel to Hetzner
+
+- Docker image and compose files in `deploy/`, and a deploy workflow that runs after CI on `main` (migrate, build, send over SSH, health check with automatic rollback). A `cron` container replaces the Vercel and GitHub Actions crons. DNS stays at Vercel, database and files at Neon. See `docs/SETUP.md`, "Deploy".
+
 ## Unreleased — Mood tags from open data
 
 - `pnpm listings:enrich` (dry run; `--apply` writes): adds terrace, wifi and halal from the open-data listing details and birthday + family for banquet halls to promoted places (`src/lib/listings/enrich.ts`). Only appends missing tags in one UPDATE per place (`addBranchTags`), so team tags from `/platform/moods` stay; safe to repeat. Places that allow smoking are printed as hookah leads to call, not tagged.

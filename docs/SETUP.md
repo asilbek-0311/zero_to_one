@@ -16,7 +16,7 @@ Restaurant table booking for Tashkent. Guests browse without an account and conf
 
 ## Stack
 
-Next.js 16.5 (App Router, Cache Components) · React 19 · Tailwind v4 · next-intl (uz, ru) · Drizzle ORM + node-postgres on Neon Postgres · Telegram Bot API · Vitest · Vercel.
+Next.js 16.5 (App Router, Cache Components) · React 19 · Tailwind v4 · next-intl (uz, ru) · Drizzle ORM + node-postgres on Neon Postgres · Telegram Bot API · Vitest · Docker on Hetzner.
 
 ## Setup
 
@@ -54,9 +54,17 @@ Playwright drives the guest flow (browse, pick a slot, confirm in Telegram, staf
 
 ## Deploy
 
-Push or merge to `main` → Vercel builds and deploys production (`vercel-build` runs migrations first). Production: https://joyband.uz (also reachable at https://joyband.vercel.app; www redirects to the apex).
+Push or merge to `main` → CI → `.github/workflows/deploy.yml` migrates the database, builds the ARM image on GitHub, sends it to the Hetzner server over SSH and starts it. If the new container does not become healthy, the previous one is started again. Production: https://joyband.uz (www redirects to the apex). DNS stays at Vercel, the database and files at Neon.
 
-Environment variables live in Vercel (Production) and in `.env` locally; the list is in `.env.example`. GitHub Actions secrets: `APP_URL`, `CRON_SECRET`, `TEST_DATABASE_URL`, `E2E_DATABASE_URL`.
+**On the server** (`/opt/joyband`, user `deploy`), copied from `deploy/`:
+
+- `docker-compose.yml`: the app, and `cron`, which calls `/api/cron/tick` every 5 minutes and `/api/cron/daily` at 04:00 Tashkent.
+- `app.env`: production values of everything in `.env.example` that the app uses. `cron.env`: only `CRON_SECRET`. Both exist only on the server, mode 600. After editing: `./deploy.sh "$(cat current-tag)"`.
+- Logs: `docker logs -f joyband-joyband-app-1`. Rollback: `docker image ls joyband-app`, then `./deploy.sh <tag>` (migrations are not undone).
+
+**HTTPS:** the server is shared with the cofficted project, whose Caddy owns ports 80 and 443. It imports `deploy/joyband.caddy` and reaches the app over the `cofficted_web` network, so that project must be running.
+
+**GitHub** (environment `production`, `main` only): secrets `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`; variables `DEPLOY_HOST`, `SITE_URL`, `SHOW_DEMO`, `TELEGRAM_BOT_USERNAME`. Repository secrets for CI: `TEST_DATABASE_URL`, `E2E_DATABASE_URL`.
 
 ## Rules
 
