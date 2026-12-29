@@ -33,8 +33,9 @@ services:
     restart: unless-stopped
     init: true
     env_file: cron.env
-    volumes: ["./cron:/etc/crontabs:ro"]
-    command: ["crond", "-f", "-l", "8"]
+    volumes: ["./cron:/cron:ro"]
+    # crond silently ignores a crontab that root does not own, so copy it.
+    command: ["sh", "-c", "cp /cron/root /etc/crontabs/root && exec crond -f -l 8"]
     mem_limit: 32m
     logging: *logging
 

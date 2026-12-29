@@ -21,13 +21,12 @@ Legend: `[x]` done · `[ ]` open · `(wip)` someone is on it · `(blocked: …)`
 - [x] Repo, CI (`.github/workflows/ci.yml`), branch `main` is default.
 - [x] Neon Postgres (main branch = production, `test` branch = DB tests). Neon S3 bucket for files.
 - [x] Vercel project `joyband` connected to GitHub; production at https://joyband.uz (www and joyband.vercel.app also attached).
-- [x] Env vars on Vercel (production) and GitHub secrets (`APP_URL`, `CRON_SECRET`, `TEST_DATABASE_URL`).
-- [x] Cron: `/api/cron/tick` every 5 min via GitHub Actions, `/api/cron/daily` via Vercel cron.
+- [x] Env vars in `/opt/joyband/app.env` on the server and GitHub secrets (list in SETUP "Deploy").
+- [x] Cron: `/api/cron/tick` every 5 min and `/api/cron/daily`, both from the `cron` container (`deploy/cron/root`).
 - [x] `joyband.uz` is the primary domain (www → apex 308); `AUTH_URL`, `NEXT_PUBLIC_SITE_URL`, GitHub `APP_URL` and the bot webhook/menu button use it.
 - [ ] Preview deployments: give Preview env its own Neon branch (never the production DB), so PR previews build.
 - [ ] Error tracking (Sentry, `SENTRY_DSN`) and product analytics (PostHog, `NEXT_PUBLIC_POSTHOG_KEY`).
-- [ ] (wip) Move production from Vercel to the Hetzner server (`deploy/`, `.github/workflows/deploy.yml`; SETUP "Deploy"): site, bot webhook and cron work on https://joyband.uz.
-- [ ] Upgrade Vercel to Pro before paid/commercial use (Hobby is non-commercial).
+- [x] Production moved from Vercel to the Hetzner server (`deploy/`, `.github/workflows/deploy.yml`; SETUP "Deploy"): site, bot webhook and cron run there. DNS stays at Vercel.
 - [x] Notification latency: immediate `after()` dispatch right after enqueue (`src/lib/notifications/dispatch-now.ts`) wired into in-app/web confirm, staff actions, guest cancellation, and `/platform/bookings` actions; 5-min cron tick remains as retry/reminder fallback.
 
 ## Phase 1 — Core (data + booking engine) ✅
